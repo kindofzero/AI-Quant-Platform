@@ -1,0 +1,52 @@
+{
+  "schema_version": "python_mt5_parity_compare_v1",
+  "created_at": "2026-06-09T12:50:26+00:00",
+  "python_trades_path": "D:\\MT5_robot\\017_CatBoost\\outputs\\backtest_EURUSD.r_M30_trades.csv",
+  "python_equity_path": "D:\\MT5_robot\\017_CatBoost\\outputs\\backtest_EURUSD.r_M30_equity.csv",
+  "mt5_source_path": "D:\\MT5_robot\\017_CatBoost\\outputs\\mt5_report_EURUSD_r_M30_deep_hud_stack_20260523.htm",
+  "python_stats": {
+    "trades": 36,
+    "net_pnl": 45.8485526265162,
+    "win_rate": 0.5277777777777778,
+    "profit_factor": 2.7548424485457166,
+    "max_drawdown": 0.0156801554558373
+  },
+  "mt5_stats": {
+    "trades": 171,
+    "net_pnl": 427.91,
+    "win_rate": 0.6725,
+    "profit_factor": 2.76,
+    "max_drawdown": 0.029500000000000002,
+    "report_file": "D:\\MT5_robot\\017_CatBoost\\outputs\\mt5_report_EURUSD_r_M30_deep_hud_stack_20260523.htm"
+  },
+  "parity_gate": {
+    "schema_version": "python_mt5_parity_gate_v1",
+    "created_at": "2026-06-09T14:50:26",
+    "verdict": "review",
+    "deployable": false,
+    "review_required": true,
+    "errors": [],
+    "warnings": [
+      "trade_count_delta:-135.00",
+      "win_rate_delta:-0.144722",
+      "net_pnl_delta_pct:0.892855"
+    ],
+    "thresholds": {
+      "max_row_delta": 5,
+      "max_probability_delta": 0.03,
+      "max_confidence_delta": 0.05,
+      "max_trade_delta": 3.0,
+      "max_win_rate_delta": 0.1,
+      "max_net_pnl_delta_pct": 0.25
+    },
+    "deltas": {
+      "row_count": 0,
+      "mean_ml_probability": 0.0,
+      "mean_model_confidence": 0.0,
+      "trades": -135.0,
+      "win_rate": -0.1447222222222222,
+      "net_pnl": -382.0614473734838,
+      "net_pnl_delta_pct": 0.8928546829321208
+    }
+  }
+}

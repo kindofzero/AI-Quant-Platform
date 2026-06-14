@@ -1,0 +1,338 @@
+[
+  {
+    "title": "Promising candidate: BTCUSD M15 next_gen mamba2_scaffold",
+    "verdict": "promising",
+    "severity": "low",
+    "evidence": "PnL=1295.52, PF=2.58, win=71.81%, DD=13.64%, trades=298.",
+    "recommended_action": "Validate on adjacent forward period and compare Python vs MT5 parity before changing live defaults.",
+    "row": {
+      "time": "2026-06-04T17:30:52.723573+00:00",
+      "run_type": "mt5_backtest",
+      "symbol": "BTCUSD",
+      "timeframe": "M15",
+      "family": "next_gen",
+      "scenario": "mamba2_scaffold",
+      "net_pnl": 1295.52,
+      "win_rate": 0.7181,
+      "profit_factor": 2.58,
+      "drawdown": 0.1364,
+      "trades": 298,
+      "trades_known": true
+    }
+  },
+  {
+    "title": "Promising candidate: BTCUSD M15 next_gen mamba2_scaffold",
+    "verdict": "promising",
+    "severity": "low",
+    "evidence": "PnL=1055.15, PF=7.62, win=84.93%, DD=14.17%, trades=219.",
+    "recommended_action": "Validate on adjacent forward period and compare Python vs MT5 parity before changing live defaults.",
+    "row": {
+      "time": "2026-06-04T17:27:57.961655+00:00",
+      "run_type": "python_backtest",
+      "symbol": "BTCUSD",
+      "timeframe": "M15",
+      "family": "next_gen",
+      "scenario": "mamba2_scaffold",
+      "net_pnl": 1055.15,
+      "win_rate": 0.8493,
+      "profit_factor": 7.619,
+      "drawdown": 0.1417,
+      "trades": 219,
+      "trades_known": true
+    }
+  },
+  {
+    "title": "High drawdown candidate: BTCUSD M15 next_gen mamba2_scaffold",
+    "verdict": "overfit_or_risk_too_high",
+    "severity": "high",
+    "evidence": "PnL is positive but drawdown is 35.67%; this can destroy a small account before edge appears.",
+    "recommended_action": "Retest with lower risk, max DD stop, profit-lock and portfolio/risk filters. Do not use as live preset yet.",
+    "row": {
+      "time": "2026-06-04T17:07:55.911690+00:00",
+      "run_type": "mt5_backtest",
+      "symbol": "BTCUSD",
+      "timeframe": "M15",
+      "family": "next_gen",
+      "scenario": "mamba2_scaffold",
+      "net_pnl": 27539.2,
+      "win_rate": 0.7448,
+      "profit_factor": 1.85,
+      "drawdown": 0.3567,
+      "trades": 290,
+      "trades_known": true
+    }
+  },
+  {
+    "title": "High drawdown candidate: BTCUSD M15 next_gen mamba2_scaffold",
+    "verdict": "overfit_or_risk_too_high",
+    "severity": "high",
+    "evidence": "PnL is positive but drawdown is 37.74%; this can destroy a small account before edge appears.",
+    "recommended_action": "Retest with lower risk, max DD stop, profit-lock and portfolio/risk filters. Do not use as live preset yet.",
+    "row": {
+      "time": "2026-06-04T17:05:03.875394+00:00",
+      "run_type": "python_backtest",
+      "symbol": "BTCUSD",
+      "timeframe": "M15",
+      "family": "next_gen",
+      "scenario": "mamba2_scaffold",
+      "net_pnl": 3008.46,
+      "win_rate": 0.8517,
+      "profit_factor": 7.972,
+      "drawdown": 0.3774,
+      "trades": 209,
+      "trades_known": true
+    }
+  },
+  {
+    "title": "Promising candidate: BTCUSD M15 mamba2_ssd_lab xlstm_chronos_track",
+    "verdict": "promising",
+    "severity": "low",
+    "evidence": "PnL=894.19, PF=3.36, win=69.96%, DD=4.49%, trades=263.",
+    "recommended_action": "Validate on adjacent forward period and compare Python vs MT5 parity before changing live defaults.",
+    "row": {
+      "time": "2026-06-04T17:01:24.841407+00:00",
+      "run_type": "mt5_backtest",
+      "symbol": "BTCUSD",
+      "timeframe": "M15",
+      "family": "mamba2_ssd_lab",
+      "scenario": "xlstm_chronos_track",
+      "net_pnl": 894.19,
+      "win_rate": 0.6996,
+      "profit_factor": 3.36,
+      "drawdown": 0.0449,
+      "trades": 263,
+      "trades_known": true
+    }
+  },
+  {
+    "title": "Promising candidate: BTCUSD M15 xlstm_chronos_lab mamba2_ssd_wsl",
+    "verdict": "promising",
+    "severity": "low",
+    "evidence": "PnL=1685.03, PF=3.65, win=68.53%, DD=2.90%, trades=394.",
+    "recommended_action": "Validate on adjacent forward period and compare Python vs MT5 parity before changing live defaults.",
+    "row": {
+      "time": "2026-06-04T16:56:26.871014+00:00",
+      "run_type": "python_backtest",
+      "symbol": "BTCUSD",
+      "timeframe": "M15",
+      "family": "xlstm_chronos_lab",
+      "scenario": "mamba2_ssd_wsl",
+      "net_pnl": 1685.03,
+      "win_rate": 0.6853,
+      "profit_factor": 3.654,
+      "drawdown": 0.029,
+      "trades": 394,
+      "trades_known": true
+    }
+  },
+  {
+    "title": "Promising candidate: EURUSD M15 mamba2_ssd_lab mamba2_ssd_wsl",
+    "verdict": "promising",
+    "severity": "low",
+    "evidence": "PnL=122.68, PF=2.15, win=63.73%, DD=5.33%, trades=193.",
+    "recommended_action": "Validate on adjacent forward period and compare Python vs MT5 parity before changing live defaults.",
+    "row": {
+      "time": "2026-06-04T16:42:16.631606+00:00",
+      "run_type": "mt5_backtest",
+      "symbol": "EURUSD",
+      "timeframe": "M15",
+      "family": "mamba2_ssd_lab",
+      "scenario": "mamba2_ssd_wsl",
+      "net_pnl": 122.68,
+      "win_rate": 0.6373,
+      "profit_factor": 2.15,
+      "drawdown": 0.0533,
+      "trades": 193,
+      "trades_known": true
+    }
+  },
+  {
+    "title": "Promising candidate: EURUSD M15 mamba2_ssd_lab mamba2_ssd_wsl",
+    "verdict": "promising",
+    "severity": "low",
+    "evidence": "PnL=254.53, PF=5.54, win=78.38%, DD=1.90%, trades=185.",
+    "recommended_action": "Validate on adjacent forward period and compare Python vs MT5 parity before changing live defaults.",
+    "row": {
+      "time": "2026-06-04T16:37:56.729145+00:00",
+      "run_type": "python_backtest",
+      "symbol": "EURUSD",
+      "timeframe": "M15",
+      "family": "mamba2_ssd_lab",
+      "scenario": "mamba2_ssd_wsl",
+      "net_pnl": 254.53,
+      "win_rate": 0.7838,
+      "profit_factor": 5.536,
+      "drawdown": 0.019,
+      "trades": 185,
+      "trades_known": true
+    }
+  },
+  {
+    "title": "Promising candidate: EURUSD M15 mamba2_ssd_lab mamba2_ssd_wsl",
+    "verdict": "promising",
+    "severity": "low",
+    "evidence": "PnL=144.42, PF=2.80, win=65.79%, DD=4.35%, trades=190.",
+    "recommended_action": "Validate on adjacent forward period and compare Python vs MT5 parity before changing live defaults.",
+    "row": {
+      "time": "2026-06-04T16:33:49.670115+00:00",
+      "run_type": "mt5_backtest",
+      "symbol": "EURUSD",
+      "timeframe": "M15",
+      "family": "mamba2_ssd_lab",
+      "scenario": "mamba2_ssd_wsl",
+      "net_pnl": 144.42,
+      "win_rate": 0.6579,
+      "profit_factor": 2.8,
+      "drawdown": 0.0435,
+      "trades": 190,
+      "trades_known": true
+    }
+  },
+  {
+    "title": "Promising candidate: EURUSD M15 mamba2_ssd_lab mamba2_ssd_wsl",
+    "verdict": "promising",
+    "severity": "low",
+    "evidence": "PnL=248.69, PF=5.16, win=76.72%, DD=1.89%, trades=189.",
+    "recommended_action": "Validate on adjacent forward period and compare Python vs MT5 parity before changing live defaults.",
+    "row": {
+      "time": "2026-06-04T16:29:41.227047+00:00",
+      "run_type": "python_backtest",
+      "symbol": "EURUSD",
+      "timeframe": "M15",
+      "family": "mamba2_ssd_lab",
+      "scenario": "mamba2_ssd_wsl",
+      "net_pnl": 248.69,
+      "win_rate": 0.7672,
+      "profit_factor": 5.16,
+      "drawdown": 0.0189,
+      "trades": 189,
+      "trades_known": true
+    }
+  },
+  {
+    "title": "Promising candidate: BTCUSD M15 mamba2_ssd_lab mamba2_ssd_wsl",
+    "verdict": "promising",
+    "severity": "low",
+    "evidence": "PnL=1143.97, PF=3.83, win=75.95%, DD=8.29%, trades=291.",
+    "recommended_action": "Validate on adjacent forward period and compare Python vs MT5 parity before changing live defaults.",
+    "row": {
+      "time": "2026-06-04T16:24:04.849845+00:00",
+      "run_type": "mt5_backtest",
+      "symbol": "BTCUSD",
+      "timeframe": "M15",
+      "family": "mamba2_ssd_lab",
+      "scenario": "mamba2_ssd_wsl",
+      "net_pnl": 1143.97,
+      "win_rate": 0.7595,
+      "profit_factor": 3.83,
+      "drawdown": 0.0829,
+      "trades": 291,
+      "trades_known": true
+    }
+  },
+  {
+    "title": "Promising candidate: BTCUSD M15 mamba2_ssd_lab mamba2_ssd_wsl",
+    "verdict": "promising",
+    "severity": "low",
+    "evidence": "PnL=1785.16, PF=3.93, win=69.15%, DD=2.64%, trades=402.",
+    "recommended_action": "Validate on adjacent forward period and compare Python vs MT5 parity before changing live defaults.",
+    "row": {
+      "time": "2026-06-04T16:19:10.362005+00:00",
+      "run_type": "python_backtest",
+      "symbol": "BTCUSD",
+      "timeframe": "M15",
+      "family": "mamba2_ssd_lab",
+      "scenario": "mamba2_ssd_wsl",
+      "net_pnl": 1785.16,
+      "win_rate": 0.6915,
+      "profit_factor": 3.93,
+      "drawdown": 0.0264,
+      "trades": 402,
+      "trades_known": true
+    }
+  },
+  {
+    "title": "Promising candidate: BTCUSD M15 mamba2_ssd_lab mamba2_ssd_wsl",
+    "verdict": "promising",
+    "severity": "low",
+    "evidence": "PnL=1255.33, PF=4.35, win=76.55%, DD=7.08%, trades=290.",
+    "recommended_action": "Validate on adjacent forward period and compare Python vs MT5 parity before changing live defaults.",
+    "row": {
+      "time": "2026-06-04T16:11:50.932634+00:00",
+      "run_type": "mt5_backtest",
+      "symbol": "BTCUSD",
+      "timeframe": "M15",
+      "family": "mamba2_ssd_lab",
+      "scenario": "mamba2_ssd_wsl",
+      "net_pnl": 1255.33,
+      "win_rate": 0.7655,
+      "profit_factor": 4.35,
+      "drawdown": 0.0708,
+      "trades": 290,
+      "trades_known": true
+    }
+  },
+  {
+    "title": "Promising candidate: BTCUSD M15 mamba2_ssd_lab mamba2_ssd_wsl",
+    "verdict": "promising",
+    "severity": "low",
+    "evidence": "PnL=1786.93, PF=4.00, win=69.42%, DD=3.13%, trades=399.",
+    "recommended_action": "Validate on adjacent forward period and compare Python vs MT5 parity before changing live defaults.",
+    "row": {
+      "time": "2026-06-04T16:07:04.214931+00:00",
+      "run_type": "python_backtest",
+      "symbol": "BTCUSD",
+      "timeframe": "M15",
+      "family": "mamba2_ssd_lab",
+      "scenario": "mamba2_ssd_wsl",
+      "net_pnl": 1786.93,
+      "win_rate": 0.6942,
+      "profit_factor": 3.996,
+      "drawdown": 0.0313,
+      "trades": 399,
+      "trades_known": true
+    }
+  },
+  {
+    "title": "Promising candidate: BTCUSD M15 mamba2_ssd_lab mamba2_ssd_wsl",
+    "verdict": "promising",
+    "severity": "low",
+    "evidence": "PnL=1198.62, PF=4.04, win=74.49%, DD=7.03%, trades=294.",
+    "recommended_action": "Validate on adjacent forward period and compare Python vs MT5 parity before changing live defaults.",
+    "row": {
+      "time": "2026-06-04T16:01:50.648611+00:00",
+      "run_type": "mt5_backtest",
+      "symbol": "BTCUSD",
+      "timeframe": "M15",
+      "family": "mamba2_ssd_lab",
+      "scenario": "mamba2_ssd_wsl",
+      "net_pnl": 1198.62,
+      "win_rate": 0.7449,
+      "profit_factor": 4.04,
+      "drawdown": 0.0703,
+      "trades": 294,
+      "trades_known": true
+    }
+  },
+  {
+    "title": "Promising candidate: BTCUSD M15 mamba2_ssd_lab mamba2_ssd_wsl",
+    "verdict": "promising",
+    "severity": "low",
+    "evidence": "PnL=1691.38, PF=3.75, win=68.75%, DD=3.00%, trades=384.",
+    "recommended_action": "Validate on adjacent forward period and compare Python vs MT5 parity before changing live defaults.",
+    "row": {
+      "time": "2026-06-04T15:56:58.006401+00:00",
+      "run_type": "python_backtest",
+      "symbol": "BTCUSD",
+      "timeframe": "M15",
+      "family": "mamba2_ssd_lab",
+      "scenario": "mamba2_ssd_wsl",
+      "net_pnl": 1691.38,
+      "win_rate": 0.6875,
+      "profit_factor": 3.752,
+      "drawdown": 0.03,
+      "trades": 384,
+      "trades_known": true
+    }
+  }
+]

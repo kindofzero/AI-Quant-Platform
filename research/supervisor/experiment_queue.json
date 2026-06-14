@@ -1,0 +1,122 @@
+[
+  {
+    "experiment_id": "exp_01_20260604T190723Z",
+    "title": "Model lineage compatibility check",
+    "hypothesis": "Backtest/live instability may come from model-feature/preset mismatch, not market edge.",
+    "priority": 1,
+    "symbol": "BTCUSD",
+    "timeframe": "M15",
+    "engine": "audit_then_retrain_if_needed",
+    "setup": {
+      "symbol": "BTCUSD",
+      "timeframe": "M15",
+      "family": "next_gen",
+      "scenario": "mamba2_scaffold",
+      "engine": "audit_then_retrain_if_needed"
+    },
+    "control_changes": [
+      {
+        "variant": "current_active_profile",
+        "change": "record active layers, feature_count, foundation mode"
+      },
+      {
+        "variant": "trained_model_profile",
+        "change": "record training report feature_count and model artifact"
+      },
+      {
+        "variant": "frozen_retest",
+        "change": "backtest without changing layers/features"
+      }
+    ],
+    "success_metric": "Active feature profile matches training report, model artifact exists, frozen retest opens trades.",
+    "failure_metric": "Feature count mismatch, missing artifact, or frozen retest still has zero trades.",
+    "safety": "If mismatch exists, retrain as a new model version; never overwrite the old model blindly.",
+    "command_hint": "Run from GUI Backtest/Controls using the listed setup; keep live trading unchanged."
+  },
+  {
+    "experiment_id": "exp_04_20260604T190723Z",
+    "title": "Supervisor top hypothesis: Exploit best historical family with strict forward replay",
+    "hypothesis": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=27539.2 і PF=1.85.",
+    "priority": 1,
+    "symbol": "BTCUSD",
+    "timeframe": "M15",
+    "engine": "controlled_ab_backtest",
+    "setup": {
+      "symbol": "BTCUSD",
+      "timeframe": "M15",
+      "family": "next_gen",
+      "scenario": "mamba2_scaffold",
+      "engine": "controlled_ab_backtest"
+    },
+    "control_changes": [
+      {
+        "variant": "planned_test",
+        "change": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами."
+      }
+    ],
+    "success_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+    "failure_metric": "Metric does not improve or safety warning triggers.",
+    "safety": "Risk level from hypothesis: medium. Keep live unchanged.",
+    "command_hint": "Run from GUI Backtest/Controls using the listed setup; keep live trading unchanged."
+  },
+  {
+    "experiment_id": "exp_02_20260604T190723Z",
+    "title": "Forward replay validation of best candidate",
+    "hypothesis": "A promising leaderboard result is useful only if it survives the next unseen period.",
+    "priority": 2,
+    "symbol": "BTCUSD",
+    "timeframe": "M15",
+    "engine": "python_backtest_then_mt5",
+    "setup": {
+      "symbol": "BTCUSD",
+      "timeframe": "M15",
+      "family": "next_gen",
+      "scenario": "mamba2_scaffold",
+      "engine": "python_backtest_then_mt5"
+    },
+    "control_changes": [
+      {
+        "variant": "same_settings_next_period",
+        "change": "move test window forward, no parameter changes"
+      },
+      {
+        "variant": "mt5_parity",
+        "change": "run MT5 tester replay after Python result"
+      }
+    ],
+    "success_metric": "PF >= 1.25, DD <= 20%, trades >= minimum, Python/MT5 parity delta remains small.",
+    "failure_metric": "PF collapses, DD expands, or MT5 does not match Python.",
+    "safety": "No live promotion from one month only; require at least two adjacent periods.",
+    "command_hint": "Run from GUI Backtest/Controls using the listed setup; keep live trading unchanged."
+  },
+  {
+    "experiment_id": "exp_03_20260604T190723Z",
+    "title": "LOV/Gann cycle feature A/B",
+    "hypothesis": "New LOV-inspired cycle features may improve regime context, but can overfit if trusted blindly.",
+    "priority": 3,
+    "symbol": "BTCUSD",
+    "timeframe": "M15",
+    "engine": "train_new_model_then_backtest",
+    "setup": {
+      "symbol": "BTCUSD",
+      "timeframe": "M15",
+      "family": "next_gen",
+      "scenario": "mamba2_scaffold",
+      "engine": "train_new_model_then_backtest"
+    },
+    "control_changes": [
+      {
+        "variant": "control_without_gann_cycles",
+        "change": "Gann + Cycles Advanced OFF"
+      },
+      {
+        "variant": "test_with_gann_cycles",
+        "change": "Gann + Cycles Advanced ON and retrain as a new model version"
+      }
+    ],
+    "success_metric": "PF/win/PnL improve without reducing trades below threshold or increasing DD.",
+    "failure_metric": "Trades collapse, only one period improves, or DD grows faster than PnL.",
+    "safety": "Retrain as a separate model; do not overwrite current stable model.",
+    "command_hint": "Run from GUI Backtest/Controls using the listed setup; keep live trading unchanged."
+  }
+]

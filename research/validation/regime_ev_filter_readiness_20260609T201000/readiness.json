@@ -1,0 +1,66 @@
+{
+  "schema_version": "regime_ev_filter_readiness_v1",
+  "created_at": "2026-06-09T20:06:43",
+  "matrix_path": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\clean_oos_parity_matrix_20260609T195500\\summary.json",
+  "output_dir": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\regime_ev_filter_readiness_20260609T201000",
+  "verdict": "blocked",
+  "reasons": [
+    "clean_room_verdict_not_passed",
+    "active_mutating_processes_present",
+    "dirty_or_incomplete_rows:7",
+    "insufficient_model_coverage:5"
+  ],
+  "dirty_row_count": 7,
+  "clean_row_count": 2,
+  "model_coverage": {
+    "M0041:XAUUSD:M15:mamba2_ssd_lab": {
+      "windows": 3,
+      "clean_windows": 1,
+      "mt5_positive_windows": 2,
+      "mt5_pf_ge_1_windows": 2,
+      "pnl_sign_flip_windows": 0,
+      "max_mt5_drawdown": 22.83
+    },
+    "M0043:EURUSD:M15:next_gen": {
+      "windows": 3,
+      "clean_windows": 0,
+      "mt5_positive_windows": 0,
+      "mt5_pf_ge_1_windows": 0,
+      "pnl_sign_flip_windows": 1,
+      "max_mt5_drawdown": 38.31
+    },
+    "M0039:EURUSD:M15:mamba2_ssd_lab": {
+      "windows": 3,
+      "clean_windows": 1,
+      "mt5_positive_windows": 0,
+      "mt5_pf_ge_1_windows": 0,
+      "pnl_sign_flip_windows": 1,
+      "max_mt5_drawdown": 40.58
+    }
+  },
+  "weak_models": [
+    "M0041:XAUUSD:M15:mamba2_ssd_lab:clean_windows_lt_3",
+    "M0043:EURUSD:M15:next_gen:clean_windows_lt_3",
+    "M0043:EURUSD:M15:next_gen:no_positive_mt5_window",
+    "M0039:EURUSD:M15:mamba2_ssd_lab:clean_windows_lt_3",
+    "M0039:EURUSD:M15:mamba2_ssd_lab:no_positive_mt5_window"
+  ],
+  "required_next_data": [
+    "clean c15 paired MT5 OOS matrix with no active mutating processes",
+    "3 clean finished windows per model",
+    "broker-realistic MT5 outcomes used as filter labels",
+    "trade/session/regime features joined to outcomes before calibration"
+  ],
+  "proposed_filter_contract": {
+    "target": "MT5 EV lower bound after costs, slippage, broker rejection, and drawdown stress",
+    "accept_rule": "accept_signal only if EV_LCB_MT5 > 0 and regime drift/portfolio heat gates pass",
+    "feature_blocks": [
+      "market_regime_and_regime_drift",
+      "volatility_spread_session_execution_context",
+      "model_confidence_and_signal_direction",
+      "Gann_Cowan_school_factor_pack",
+      "school_EV_LCB_and_portfolio_heat",
+      "recent_MT5_execution_acceptance_rate"
+    ]
+  }
+}

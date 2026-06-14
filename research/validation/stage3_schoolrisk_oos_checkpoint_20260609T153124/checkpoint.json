@@ -1,0 +1,12 @@
+{
+  "stage": "stage3_school_risk_python_oos_ablation",
+  "status": "completed_python_only_mt5_blocked",
+  "plan_path": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\clean_oos_20260609T151006_549ce497.json",
+  "report_dir": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\school_risk_ablation_20260609T153124",
+  "job_count": 12,
+  "paired_comparisons": 6,
+  "all_pairs_on_pnl_gt_off": true,
+  "all_pairs_on_pf_gt_off": true,
+  "all_pairs_on_dd_lt_off": true,
+  "mt5_status": "blocked_by_duplicate_target_terminal_preflight"
+}

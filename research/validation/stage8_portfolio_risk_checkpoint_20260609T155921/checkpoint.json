@@ -1,0 +1,18 @@
+{
+  "stage": "stage8_portfolio_multisymbol_risk",
+  "status": "completed_heat_audit_governor_needed",
+  "audit_dir": "D:/MT5_robot/017_CatBoost/research/validation/portfolio_heat_20260609T155921_f0d127",
+  "implemented": [
+    "tools/audit_portfolio_heat.py",
+    "event-timeline exposure reconstruction from entry/exit trades",
+    "symbol PnL and monthly correlation scaffold",
+    "peak notional, active symbols, concentration diagnostics"
+  ],
+  "evidence": [
+    "fresh M0041/M0043 strict audit inspected 3353 trade rows",
+    "symbols: EURUSD, XAUUSD",
+    "peak_active_symbols=2",
+    "peak_symbol_concentration=1.0 -> concentration throttle required"
+  ],
+  "decision": "Portfolio layer is not deployable until total heat, same-side heat, per-symbol concentration, and correlated drawdown throttles are enforced in lot sizing."
+}

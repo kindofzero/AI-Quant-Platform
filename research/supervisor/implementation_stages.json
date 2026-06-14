@@ -1,0 +1,387 @@
+{
+  "created_at": "2026-06-04T19:07:23+00:00",
+  "source": "research/AI_QUANT_PLATFORM_MASTER_ROADMAP.md",
+  "principle": "Controlled quant platform: clean data, meaningful labels, leakage-safe validation, baseline comparisons, explainable decisions, visible risk and frozen-model live trading.",
+  "active_phase": {
+    "id": "phase_0",
+    "title": "Stabilize and explain",
+    "reason": "The safest next work is explainability and auditability before adding more model complexity."
+  },
+  "status_legend": {
+    "done": "implemented enough to rely on",
+    "partial": "exists but needs UI/reporting or stronger validation",
+    "in_progress": "currently being built",
+    "planned": "not started as a full feature",
+    "todo": "next implementation candidate",
+    "research_only": "allowed for experiments, not live promotion"
+  },
+  "phases": [
+    {
+      "id": "phase_0",
+      "title": "Stabilize and explain",
+      "status": "in_progress",
+      "goal": "Make every model/backtest decision understandable before adding more complexity.",
+      "evidence": [
+        "Feature Contract and Model Compatibility Gate are present.",
+        "Python-vs-MT5 parity deltas are written when matching runs exist.",
+        "Backtest quality gate status: promising_candidates_need_forward_mt5.",
+        "Model lineage status: needs_attention."
+      ],
+      "tasks": [
+        {
+          "id": "0.1",
+          "task": "Backtest/Live Decision Chain",
+          "status": "partial",
+          "priority": 1,
+          "why": "Show how raw signal, meta-label, AI Exit, risk gate and execution gate formed the final BUY/SELL/HOLD.",
+          "safe_next_action": "Decision chain is written for Python backtests; next add the same live-cycle decision log."
+        },
+        {
+          "id": "0.2",
+          "task": "Skipped Signals Report",
+          "status": "partial",
+          "priority": 2,
+          "why": "Explain no-trade periods and blocked entries without guessing from logs.",
+          "safe_next_action": "Python backtests now write decision_reports; next aggregate skip reasons by model, scenario, symbol and timeframe."
+        },
+        {
+          "id": "0.3",
+          "task": "Feature Contract in every model",
+          "status": "done",
+          "priority": 3,
+          "why": "Prevent old models from being used with a different feature profile by accident.",
+          "safe_next_action": "Keep compatibility warnings visible in Model Details."
+        },
+        {
+          "id": "0.4",
+          "task": "Python/MT5 parity score",
+          "status": "partial",
+          "priority": 4,
+          "why": "Separate fast research evidence from broker-realistic evidence.",
+          "safe_next_action": "Promote parity delta into the Leaderboard/Backtest Details UI."
+        },
+        {
+          "id": "0.5",
+          "task": "Training early-stop explanation",
+          "status": "todo",
+          "priority": 5,
+          "why": "When training stops before requested epochs, the user needs to know if it was early stopping, fallback or crash.",
+          "safe_next_action": "Persist epoch target, completed epoch count and stop reason in the model report."
+        }
+      ]
+    },
+    {
+      "id": "phase_1",
+      "title": "Stronger metrics",
+      "status": "in_progress",
+      "goal": "Rank models by risk-adjusted profitability instead of headline profit only.",
+      "evidence": [
+        "Leaderboard top score: -",
+        "Backtest counts: {'blocked': 0, 'weak_evidence': 0, 'rejected_or_high_risk': 2, 'promising': 14}"
+      ],
+      "tasks": [
+        {
+          "id": "1.1",
+          "task": "Sortino, Calmar and expectancy",
+          "status": "done",
+          "priority": 1,
+          "why": "Sharpe alone is not enough for asymmetric trading systems.",
+          "safe_next_action": "Keep these metrics visible in Backtest Details and use them in model ranking."
+        },
+        {
+          "id": "1.2",
+          "task": "Regime PnL report",
+          "status": "todo",
+          "priority": 2,
+          "why": "A model can be profitable only in trend, panic or mean-reversion regimes.",
+          "safe_next_action": "Group trades by GMM/HMM/Hurst regime after each backtest."
+        },
+        {
+          "id": "1.3",
+          "task": "Risk-adjusted monthly score",
+          "status": "partial",
+          "priority": 3,
+          "why": "The ranking should prefer stable monthly profit, low drawdown and enough trades.",
+          "safe_next_action": "Keep using monthly profit, win rate, drawdown and profit factor in AI Top models."
+        },
+        {
+          "id": "1.4",
+          "task": "VaR/CVaR pressure meter",
+          "status": "todo",
+          "priority": 4,
+          "why": "Live risk should react before drawdown becomes visible.",
+          "safe_next_action": "Add read-only VaR estimate in backtest details before using it as a gate."
+        }
+      ]
+    },
+    {
+      "id": "phase_2",
+      "title": "Research discipline",
+      "status": "planned",
+      "goal": "Stop promoting complex models unless they beat simple baselines and survive feature audits.",
+      "tasks": [
+        {
+          "id": "2.1",
+          "task": "Baseline comparison pack",
+          "status": "todo",
+          "priority": 1,
+          "why": "Every new model must beat simple momentum, ATR/MA and current active model.",
+          "safe_next_action": "Generate baseline rows automatically after a model backtest."
+        },
+        {
+          "id": "2.2",
+          "task": "Feature-noise audit",
+          "status": "todo",
+          "priority": 2,
+          "why": "Too many indicators can reduce edge through noise and multicollinearity.",
+          "safe_next_action": "Researcher runs ablations: full profile, scenario profile, minimal returns, remove-one-group."
+        },
+        {
+          "id": "2.3",
+          "task": "Active learning experiment queue",
+          "status": "partial",
+          "priority": 3,
+          "why": "The researcher should propose experiments from evidence, not random ideas.",
+          "safe_next_action": "Use existing experiment_queue.json and add stale-idea penalties."
+        },
+        {
+          "id": "2.4",
+          "task": "Bayesian AutoBacktest optimizer",
+          "status": "todo",
+          "priority": 4,
+          "why": "Confidence/risk/blend search should be systematic and reproducible.",
+          "safe_next_action": "Start with safe parameter suggestions; do not change live settings automatically."
+        }
+      ]
+    },
+    {
+      "id": "phase_3",
+      "title": "Scenario intelligence",
+      "status": "planned",
+      "goal": "Make scenario selection the main mechanism that controls stack, layers, runtime and risk profile.",
+      "tasks": [
+        {
+          "id": "3.1",
+          "task": "Scenario-first control contract",
+          "status": "partial",
+          "priority": 1,
+          "why": "The user should choose the strategy idea first; technical controls should follow it.",
+          "safe_next_action": "Store full scenario presets for family, layers, runtime, router, foundation and risk gate."
+        },
+        {
+          "id": "3.2",
+          "task": "Scenario-specific feature profiles",
+          "status": "partial",
+          "priority": 2,
+          "why": "Scalping, SMC, meta-label and Mamba-2 scenarios should not all use the same features.",
+          "safe_next_action": "Bind feature profiles to scenario IDs and include them in Feature Contract."
+        },
+        {
+          "id": "3.3",
+          "task": "Mamba-2 SSD contribution proof",
+          "status": "todo",
+          "priority": 3,
+          "why": "Every Mamba-2 backtest/live decision should prove whether the WSL sidecar actually contributed.",
+          "safe_next_action": "Log bridge status, device, latency, blend and sidecar score per decision."
+        },
+        {
+          "id": "3.4",
+          "task": "Precision 80-92 presets validation",
+          "status": "partial",
+          "priority": 4,
+          "why": "High win-rate presets must keep PF > 1.8, low drawdown and enough monthly trades.",
+          "safe_next_action": "Run AutoBacktest grids and mark over-filtered presets."
+        }
+      ]
+    },
+    {
+      "id": "phase_4",
+      "title": "Advanced research",
+      "status": "planned",
+      "goal": "Add hedge-fund-grade validation and research-only models without destabilizing live trading.",
+      "tasks": [
+        {
+          "id": "4.1",
+          "task": "CPCV and Deflated Sharpe",
+          "status": "todo",
+          "priority": 1,
+          "why": "Punish multiple testing and optimistic backtests.",
+          "safe_next_action": "Implement as Researcher-only report first."
+        },
+        {
+          "id": "4.2",
+          "task": "Cross-asset graph features",
+          "status": "todo",
+          "priority": 2,
+          "why": "Gold, DXY, yields, BTC and indices often move through cross-market pressure.",
+          "safe_next_action": "Add optional read-only features and compare with/without them."
+        },
+        {
+          "id": "4.3",
+          "task": "Constrained RL execution lab",
+          "status": "partial",
+          "priority": 3,
+          "why": "RL should manage sizing/execution only under hard risk rules, not invent trades freely.",
+          "safe_next_action": "Keep PPO/SAC/Dreamer experiments research-only until MT5 replay proof exists."
+        },
+        {
+          "id": "4.4",
+          "task": "World model and multi-agent labs",
+          "status": "research_only",
+          "priority": 4,
+          "why": "Useful for scenario generation, but too speculative for live promotion today.",
+          "safe_next_action": "Require baseline and MT5 parity before any live candidate label."
+        }
+      ]
+    },
+    {
+      "id": "phase_5",
+      "title": "Production hardening",
+      "status": "planned",
+      "goal": "Make live operation safe, recoverable, observable and portable.",
+      "tasks": [
+        {
+          "id": "5.1",
+          "task": "Frozen-model live checklist",
+          "status": "partial",
+          "priority": 1,
+          "why": "Live trading should use validated model artifacts, not accidental retraining or changed features.",
+          "safe_next_action": "Block live if compatibility gate is critical unless user explicitly overrides."
+        },
+        {
+          "id": "5.2",
+          "task": "Live decision logging",
+          "status": "partial",
+          "priority": 2,
+          "why": "Every skipped/opened/managed trade should be auditable after the fact.",
+          "safe_next_action": "Write compact JSONL per cycle with signal, gates, spread and chosen action."
+        },
+        {
+          "id": "5.3",
+          "task": "Crash/reconnect/resource guard",
+          "status": "partial",
+          "priority": 3,
+          "why": "MT5, WSL bridge and GPU processes can hang or duplicate; the app needs safe recovery.",
+          "safe_next_action": "Show process status and enforce one WSL bridge per port."
+        },
+        {
+          "id": "5.4",
+          "task": "Server/VPS deployment checklist",
+          "status": "partial",
+          "priority": 4,
+          "why": "The bot must be portable without leaking credentials or relying on hidden local paths.",
+          "safe_next_action": "Keep export/import manifests complete and document CPU-only live limitations."
+        }
+      ]
+    }
+  ],
+  "next_implementation_order": [
+    {
+      "priority": 1,
+      "phase": "phase_0",
+      "task_id": "0.1",
+      "task": "Backtest/Live Decision Chain",
+      "status": "partial",
+      "safe_next_action": "Decision chain is written for Python backtests; next add the same live-cycle decision log."
+    },
+    {
+      "priority": 1,
+      "phase": "phase_2",
+      "task_id": "2.1",
+      "task": "Baseline comparison pack",
+      "status": "todo",
+      "safe_next_action": "Generate baseline rows automatically after a model backtest."
+    },
+    {
+      "priority": 1,
+      "phase": "phase_3",
+      "task_id": "3.1",
+      "task": "Scenario-first control contract",
+      "status": "partial",
+      "safe_next_action": "Store full scenario presets for family, layers, runtime, router, foundation and risk gate."
+    },
+    {
+      "priority": 1,
+      "phase": "phase_4",
+      "task_id": "4.1",
+      "task": "CPCV and Deflated Sharpe",
+      "status": "todo",
+      "safe_next_action": "Implement as Researcher-only report first."
+    },
+    {
+      "priority": 1,
+      "phase": "phase_5",
+      "task_id": "5.1",
+      "task": "Frozen-model live checklist",
+      "status": "partial",
+      "safe_next_action": "Block live if compatibility gate is critical unless user explicitly overrides."
+    },
+    {
+      "priority": 2,
+      "phase": "phase_0",
+      "task_id": "0.2",
+      "task": "Skipped Signals Report",
+      "status": "partial",
+      "safe_next_action": "Python backtests now write decision_reports; next aggregate skip reasons by model, scenario, symbol and timeframe."
+    },
+    {
+      "priority": 2,
+      "phase": "phase_1",
+      "task_id": "1.2",
+      "task": "Regime PnL report",
+      "status": "todo",
+      "safe_next_action": "Group trades by GMM/HMM/Hurst regime after each backtest."
+    },
+    {
+      "priority": 2,
+      "phase": "phase_2",
+      "task_id": "2.2",
+      "task": "Feature-noise audit",
+      "status": "todo",
+      "safe_next_action": "Researcher runs ablations: full profile, scenario profile, minimal returns, remove-one-group."
+    },
+    {
+      "priority": 2,
+      "phase": "phase_3",
+      "task_id": "3.2",
+      "task": "Scenario-specific feature profiles",
+      "status": "partial",
+      "safe_next_action": "Bind feature profiles to scenario IDs and include them in Feature Contract."
+    },
+    {
+      "priority": 2,
+      "phase": "phase_4",
+      "task_id": "4.2",
+      "task": "Cross-asset graph features",
+      "status": "todo",
+      "safe_next_action": "Add optional read-only features and compare with/without them."
+    },
+    {
+      "priority": 2,
+      "phase": "phase_5",
+      "task_id": "5.2",
+      "task": "Live decision logging",
+      "status": "partial",
+      "safe_next_action": "Write compact JSONL per cycle with signal, gates, spread and chosen action."
+    },
+    {
+      "priority": 3,
+      "phase": "phase_1",
+      "task_id": "1.3",
+      "task": "Risk-adjusted monthly score",
+      "status": "partial",
+      "safe_next_action": "Keep using monthly profit, win rate, drawdown and profit factor in AI Top models."
+    }
+  ],
+  "highest_impact_next_10": [
+    "Live Decision Chain",
+    "Skipped Signals Aggregator by model/scenario/symbol",
+    "Regime PnL by HMM/GMM/Hurst state",
+    "Feature-noise audit in Researcher",
+    "Baseline comparison pack for every new model",
+    "Early-stopping explanation in Training Monitor",
+    "Python/MT5 parity score in Leaderboard",
+    "Bayesian AutoBacktest optimizer",
+    "Mamba-2 SSD contribution proof in every Mamba-2 decision"
+  ]
+}

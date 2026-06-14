@@ -1,0 +1,534 @@
+{
+  "label": "M0043_evoff_c10_schoolrisk_off_next_gen_EURUSD_M15_20260501_20260601",
+  "symbol": "EURUSD",
+  "timeframe": "M15",
+  "stack_family": "next_gen",
+  "stack_variant": "ngse",
+  "python_backtest_summary_path": "D:\\MT5_robot\\017_CatBoost\\outputs\\parity\\python_backtest_M0043_evoff_c10_schoolrisk_off_next_gen_EURUSD_M15_20260501_20260601.json",
+  "mt5_export_summary_path": "D:\\MT5_robot\\017_CatBoost\\outputs\\parity\\mt5_export_M0043_evoff_c10_schoolrisk_off_next_gen_EURUSD_M15_20260501_20260601.json",
+  "python_signal_summary": {
+    "row_count": 2112,
+    "period_start": "2026-05-01 00:00:00+00:00",
+    "period_end": "2026-06-01 23:45:00+00:00",
+    "final_signal_counts": {
+      "-1": 743,
+      "0": 859,
+      "1": 510
+    },
+    "director_signal_counts": {
+      "-1": 799,
+      "0": 244,
+      "1": 1069
+    },
+    "model_profile_counts": {
+      "next_gen_director": 2112
+    },
+    "ai_exit_entry_filter_active_counts": {
+      "False": 2112
+    },
+    "ai_exit_entry_blocked_counts": {
+      "False": 2112
+    },
+    "countertrend_buy_blocked_counts": {
+      "False": 1997,
+      "True": 115
+    },
+    "bearish_reversal_sell_active_counts": {
+      "False": 1843,
+      "True": 269
+    },
+    "regime_ev_blocked_counts": {
+      "False": 2112
+    },
+    "mean_regime_ev_estimate_atr": 0.0,
+    "mean_portfolio_risk_multiplier": 0.9611600378787879,
+    "mean_ml_probability": 0.4613736599801886,
+    "mean_model_confidence": 0.1485857762157244,
+    "decision_diagnostics": {
+      "evaluated_bars": 2112,
+      "decision_chain": [
+        {
+          "stage": "1. primary_strategy_signal",
+          "count": 153
+        },
+        {
+          "stage": "2. model_probability_gate",
+          "count": 69
+        },
+        {
+          "stage": "3. confidence_gate",
+          "count": 95
+        },
+        {
+          "stage": "4. strict_risk_regime_ai_gate",
+          "count": 1253
+        },
+        {
+          "stage": "5. executed_trades",
+          "count": 221
+        }
+      ],
+      "skipped_signals": {
+        "no_primary_signal": 1959,
+        "model_probability_gate": 84,
+        "low_confidence": 58,
+        "strict_risk_gate": 0,
+        "regime_context_gate": 39,
+        "ai_exit_entry_gate": 0,
+        "countertrend_buy_filter": 115,
+        "regime_ev_filter": 0,
+        "invalid_atr_or_stop_distance": 1,
+        "runtime_open_position_or_daily_risk_gate_estimate": 1032
+      },
+      "direction_counts": {
+        "primary_buy": 73,
+        "primary_sell": 80,
+        "director_buy": 1069,
+        "director_sell": 799,
+        "final_buy": 510,
+        "final_sell": 743,
+        "bearish_reversal_sell_active": 269,
+        "regime_ev_blocked": 0
+      },
+      "thresholds": {
+        "entry_confidence_threshold": 0.1,
+        "meta_probability_threshold": 0.6,
+        "strict_risk_gate_block_below": 0.35,
+        "ai_exit_entry_gate_enabled": false,
+        "regime_ev_filter_enabled": false,
+        "regime_ev_min_atr": 0.02,
+        "regime_ev_high_risk_min_atr": 0.08
+      }
+    },
+    "requested_backtest_engine": "backtrader",
+    "resolved_backtest_engine": "backtrader",
+    "execution_timeframe": "M1",
+    "execution_replay": false,
+    "close_on_flat_signal": false,
+    "backtest_validation_mode": "deployable_frozen",
+    "backtest_allow_walk_forward_refit": false,
+    "mt5_parity_mode": true,
+    "sequence_runtime_info": {
+      "requested_device": "auto",
+      "resolved_device": "cuda",
+      "device_type": "cuda",
+      "amp_enabled": true,
+      "pin_memory": true,
+      "non_blocking": true,
+      "num_workers": 0,
+      "prefetch_factor": null,
+      "persistent_workers": false,
+      "compile_enabled": false,
+      "batch_size": 64,
+      "torch_available": true,
+      "cuda_available": true,
+      "reason": "CUDA device detected automatically.",
+      "stack_family": "next_gen",
+      "stack_variant": "ngse",
+      "foundation_sources": [
+        "chronos"
+      ],
+      "foundation_status": {
+        "chronos": "loaded@cuda"
+      },
+      "regime_router": true,
+      "regime_router_mode": "volatility_balance",
+      "strict_risk_layer": true
+    },
+    "feature_contract_check": {
+      "applied": true,
+      "expected_feature_profile_hash": "5f786d4838a0",
+      "runtime_feature_profile_hash": "5f786d4838a0",
+      "hash_match": true,
+      "schema_status": "passed",
+      "schema_errors": [],
+      "schema_warnings": [],
+      "expected_feature_count": 208,
+      "runtime_feature_count": 208,
+      "missing_runtime_features": [],
+      "extra_runtime_features": [],
+      "disabled_groups": [
+        "sma_context",
+        "money_flow_stack",
+        "microstructure_stack",
+        "ai_scalper_edge_stack",
+        "alternative_data_context_stack"
+      ],
+      "disabled_features": [],
+      "applied_model_settings": [
+        "research.school_factor_context"
+      ],
+      "school_factor_context_enabled": true
+    },
+    "artifact_identity_check": {
+      "checked": true,
+      "version_status_file": "D:\\MT5_robot\\017_CatBoost\\models\\versions\\next_gen\\EURUSD_M15\\20260606020807_hybrid_quant_smc_lab_chronos_only\\version_status.json",
+      "checked_artifacts": [
+        "catboost",
+        "director",
+        "trees"
+      ]
+    },
+    "backtest_sidecar_policy": {
+      "applied": false,
+      "reason": "not_mamba2_context"
+    },
+    "model_readiness_gate": {
+      "schema_version": "model_readiness_gate_v1",
+      "created_at": "2026-06-09T15:17:31",
+      "verdict": "review",
+      "deployable": false,
+      "review_required": true,
+      "model_number": "43",
+      "symbol": "EURUSD",
+      "timeframe": "M15",
+      "stack_family": "next_gen",
+      "scenario": "hybrid_quant_smc_lab",
+      "summary_status": "trained",
+      "errors": [],
+      "warnings": [
+        "deep_bundle_feature_columns_missing:40:M15/slstm,M15/tcn,M15/patchtst,M15/tft,M15/timesnet,M15/orderflow_cnn_transformer,M15/gru,M15/mamba,M30/slstm,M30/tcn,M30/patchtst,M30/tft..."
+      ],
+      "checks": [
+        {
+          "name": "artifact_health",
+          "status": "passed",
+          "readiness_class": "deployable",
+          "errors": [],
+          "warnings": [
+            "deep_bundle_feature_columns_missing:40:M15/slstm,M15/tcn,M15/patchtst,M15/tft,M15/timesnet,M15/orderflow_cnn_transformer,M15/gru,M15/mamba,M30/slstm,M30/tcn,M30/patchtst,M30/tft..."
+          ],
+          "artifact_rows": [
+            {
+              "key": "catboost",
+              "path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\EURUSD_M15.cbm",
+              "exists": true,
+              "self_contained": true
+            },
+            {
+              "key": "director",
+              "path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\sequence\\EURUSD_M15_multi_arch_stack.pkl",
+              "exists": true,
+              "self_contained": true
+            },
+            {
+              "key": "trees",
+              "path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\tabular\\EURUSD_M15_trees.pkl",
+              "exists": true,
+              "self_contained": true
+            }
+          ],
+          "feature_contract_present": true
+        }
+      ]
+    },
+    "source_snapshot_drift_gate": {
+      "schema_version": "source_snapshot_drift_gate_v1",
+      "created_at": "2026-06-09T15:17:31",
+      "verdict": "skipped",
+      "deployable": false,
+      "review_required": true,
+      "errors": [],
+      "warnings": [
+        "drift_feature_columns_missing_in_snapshots:208",
+        "source_snapshot_drift_no_common_numeric_columns"
+      ]
+    },
+    "source_snapshot_drift_report_path": "D:\\MT5_robot\\017_CatBoost\\outputs\\drift\\source_snapshot_drift_M0043_evoff_c10_schoolrisk_off_next_gen_EURUSD_M15_20260501_20260601.json"
+  },
+  "mt5_signal_summary": {
+    "symbol": "EURUSD",
+    "timeframe": "M15",
+    "stack_family": "next_gen",
+    "stack_variant": "ngse",
+    "row_count": 2112,
+    "period_start": "2026-05-01 00:00:00+00:00",
+    "period_end": "2026-06-01 23:45:00+00:00",
+    "final_signal_counts": {
+      "-1": 743,
+      "0": 859,
+      "1": 510
+    },
+    "director_signal_counts": {
+      "-1": 799,
+      "0": 244,
+      "1": 1069
+    },
+    "model_profile_counts": {
+      "next_gen_director": 2112
+    },
+    "ai_exit_entry_filter_active_counts": {
+      "False": 2112
+    },
+    "ai_exit_entry_blocked_counts": {
+      "False": 2112
+    },
+    "mean_ml_probability": 0.4613736599801886,
+    "mean_model_confidence": 0.1485857762157244,
+    "close_on_flat_signal": false,
+    "mt5_history_warmup": {
+      "status": "warning",
+      "request_id": "EURUSD_M15_20260609T165720",
+      "account_currency": "EUR",
+      "terminal_max_bars": 100000,
+      "required_bars": 3074,
+      "limit_warning": "",
+      "symbols": [
+        "EURUSD",
+        "USDEUR",
+        "USDEUR.R",
+        "EURUSD.R"
+      ],
+      "resolved_symbols": [
+        "EURUSD"
+      ],
+      "critical_symbols": [
+        "EURUSD"
+      ],
+      "report": [
+        {
+          "symbol": "EURUSD",
+          "timeframe": "M15",
+          "status": "ok",
+          "rows": 2105
+        },
+        {
+          "symbol": "EURUSD",
+          "timeframe": "D1",
+          "status": "ok",
+          "rows": 22
+        },
+        {
+          "symbol": "USDEUR",
+          "status": "not_found",
+          "rows": 0
+        },
+        {
+          "symbol": "USDEUR.R",
+          "status": "not_found",
+          "rows": 0
+        },
+        {
+          "symbol": "EURUSD",
+          "timeframe": "M15",
+          "status": "ok",
+          "rows": 2105
+        },
+        {
+          "symbol": "EURUSD",
+          "timeframe": "D1",
+          "status": "ok",
+          "rows": 22
+        }
+      ],
+      "script_report": [
+        {
+          "request_id": "EURUSD_M15_20260609T165720",
+          "symbol": "EURUSD",
+          "timeframe": "M15",
+          "status": "ok",
+          "rows": 2113,
+          "detail": "exported",
+          "export_file": "history_warmup_bars_EURUSD_M15_20260609T165720_EURUSD_M15.csv"
+        },
+        {
+          "request_id": "EURUSD_M15_20260609T165720",
+          "symbol": "EURUSD",
+          "timeframe": "D1",
+          "status": "ok",
+          "rows": 23,
+          "detail": "exported",
+          "export_file": "history_warmup_bars_EURUSD_M15_20260609T165720_EURUSD_D1.csv"
+        }
+      ],
+      "missing": [
+        "USDEUR: symbol not found",
+        "USDEUR.R: symbol not found"
+      ],
+      "blockers": []
+    },
+    "account_currency": "EUR",
+    "model_readiness_gate": {
+      "schema_version": "model_readiness_gate_v1",
+      "created_at": "2026-06-09T16:58:10",
+      "verdict": "review",
+      "deployable": false,
+      "review_required": true,
+      "model_number": "43",
+      "symbol": "EURUSD",
+      "timeframe": "M15",
+      "stack_family": "next_gen",
+      "scenario": "hybrid_quant_smc_lab",
+      "summary_status": "trained",
+      "errors": [],
+      "warnings": [
+        "missing_runtime_semantic_contract",
+        "deep_bundle_feature_columns_missing:40:M15/slstm,M15/tcn,M15/patchtst,M15/tft,M15/timesnet,M15/orderflow_cnn_transformer,M15/gru,M15/mamba,M30/slstm,M30/tcn,M30/patchtst,M30/tft..."
+      ],
+      "checks": [
+        {
+          "name": "artifact_health",
+          "status": "passed",
+          "readiness_class": "deployable",
+          "errors": [],
+          "warnings": [
+            "missing_runtime_semantic_contract",
+            "deep_bundle_feature_columns_missing:40:M15/slstm,M15/tcn,M15/patchtst,M15/tft,M15/timesnet,M15/orderflow_cnn_transformer,M15/gru,M15/mamba,M30/slstm,M30/tcn,M30/patchtst,M30/tft..."
+          ],
+          "artifact_rows": [
+            {
+              "key": "catboost",
+              "path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\EURUSD_M15.cbm",
+              "exists": true,
+              "self_contained": true
+            },
+            {
+              "key": "director",
+              "path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\sequence\\EURUSD_M15_multi_arch_stack.pkl",
+              "exists": true,
+              "self_contained": true
+            },
+            {
+              "key": "trees",
+              "path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\tabular\\EURUSD_M15_trees.pkl",
+              "exists": true,
+              "self_contained": true
+            }
+          ],
+          "feature_contract_present": true
+        }
+      ]
+    }
+  },
+  "python_stats": {
+    "trades": 221.0,
+    "win_rate": 0.5294117647058824,
+    "net_pnl": 1643.8903056349975,
+    "max_drawdown": 0.225804860223931,
+    "max_drawdown_amount": 818.3821506453633,
+    "profit_factor": 1.4390655499373735,
+    "ending_equity": 3643.8903056349973,
+    "profit_trades": 117.0,
+    "loss_trades": 101.0,
+    "average_win": 46.05090681094606,
+    "average_loss": 37.06995832916527,
+    "expectancy": 7.438417672556549,
+    "expectancy_pct": 0.003719208836278275,
+    "expectancy_status": "good",
+    "sharpe_ratio": 9.472354495077052,
+    "sharpe_status": "good",
+    "sharpe_source": "bar_equity_curve",
+    "sharpe_annualization_factor": 5009.142857142857,
+    "sharpe_periods": 221.0,
+    "sharpe_reason": "",
+    "total_return_pct": 82.19451528174986,
+    "sortino_ratio": 17.57260413852469,
+    "sortino_status": "good",
+    "calmar_ratio": 3560478.7691167663,
+    "calmar_status": "good",
+    "annualized_return_pct": 80397341.07906853,
+    "risk_ratio_reason": "",
+    "quality_status": "healthy",
+    "quality_severity": "good",
+    "quality_min_trades": 20.0,
+    "quality_reason": "Trade count, drawdown, profit factor and expectancy passed the basic evidence gate.",
+    "quality_recommendation": "Eligible for deeper validation: MT5 parity, forward replay and out-of-sample test.",
+    "score": 52.8
+  },
+  "mt5_stats": {
+    "initial_deposit": 2000.0,
+    "currency": "EUR",
+    "history_quality": "100% реальных тиков",
+    "bars": 2016,
+    "ticks": 1712525,
+    "symbols": 1,
+    "net_pnl": -5.91,
+    "gross_profit": 55.9,
+    "gross_loss": -61.81,
+    "profit_factor": 0.9,
+    "sharpe_ratio": -3.1200865837935234,
+    "sharpe_status": "danger",
+    "sharpe_source": "recalculated_balance_curve",
+    "sharpe_periods": 360.0,
+    "sharpe_annualization_factor": 17532.0,
+    "sharpe_reason": "",
+    "mt5_report_sharpe_ratio": -1.58,
+    "sortino_ratio": -3.700809482393296,
+    "sortino_status": "danger",
+    "calmar_ratio": -11.893521255116617,
+    "calmar_status": "danger",
+    "annualized_return_pct": -13.421748953390392,
+    "risk_ratio_reason": "",
+    "expected_payoff": -0.03,
+    "trades": 180,
+    "win_rate": 45.56,
+    "profit_trades": 82,
+    "loss_trades": 98,
+    "short_trades": 90,
+    "short_win_rate": 52.22,
+    "long_trades": 90,
+    "long_win_rate": 38.89,
+    "max_drawdown": 1.13,
+    "max_drawdown_value": 1.13,
+    "max_balance_drawdown": 22.76,
+    "max_balance_drawdown_pct": 1.13,
+    "ending_equity": 1994.09,
+    "profit_pct": -0.29550000000000004,
+    "total_return_pct": -0.29550000000000004,
+    "report_file": "D:\\MT5_robot\\FPMarketsPortable\\reports\\CatBoostSignalReplayEA.EURUSD.M15.htm",
+    "quality_status": "unprofitable",
+    "quality_severity": "danger",
+    "quality_min_trades": 20.0,
+    "quality_reason": "Net PnL is not positive and profit factor is below 1.0.",
+    "quality_recommendation": "Do not promote; compare against baseline and inspect regime/feature mismatch."
+  },
+  "parity_gate": {
+    "schema_version": "python_mt5_parity_gate_v1",
+    "created_at": "2026-06-09T16:58:10",
+    "verdict": "review",
+    "deployable": false,
+    "review_required": true,
+    "errors": [],
+    "warnings": [
+      "trade_count_delta:41.00",
+      "net_pnl_delta_pct:1.003595"
+    ],
+    "thresholds": {
+      "max_row_delta": 5,
+      "max_probability_delta": 0.03,
+      "max_confidence_delta": 0.05,
+      "max_trade_delta": 3.0,
+      "max_win_rate_delta": 0.1,
+      "max_net_pnl_delta_pct": 0.25
+    },
+    "deltas": {
+      "row_count": 0,
+      "mean_ml_probability": 0.0,
+      "mean_model_confidence": 0.0,
+      "trades": 41.0,
+      "win_rate": 0.07381176470588235,
+      "net_pnl": 1649.8003056349976,
+      "net_pnl_delta_pct": 1.0035951303926676
+    }
+  },
+  "deltas": {
+    "row_count": 0,
+    "mean_ml_probability": 0.0,
+    "mean_model_confidence": 0.0,
+    "trades": 41.0,
+    "win_rate": 0.07381176470588235,
+    "net_pnl": 1649.8003056349976,
+    "profit_factor": 0.5390655499373734,
+    "drawdown": -0.9041951397760689
+  },
+  "final_signal_count_delta": {
+    "-1": 0,
+    "0": 0,
+    "1": 0
+  },
+  "director_signal_count_delta": {
+    "-1": 0,
+    "0": 0,
+    "1": 0
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "created_at": "2026-06-01T05:39:40",
+  "reason": "User requested safe stop before disconnecting internet; resume should reuse local snapshot and skip completed scenarios except force_resume row.",
+  "run_log": "D:\\MT5_robot\\017_CatBoost\\research\\auto_training\\turnkey_auto_train_20260601_020934.log",
+  "run_events": "D:\\MT5_robot\\017_CatBoost\\research\\auto_training\\turnkey_auto_train_20260601_020934.jsonl",
+  "source_manifest": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\stack_training_source\\XAUUSD_M15_20260530T185410_067f6e97.json",
+  "symbol": "XAUUSD",
+  "timeframe": "M15",
+  "period": "2021-01-01..2026-01-01",
+  "completed_this_run": [
+    "mamba2_ssd_hybrid_systems sidecar repair",
+    "mamba2_ssd_wsl_lab sidecar repair",
+    "mamba2_nexus_tick_intelligence full resume + WSL Mamba-2 sidecar"
+  ],
+  "interrupted_step": "mamba2_ssd_hybrid_systems resume, Deep Director stage",
+  "gui_action": "Open Auto Trainer / Night Trainer and press Resume failed steps."
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "role": "Analyst",
+    "team": "evidence",
+    "verdict": "prioritize reproducible candidates over raw PnL",
+    "confidence": 0.82,
+    "evidence": "Best score row: BTCUSD M15 next_gen mamba2_scaffold | PnL=27539.2 PF=1.85 DD=0.3567",
+    "proposal": "Promote only candidates that survive adjacent-period Python+MT5 replay with known trade count.",
+    "safety_gate": "Reject any claim with unknown trades, zero trades, or one-period-only evidence."
+  },
+  {
+    "role": "Experimenter",
+    "team": "queue",
+    "verdict": "run controlled A/B batches instead of ad-hoc single tests",
+    "confidence": 0.78,
+    "evidence": "Current experiment queue has 5 hypotheses; promising=14; blocked_or_weak=0.",
+    "proposal": "Convert top hypotheses into small queued A/B experiments with one changed variable per run.",
+    "safety_gate": "Freeze live settings; write every run to leaderboard with model_id, risk, blend, engine, and trade count."
+  },
+  {
+    "role": "Skeptic",
+    "team": "risk",
+    "verdict": "block self-improvement unless validation is measurable",
+    "confidence": 0.86,
+    "evidence": "Lineage status=needs_attention; zero_trade_runs=0; warnings=2 log tails inspected.",
+    "proposal": "Require before/after metrics and rollback path for every patch proposal.",
+    "safety_gate": "No automatic code write, live promotion, or model overwrite from the researcher."
+  },
+  {
+    "role": "Code Steward",
+    "team": "implementation",
+    "verdict": "make the researcher produce patch-ready Codex requests",
+    "confidence": 0.8,
+    "evidence": "The current system already writes assistant_context.md and latest_codex_request.md.",
+    "proposal": "Add self_improvement_plan.md and improvement_proposals.json so Codex receives concrete files, tests, and safety constraints.",
+    "safety_gate": "Codex/user review remains the approval gate; Researcher is a planner, not a committer."
+  },
+  {
+    "role": "Memory Keeper",
+    "team": "learning",
+    "verdict": "track dead ends and repeated ideas to avoid wasting compute",
+    "confidence": 0.74,
+    "evidence": "Prior cycles=29; repeated ideas=Exploit best historical family with strict forward replay(29), Adaptive scalper lab-in-the-loop cycle(29), Win-rate preservation test(29).",
+    "proposal": "Persist a learning journal with accepted, rejected, repeated, and dead-end ideas after every cycle.",
+    "safety_gate": "Dead-end registry should downgrade repeated failed ideas instead of deleting them."
+  }
+]

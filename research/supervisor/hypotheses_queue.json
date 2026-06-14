@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Exploit best historical family with strict forward replay",
+    "rationale": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=27539.2 і PF=1.85.",
+    "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+    "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+    "priority": 1,
+    "risk": "medium",
+    "source": "leaderboard"
+  },
+  {
+    "title": "Adaptive scalper lab-in-the-loop cycle",
+    "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+    "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+    "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+    "priority": 1,
+    "risk": "medium-high",
+    "source": "scenario_rating"
+  },
+  {
+    "title": "Win-rate preservation test",
+    "rationale": "Є конфігурація з високим win rate: BTCUSD M15 mamba2_scaffold win=0.8517.",
+    "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+    "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+    "priority": 2,
+    "risk": "low-medium",
+    "source": "leaderboard"
+  },
+  {
+    "title": "Regime-conditioned scenario routing",
+    "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+    "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+    "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+    "priority": 2,
+    "risk": "medium",
+    "source": "research_design"
+  },
+  {
+    "title": "Portfolio risk budget ablation",
+    "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+    "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+    "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+    "priority": 3,
+    "risk": "medium",
+    "source": "portfolio_layer"
+  }
+]

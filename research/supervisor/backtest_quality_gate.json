@@ -1,0 +1,23 @@
+{
+  "created_at": "2026-06-04T19:07:23+00:00",
+  "status": "promising_candidates_need_forward_mt5",
+  "min_trades_for_claim": 20,
+  "counts": {
+    "blocked": 0,
+    "weak_evidence": 0,
+    "rejected_or_high_risk": 2,
+    "promising": 14
+  },
+  "next_action": "Run adjacent-period forward replay and MT5 parity before live promotion.",
+  "promotion_rules": [
+    "Never promote zero-trade results.",
+    "Require at least 20 trades or an explicit manual exception.",
+    "Require known trade count before trusting PnL/PF.",
+    "Require MT5 parity or mark result as research-only."
+  ],
+  "problem_rows": [],
+  "source_paths": {
+    "leaderboard_csv": "D:\\MT5_robot\\017_CatBoost\\research\\leaderboards\\experiment_leaderboard.csv",
+    "no_trade_audit": "D:\\MT5_robot\\017_CatBoost\\research\\supervisor\\no_trade_audit.json"
+  }
+}

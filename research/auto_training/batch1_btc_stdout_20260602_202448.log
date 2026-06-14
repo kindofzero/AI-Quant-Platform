@@ -1,0 +1,20 @@
+2026-06-02 20:24:52 | Turnkey auto trainer started | run_id=20260602_202452 | root=D:\MT5_robot\017_CatBoost
+2026-06-02 20:24:52 | Resolved training context | symbol=BTCUSD | timeframe=M15 | period=2021-01-01..2026-01-01 | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\BTCUSD_M15_20260530T113451_d321f1f4.json
+2026-06-02 20:24:52 | Planned steps: 5
+2026-06-02 20:24:52 | PLAN 1/5 | group=batch1_top5 | scenario=mamba2_nexus_tick_intelligence | resume=False
+2026-06-02 20:24:52 | PLAN 2/5 | group=batch1_top5 | scenario=mamba2_ssd_hybrid_systems | resume=False
+2026-06-02 20:24:52 | PLAN 3/5 | group=batch1_top5 | scenario=renaissance_mamba_style | resume=False
+2026-06-02 20:24:52 | PLAN 4/5 | group=batch1_top5 | scenario=mamba2_ssd_ccd_lab | resume=False
+2026-06-02 20:24:52 | PLAN 5/5 | group=batch1_top5 | scenario=meta_label_guardian_lab | resume=False
+2026-06-02 20:24:52 | QUEUE STEP 1/5 | group=batch1_top5
+2026-06-02 20:24:52 | STEP START | scenario=mamba2_nexus_tick_intelligence | layers=['tcn', 'patchtst', 'timesnet'] | resume=False | reason=
+2026-06-02 20:24:53,134 | INFO | TradingApplication | Active layer stack: legacy_signal_pipeline, feature_pipeline, triple_barrier_labeling, meta_labeling, sample_weighting, model_registry, sequence_models, xlstm_layer, tcn_layer, patchtst_layer, tft_layer, timesnet_layer, orderflow_tick_ai_layer, ai_scalper_layer, xgboost_stacker, sentiment_service, portfolio_optimization_layer, ensemble_layer, finrl_layer | family=mamba2_ssd_lab
+2026-06-02 20:24:53 | Training from local manifest | scenario=mamba2_nexus_tick_intelligence | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\BTCUSD_M15_20260530T113451_d321f1f4.json
+2026-06-02 20:25:00 | [mamba2_nexus_tick_intelligence] Training Dataset | running | 42.0% | Building dedicated training dataset | BTCUSD M15
+2026-06-02 20:25:04 | [mamba2_nexus_tick_intelligence] Training Dataset | done | 50.0% | Training dataset built successfully. | samples=7582 | features=230
+2026-06-02 20:25:04 | [mamba2_nexus_tick_intelligence] CatBoost Meta | running | 56.0% | Training CatBoost meta-model | BTCUSD M15
+2026-06-02 20:25:13 | [mamba2_nexus_tick_intelligence] CatBoost Meta | done | 63.0% | Training completed successfully. | samples=7582 | features=230
+2026-06-02 20:25:13 | [mamba2_nexus_tick_intelligence] Tree Ensemble | running | 66.0% | Training RandomForest/XGBoost ensemble | samples=7582
+2026-06-02 20:25:18,460 | INFO | TreeProbabilityEnsemble | Trained tree ensemble on 7582 samples
+2026-06-02 20:25:18 | [mamba2_nexus_tick_intelligence] Tree Ensemble | done | 70.0% | RandomForest and XGBoost tabular ensemble trained. | samples=7582 | features=230
+2026-06-02 20:25:18 | [mamba2_nexus_tick_intelligence] Deep Director | running | 78.0% | Training xLSTM / GRU / Mamba director stack | timeframes=M15

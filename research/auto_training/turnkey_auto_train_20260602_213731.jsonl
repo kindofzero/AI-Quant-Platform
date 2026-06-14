@@ -1,0 +1,16 @@
+{"ts": "2026-06-02T21:37:31", "kind": "run_start", "run_id": "20260602_213731", "root": "D:\\MT5_robot\\017_CatBoost"}
+{"ts": "2026-06-02T21:37:31", "kind": "context", "symbol": "BTCUSD", "timeframe": "M15", "start_date": "2021-01-01", "end_date": "2026-01-01", "manifest": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\stack_training_source\\BTCUSD_M15_20260530T113451_d321f1f4.json"}
+{"ts": "2026-06-02T21:37:31", "kind": "plan_step", "index": 1, "total": 4, "group": "batch1_top5", "scenario": "mamba2_ssd_hybrid_systems", "resume": false}
+{"ts": "2026-06-02T21:37:31", "kind": "plan_step", "index": 2, "total": 4, "group": "batch1_top5", "scenario": "renaissance_mamba_style", "resume": false}
+{"ts": "2026-06-02T21:37:31", "kind": "plan_step", "index": 3, "total": 4, "group": "batch1_top5", "scenario": "mamba2_ssd_ccd_lab", "resume": false}
+{"ts": "2026-06-02T21:37:31", "kind": "plan_step", "index": 4, "total": 4, "group": "batch1_top5", "scenario": "meta_label_guardian_lab", "resume": false}
+{"ts": "2026-06-02T21:37:31", "kind": "step_start", "scenario": "mamba2_ssd_hybrid_systems", "layers": ["xlstm", "mamba", "orderflow", "rl_risk"], "resume": false, "reason": ""}
+{"ts": "2026-06-02T21:37:40", "kind": "train_stage", "step": "mamba2_ssd_hybrid_systems safe", "stage": "Training Dataset", "status": "running", "percent": 42.0, "message": "Building dedicated training dataset", "detail": "BTCUSD M15"}
+{"ts": "2026-06-02T21:37:42", "kind": "train_stage", "step": "mamba2_ssd_hybrid_systems safe", "stage": "Training Dataset", "status": "done", "percent": 50.0, "message": "Training dataset built successfully.", "detail": "samples=7582 | features=184"}
+{"ts": "2026-06-02T21:37:42", "kind": "train_stage", "step": "mamba2_ssd_hybrid_systems safe", "stage": "CatBoost Meta", "status": "running", "percent": 56.0, "message": "Training CatBoost meta-model", "detail": "BTCUSD M15"}
+{"ts": "2026-06-02T21:37:50", "kind": "train_stage", "step": "mamba2_ssd_hybrid_systems safe", "stage": "CatBoost Meta", "status": "done", "percent": 63.0, "message": "Training completed successfully.", "detail": "samples=7582 | features=184"}
+{"ts": "2026-06-02T21:37:50", "kind": "train_stage", "step": "mamba2_ssd_hybrid_systems safe", "stage": "Tree Ensemble", "status": "running", "percent": 66.0, "message": "Training RandomForest/XGBoost ensemble", "detail": "samples=7582"}
+{"ts": "2026-06-02T21:37:54", "kind": "train_stage", "step": "mamba2_ssd_hybrid_systems safe", "stage": "Tree Ensemble", "status": "done", "percent": 70.0, "message": "RandomForest and XGBoost tabular ensemble trained.", "detail": "samples=7582 | features=184"}
+{"ts": "2026-06-02T21:37:54", "kind": "train_stage", "step": "mamba2_ssd_hybrid_systems safe", "stage": "Deep Director", "status": "running", "percent": 78.0, "message": "Training xLSTM / GRU / Mamba director stack", "detail": "timeframes=M15"}
+{"ts": "2026-06-02T21:38:01", "kind": "train_stage", "step": "mamba2_ssd_hybrid_systems safe", "stage": "Deep Director M15", "status": "running", "percent": 78.0, "message": "Preparing M15 sequence windows", "detail": "architectures=slstm"}
+{"ts": "2026-06-02T21:38:02", "kind": "train_stage", "step": "mamba2_ssd_hybrid_systems safe", "stage": "M15 SLSTM", "status": "running", "percent": 78.0, "message": "Training SLSTM on M15", "detail": "samples=124441"}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "parity_triage_v1",
+  "created_at": "2026-06-09T14:58:47Z",
+  "source_compare_path": "D:\\MT5_robot\\017_CatBoost\\outputs\\parity\\compare_M0043_evoff_c10_schoolrisk_off_next_gen_EURUSD_M15_20260501_20260601.json",
+  "status": "blocked",
+  "signal_parity_ok": true,
+  "execution_parity_ok": false,
+  "parity_gate": {
+    "schema_version": "python_mt5_parity_gate_v1",
+    "created_at": "2026-06-09T16:58:10",
+    "verdict": "review",
+    "deployable": false,
+    "review_required": true,
+    "errors": [],
+    "warnings": [
+      "trade_count_delta:41.00",
+      "net_pnl_delta_pct:1.003595"
+    ],
+    "thresholds": {
+      "max_row_delta": 5,
+      "max_probability_delta": 0.03,
+      "max_confidence_delta": 0.05,
+      "max_trade_delta": 3.0,
+      "max_win_rate_delta": 0.1,
+      "max_net_pnl_delta_pct": 0.25
+    },
+    "deltas": {
+      "row_count": 0,
+      "mean_ml_probability": 0.0,
+      "mean_model_confidence": 0.0,
+      "trades": 41.0,
+      "win_rate": 0.07381176470588235,
+      "net_pnl": 1649.8003056349976,
+      "net_pnl_delta_pct": 1.0035951303926676
+    }
+  },
+  "execution_deltas": {
+    "python_trades": 221.0,
+    "mt5_trades": 180.0,
+    "trade_delta": 41.0,
+    "python_net_pnl": 1643.8903056349975,
+    "mt5_net_pnl": -5.91,
+    "python_max_drawdown": 0.225804860223931,
+    "mt5_max_drawdown": 1.13,
+    "python_profit_factor": 1.4390655499373735,
+    "mt5_profit_factor": 0.9
+  },
+  "diagnosis": [
+    "signal_parity_passed_execution_parity_failed",
+    "pnl_sign_flip"
+  ],
+  "decision": "Do not promote. Investigate MT5 execution model: trade lifecycle, close-on-flat behavior, lot sizing, spread/slippage, EA signal replay semantics.",
+  "output_dir": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\parity_triage_20260609T165847_2999b3"
+}

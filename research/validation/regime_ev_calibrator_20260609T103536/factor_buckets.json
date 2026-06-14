@@ -1,0 +1,700 @@
+[
+  {
+    "keys": [
+      "model_id",
+      "symbol",
+      "entry_market_regime"
+    ],
+    "worst": [
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "entry_market_regime": "mean_reversion",
+        "trades": 154,
+        "pnl": -813.0911995369778,
+        "mean_atr": -0.20459275313024383,
+        "win": 0.42857142857142855
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "entry_market_regime": "volatility_expansion",
+        "trades": 112,
+        "pnl": -323.8330204446777,
+        "mean_atr": -0.11204044234135797,
+        "win": 0.45535714285714285
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "entry_market_regime": "trend",
+        "trades": 57,
+        "pnl": -109.66287287380823,
+        "mean_atr": -0.07455151445368545,
+        "win": 0.38596491228070173
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "entry_market_regime": "volatility_expansion",
+        "trades": 35,
+        "pnl": -30.626997239661197,
+        "mean_atr": -0.03390846122962495,
+        "win": 0.42857142857142855
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "entry_market_regime": "news_regime",
+        "trades": 39,
+        "pnl": 34.12920442529894,
+        "mean_atr": 0.03391042747384671,
+        "win": 0.5128205128205128
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "entry_market_regime": "news_regime",
+        "trades": 239,
+        "pnl": 517.6643030690068,
+        "mean_atr": 0.08393092779884527,
+        "win": 0.4686192468619247
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "entry_market_regime": "manipulation",
+        "trades": 365,
+        "pnl": 1798.9821436414618,
+        "mean_atr": 0.1909878303181004,
+        "win": 0.4794520547945205
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "entry_market_regime": "manipulation",
+        "trades": 108,
+        "pnl": 708.8308631501893,
+        "mean_atr": 0.25432588839880266,
+        "win": 0.4537037037037037
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "entry_market_regime": "accumulation",
+        "trades": 50,
+        "pnl": 395.51114487289357,
+        "mean_atr": 0.30652113727649255,
+        "win": 0.54
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "entry_market_regime": "accumulation",
+        "trades": 143,
+        "pnl": 1171.9820504004165,
+        "mean_atr": 0.3175825486225394,
+        "win": 0.5314685314685315
+      }
+    ],
+    "best": [
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "entry_market_regime": "volatility_expansion",
+        "trades": 112,
+        "pnl": -323.8330204446777,
+        "mean_atr": -0.11204044234135797,
+        "win": 0.45535714285714285
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "entry_market_regime": "trend",
+        "trades": 57,
+        "pnl": -109.66287287380823,
+        "mean_atr": -0.07455151445368545,
+        "win": 0.38596491228070173
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "entry_market_regime": "volatility_expansion",
+        "trades": 35,
+        "pnl": -30.626997239661197,
+        "mean_atr": -0.03390846122962495,
+        "win": 0.42857142857142855
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "entry_market_regime": "news_regime",
+        "trades": 39,
+        "pnl": 34.12920442529894,
+        "mean_atr": 0.03391042747384671,
+        "win": 0.5128205128205128
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "entry_market_regime": "news_regime",
+        "trades": 239,
+        "pnl": 517.6643030690068,
+        "mean_atr": 0.08393092779884527,
+        "win": 0.4686192468619247
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "entry_market_regime": "manipulation",
+        "trades": 365,
+        "pnl": 1798.9821436414618,
+        "mean_atr": 0.1909878303181004,
+        "win": 0.4794520547945205
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "entry_market_regime": "manipulation",
+        "trades": 108,
+        "pnl": 708.8308631501893,
+        "mean_atr": 0.25432588839880266,
+        "win": 0.4537037037037037
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "entry_market_regime": "accumulation",
+        "trades": 50,
+        "pnl": 395.51114487289357,
+        "mean_atr": 0.30652113727649255,
+        "win": 0.54
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "entry_market_regime": "accumulation",
+        "trades": 143,
+        "pnl": 1171.9820504004165,
+        "mean_atr": 0.3175825486225394,
+        "win": 0.5314685314685315
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "entry_market_regime": "trend",
+        "trades": 86,
+        "pnl": 1648.8804837135565,
+        "mean_atr": 0.7429548691151971,
+        "win": 0.5930232558139535
+      }
+    ]
+  },
+  {
+    "keys": [
+      "model_id",
+      "symbol",
+      "side"
+    ],
+    "worst": [
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "side": "BUY",
+        "trades": 377,
+        "pnl": 161.02057645694475,
+        "mean_atr": 0.0165505234421926,
+        "win": 0.4588859416445623
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "side": "BUY",
+        "trades": 324,
+        "pnl": 926.1355148603683,
+        "mean_atr": 0.11076466420014836,
+        "win": 0.4444444444444444
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "side": "SELL",
+        "trades": 326,
+        "pnl": 1774.1119542263543,
+        "mean_atr": 0.21087987185974663,
+        "win": 0.5398773006134969
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "side": "SELL",
+        "trades": 378,
+        "pnl": 2721.943799591943,
+        "mean_atr": 0.27903524400578783,
+        "win": 0.4894179894179894
+      }
+    ],
+    "best": [
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "side": "BUY",
+        "trades": 377,
+        "pnl": 161.02057645694475,
+        "mean_atr": 0.0165505234421926,
+        "win": 0.4588859416445623
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "side": "BUY",
+        "trades": 324,
+        "pnl": 926.1355148603683,
+        "mean_atr": 0.11076466420014836,
+        "win": 0.4444444444444444
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "side": "SELL",
+        "trades": 326,
+        "pnl": 1774.1119542263543,
+        "mean_atr": 0.21087987185974663,
+        "win": 0.5398773006134969
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "side": "SELL",
+        "trades": 378,
+        "pnl": 2721.943799591943,
+        "mean_atr": 0.27903524400578783,
+        "win": 0.4894179894179894
+      }
+    ]
+  },
+  {
+    "keys": [
+      "model_id",
+      "symbol",
+      "entry_market_regime",
+      "side"
+    ],
+    "worst": [
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "entry_market_regime": "mean_reversion",
+        "side": "SELL",
+        "trades": 70,
+        "pnl": -533.0683350221209,
+        "mean_atr": -0.2950913997444302,
+        "win": 0.45714285714285713
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "entry_market_regime": "mean_reversion",
+        "side": "BUY",
+        "trades": 84,
+        "pnl": -280.02286451485685,
+        "mean_atr": -0.12917721428508852,
+        "win": 0.40476190476190477
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "entry_market_regime": "volatility_expansion",
+        "side": "SELL",
+        "trades": 58,
+        "pnl": -182.23689063687104,
+        "mean_atr": -0.12175309503758301,
+        "win": 0.46551724137931033
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "entry_market_regime": "volatility_expansion",
+        "side": "BUY",
+        "trades": 54,
+        "pnl": -141.59612980780668,
+        "mean_atr": -0.10160833388985699,
+        "win": 0.4444444444444444
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "entry_market_regime": "accumulation",
+        "side": "BUY",
+        "trades": 67,
+        "pnl": -59.07749130587689,
+        "mean_atr": -0.03416795206123364,
+        "win": 0.3880597014925373
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "entry_market_regime": "manipulation",
+        "side": "BUY",
+        "trades": 189,
+        "pnl": 98.28677352459313,
+        "mean_atr": 0.020151388751735385,
+        "win": 0.49206349206349204
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "entry_market_regime": "news_regime",
+        "side": "BUY",
+        "trades": 119,
+        "pnl": 207.26952195758545,
+        "mean_atr": 0.06749322668786924,
+        "win": 0.44537815126050423
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "entry_market_regime": "news_regime",
+        "side": "SELL",
+        "trades": 120,
+        "pnl": 310.39478111142137,
+        "mean_atr": 0.10023164806722983,
+        "win": 0.49166666666666664
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "entry_market_regime": "manipulation",
+        "side": "BUY",
+        "trades": 55,
+        "pnl": 148.8891176387038,
+        "mean_atr": 0.10489915106361879,
+        "win": 0.4
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "entry_market_regime": "trend",
+        "side": "SELL",
+        "trades": 31,
+        "pnl": 176.61543783214825,
+        "mean_atr": 0.22076929729018532,
+        "win": 0.4838709677419355
+      }
+    ],
+    "best": [
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "entry_market_regime": "manipulation",
+        "side": "BUY",
+        "trades": 189,
+        "pnl": 98.28677352459313,
+        "mean_atr": 0.020151388751735385,
+        "win": 0.49206349206349204
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "entry_market_regime": "news_regime",
+        "side": "BUY",
+        "trades": 119,
+        "pnl": 207.26952195758545,
+        "mean_atr": 0.06749322668786924,
+        "win": 0.44537815126050423
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "entry_market_regime": "news_regime",
+        "side": "SELL",
+        "trades": 120,
+        "pnl": 310.39478111142137,
+        "mean_atr": 0.10023164806722983,
+        "win": 0.49166666666666664
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "entry_market_regime": "manipulation",
+        "side": "BUY",
+        "trades": 55,
+        "pnl": 148.8891176387038,
+        "mean_atr": 0.10489915106361879,
+        "win": 0.4
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "entry_market_regime": "trend",
+        "side": "SELL",
+        "trades": 31,
+        "pnl": 176.61543783214825,
+        "mean_atr": 0.22076929729018532,
+        "win": 0.4838709677419355
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "entry_market_regime": "manipulation",
+        "side": "SELL",
+        "trades": 176,
+        "pnl": 1700.6953701168686,
+        "mean_atr": 0.37444287268198106,
+        "win": 0.4659090909090909
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "entry_market_regime": "manipulation",
+        "side": "SELL",
+        "trades": 53,
+        "pnl": 559.9417455114856,
+        "mean_atr": 0.4093913705390878,
+        "win": 0.5094339622641509
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "entry_market_regime": "accumulation",
+        "side": "SELL",
+        "trades": 76,
+        "pnl": 1231.0595417062932,
+        "mean_atr": 0.6276783847516549,
+        "win": 0.6578947368421053
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "entry_market_regime": "trend",
+        "side": "BUY",
+        "trades": 40,
+        "pnl": 753.0688199849747,
+        "mean_atr": 0.7295354193605481,
+        "win": 0.525
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "entry_market_regime": "trend",
+        "side": "SELL",
+        "trades": 46,
+        "pnl": 895.8116637285818,
+        "mean_atr": 0.7546239558583704,
+        "win": 0.6521739130434783
+      }
+    ]
+  },
+  {
+    "keys": [
+      "model_id",
+      "symbol",
+      "month",
+      "entry_market_regime"
+    ],
+    "worst": [
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "month": "2026-04",
+        "entry_market_regime": "mean_reversion",
+        "trades": 51,
+        "pnl": -457.3591291304564,
+        "mean_atr": -0.3475032598785621,
+        "win": 0.45098039215686275
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "month": "2026-03",
+        "entry_market_regime": "volatility_expansion",
+        "trades": 78,
+        "pnl": -404.91586657157615,
+        "mean_atr": -0.2011601260211453,
+        "win": 0.4230769230769231
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "month": "2026-03",
+        "entry_market_regime": "mean_reversion",
+        "trades": 48,
+        "pnl": -224.03680489581532,
+        "mean_atr": -0.18086304561903088,
+        "win": 0.4166666666666667
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "month": "2026-04",
+        "entry_market_regime": "news_regime",
+        "trades": 73,
+        "pnl": -311.5705308252878,
+        "mean_atr": -0.1653884667052041,
+        "win": 0.4383561643835616
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "month": "2026-04",
+        "entry_market_regime": "manipulation",
+        "trades": 110,
+        "pnl": -275.0962338366759,
+        "mean_atr": -0.09690890055610171,
+        "win": 0.45454545454545453
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "month": "2026-05",
+        "entry_market_regime": "mean_reversion",
+        "trades": 55,
+        "pnl": -131.6952655107061,
+        "mean_atr": -0.09278530070067995,
+        "win": 0.41818181818181815
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "month": "2026-03",
+        "entry_market_regime": "news_regime",
+        "trades": 71,
+        "pnl": 12.462536229104309,
+        "mean_atr": 0.006801736322222454,
+        "win": 0.4507042253521127
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "month": "2026-03",
+        "entry_market_regime": "manipulation",
+        "trades": 31,
+        "pnl": 36.6470492385717,
+        "mean_atr": 0.045808811548234116,
+        "win": 0.4838709677419355
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "month": "2026-05",
+        "entry_market_regime": "manipulation",
+        "trades": 37,
+        "pnl": 101.47336165738889,
+        "mean_atr": 0.10627277741145717,
+        "win": 0.4864864864864865
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "month": "2026-05",
+        "entry_market_regime": "manipulation",
+        "trades": 99,
+        "pnl": 302.442941902602,
+        "mean_atr": 0.11838044443157404,
+        "win": 0.5050505050505051
+      }
+    ],
+    "best": [
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "month": "2026-03",
+        "entry_market_regime": "manipulation",
+        "trades": 31,
+        "pnl": 36.6470492385717,
+        "mean_atr": 0.045808811548234116,
+        "win": 0.4838709677419355
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "month": "2026-05",
+        "entry_market_regime": "manipulation",
+        "trades": 37,
+        "pnl": 101.47336165738889,
+        "mean_atr": 0.10627277741145717,
+        "win": 0.4864864864864865
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "month": "2026-05",
+        "entry_market_regime": "manipulation",
+        "trades": 99,
+        "pnl": 302.442941902602,
+        "mean_atr": 0.11838044443157404,
+        "win": 0.5050505050505051
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "month": "2026-05",
+        "entry_market_regime": "accumulation",
+        "trades": 73,
+        "pnl": 403.57271854596735,
+        "mean_atr": 0.21422524443365024,
+        "win": 0.4794520547945205
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "month": "2026-05",
+        "entry_market_regime": "news_regime",
+        "trades": 95,
+        "pnl": 816.7722976651903,
+        "mean_atr": 0.3331571214160645,
+        "win": 0.5052631578947369
+      },
+      {
+        "model_id": "M0041",
+        "symbol": "XAUUSD",
+        "month": "2026-03",
+        "entry_market_regime": "manipulation",
+        "trades": 156,
+        "pnl": 1771.6354355755357,
+        "mean_atr": 0.44006969954200004,
+        "win": 0.4807692307692308
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "month": "2026-03",
+        "entry_market_regime": "trend",
+        "trades": 30,
+        "pnl": 386.3294644523395,
+        "mean_atr": 0.49900889158434497,
+        "win": 0.5666666666666667
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "month": "2026-04",
+        "entry_market_regime": "manipulation",
+        "trades": 40,
+        "pnl": 570.7104522542287,
+        "mean_atr": 0.5528757506212878,
+        "win": 0.4
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "month": "2026-04",
+        "entry_market_regime": "accumulation",
+        "trades": 45,
+        "pnl": 790.0928502042897,
+        "mean_atr": 0.6803577321204695,
+        "win": 0.5777777777777777
+      },
+      {
+        "model_id": "M0043",
+        "symbol": "EURUSD",
+        "month": "2026-04",
+        "entry_market_regime": "trend",
+        "trades": 37,
+        "pnl": 1039.7865178771056,
+        "mean_atr": 1.0889656099389404,
+        "win": 0.6486486486486487
+      }
+    ]
+  }
+]

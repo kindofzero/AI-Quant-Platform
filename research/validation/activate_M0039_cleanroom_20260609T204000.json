@@ -1,0 +1,69 @@
+{
+  "schema_version": "activate_model_version_v1",
+  "created_at": "2026-06-09T20:37:06",
+  "status_file": "D:\\MT5_robot\\017_CatBoost\\models\\versions\\mamba2_ssd_lab\\EURUSD_M15\\20260604092053_mamba2_ssd_state_space_rl_disabled\\version_status.json",
+  "model_display_id": "M0039",
+  "model_version_id": "20260604092053_mamba2_ssd_state_space_rl_disabled",
+  "symbol": "EURUSD",
+  "timeframe": "M15",
+  "stack_family": "mamba2_ssd_lab",
+  "activation": {
+    "symbol": "EURUSD",
+    "timeframe": "M15",
+    "stack_family": "mamba2_ssd_lab",
+    "model_version_id": "20260604092053_mamba2_ssd_state_space_rl_disabled",
+    "status_file": "D:\\MT5_robot\\017_CatBoost\\models\\catalog\\mamba2_ssd_lab\\EURUSD_M15_stack_status.json",
+    "copied_artifacts": {
+      "catboost": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\EURUSD_M15.cbm",
+      "director": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\sequence\\EURUSD_M15_multi_arch_stack.pkl",
+      "trees": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\tabular\\EURUSD_M15_trees.pkl",
+      "finrl": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\rl\\EURUSD_M15_finrl.zip",
+      "regime_ml": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\regime\\EURUSD_M15_regime_ml.pkl",
+      "ai_exit": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\exit\\EURUSD_M15_ai_exit.pkl",
+      "unsupervised_regime": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\intelligence\\EURUSD_M15_unsupervised_regime.pkl",
+      "rl_risk": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\intelligence\\EURUSD_M15_rl_risk.zip",
+      "wsl_mamba2": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\sequence\\EURUSD_M15_mamba2_ssd_wsl.pt"
+    },
+    "skipped_same_file_artifacts": {}
+  },
+  "active_status_file": "D:\\MT5_robot\\017_CatBoost\\models\\catalog\\mamba2_ssd_lab\\EURUSD_M15_stack_status.json",
+  "active_activated_from_version": "D:\\MT5_robot\\017_CatBoost\\models\\versions\\mamba2_ssd_lab\\EURUSD_M15\\20260604092053_mamba2_ssd_state_space_rl_disabled\\version_status.json",
+  "active_artifact_fingerprints": {
+    "catboost": {
+      "size": 300312,
+      "sha256": "180b7af5ba561e762e77d73babcae2cbdd9233f288a3ad3b68fb9dafbbea3dd0"
+    },
+    "director": {
+      "size": 13796157,
+      "sha256": "fb294842b1b8ec7d50f927f5fc03ed2974f3e5204945db806f3f8166a30bcec7"
+    },
+    "trees": {
+      "size": 3077519,
+      "sha256": "3be81329229b978b9f41faa1c23cb1b964096b786e4e35e8a615e2127e163603"
+    },
+    "finrl": {
+      "size": 489276,
+      "sha256": "d725904b4b607009ce28738662b4cc664119bac16ad34d34fa5fa147c59606ae"
+    },
+    "regime_ml": {
+      "size": 3756495,
+      "sha256": "488af39ed5b5b6ecc78255623b0901790f55d70520fa2b2cfc9d8dca8bd4465f"
+    },
+    "ai_exit": {
+      "size": 3046235,
+      "sha256": "42ca9d759f181651019902b52c1d39f8f15f317438121fb1608c1f7bb2ff4c30"
+    },
+    "unsupervised_regime": {
+      "size": 27788,
+      "sha256": "eb78cc01ab24fbcfd1dec2acaaaa7373dc6c6304f1147565c4a8c9023905269c"
+    },
+    "rl_risk": {
+      "size": 470360,
+      "sha256": "2d866d54985e8a04ee842f76dc66633cd0fa400765efa035019d2c42f8f1d497"
+    },
+    "wsl_mamba2": {
+      "size": 598049,
+      "sha256": "742948d4fa7413d205424faf7f6cbe034b4509f851c4e6bc65f19618cbb0b96d"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "component": "wsl_mamba2_sidecar_recovery",
+  "source_csv": "D:\\MT5_robot\\017_CatBoost\\outputs\\mamba2_wsl\\training\\wsl_mamba2_train_BTCUSD_M15_BTCUSD_M15_20260604T084936_fb76b8ed.csv",
+  "csv_path": "D:\\MT5_robot\\017_CatBoost\\outputs\\mamba2_wsl\\training\\wsl_mamba2_train_BTCUSD_M15_20260604T084936_sidecar_recovery_30000.csv",
+  "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\sequence\\BTCUSD_M15_mamba2_ssd_wsl.pt",
+  "backup_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\sequence\\BTCUSD_M15_mamba2_ssd_wsl_pre_20260604_recovery.pt",
+  "report_path": "D:\\MT5_robot\\017_CatBoost\\research\\reports\\wsl_mamba2_sidecar_recovery_BTCUSD_M15_20260604T152645.json",
+  "started_at": "2026-06-04T15:26:45",
+  "requested_epochs": 20,
+  "sequence_length": 96,
+  "batch_size": 2,
+  "d_model": 64,
+  "learning_rate": 0.00055,
+  "row_count": 30000,
+  "feature_count": 212,
+  "status": "trained",
+  "message": "Recovered BTCUSD Mamba-2 WSL sidecar trained on safe 30000-row profile.",
+  "bridge_result": {
+    "ok": true,
+    "mode": "trained_trading_classifier",
+    "artifact_path": "/mnt/d/MT5_robot/017_CatBoost/models/families/mamba2_ssd_lab/sequence/BTCUSD_M15_mamba2_ssd_wsl.pt",
+    "device": "cuda",
+    "feature_count": 212,
+    "metrics": {
+      "train_loss": 0.8613740933514961,
+      "train_accuracy": 0.6895502424343756,
+      "window_count": 29905,
+      "row_count": 30000,
+      "trained_epochs": 20,
+      "resumed_from_artifact": false,
+      "class_balance": {
+        "0": 13423,
+        "1": 2335,
+        "2": 14147
+      }
+    },
+    "resumed_from_artifact": false
+  },
+  "finished_at": "2026-06-04T16:01:24",
+  "duration_seconds": 2079.055
+}

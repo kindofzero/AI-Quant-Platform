@@ -1,0 +1,143 @@
+{
+  "status": "trained",
+  "source_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\stack_training_source\\XAUUSD_r_M15_20260523T172440_a712686d.json",
+  "training_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\training_dataset\\XAUUSD_r_M15_20260523T172444_134f054c.json",
+  "components": [
+    {
+      "component": "training_dataset_builder",
+      "status": "ready",
+      "message": "Training dataset built successfully.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\training_dataset\\XAUUSD_r_M15_20260523T172444_134f054c.json",
+      "report_path": "D:\\MT5_robot\\017_CatBoost\\features\\store\\versions\\fs_788152e19927.json",
+      "sample_count": 124,
+      "feature_count": 15,
+      "metrics": {
+        "feature_set_version_id": "fs_788152e19927",
+        "features_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_r_M15_fs_788152e19927_features.parquet",
+        "labels_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_r_M15_fs_788152e19927_labels.parquet",
+        "weights_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_r_M15_fs_788152e19927_weights.parquet"
+      }
+    },
+    {
+      "component": "catboost_meta",
+      "status": "trained",
+      "message": "Training completed successfully.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\XAUUSD.r_M15.cbm",
+      "report_path": "D:\\MT5_robot\\017_CatBoost\\research\\reports\\catboost_train_report_XAUUSD_r_M15_20260523T172444_134f054c.json",
+      "sample_count": 124,
+      "feature_count": 15,
+      "metrics": {
+        "walk_forward_metrics": [
+          {
+            "split": 1.0,
+            "accuracy": 0.6,
+            "samples": 20.0
+          }
+        ],
+        "label_distribution": {
+          "0": 69,
+          "1": 55
+        }
+      }
+    },
+    {
+      "component": "tree_ensemble",
+      "status": "trained",
+      "message": "RandomForest and XGBoost tabular ensemble trained.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\tabular\\XAUUSD.r_M15_trees.pkl",
+      "report_path": "",
+      "sample_count": 124,
+      "feature_count": 15,
+      "metrics": {
+        "class_balance": {
+          "0": 69,
+          "1": 55
+        }
+      }
+    },
+    {
+      "component": "deep_director_stack",
+      "status": "trained",
+      "message": "xLSTM/GRU/Mamba + XGBoost director trained from source market frame.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\sequence\\XAUUSD.r_M15_multi_arch_stack.pkl",
+      "report_path": "",
+      "sample_count": 2024,
+      "feature_count": 15,
+      "metrics": {
+        "walk_forward_metrics": [
+          {
+            "split": 1.0,
+            "accuracy": 0.3115727002967359,
+            "samples": 337.0
+          },
+          {
+            "split": 2.0,
+            "accuracy": 0.39465875370919884,
+            "samples": 337.0
+          },
+          {
+            "split": 3.0,
+            "accuracy": 0.42433234421364985,
+            "samples": 337.0
+          },
+          {
+            "split": 4.0,
+            "accuracy": 0.40059347181008903,
+            "samples": 337.0
+          },
+          {
+            "split": 5.0,
+            "accuracy": 0.3421828908554572,
+            "samples": 339.0
+          }
+        ],
+        "available_timeframes": [
+          "M15"
+        ],
+        "director_class_distribution": {
+          "0": 502,
+          "1": 296,
+          "2": 1226
+        },
+        "hud_rows": [
+          {
+            "timeframe": "M15",
+            "action": "SELL",
+            "stack_probability": 0.22468949854373932,
+            "mean_probability": 0.22468949854373932,
+            "confidence": 0.5423688516982226,
+            "agreement": 0.9850130104542891,
+            "accuracy": 0.5191740412979352,
+            "samples": 1692,
+            "slstm_probability": 0.22209236025810242,
+            "gru_probability": 0.21709032356739044,
+            "mamba_probability": 0.2348858118057251,
+            "sell_probability": 0.5518999695777893,
+            "hold_probability": 0.44682109355926514,
+            "buy_probability": 0.0012789493193849921,
+            "director_class": 0,
+            "state": "ready:mean_stack"
+          },
+          {
+            "timeframe": "STACK/M15",
+            "action": "SELL",
+            "stack_probability": 0.4124559462070465,
+            "mean_probability": 0.4124559462070465,
+            "confidence": 0.17508810758590698,
+            "agreement": 1.0,
+            "accuracy": 0.37466803217702616,
+            "samples": 2024,
+            "slstm_probability": 0.4124559462070465,
+            "gru_probability": 0.4124559462070465,
+            "mamba_probability": 0.4124559462070465,
+            "sell_probability": 0.38695308566093445,
+            "hold_probability": 0.28301146626472473,
+            "buy_probability": 0.3300354778766632,
+            "director_class": 0,
+            "state": "ready:xgboost"
+          }
+        ]
+      }
+    }
+  ]
+}

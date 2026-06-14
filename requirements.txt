@@ -1,0 +1,32 @@
+# Pinned dependency versions for reproducibility (Roadmap Step 1.4, 2026-06-14).
+# Versions captured from the working `py -3` (Python 3.11.9) environment.
+# Update by re-running: py -3 -m pip freeze, then re-pinning the lines below.
+
+MetaTrader5==5.0.5640
+catboost==1.2.10
+pandas==2.1.4
+numpy==1.26.4
+scikit-learn==1.8.0
+duckdb==1.5.3
+onnx==1.21.0
+onnxruntime==1.26.0
+onnxscript==0.7.0
+requests==2.32.5
+feedparser==6.0.12
+transformers==4.57.6
+vectorbt==0.28.5
+backtrader==1.9.78.123
+fastapi==0.136.3
+uvicorn==0.48.0
+# torch is the CUDA 12.8 build (local version +cu128). On a CPU-only or different
+# CUDA host, install the matching wheel from https://pytorch.org instead of this pin.
+torch==2.11.0+cu128
+xgboost==3.0.5
+stable_baselines3==2.8.0
+FinRL==0.3.7
+hmmlearn==0.3.3
+hdbscan==0.8.44
+# numba: optional speed-up for labeling/triple_barrier.py (falls back to NumPy if absent).
+numba==0.64.0
+# joblib: used by backtester.py and EV-calibration tools (also a scikit-learn dep).
+joblib==1.5.3

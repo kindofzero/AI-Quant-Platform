@@ -1,0 +1,3 @@
+scenario,signals,top_down_blocked_signals,trades,win_rate,win_rate_pct,net_pnl,profit_factor,max_drawdown,max_drawdown_pct,score
+baseline,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+top_down_gated,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

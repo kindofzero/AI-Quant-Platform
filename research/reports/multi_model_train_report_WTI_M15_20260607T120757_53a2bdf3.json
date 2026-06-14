@@ -1,0 +1,438 @@
+{
+  "status": "trained",
+  "source_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\stack_training_source\\WTI_M15_20260607T120727_ab0cbc0d.json",
+  "training_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\training_dataset\\WTI_M15_20260607T120757_53a2bdf3.json",
+  "started_at": "",
+  "finished_at": "",
+  "duration_seconds": null,
+  "components": [
+    {
+      "component": "training_dataset_builder",
+      "status": "ready",
+      "message": "Training dataset built successfully.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\training_dataset\\WTI_M15_20260607T120757_53a2bdf3.json",
+      "report_path": "D:\\MT5_robot\\017_CatBoost\\features\\store\\versions\\fs_33e0abb3f643.json",
+      "sample_count": 9472,
+      "feature_count": 232,
+      "metrics": {
+        "feature_set_version_id": "fs_33e0abb3f643",
+        "features_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\WTI_M15_fs_33e0abb3f643_features.parquet",
+        "labels_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\WTI_M15_fs_33e0abb3f643_labels.parquet",
+        "weights_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\WTI_M15_fs_33e0abb3f643_weights.parquet"
+      }
+    },
+    {
+      "component": "catboost_meta",
+      "status": "trained",
+      "message": "Training completed successfully.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\WTI_M15.cbm",
+      "report_path": "D:\\MT5_robot\\017_CatBoost\\research\\reports\\catboost_train_report_WTI_M15_20260607T120757_53a2bdf3.json",
+      "sample_count": 9472,
+      "feature_count": 232,
+      "metrics": {
+        "walk_forward_metrics": [
+          {
+            "split": 1.0,
+            "accuracy": 0.6357878068091845,
+            "samples": 1263.0
+          },
+          {
+            "split": 2.0,
+            "accuracy": 0.620744259699129,
+            "samples": 1263.0
+          },
+          {
+            "split": 3.0,
+            "accuracy": 0.6128266033254157,
+            "samples": 1263.0
+          },
+          {
+            "split": 4.0,
+            "accuracy": 0.5914489311163895,
+            "samples": 1263.0
+          },
+          {
+            "split": 5.0,
+            "accuracy": 0.5898653998416469,
+            "samples": 1263.0
+          }
+        ],
+        "label_distribution": {
+          "0": 5741,
+          "1": 3731
+        }
+      }
+    },
+    {
+      "component": "tree_ensemble",
+      "status": "trained",
+      "message": "RandomForest and XGBoost tabular ensemble trained.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\tabular\\WTI_M15_trees.pkl",
+      "report_path": "",
+      "sample_count": 9472,
+      "feature_count": 232,
+      "metrics": {
+        "class_balance": {
+          "0": 5741,
+          "1": 3731
+        }
+      }
+    },
+    {
+      "component": "deep_director_stack",
+      "status": "trained",
+      "message": "xLSTM/GRU/Mamba + XGBoost director trained from source market frame.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\sequence\\WTI_M15_multi_arch_stack.pkl",
+      "report_path": "",
+      "sample_count": 117817,
+      "feature_count": 232,
+      "metrics": {
+        "walk_forward_metrics": [
+          {
+            "split": 1.0,
+            "accuracy": 0.455591770217967,
+            "samples": 19636.0
+          },
+          {
+            "split": 2.0,
+            "accuracy": 0.4728559788144225,
+            "samples": 19636.0
+          },
+          {
+            "split": 3.0,
+            "accuracy": 0.5424220818904054,
+            "samples": 19636.0
+          },
+          {
+            "split": 4.0,
+            "accuracy": 0.5683438582195967,
+            "samples": 19636.0
+          },
+          {
+            "split": 5.0,
+            "accuracy": 0.7360594795539034,
+            "samples": 19637.0
+          }
+        ],
+        "available_timeframes": [
+          "D1",
+          "H1",
+          "H4",
+          "M15",
+          "M30"
+        ],
+        "context_timeframes": [
+          "D1",
+          "H1",
+          "H4",
+          "M15",
+          "M30"
+        ],
+        "source_rows": 117817,
+        "training_windows": {
+          "M15": 30000,
+          "M30": 30000,
+          "H1": 29243,
+          "H4": 7465,
+          "D1": 1028
+        },
+        "training_windows_total": 97736,
+        "director_class_distribution": {
+          "0": 47067,
+          "1": 21289,
+          "2": 49461
+        },
+        "hud_rows": [
+          {
+            "timeframe": "M15",
+            "action": "BUY",
+            "stack_probability": 0.688766598701477,
+            "mean_probability": 0.6887666086355845,
+            "confidence": 0.20613403460369448,
+            "agreement": 0.546002407262958,
+            "accuracy": 0.3545277777777778,
+            "samples": 30000,
+            "slstm_probability": 0.9141138792037964,
+            "vlstm_probability": 0.34057921171188354,
+            "tcn_probability": 0.6664333343505859,
+            "patchtst_probability": 0.47194772958755493,
+            "tft_probability": 0.7599300146102905,
+            "timesnet_probability": 0.5,
+            "orderflow_probability": 0.9795954823493958,
+            "gru_probability": 0.5,
+            "mamba_probability": 0.5,
+            "sell_probability": 0.14011280238628387,
+            "hold_probability": 0.34224119782447815,
+            "buy_probability": 0.5176460146903992,
+            "director_class": 2,
+            "state": "ready:mean_stack@cuda|ngse|router=0/0.00|router_mode=volatility_balance|risk=0.99",
+            "stack_family": "next_gen",
+            "stack_variant": "ngse",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.0,
+            "strict_risk_gate": 0.9855096936225891
+          },
+          {
+            "timeframe": "M30",
+            "action": "HOLD",
+            "stack_probability": 0.4116213023662567,
+            "mean_probability": 0.41162130143493414,
+            "confidence": 0.10006276624526153,
+            "agreement": 0.5661022900560215,
+            "accuracy": 0.38069444444444445,
+            "samples": 30000,
+            "slstm_probability": 0.26617467403411865,
+            "vlstm_probability": 0.49946603178977966,
+            "tcn_probability": 0.011528277769684792,
+            "patchtst_probability": 0.5028327703475952,
+            "tft_probability": 0.5000463724136353,
+            "timesnet_probability": 0.5,
+            "orderflow_probability": 0.6896796822547913,
+            "gru_probability": 0.5,
+            "mamba_probability": 0.5,
+            "sell_probability": 0.2912546694278717,
+            "hold_probability": 0.5942480564117432,
+            "buy_probability": 0.11449728161096573,
+            "director_class": 1,
+            "state": "ready:mean_stack@cuda|ngse|router=0/0.00|router_mode=volatility_balance|risk=0.99",
+            "stack_family": "next_gen",
+            "stack_variant": "ngse",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.0,
+            "strict_risk_gate": 0.9855096936225891
+          },
+          {
+            "timeframe": "H1",
+            "action": "SELL",
+            "stack_probability": 0.4112134575843811,
+            "mean_probability": 0.4112134675184886,
+            "confidence": 0.0833943354726707,
+            "agreement": 0.46963387245272636,
+            "accuracy": 0.3922607853194278,
+            "samples": 29243,
+            "slstm_probability": 0.6513755321502686,
+            "vlstm_probability": 0.8205230236053467,
+            "tcn_probability": 0.0832023173570633,
+            "patchtst_probability": 0.47656071186065674,
+            "tft_probability": 0.2886916697025299,
+            "timesnet_probability": 0.5,
+            "orderflow_probability": 0.14692755043506622,
+            "gru_probability": 0.5,
+            "mamba_probability": 0.5,
+            "sell_probability": 0.4052461087703705,
+            "hold_probability": 0.36708083748817444,
+            "buy_probability": 0.22767303884029388,
+            "director_class": 0,
+            "state": "ready:mean_stack@cuda|ngse|router=0/0.00|router_mode=volatility_balance|risk=0.99",
+            "stack_family": "next_gen",
+            "stack_variant": "ngse",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.0,
+            "strict_risk_gate": 0.9855096936225891
+          },
+          {
+            "timeframe": "H4",
+            "action": "SELL",
+            "stack_probability": 0.2128199338912964,
+            "mean_probability": 0.2128199515379189,
+            "confidence": 0.32180792789534396,
+            "agreement": 0.5602894592508607,
+            "accuracy": 0.37854431792810894,
+            "samples": 7465,
+            "slstm_probability": 0.27391141653060913,
+            "vlstm_probability": 0.001195338787510991,
+            "tcn_probability": 0.49534979462623596,
+            "patchtst_probability": 0.49105823040008545,
+            "tft_probability": 0.0001236595562659204,
+            "timesnet_probability": 0.5,
+            "orderflow_probability": 0.015281269326806068,
+            "gru_probability": 0.5,
+            "mamba_probability": 0.5,
+            "sell_probability": 0.6849887371063232,
+            "hold_probability": 0.20438259840011597,
+            "buy_probability": 0.110628642141819,
+            "director_class": 0,
+            "state": "ready:mean_stack@cuda|ngse|router=0/0.00|router_mode=volatility_balance|risk=0.99",
+            "stack_family": "next_gen",
+            "stack_variant": "ngse",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.0,
+            "strict_risk_gate": 0.9855096936225891
+          },
+          {
+            "timeframe": "D1",
+            "action": "SELL",
+            "stack_probability": 0.3557043969631195,
+            "mean_probability": 0.35570438506935415,
+            "confidence": 0.07502990922439552,
+            "agreement": 0.2599868174958132,
+            "accuracy": 0.3770226537216828,
+            "samples": 1028,
+            "slstm_probability": 0.8030137419700623,
+            "vlstm_probability": 0.10692301392555237,
+            "tcn_probability": 0.0019223442068323493,
+            "patchtst_probability": 0.9184814095497131,
+            "tft_probability": 0.020538492128252983,
+            "timesnet_probability": 0.5,
+            "orderflow_probability": 0.28334730863571167,
+            "gru_probability": 0.5,
+            "mamba_probability": 0.5,
+            "sell_probability": 0.542957603931427,
+            "hold_probability": 0.20267610251903534,
+            "buy_probability": 0.25436633825302124,
+            "director_class": 0,
+            "state": "ready:mean_stack@cuda|ngse|router=0/0.00|router_mode=volatility_balance|risk=0.99",
+            "stack_family": "next_gen",
+            "stack_variant": "ngse",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.0,
+            "strict_risk_gate": 0.9855096936225891
+          },
+          {
+            "timeframe": "STACK/M15",
+            "action": "HOLD",
+            "stack_probability": 0.79524827003479,
+            "mean_probability": 0.79524827003479,
+            "confidence": 0.5904965400695801,
+            "agreement": 1.0,
+            "accuracy": 0.555054633739259,
+            "samples": 117817,
+            "slstm_probability": 0.79524827003479,
+            "vlstm_probability": 0.79524827003479,
+            "tcn_probability": 0.79524827003479,
+            "patchtst_probability": 0.79524827003479,
+            "tft_probability": 0.79524827003479,
+            "timesnet_probability": 0.79524827003479,
+            "orderflow_probability": 0.79524827003479,
+            "gru_probability": 0.79524827003479,
+            "mamba_probability": 0.79524827003479,
+            "sell_probability": 0.17181871831417084,
+            "hold_probability": 0.41671666502952576,
+            "buy_probability": 0.4114646315574646,
+            "director_class": 1,
+            "state": "ready:xgboost|ngse|router=0/0.00|router_mode=volatility_balance|risk=0.99",
+            "stack_family": "next_gen",
+            "stack_variant": "ngse",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.0,
+            "strict_risk_gate": 0.9855096936225891
+          }
+        ],
+        "runtime_info": {
+          "requested_device": "auto",
+          "resolved_device": "cuda",
+          "device_type": "cuda",
+          "amp_enabled": true,
+          "pin_memory": true,
+          "non_blocking": true,
+          "num_workers": 0,
+          "prefetch_factor": null,
+          "persistent_workers": false,
+          "compile_enabled": false,
+          "tf32_enabled": true,
+          "batch_size": 64,
+          "torch_available": true,
+          "cuda_available": true,
+          "reason": "CUDA device detected automatically.",
+          "stack_family": "next_gen",
+          "stack_variant": "ngse",
+          "foundation_sources": [
+            "chronos"
+          ],
+          "foundation_status": {
+            "chronos": "loaded@cuda"
+          },
+          "regime_router": false,
+          "regime_router_mode": "volatility_balance",
+          "strict_risk_layer": true
+        }
+      }
+    },
+    {
+      "component": "auxiliary_ai_layers",
+      "status": "trained",
+      "message": "Auxiliary AI layer services repaired successfully.",
+      "artifact_path": "",
+      "report_path": "",
+      "sample_count": 30000,
+      "feature_count": 232,
+      "metrics": {
+        "subcomponents": [
+          {
+            "component": "unsupervised_regime_service",
+            "status": "trained"
+          },
+          {
+            "component": "rl_risk_service",
+            "status": "trained"
+          }
+        ],
+        "neutral_filled_features": []
+      }
+    },
+    {
+      "component": "unsupervised_regime_service",
+      "status": "trained",
+      "message": "Unsupervised regime service repaired from scored source frame.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\intelligence\\WTI_M15_unsupervised_regime.pkl",
+      "report_path": "",
+      "sample_count": 30000,
+      "feature_count": 16,
+      "metrics": {
+        "neutral_filled_features": []
+      }
+    },
+    {
+      "component": "rl_risk_service",
+      "status": "trained",
+      "message": "RL risk/execution service repaired from scored source frame.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\intelligence\\WTI_M15_rl_risk.zip",
+      "report_path": "",
+      "sample_count": 30000,
+      "feature_count": 232,
+      "metrics": {
+        "neutral_filled_features": []
+      }
+    },
+    {
+      "component": "wsl_mamba2_sidecar",
+      "status": "trained",
+      "message": "Real Mamba-2 SSD WSL sidecar trained and exported.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\sequence\\WTI_M15_mamba2_ssd_wsl.pt",
+      "report_path": "D:\\MT5_robot\\017_CatBoost\\research\\reports\\wsl_mamba2_sidecar_train_WTI_M15_20260607T120757_53a2bdf3.json",
+      "sample_count": 9472,
+      "feature_count": 232,
+      "metrics": {
+        "train_loss": 0.13071324321297076,
+        "train_accuracy": 0.9711156447975947,
+        "window_count": 9313,
+        "row_count": 9472,
+        "trained_epochs": 20,
+        "resumed_from_artifact": false,
+        "class_balance": {
+          "0": 1640,
+          "1": 5645,
+          "2": 2028
+        },
+        "started_at": "2026-06-11T19:11:35",
+        "finished_at": "2026-06-11T19:15:25",
+        "duration_seconds": 230.181,
+        "duration_human": "3m 50s",
+        "device": "cuda",
+        "requested_epochs": 20,
+        "sequence_length": 160,
+        "batch_size": 64,
+        "d_model": 256,
+        "isolated_process": true,
+        "attempt": "primary",
+        "request_path": "D:\\MT5_robot\\017_CatBoost\\.runtime\\mamba2_sidecar\\request_20260611_191136_941007_primary.json",
+        "result_path": "D:\\MT5_robot\\017_CatBoost\\.runtime\\mamba2_sidecar\\result_20260611_191136_941007_primary.json",
+        "stdout_path": "D:\\MT5_robot\\017_CatBoost\\logs\\mamba2_sidecar_20260611_191136_941007_primary.out.log",
+        "stderr_path": "D:\\MT5_robot\\017_CatBoost\\logs\\mamba2_sidecar_20260611_191136_941007_primary.err.log",
+        "full_training_enabled": false,
+        "quality_failures": [],
+        "quality_window_gate": {}
+      }
+    }
+  ]
+}

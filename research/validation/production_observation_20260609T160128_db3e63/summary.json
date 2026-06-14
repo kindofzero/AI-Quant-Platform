@@ -1,0 +1,100 @@
+{
+  "schema_version": "production_observation_loop_audit_v1",
+  "created_at": "2026-06-09T14:01:28Z",
+  "pattern": "backtest_M004[13]_evoff_c10_schoolrisk_*_[mn]*_20260*01_20260*01_trades.csv",
+  "status": "passed",
+  "errors": [],
+  "warnings": [
+    "market_regime_distribution_drift"
+  ],
+  "monthly": [
+    {
+      "month": "2026-01",
+      "rows": 224,
+      "net_pnl": -765.0000000000045,
+      "entry_ml_probability_mean": 0.5218945902107205,
+      "entry_ml_probability_std": 0.10886330992944415,
+      "entry_model_confidence_mean": 0.2197886491822866,
+      "entry_model_confidence_std": 0.148625024340905,
+      "entry_school_ev_score_atr_mean": NaN,
+      "entry_school_ev_score_atr_std": NaN,
+      "entry_school_ev_lcb_atr_mean": NaN,
+      "entry_school_ev_lcb_atr_std": NaN
+    },
+    {
+      "month": "2026-03",
+      "rows": 932,
+      "net_pnl": 4781.928236594983,
+      "entry_ml_probability_mean": 0.5276509308443355,
+      "entry_ml_probability_std": 0.11280882946081243,
+      "entry_model_confidence_mean": 0.2304928362755134,
+      "entry_model_confidence_std": 0.15779685074994895,
+      "entry_school_ev_score_atr_mean": 0.061645552669458446,
+      "entry_school_ev_score_atr_std": 0.32667420069103803,
+      "entry_school_ev_lcb_atr_mean": -0.37988402930869286,
+      "entry_school_ev_lcb_atr_std": 0.4973717528394619
+    },
+    {
+      "month": "2026-04",
+      "rows": 950,
+      "net_pnl": 4293.250120010423,
+      "entry_ml_probability_mean": 0.5296043832041489,
+      "entry_ml_probability_std": 0.11404869585026026,
+      "entry_model_confidence_mean": 0.2292967911919018,
+      "entry_model_confidence_std": 0.15674997585507147,
+      "entry_school_ev_score_atr_mean": 0.08846907913499609,
+      "entry_school_ev_score_atr_std": 0.3092857402529853,
+      "entry_school_ev_lcb_atr_mean": -0.35306050284315527,
+      "entry_school_ev_lcb_atr_std": 0.4610918704909242
+    },
+    {
+      "month": "2026-05",
+      "rows": 1184,
+      "net_pnl": 7195.603151629091,
+      "entry_ml_probability_mean": 0.5288320486690059,
+      "entry_ml_probability_std": 0.11151658951637898,
+      "entry_model_confidence_mean": 0.22886700144260563,
+      "entry_model_confidence_std": 0.1516923380655318,
+      "entry_school_ev_score_atr_mean": 0.0823011185075267,
+      "entry_school_ev_score_atr_std": 0.34760222114932665,
+      "entry_school_ev_lcb_atr_mean": -0.4552767845985061,
+      "entry_school_ev_lcb_atr_std": 0.512622116850344
+    },
+    {
+      "month": "2026-06",
+      "rows": 63,
+      "net_pnl": 139.38823296969878,
+      "entry_ml_probability_mean": 0.5110826221702094,
+      "entry_ml_probability_std": 0.11333767305929855,
+      "entry_model_confidence_mean": 0.21270294844206625,
+      "entry_model_confidence_std": 0.15096231432825163,
+      "entry_school_ev_score_atr_mean": 0.07233379650658338,
+      "entry_school_ev_score_atr_std": 0.30010962991322865,
+      "entry_school_ev_lcb_atr_mean": -0.46374856962648325,
+      "entry_school_ev_lcb_atr_std": 0.4957873319314021
+    }
+  ],
+  "drift": {
+    "market_regime_l1": 0.38078351908139146,
+    "entry_ml_probability_mean_z": -0.15270865889102503,
+    "entry_model_confidence_mean_z": -0.1043001246102978,
+    "entry_school_ev_score_atr_mean_z": -0.016976960108764722
+  },
+  "policy": {
+    "pause_rules": [
+      "MT5 parity drift unexplained -> pause deployment",
+      "score mean z-score > 2 or score std collapse -> reduce risk/review",
+      "market regime L1 drift > 0.30 -> reduce risk until fresh OOS",
+      "daily loss or consecutive-loss threshold hit -> kill-switch",
+      "unexpected output contamination or artifact health blocked -> no promotion"
+    ],
+    "weekly_review": [
+      "PnL by regime",
+      "EV residual drift",
+      "execution slippage",
+      "feature/score distribution",
+      "model downgrade decision"
+    ]
+  },
+  "output_dir": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\production_observation_20260609T160128_db3e63"
+}

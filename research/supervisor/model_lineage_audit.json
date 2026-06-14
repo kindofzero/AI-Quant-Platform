@@ -1,0 +1,403 @@
+{
+  "active_setup": {
+    "symbols": [
+      "XAUUSD"
+    ],
+    "timeframe": "M15",
+    "family": "mamba2_ssd_lab",
+    "scenario": "hybrid_quant_smc_lab",
+    "layer_preset": "hybrid_quant_smc_lab",
+    "foundation_mode": "disabled",
+    "active_feature_count": 208,
+    "active_feature_preview": [
+      "return_1",
+      "return_3",
+      "log_return",
+      "ema_diff",
+      "atr",
+      "rsi",
+      "zscore_50",
+      "volatility_20",
+      "range_position",
+      "trend_strength",
+      "return_2",
+      "return_5",
+      "return_8",
+      "return_13",
+      "return_21",
+      "log_return_3",
+      "log_return_5",
+      "ema_spread_5_13",
+      "ema_spread_8_21",
+      "ema_spread_13_34",
+      "ema_spread_21_55",
+      "ema_ratio_5_21",
+      "ema_ratio_13_55",
+      "close_to_ema_21",
+      "close_to_ema_55",
+      "atr_ratio_14",
+      "atr_ratio_28",
+      "volatility_5",
+      "volatility_10",
+      "volatility_50"
+    ]
+  },
+  "matching_models": [
+    {
+      "model_name": "catboost_meta",
+      "version": "XAUUSD_M15",
+      "status": "trained",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+      "artifact_exists": true,
+      "features_version": "legacy_v1_modular",
+      "created_at": "2026-06-01T16:59:10.548063+00:00",
+      "metrics": {
+        "samples": 21.0
+      }
+    },
+    {
+      "model_name": "catboost_meta",
+      "version": "XAUUSD_M15",
+      "status": "trained",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+      "artifact_exists": true,
+      "features_version": "legacy_v1_modular",
+      "created_at": "2026-06-01T16:59:11.148825+00:00",
+      "metrics": {
+        "samples": 21.0
+      }
+    },
+    {
+      "model_name": "catboost_meta",
+      "version": "XAUUSD_M15",
+      "status": "trained",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+      "artifact_exists": true,
+      "features_version": "legacy_v1_modular",
+      "created_at": "2026-06-01T16:59:58.723087+00:00",
+      "metrics": {
+        "samples": 21.0
+      }
+    },
+    {
+      "model_name": "catboost_meta",
+      "version": "XAUUSD_M15",
+      "status": "trained",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+      "artifact_exists": true,
+      "features_version": "legacy_v1_modular",
+      "created_at": "2026-06-01T16:59:59.394495+00:00",
+      "metrics": {
+        "samples": 21.0
+      }
+    },
+    {
+      "model_name": "catboost_meta",
+      "version": "XAUUSD_M15",
+      "status": "trained",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+      "artifact_exists": true,
+      "features_version": "legacy_v1_modular",
+      "created_at": "2026-06-01T17:06:22.106113+00:00",
+      "metrics": {
+        "samples": 21.0
+      }
+    },
+    {
+      "model_name": "catboost_meta",
+      "version": "XAUUSD_M15",
+      "status": "trained",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+      "artifact_exists": true,
+      "features_version": "legacy_v1_modular",
+      "created_at": "2026-06-01T17:06:22.713731+00:00",
+      "metrics": {
+        "samples": 21.0
+      }
+    },
+    {
+      "model_name": "catboost_meta",
+      "version": "XAUUSD_M15",
+      "status": "trained",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+      "artifact_exists": true,
+      "features_version": "legacy_v1_modular",
+      "created_at": "2026-06-01T17:07:10.245416+00:00",
+      "metrics": {
+        "samples": 21.0
+      }
+    },
+    {
+      "model_name": "catboost_meta",
+      "version": "XAUUSD_M15",
+      "status": "trained",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+      "artifact_exists": true,
+      "features_version": "legacy_v1_modular",
+      "created_at": "2026-06-01T17:07:10.909073+00:00",
+      "metrics": {
+        "samples": 21.0
+      }
+    },
+    {
+      "model_name": "catboost_meta",
+      "version": "XAUUSD_M15",
+      "status": "trained",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+      "artifact_exists": true,
+      "features_version": "legacy_v1_modular",
+      "created_at": "2026-06-01T17:33:17.500431+00:00",
+      "metrics": {
+        "samples": 8.0
+      }
+    },
+    {
+      "model_name": "catboost_meta",
+      "version": "XAUUSD_M15",
+      "status": "trained",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+      "artifact_exists": true,
+      "features_version": "legacy_v1_modular",
+      "created_at": "2026-06-01T17:33:17.932820+00:00",
+      "metrics": {
+        "samples": 8.0
+      }
+    }
+  ],
+  "catalog_models": [
+    {
+      "status_file": "D:\\MT5_robot\\017_CatBoost\\models\\catalog\\mamba2_ssd_lab\\XAUUSD_M15_stack_status.json",
+      "summary_status": "trained",
+      "scenario": "mamba2_ssd_hybrid_systems",
+      "layer_preset": "mamba2_hybrid_reasoning_stack",
+      "trained_at": "2026-06-02T04:55:27",
+      "activated_at": "2026-06-02T19:46:45",
+      "runtime": "mamba2_ssd_wsl",
+      "runtime_ready": true,
+      "has_core_stack": true,
+      "has_any_model": true,
+      "artifacts": [
+        {
+          "name": "catboost",
+          "path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+          "exists": true
+        },
+        {
+          "name": "sequence",
+          "path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\sequence\\XAUUSD_M15_sequence.pkl",
+          "exists": false
+        },
+        {
+          "name": "director",
+          "path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\sequence\\XAUUSD_M15_multi_arch_stack.pkl",
+          "exists": true
+        },
+        {
+          "name": "onnx",
+          "path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\onnx\\XAUUSD_M15_sequence.onnx",
+          "exists": false
+        },
+        {
+          "name": "trees",
+          "path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\tabular\\XAUUSD_M15_trees.pkl",
+          "exists": true
+        },
+        {
+          "name": "finrl",
+          "path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\rl\\XAUUSD_M15_finrl.zip",
+          "exists": true
+        },
+        {
+          "name": "regime_ml",
+          "path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\regime\\XAUUSD_M15_regime_ml.pkl",
+          "exists": true
+        },
+        {
+          "name": "ai_exit",
+          "path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\exit\\XAUUSD_M15_ai_exit.pkl",
+          "exists": true
+        },
+        {
+          "name": "unsupervised_regime",
+          "path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\intelligence\\XAUUSD_M15_unsupervised_regime.pkl",
+          "exists": true
+        },
+        {
+          "name": "rl_risk",
+          "path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\intelligence\\XAUUSD_M15_rl_risk.zip",
+          "exists": true
+        },
+        {
+          "name": "wsl_mamba2",
+          "path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\sequence\\XAUUSD_M15_mamba2_ssd_wsl.pt",
+          "exists": true
+        }
+      ],
+      "component_feature_counts": {
+        "training_dataset_builder": {
+          "status": "ready",
+          "feature_count": 204,
+          "sample_count": 8391
+        },
+        "catboost_meta": {
+          "status": "trained",
+          "feature_count": 204,
+          "sample_count": 8391
+        },
+        "tree_ensemble": {
+          "status": "trained",
+          "feature_count": 204,
+          "sample_count": 8391
+        },
+        "deep_director_stack": {
+          "status": "trained",
+          "feature_count": 204,
+          "sample_count": 118046
+        },
+        "auxiliary_ai_layers": {
+          "status": "skipped",
+          "feature_count": 0,
+          "sample_count": 0
+        },
+        "wsl_mamba2_sidecar": {
+          "status": "trained",
+          "feature_count": 204,
+          "sample_count": 8391
+        }
+      },
+      "feature_set_version_id": "fs_fcc6f898fc21",
+      "feature_store_path": "D:\\MT5_robot\\017_CatBoost\\features\\store\\versions\\fs_fcc6f898fc21.json",
+      "trained_feature_count": 204,
+      "trained_feature_preview": [
+        "return_1",
+        "return_3",
+        "log_return",
+        "ema_diff",
+        "atr",
+        "rsi",
+        "zscore_50",
+        "volatility_20",
+        "range_position",
+        "trend_strength",
+        "return_2",
+        "return_5",
+        "return_8",
+        "return_13",
+        "return_21",
+        "log_return_3",
+        "log_return_5",
+        "ema_spread_5_13",
+        "ema_spread_8_21",
+        "ema_spread_13_34",
+        "ema_spread_21_55",
+        "ema_ratio_5_21",
+        "ema_ratio_13_55",
+        "close_to_ema_21",
+        "close_to_ema_55",
+        "atr_ratio_14",
+        "atr_ratio_28",
+        "volatility_5",
+        "volatility_10",
+        "volatility_50"
+      ],
+      "feature_alignment": {
+        "active_feature_count": 208,
+        "trained_feature_count": 204,
+        "missing_from_active_count": 4,
+        "extra_in_active_count": 8,
+        "missing_from_active_preview": [
+          "gap_open_close",
+          "hl_spread_norm",
+          "co_spread_norm",
+          "close_to_vwap_bar"
+        ],
+        "extra_in_active_preview": [
+          "anom_return_z_96",
+          "anom_range_z_96",
+          "anom_volume_z_96",
+          "anom_spread_z_96",
+          "anom_score",
+          "anom_direction_bias",
+          "anom_reversion_pressure",
+          "anom_breakout_pressure"
+        ]
+      }
+    }
+  ],
+  "relevant_training_reports": [
+    {
+      "path": "D:\\MT5_robot\\017_CatBoost\\research\\reports\\multi_model_train_report_XAUUSD_M15_20260604T173855_8406670f.json",
+      "name": "multi_model_train_report_XAUUSD_M15_20260604T173855_8406670f.json",
+      "status": "trained",
+      "feature_count": 208,
+      "sample_count": 5150,
+      "model_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\training_dataset\\XAUUSD_M15_20260604T173855_8406670f.json",
+      "created_at": "2026-06-04T19:04:17+00:00"
+    },
+    {
+      "path": "D:\\MT5_robot\\017_CatBoost\\research\\reports\\catboost_train_report_XAUUSD_M15_20260604T182024_73335bd7.json",
+      "name": "catboost_train_report_XAUUSD_M15_20260604T182024_73335bd7.json",
+      "status": "trained",
+      "feature_count": 208,
+      "sample_count": 5150,
+      "model_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+      "created_at": "2026-06-04T18:20:33+00:00"
+    },
+    {
+      "path": "D:\\MT5_robot\\017_CatBoost\\research\\reports\\catboost_train_report_XAUUSD_M15_20260604T173855_8406670f.json",
+      "name": "catboost_train_report_XAUUSD_M15_20260604T173855_8406670f.json",
+      "status": "trained",
+      "feature_count": 208,
+      "sample_count": 5150,
+      "model_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+      "created_at": "2026-06-04T17:39:03+00:00"
+    },
+    {
+      "path": "D:\\MT5_robot\\017_CatBoost\\research\\reports\\catboost_train_report_XAUUSD_M15_20260604T173354_8067368a.json",
+      "name": "catboost_train_report_XAUUSD_M15_20260604T173354_8067368a.json",
+      "status": "trained",
+      "feature_count": 208,
+      "sample_count": 5150,
+      "model_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+      "created_at": "2026-06-04T17:34:02+00:00"
+    }
+  ],
+  "recent_wsl_sidecar_errors": [
+    {
+      "timestamp": "2026-06-03T08:35:25.069983+00:00",
+      "status": "error",
+      "message": "t of memory. Tried to allocate 61.15 GiB. GPU 0 has a total capacity of 24.00 GiB of which 0 bytes is free. Of the allocated memory 33.44 GiB is allocated by PyTorch, and 7.95 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\"}",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\sequence\\BTCUSD_M15_mamba2_ssd_wsl.pt",
+      "blend_weight": 0.25
+    },
+    {
+      "timestamp": "2026-06-03T19:36:51.909275+00:00",
+      "status": "error",
+      "message": " of memory. Tried to allocate 17.09 GiB. GPU 0 has a total capacity of 24.00 GiB of which 0 bytes is free. Of the allocated memory 43.79 GiB is allocated by PyTorch, and 15.30 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\"}",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\sequence\\BTCUSD_M15_mamba2_ssd_wsl.pt",
+      "blend_weight": 0.12
+    },
+    {
+      "timestamp": "2026-06-04T07:08:28.976847+00:00",
+      "status": "error",
+      "message": "of which 0 bytes is free. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. Of the allocated memory 26.34 GiB is allocated by PyTorch, and 12.89 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\"}",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\sequence\\EURUSD_M15_mamba2_ssd_wsl.pt",
+      "blend_weight": 0.25
+    },
+    {
+      "timestamp": "2026-06-04T13:17:48.188085+00:00",
+      "status": "error",
+      "message": " of memory. Tried to allocate 17.09 GiB. GPU 0 has a total capacity of 24.00 GiB of which 0 bytes is free. Of the allocated memory 43.79 GiB is allocated by PyTorch, and 15.30 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\"}",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\sequence\\BTCUSD_M15_mamba2_ssd_wsl.pt",
+      "blend_weight": 0.25
+    }
+  ],
+  "issues": [
+    {
+      "severity": "medium",
+      "issue": "Catalog model was trained with 204 features, but active pipeline provides 208; 4 trained features are currently absent.",
+      "action": "Retrain a new model version on the current feature profile, or re-enable the layers used by the old training profile before comparing results."
+    }
+  ],
+  "status": "needs_attention"
+}

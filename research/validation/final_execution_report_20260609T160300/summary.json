@@ -1,0 +1,16 @@
+{
+  "status": "completed_with_mt5_blocker",
+  "mt5_blocker": "duplicate target terminal root and running /config process",
+  "key_decision": "No promotion to deployable/live until MT5 parity is restored and regime drift is handled.",
+  "reports": {
+    "stage0_truth": "research/validation/platform_truth_snapshot_20260609T123516/REPORT.md",
+    "stage1_gates": "research/validation/stage1_evidence_gates_20260609T124504/REPORT.md",
+    "stage3_schoolrisk": "research/validation/stage3_schoolrisk_oos_checkpoint_20260609T153124/REPORT.md",
+    "stage4_contract": "research/validation/stage4_contract_hardening_checkpoint_20260609T154000/REPORT.md",
+    "stage5_ev_lcb": "research/validation/stage5_ev_lcb_checkpoint_20260609T155200/REPORT.md",
+    "stage6_mamba2": "research/validation/stage6_mamba2_latent_checkpoint_20260609T155430/REPORT.md",
+    "stage7_director": "research/validation/stage7_director_contract_checkpoint_20260609T155641/REPORT.md",
+    "stage8_portfolio": "research/validation/stage8_portfolio_risk_checkpoint_20260609T155921/REPORT.md",
+    "stage9_observation": "research/validation/stage9_observation_loop_checkpoint_20260609T160128/REPORT.md"
+  }
+}

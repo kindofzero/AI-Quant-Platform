@@ -1,0 +1,89 @@
+{
+  "status": "trained",
+  "source_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\stack_training_source\\XAUUSD_r_M15_20260524T045031_602d3b6c.json",
+  "training_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\training_dataset\\XAUUSD_r_M15_20260524T045043_b3642e15.json",
+  "components": [
+    {
+      "component": "training_dataset_builder",
+      "status": "ready",
+      "message": "Training dataset built successfully.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\training_dataset\\XAUUSD_r_M15_20260524T045043_b3642e15.json",
+      "report_path": "D:\\MT5_robot\\017_CatBoost\\features\\store\\versions\\fs_eb85ac04f104.json",
+      "sample_count": 8364,
+      "feature_count": 15,
+      "metrics": {
+        "feature_set_version_id": "fs_eb85ac04f104",
+        "features_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_r_M15_fs_eb85ac04f104_features.parquet",
+        "labels_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_r_M15_fs_eb85ac04f104_labels.parquet",
+        "weights_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_r_M15_fs_eb85ac04f104_weights.parquet"
+      }
+    },
+    {
+      "component": "catboost_meta",
+      "status": "trained",
+      "message": "Training completed successfully.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\XAUUSD.r_M15.cbm",
+      "report_path": "D:\\MT5_robot\\017_CatBoost\\research\\reports\\catboost_train_report_XAUUSD_r_M15_20260524T045043_b3642e15.json",
+      "sample_count": 8364,
+      "feature_count": 15,
+      "metrics": {
+        "walk_forward_metrics": [
+          {
+            "split": 1.0,
+            "accuracy": 0.5488789237668161,
+            "samples": 1115.0
+          },
+          {
+            "split": 2.0,
+            "accuracy": 0.568609865470852,
+            "samples": 1115.0
+          },
+          {
+            "split": 3.0,
+            "accuracy": 0.5838565022421525,
+            "samples": 1115.0
+          },
+          {
+            "split": 4.0,
+            "accuracy": 0.5533632286995516,
+            "samples": 1115.0
+          },
+          {
+            "split": 5.0,
+            "accuracy": 0.5614349775784754,
+            "samples": 1115.0
+          }
+        ],
+        "label_distribution": {
+          "0": 4863,
+          "1": 3501
+        }
+      }
+    },
+    {
+      "component": "tree_ensemble",
+      "status": "trained",
+      "message": "RandomForest and XGBoost tabular ensemble trained.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\tabular\\XAUUSD.r_M15_trees.pkl",
+      "report_path": "",
+      "sample_count": 8364,
+      "feature_count": 15,
+      "metrics": {
+        "class_balance": {
+          "0": 4863,
+          "1": 3501
+        }
+      }
+    },
+    {
+      "component": "deep_director_stack",
+      "status": "error",
+      "message": "Deep director training failed: CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n",
+      "artifact_path": "",
+      "report_path": "",
+      "sample_count": 0,
+      "feature_count": 15,
+      "metrics": null
+    }
+  ]
+}

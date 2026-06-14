@@ -1,0 +1,59 @@
+{
+  "schema_version": "portfolio_heat_audit_v1",
+  "created_at": "2026-06-09T13:58:56Z",
+  "pattern": "backtest_M004*_evoff_c10_schoolrisk_*_[mn]*_20260*01_20260*01_trades.csv",
+  "status": "passed",
+  "errors": [],
+  "warnings": [
+    "high_symbol_concentration"
+  ],
+  "trade_rows": 4864,
+  "symbols": [
+    "BTCUSD",
+    "EURUSD",
+    "XAUEUR",
+    "XAUUSD"
+  ],
+  "symbol_pnl": {
+    "XAUUSD": 8572.888640955383,
+    "EURUSD": 7072.281100248809,
+    "BTCUSD": 4142.744819024234,
+    "XAUEUR": -828.372598995309
+  },
+  "monthly_pnl_correlation": {
+    "BTCUSD": {
+      "BTCUSD": 1.0,
+      "EURUSD": 0.042,
+      "XAUEUR": -0.6052,
+      "XAUUSD": -0.5389
+    },
+    "EURUSD": {
+      "BTCUSD": 0.042,
+      "EURUSD": 1.0,
+      "XAUEUR": 0.4487,
+      "XAUUSD": 0.1486
+    },
+    "XAUEUR": {
+      "BTCUSD": -0.6052,
+      "EURUSD": 0.4487,
+      "XAUEUR": 1.0,
+      "XAUUSD": 0.244
+    },
+    "XAUUSD": {
+      "BTCUSD": -0.5389,
+      "EURUSD": 0.1486,
+      "XAUEUR": 0.244,
+      "XAUUSD": 1.0
+    }
+  },
+  "heat": {
+    "peak_active_symbols": 3,
+    "peak_abs_notional": 558275.3048385159,
+    "peak_signed_notional": 558275.304838516,
+    "peak_symbol_concentration": 1.0
+  },
+  "artifact_paths": {
+    "output_dir": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\portfolio_heat_20260609T155856_5d598f",
+    "timeline_path": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\portfolio_heat_20260609T155856_5d598f\\portfolio_heat_timeline.csv"
+  }
+}

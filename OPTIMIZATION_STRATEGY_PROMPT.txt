@@ -1,0 +1,35 @@
+# PROJECT ACCELERATION & OPTIMIZATION PROMPT (2026)
+
+## 1. Algorithmic Optimization (Mathematical Core)
+- **Vectorized Fractional Differentiation:**
+    - Replace the manual Python loop in `ml_model.py` (`fractional_differentiate`) with `np.convolve`.
+    - Rationale: Python loops are O(N) and slow for large datasets. Vectorization uses BLAS/MKL and provides ~50x speedup.
+- **Numba Acceleration for Triple Barrier Labeling:**
+    - Apply `@numba.njit` to the labeling logic in `labeling/triple_barrier.py` and `ml_model.py`.
+    - Rationale: The triple barrier method involves nested loops searching for exit conditions. JIT compilation to machine code is critical here.
+
+## 2. ML Training & Inference Enhancements
+- **CatBoost GPU & Multi-threading:**
+    - Update `CatBoostClassifier` parameters to include `task_type="GPU"` (where supported) and `thread_count=-1`.
+    - Implement `early_stopping_rounds` to prevent redundant iterations.
+- **Parallel Walk-Forward Validation:**
+    - Use `joblib.Parallel` and `delayed` in `walk_forward_predict` to train splits concurrently.
+    - Rationale: Each walk-forward fold is independent; parallel execution scales linearly with CPU cores.
+
+## 3. Data Infrastructure (I/O & Storage)
+- **Parquet-First Strategy:**
+    - Enforce `.parquet` as the primary cache format in `DataManager`. 
+    - Rationale: Parquet is columnar and compressed, significantly reducing disk I/O and memory overhead compared to CSV.
+- **DuckDB Aggregation Pushdown:**
+    - Move feature aggregations (OHLCV resampling, simple moving averages) directly into DuckDB SQL queries within `LocalDataLake`.
+    - Rationale: DuckDB's vectorized execution engine is faster than Pandas for large-scale data manipulation.
+
+## 4. Runtime & Resource Management
+- **Dynamic Threading Configuration:**
+    - Modify `main.py` to allow higher thread counts during training phases while keeping them conservative for the UI.
+    - Use `faulthandler` more selectively to avoid overhead during high-performance compute cycles.
+
+## 5. Summary of Expected Impact
+- **Training Speed:** Expected 3x - 10x improvement (via GPU & Parallelism).
+- **Inference Latency:** Expected 5x - 20x improvement (via Vectorization & Numba).
+- **Data Load Time:** Expected 2x - 5x improvement (via Parquet/DuckDB).

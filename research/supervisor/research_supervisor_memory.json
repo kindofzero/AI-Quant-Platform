@@ -1,0 +1,2100 @@
+{
+  "cycles": [
+    {
+      "created_at": "2026-05-28T07:34:08+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=research, family=mamba_style, backend=multi_arch_stack.",
+        "У leaderboard знайдено 200 рядків; моделей у registry: 108, model versions: 7.",
+        "Найсильніший historical candidate за research-score: XAUUSD M15 mamba_style mamba2 | PnL=317837.11 | win=0.7056 | PF=1.89 | DD=0.4005.",
+        "Є 127 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: adaptive_ai_scalping_2026, hybrid_quant_smc_lab, chronos_balanced, ai_scalper_lab, orderflow_tick_ai_lab."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: XAUUSD M15 mamba_style mamba2 з PnL=317837.11 і PF=1.89.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: XAUUSD M15 mamba2 win=0.8.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": [
+        "Experimental foundation runtime увімкнений. Це може сповільнювати UI/live і потребує окремого тесту."
+      ]
+    },
+    {
+      "created_at": "2026-05-28T07:40:44+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=research, family=mamba_style, backend=multi_arch_stack.",
+        "У leaderboard знайдено 200 рядків; моделей у registry: 108, model versions: 7.",
+        "Найсильніший historical candidate за research-score: XAUUSD M15 mamba_style mamba2 | PnL=317837.11 | win=0.7056 | PF=1.89 | DD=0.4005.",
+        "Є 127 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: adaptive_ai_scalping_2026, hybrid_quant_smc_lab, chronos_balanced, ai_scalper_lab, orderflow_tick_ai_lab."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: XAUUSD M15 mamba_style mamba2 з PnL=317837.11 і PF=1.89.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: XAUUSD M15 mamba2 win=0.8.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": [
+        "Experimental foundation runtime увімкнений. Це може сповільнювати UI/live і потребує окремого тесту."
+      ]
+    },
+    {
+      "created_at": "2026-05-28T07:41:36+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=research, family=mamba_style, backend=multi_arch_stack.",
+        "У leaderboard знайдено 200 рядків; моделей у registry: 108, model versions: 7.",
+        "Найсильніший historical candidate за research-score: XAUUSD M15 mamba_style mamba2 | PnL=317837.11 | win=0.7056 | PF=1.89 | DD=0.4005.",
+        "Є 127 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: adaptive_ai_scalping_2026, hybrid_quant_smc_lab, chronos_balanced, ai_scalper_lab, orderflow_tick_ai_lab.",
+        "Є 1 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: No-trade blocker audit.\n\nSecondary: Adaptive scalper lab-in-the-loop cycle, but only after blocker audit confirms that trades are not being su."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: XAUUSD M15 mamba_style mamba2 з PnL=317837.11 і PF=1.89.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: XAUUSD M15 mamba2 win=0.8.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": [
+        "Experimental foundation runtime увімкнений. Це може сповільнювати UI/live і потребує окремого тесту."
+      ]
+    },
+    {
+      "created_at": "2026-05-28T08:04:53+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=research, family=mamba_style, backend=multi_arch_stack.",
+        "У leaderboard знайдено 202 рядків; моделей у registry: 108, model versions: 7.",
+        "Найсильніший historical candidate за research-score: XAUUSD M15 mamba_style mamba2 | PnL=317837.11 | win=0.7056 | PF=1.89 | DD=0.4005.",
+        "Є 128 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: adaptive_ai_scalping_2026, hybrid_quant_smc_lab, chronos_balanced, ai_scalper_lab, orderflow_tick_ai_lab.",
+        "Є 1 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: No-trade blocker audit.\n\nSecondary: Adaptive scalper lab-in-the-loop cycle, but only after blocker audit confirms that trades are not being su."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: XAUUSD M15 mamba_style mamba2 з PnL=317837.11 і PF=1.89.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: XAUUSD M15 mamba2 win=0.8.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": [
+        "Experimental foundation runtime увімкнений. Це може сповільнювати UI/live і потребує окремого тесту."
+      ]
+    },
+    {
+      "created_at": "2026-05-28T08:07:12+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=research, family=mamba_style, backend=multi_arch_stack.",
+        "У leaderboard знайдено 202 рядків; моделей у registry: 108, model versions: 7.",
+        "Найсильніший historical candidate за research-score: XAUUSD M15 mamba_style mamba2 | PnL=317837.11 | win=0.7056 | PF=1.89 | DD=0.4005.",
+        "Топ scenario за системним рейтингом: adaptive_ai_scalping_2026, hybrid_quant_smc_lab, chronos_balanced, ai_scalper_lab, orderflow_tick_ai_lab.",
+        "Є 1 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: No-trade blocker audit.\n\nSecondary: Adaptive scalper lab-in-the-loop cycle, but only after blocker audit confirms that trades are not being su."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: XAUUSD M15 mamba_style mamba2 з PnL=317837.11 і PF=1.89.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: XAUUSD M15 mamba2 win=0.8.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": [
+        "Experimental foundation runtime увімкнений. Це може сповільнювати UI/live і потребує окремого тесту."
+      ]
+    },
+    {
+      "created_at": "2026-05-28T08:08:24+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=research, family=mamba_style, backend=multi_arch_stack.",
+        "У leaderboard знайдено 202 рядків; моделей у registry: 108, model versions: 7.",
+        "Найсильніший historical candidate за research-score: XAUUSD M15 mamba_style mamba2 | PnL=317837.11 | win=0.7056 | PF=1.89 | DD=0.4005.",
+        "Топ scenario за системним рейтингом: adaptive_ai_scalping_2026, hybrid_quant_smc_lab, chronos_balanced, ai_scalper_lab, orderflow_tick_ai_lab.",
+        "Є 1 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: No-trade blocker audit.\n\nSecondary: Adaptive scalper lab-in-the-loop cycle, but only after blocker audit confirms that trades are not being su."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: XAUUSD M15 mamba_style mamba2 з PnL=317837.11 і PF=1.89.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: XAUUSD M15 mamba2 win=0.8.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": [
+        "Experimental foundation runtime увімкнений. Це може сповільнювати UI/live і потребує окремого тесту."
+      ]
+    },
+    {
+      "created_at": "2026-05-28T08:10:06+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=research, family=mamba_style, backend=multi_arch_stack.",
+        "У leaderboard знайдено 202 рядків; моделей у registry: 108, model versions: 7.",
+        "Найсильніший historical candidate за research-score: XAUUSD M15 mamba_style mamba2 | PnL=317837.11 | win=0.7056 | PF=1.89 | DD=0.4005.",
+        "Є 128 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: adaptive_ai_scalping_2026, hybrid_quant_smc_lab, chronos_balanced, ai_scalper_lab, orderflow_tick_ai_lab.",
+        "Є 1 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: No-trade blocker audit.\n\nSecondary: Adaptive scalper lab-in-the-loop cycle, but only after blocker audit confirms that trades are not being su."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: XAUUSD M15 mamba_style mamba2 з PnL=317837.11 і PF=1.89.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: XAUUSD M15 mamba2 win=0.8.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": [
+        "Experimental foundation runtime увімкнений. Це може сповільнювати UI/live і потребує окремого тесту."
+      ]
+    },
+    {
+      "created_at": "2026-05-28T08:19:49+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=research, family=mamba_style, backend=multi_arch_stack.",
+        "У leaderboard знайдено 204 рядків; моделей у registry: 108, model versions: 7.",
+        "Найсильніший historical candidate за research-score: XAUUSD M15 mamba_style mamba2 | PnL=317837.11 | win=0.7056 | PF=1.89 | DD=0.4005.",
+        "Є 6 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: adaptive_ai_scalping_2026, hybrid_quant_smc_lab, chronos_balanced, ai_scalper_lab, orderflow_tick_ai_lab.",
+        "Є 1 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: No-trade blocker audit.\n\nSecondary: Adaptive scalper lab-in-the-loop cycle, but only after blocker audit confirms that trades are not being su."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: XAUUSD M15 mamba_style mamba2 з PnL=317837.11 і PF=1.89.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: XAUUSD M15 mamba2 win=0.8.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": [
+        "Experimental foundation runtime увімкнений. Це може сповільнювати UI/live і потребує окремого тесту."
+      ]
+    },
+    {
+      "created_at": "2026-05-28T08:21:49+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=research, family=mamba_style, backend=multi_arch_stack.",
+        "У leaderboard знайдено 204 рядків; моделей у registry: 108, model versions: 7.",
+        "Найсильніший historical candidate за research-score: XAUUSD M15 mamba_style mamba2 | PnL=317837.11 | win=0.7056 | PF=1.89 | DD=0.4005.",
+        "Є 5 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: adaptive_ai_scalping_2026, hybrid_quant_smc_lab, chronos_balanced, ai_scalper_lab, orderflow_tick_ai_lab.",
+        "Є 1 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: No-trade blocker audit.\n\nSecondary: Adaptive scalper lab-in-the-loop cycle, but only after blocker audit confirms that trades are not being su."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: XAUUSD M15 mamba_style mamba2 з PnL=317837.11 і PF=1.89.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: XAUUSD M15 mamba2 win=0.8.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": [
+        "Experimental foundation runtime увімкнений. Це може сповільнювати UI/live і потребує окремого тесту."
+      ]
+    },
+    {
+      "created_at": "2026-05-28T11:10:04+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=research, family=mamba_style, backend=multi_arch_stack.",
+        "У leaderboard знайдено 224 рядків; моделей у registry: 108, model versions: 7.",
+        "Найсильніший historical candidate за research-score: XAUUSD M15 mamba_style mamba2 | PnL=317837.11 | win=0.7056 | PF=1.89 | DD=0.4005.",
+        "Є 9 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: adaptive_ai_scalping_2026, hybrid_quant_smc_lab, chronos_balanced, ai_scalper_lab, orderflow_tick_ai_lab.",
+        "Є 2 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: Model lineage / evidence quality audit before more A/B optimization.\n\nSecondary: No-trade blocker audit remains valid, but it must use reliabl."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: XAUUSD M15 mamba_style mamba2 з PnL=317837.11 і PF=1.89.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: XAUUSD M15 mamba2 win=0.8.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": [
+        "Experimental foundation runtime увімкнений. Це може сповільнювати UI/live і потребує окремого тесту."
+      ]
+    },
+    {
+      "created_at": "2026-05-30T11:00:03+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=mamba2_ssd_ccd_lab, family=mamba2_ssd_lab, backend=multi_arch_stack.",
+        "У leaderboard знайдено 332 рядків; моделей у registry: 108, model versions: 18.",
+        "Найсильніший historical candidate за research-score: BTCUSD M15 next_gen mamba2_scaffold | PnL=732037.05 | win=0.7571 | PF=5.8 | DD=0.044.",
+        "Є 14 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: mamba2_nexus_tick_intelligence, mamba2_ssd_hybrid_systems, adaptive_ai_scalping_2026, mamba2_ssd_state_space_rl, renaissance_lab.",
+        "Є 2 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: Model lineage / evidence quality audit before more A/B optimization.\n\nSecondary: No-trade blocker audit remains valid, but it must use reliabl."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=732037.05 і PF=5.8.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: BTCUSD M15 mamba2_scaffold win=1.0.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": [
+        "Experimental foundation runtime увімкнений. Це може сповільнювати UI/live і потребує окремого тесту."
+      ]
+    },
+    {
+      "created_at": "2026-05-30T11:00:17+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=mamba2_ssd_ccd_lab, family=mamba2_ssd_lab, backend=multi_arch_stack.",
+        "У leaderboard знайдено 332 рядків; моделей у registry: 108, model versions: 18.",
+        "Найсильніший historical candidate за research-score: BTCUSD M15 next_gen mamba2_scaffold | PnL=732037.05 | win=0.7571 | PF=5.8 | DD=0.044.",
+        "Є 14 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: mamba2_nexus_tick_intelligence, mamba2_ssd_hybrid_systems, adaptive_ai_scalping_2026, mamba2_ssd_state_space_rl, renaissance_lab.",
+        "Є 2 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: Model lineage / evidence quality audit before more A/B optimization.\n\nSecondary: No-trade blocker audit remains valid, but it must use reliabl."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=732037.05 і PF=5.8.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: BTCUSD M15 mamba2_scaffold win=1.0.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": [
+        "Experimental foundation runtime увімкнений. Це може сповільнювати UI/live і потребує окремого тесту."
+      ]
+    },
+    {
+      "created_at": "2026-05-30T11:10:32+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=mamba2_ssd_ccd_lab, family=mamba2_ssd_lab, backend=multi_arch_stack.",
+        "У leaderboard знайдено 335 рядків; моделей у registry: 108, model versions: 18.",
+        "Найсильніший historical candidate за research-score: BTCUSD M15 next_gen mamba2_scaffold | PnL=732037.05 | win=0.7571 | PF=5.8 | DD=0.044.",
+        "Є 14 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: mamba2_nexus_tick_intelligence, mamba2_ssd_hybrid_systems, adaptive_ai_scalping_2026, mamba2_ssd_state_space_rl, renaissance_lab.",
+        "Є 2 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: Model lineage / evidence quality audit before more A/B optimization.\n\nSecondary: No-trade blocker audit remains valid, but it must use reliabl."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=732037.05 і PF=5.8.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: BTCUSD M15 mamba2_scaffold win=1.0.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": [
+        "Experimental foundation runtime увімкнений. Це може сповільнювати UI/live і потребує окремого тесту."
+      ]
+    },
+    {
+      "created_at": "2026-05-30T11:10:44+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=mamba2_ssd_ccd_lab, family=mamba2_ssd_lab, backend=multi_arch_stack.",
+        "У leaderboard знайдено 335 рядків; моделей у registry: 108, model versions: 18.",
+        "Найсильніший historical candidate за research-score: BTCUSD M15 next_gen mamba2_scaffold | PnL=732037.05 | win=0.7571 | PF=5.8 | DD=0.044.",
+        "Є 14 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: mamba2_nexus_tick_intelligence, mamba2_ssd_hybrid_systems, adaptive_ai_scalping_2026, mamba2_ssd_state_space_rl, renaissance_lab.",
+        "Є 2 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: Model lineage / evidence quality audit before more A/B optimization.\n\nSecondary: No-trade blocker audit remains valid, but it must use reliabl."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=732037.05 і PF=5.8.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: BTCUSD M15 mamba2_scaffold win=1.0.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": [
+        "Experimental foundation runtime увімкнений. Це може сповільнювати UI/live і потребує окремого тесту."
+      ]
+    },
+    {
+      "created_at": "2026-05-31T07:16:00+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=mamba2_ssd_ccd_lab, family=mamba2_ssd_lab, backend=multi_arch_stack.",
+        "У leaderboard знайдено 407 рядків; моделей у registry: 108, model versions: 16.",
+        "Найсильніший historical candidate за research-score: BTCUSD M15 next_gen mamba2_scaffold | PnL=732037.05 | win=0.7571 | PF=5.8 | DD=0.044.",
+        "Є 14 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: mamba2_nexus_tick_intelligence, mamba2_ssd_hybrid_systems, adaptive_ai_scalping_2026, renaissance_mamba_style, mamba2_ssd_state_space_rl.",
+        "Є 2 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: Model lineage / evidence quality audit before more A/B optimization.\n\nSecondary: No-trade blocker audit remains valid, but it must use reliabl."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=732037.05 і PF=5.8.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: BTCUSD M15 mamba2_ssd_wsl win=1.0.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": [
+        "Experimental foundation runtime увімкнений. Це може сповільнювати UI/live і потребує окремого тесту."
+      ]
+    },
+    {
+      "created_at": "2026-05-31T08:06:26+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=mamba2_ssd_ccd_lab, family=mamba2_ssd_lab, backend=multi_arch_stack.",
+        "У leaderboard знайдено 409 рядків; моделей у registry: 108, model versions: 16.",
+        "Найсильніший historical candidate за research-score: BTCUSD M15 next_gen mamba2_scaffold | PnL=732037.05 | win=0.7571 | PF=5.8 | DD=0.044.",
+        "Є 14 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: mamba2_nexus_tick_intelligence, mamba2_ssd_hybrid_systems, adaptive_ai_scalping_2026, renaissance_mamba_style, mamba2_ssd_state_space_rl.",
+        "Є 2 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: Model lineage / evidence quality audit before more A/B optimization.\n\nSecondary: No-trade blocker audit remains valid, but it must use reliabl."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=732037.05 і PF=5.8.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: BTCUSD M15 mamba2_ssd_wsl win=1.0.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": [
+        "Experimental foundation runtime увімкнений. Це може сповільнювати UI/live і потребує окремого тесту."
+      ]
+    },
+    {
+      "created_at": "2026-05-31T08:10:05+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=mamba2_ssd_ccd_lab, family=mamba2_ssd_lab, backend=multi_arch_stack.",
+        "У leaderboard знайдено 409 рядків; моделей у registry: 108, model versions: 16.",
+        "Найсильніший historical candidate за research-score: BTCUSD M15 next_gen mamba2_scaffold | PnL=732037.05 | win=0.7571 | PF=5.8 | DD=0.044.",
+        "Є 14 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: mamba2_nexus_tick_intelligence, mamba2_ssd_hybrid_systems, adaptive_ai_scalping_2026, renaissance_mamba_style, mamba2_ssd_state_space_rl.",
+        "Є 2 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: Model lineage / evidence quality audit before more A/B optimization.\n\nSecondary: No-trade blocker audit remains valid, but it must use reliabl."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=732037.05 і PF=5.8.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: BTCUSD M15 mamba2_ssd_wsl win=1.0.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": [
+        "Experimental foundation runtime увімкнений. Це може сповільнювати UI/live і потребує окремого тесту."
+      ]
+    },
+    {
+      "created_at": "2026-05-31T18:33:22+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=research, family=mamba_style, backend=multi_arch_stack.",
+        "У leaderboard знайдено 447 рядків; моделей у registry: 108, model versions: 18.",
+        "Найсильніший historical candidate за research-score: BTCUSD M15 next_gen mamba2_scaffold | PnL=732037.05 | win=0.7571 | PF=5.8 | DD=0.044.",
+        "Є 14 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: mamba2_nexus_tick_intelligence, mamba2_ssd_hybrid_systems, adaptive_ai_scalping_2026, renaissance_mamba_style, mamba2_ssd_state_space_rl.",
+        "Є 2 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: Model lineage / evidence quality audit before more A/B optimization.\n\nSecondary: No-trade blocker audit remains valid, but it must use reliabl."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=732037.05 і PF=5.8.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: BTCUSD M15 mamba2_ssd_wsl win=1.0.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "created_at": "2026-05-31T18:34:36+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=research, family=mamba_style, backend=multi_arch_stack.",
+        "У leaderboard знайдено 447 рядків; моделей у registry: 108, model versions: 18.",
+        "Найсильніший historical candidate за research-score: BTCUSD M15 next_gen mamba2_scaffold | PnL=732037.05 | win=0.7571 | PF=5.8 | DD=0.044.",
+        "Є 14 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: mamba2_nexus_tick_intelligence, mamba2_ssd_hybrid_systems, adaptive_ai_scalping_2026, renaissance_mamba_style, mamba2_ssd_state_space_rl.",
+        "Є 2 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: Model lineage / evidence quality audit before more A/B optimization.\n\nSecondary: No-trade blocker audit remains valid, but it must use reliabl."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=732037.05 і PF=5.8.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: BTCUSD M15 mamba2_ssd_wsl win=1.0.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "created_at": "2026-05-31T18:45:38+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=research, family=mamba_style, backend=multi_arch_stack.",
+        "У leaderboard знайдено 447 рядків; моделей у registry: 108, model versions: 18.",
+        "Найсильніший historical candidate за research-score: BTCUSD M15 next_gen mamba2_scaffold | PnL=732037.05 | win=0.7571 | PF=5.8 | DD=0.044.",
+        "Є 14 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: mamba2_nexus_tick_intelligence, mamba2_ssd_hybrid_systems, adaptive_ai_scalping_2026, renaissance_mamba_style, mamba2_ssd_state_space_rl.",
+        "Є 2 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: Model lineage / evidence quality audit before more A/B optimization.\n\nSecondary: No-trade blocker audit remains valid, but it must use reliabl."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=732037.05 і PF=5.8.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: BTCUSD M15 mamba2_ssd_wsl win=1.0.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "created_at": "2026-05-31T18:47:47+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=research, family=mamba_style, backend=multi_arch_stack.",
+        "У leaderboard знайдено 447 рядків; моделей у registry: 108, model versions: 18.",
+        "Найсильніший historical candidate за research-score: BTCUSD M15 next_gen mamba2_scaffold | PnL=732037.05 | win=0.7571 | PF=5.8 | DD=0.044.",
+        "Є 14 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: mamba2_nexus_tick_intelligence, mamba2_ssd_hybrid_systems, adaptive_ai_scalping_2026, renaissance_mamba_style, mamba2_ssd_state_space_rl.",
+        "Є 2 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: Model lineage / evidence quality audit before more A/B optimization.\n\nSecondary: No-trade blocker audit remains valid, but it must use reliabl."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=732037.05 і PF=5.8.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: BTCUSD M15 mamba2_ssd_wsl win=1.0.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "created_at": "2026-05-31T19:00:37+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=research, family=mamba_style, backend=multi_arch_stack.",
+        "У leaderboard знайдено 448 рядків; моделей у registry: 108, model versions: 19.",
+        "Найсильніший historical candidate за research-score: BTCUSD M15 next_gen mamba2_scaffold | PnL=732037.05 | win=0.7571 | PF=5.8 | DD=0.044.",
+        "Є 14 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: mamba2_nexus_tick_intelligence, mamba2_ssd_hybrid_systems, adaptive_ai_scalping_2026, renaissance_mamba_style, mamba2_ssd_state_space_rl.",
+        "Є 2 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: Model lineage / evidence quality audit before more A/B optimization.\n\nSecondary: No-trade blocker audit remains valid, but it must use reliabl."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=732037.05 і PF=5.8.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: BTCUSD M15 mamba2_ssd_wsl win=1.0.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "created_at": "2026-05-31T19:03:36+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=research, family=mamba_style, backend=multi_arch_stack.",
+        "У leaderboard знайдено 448 рядків; моделей у registry: 108, model versions: 19.",
+        "Найсильніший historical candidate за research-score: BTCUSD M15 next_gen mamba2_scaffold | PnL=732037.05 | win=0.7571 | PF=5.8 | DD=0.044.",
+        "Є 14 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: mamba2_nexus_tick_intelligence, mamba2_ssd_hybrid_systems, adaptive_ai_scalping_2026, renaissance_mamba_style, mamba2_ssd_state_space_rl.",
+        "Є 2 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: Model lineage / evidence quality audit before more A/B optimization.\n\nSecondary: No-trade blocker audit remains valid, but it must use reliabl."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=732037.05 і PF=5.8.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: BTCUSD M15 mamba2_ssd_wsl win=1.0.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "created_at": "2026-05-31T19:12:52+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=research, family=mamba_style, backend=multi_arch_stack.",
+        "У leaderboard знайдено 448 рядків; моделей у registry: 108, model versions: 19.",
+        "Найсильніший historical candidate за research-score: BTCUSD M15 next_gen mamba2_scaffold | PnL=732037.05 | win=0.7571 | PF=5.8 | DD=0.044.",
+        "Є 14 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: mamba2_nexus_tick_intelligence, mamba2_ssd_hybrid_systems, adaptive_ai_scalping_2026, renaissance_mamba_style, mamba2_ssd_state_space_rl.",
+        "Є 2 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: Model lineage / evidence quality audit before more A/B optimization.\n\nSecondary: No-trade blocker audit remains valid, but it must use reliabl."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=732037.05 і PF=5.8.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: BTCUSD M15 mamba2_ssd_wsl win=1.0.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "created_at": "2026-05-31T19:27:26+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=research, family=mamba_style, backend=multi_arch_stack.",
+        "У leaderboard знайдено 448 рядків; моделей у registry: 108, model versions: 19.",
+        "Найсильніший historical candidate за research-score: BTCUSD M15 next_gen mamba2_scaffold | PnL=732037.05 | win=0.7571 | PF=5.8 | DD=0.044.",
+        "Є 14 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: mamba2_nexus_tick_intelligence, mamba2_ssd_hybrid_systems, adaptive_ai_scalping_2026, renaissance_mamba_style, mamba2_ssd_state_space_rl.",
+        "Є 2 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: Model lineage / evidence quality audit before more A/B optimization.\n\nSecondary: No-trade blocker audit remains valid, but it must use reliabl."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=732037.05 і PF=5.8.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: BTCUSD M15 mamba2_ssd_wsl win=1.0.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "created_at": "2026-05-31T19:29:59+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=research, family=mamba_style, backend=multi_arch_stack.",
+        "У leaderboard знайдено 448 рядків; моделей у registry: 108, model versions: 19.",
+        "Найсильніший historical candidate за research-score: BTCUSD M15 next_gen mamba2_scaffold | PnL=732037.05 | win=0.7571 | PF=5.8 | DD=0.044.",
+        "Є 14 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: mamba2_nexus_tick_intelligence, mamba2_ssd_hybrid_systems, adaptive_ai_scalping_2026, renaissance_mamba_style, mamba2_ssd_state_space_rl.",
+        "Є 2 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: Model lineage / evidence quality audit before more A/B optimization.\n\nSecondary: No-trade blocker audit remains valid, but it must use reliabl."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=732037.05 і PF=5.8.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: BTCUSD M15 mamba2_ssd_wsl win=1.0.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "created_at": "2026-05-31T19:31:29+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=research, family=mamba_style, backend=multi_arch_stack.",
+        "У leaderboard знайдено 448 рядків; моделей у registry: 108, model versions: 19.",
+        "Найсильніший historical candidate за research-score: BTCUSD M15 next_gen mamba2_scaffold | PnL=732037.05 | win=0.7571 | PF=5.8 | DD=0.044.",
+        "Є 14 backtest-запусків з нульовою або майже нульовою кількістю угод.",
+        "Топ scenario за системним рейтингом: mamba2_nexus_tick_intelligence, mamba2_ssd_hybrid_systems, adaptive_ai_scalping_2026, renaissance_mamba_style, mamba2_ssd_state_space_rl.",
+        "Є 2 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: Model lineage / evidence quality audit before more A/B optimization.\n\nSecondary: No-trade blocker audit remains valid, but it must use reliabl."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=732037.05 і PF=5.8.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "No-trade blocker audit",
+          "rationale": "Частина backtest-запусків не відкриває угоди; це часто означає конфлікт між AI Exit, strict risk, session/spread або confidence thresholds.",
+          "experiment": "Запустити один і той самий період 4 рази: baseline, AI Exit OFF, adaptive score lower by 0.05, strict risk OFF. Порівняти trades і PF.",
+          "expected_metric": "Виявити конкретний blocker, який прибирає trades без покращення PF/DD.",
+          "priority": 1,
+          "risk": "low",
+          "source": "diagnostics"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: BTCUSD M15 mamba2_ssd_wsl win=1.0.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "created_at": "2026-06-04T18:56:36+00:00",
+      "objective": "Improve trading scenarios safely",
+      "observations": [
+        "Поточний активний стек: scenario=hybrid_quant_smc_lab, family=mamba2_ssd_lab, backend=multi_arch_stack.",
+        "У leaderboard знайдено 50 рядків; моделей у registry: 208, model versions: 40.",
+        "Найсильніший historical candidate за research-score: BTCUSD M15 next_gen mamba2_scaffold | PnL=27539.2 | win=0.7448 | PF=1.85 | DD=0.3567.",
+        "Останній decision report: BTCUSD M15 next_gen/hybrid_quant_smc_lab | trades=219 | biggest_blocker=no_primary_signal.",
+        "Топ scenario за системним рейтингом: mamba2_super_four_ai, mamba2_nexus_tick_intelligence, mamba2_ssd_hybrid_systems, adaptive_ai_scalping_2026, renaissance_mamba_style.",
+        "Є 2 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: Model lineage / evidence quality audit before more A/B optimization.\n\nSecondary: No-trade blocker audit remains valid, but it must use reliabl."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=27539.2 і PF=1.85.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: BTCUSD M15 mamba2_scaffold win=0.8517.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": [
+        "RL Risk увімкнений разом з risk_per_trade > 2%; для live краще знизити ризик до перевірки.",
+        "Experimental foundation runtime увімкнений. Це може сповільнювати UI/live і потребує окремого тесту."
+      ]
+    },
+    {
+      "created_at": "2026-06-04T19:05:27+00:00",
+      "objective": "Continuously improve AI Quant Platform safely without touching live trading automatically",
+      "observations": [
+        "Поточний активний стек: scenario=hybrid_quant_smc_lab, family=mamba2_ssd_lab, backend=multi_arch_stack.",
+        "У leaderboard знайдено 50 рядків; моделей у registry: 208, model versions: 40.",
+        "Найсильніший historical candidate за research-score: BTCUSD M15 next_gen mamba2_scaffold | PnL=27539.2 | win=0.7448 | PF=1.85 | DD=0.3567.",
+        "Останній decision report: BTCUSD M15 next_gen/hybrid_quant_smc_lab | trades=219 | biggest_blocker=no_primary_signal.",
+        "Топ scenario за системним рейтингом: mamba2_super_four_ai, mamba2_nexus_tick_intelligence, mamba2_ssd_hybrid_systems, adaptive_ai_scalping_2026, renaissance_mamba_style.",
+        "Є 2 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: Model lineage / evidence quality audit before more A/B optimization.\n\nSecondary: No-trade blocker audit remains valid, but it must use reliabl."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=27539.2 і PF=1.85.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: BTCUSD M15 mamba2_scaffold win=0.8517.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": [
+        "RL Risk увімкнений разом з risk_per_trade > 2%; для live краще знизити ризик до перевірки.",
+        "Experimental foundation runtime увімкнений. Це може сповільнювати UI/live і потребує окремого тесту."
+      ]
+    },
+    {
+      "created_at": "2026-06-04T19:07:23+00:00",
+      "objective": "Continuously improve AI Quant Platform safely without touching live trading automatically",
+      "observations": [
+        "Поточний активний стек: scenario=hybrid_quant_smc_lab, family=mamba2_ssd_lab, backend=multi_arch_stack.",
+        "У leaderboard знайдено 50 рядків; моделей у registry: 208, model versions: 40.",
+        "Найсильніший historical candidate за research-score: BTCUSD M15 next_gen mamba2_scaffold | PnL=27539.2 | win=0.7448 | PF=1.85 | DD=0.3567.",
+        "Останній decision report: BTCUSD M15 next_gen/hybrid_quant_smc_lab | trades=219 | biggest_blocker=no_primary_signal.",
+        "Топ scenario за системним рейтингом: mamba2_super_four_ai, mamba2_nexus_tick_intelligence, mamba2_ssd_hybrid_systems, adaptive_ai_scalping_2026, renaissance_mamba_style.",
+        "Є 2 відповідей Codex у research dialogue; остання відповідь: # Codex Response To AI Research Supervisor\n\n## 1. Chosen hypothesis\n\nPrimary: Model lineage / evidence quality audit before more A/B optimization.\n\nSecondary: No-trade blocker audit remains valid, but it must use reliabl."
+      ],
+      "hypotheses": [
+        {
+          "title": "Exploit best historical family with strict forward replay",
+          "rationale": "Leaderboard має сильний кандидат: BTCUSD M15 next_gen mamba2_scaffold з PnL=27539.2 і PF=1.85.",
+          "experiment": "Повторити цей самий setup на сусідньому forward-періоді, потім на MT5 tester; не міняти risk/deposit між A/B тестами.",
+          "expected_metric": "PF стабільний > 1.25, drawdown не росте непропорційно, trades не падають до нуля.",
+          "priority": 1,
+          "risk": "medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Adaptive scalper lab-in-the-loop cycle",
+          "rationale": "Нова концепція Adaptive AI Scalping 2026 потребує циклу як у AI scientist системах: спостереження, гіпотеза, тест, аналіз, уточнення.",
+          "experiment": "На XAUUSD M15/M5 запустити mini-sweep adaptive_min_score 0.62/0.68/0.72, max_spread 20/28/35, SL ATR 0.65/0.8/1.0.",
+          "expected_metric": "Знайти зону, де trades достатньо, DD контрольований, PF > baseline chronos_balanced.",
+          "priority": 1,
+          "risk": "medium-high",
+          "source": "scenario_rating"
+        },
+        {
+          "title": "Win-rate preservation test",
+          "rationale": "Є конфігурація з високим win rate: BTCUSD M15 mamba2_scaffold win=0.8517.",
+          "experiment": "Зробити sweep take_profit_multiple/trailing_atr, щоб зберегти win rate, але підняти average trade.",
+          "expected_metric": "Win rate падає не більше ніж на 3-5 п.п., net PnL і PF ростуть.",
+          "priority": 2,
+          "risk": "low-medium",
+          "source": "leaderboard"
+        },
+        {
+          "title": "Regime-conditioned scenario routing",
+          "rationale": "Якщо різні scenarios перемагають у різних режимах, один універсальний scenario може бути гірший за router.",
+          "experiment": "Для top-5 scenarios зберегти regime distribution і порівняти PnL/PF окремо для trend, mean-reversion, volatility expansion.",
+          "expected_metric": "Знайти regime->scenario mapping, який покращує PF без збільшення DD.",
+          "priority": 2,
+          "risk": "medium",
+          "source": "research_design"
+        },
+        {
+          "title": "Portfolio risk budget ablation",
+          "rationale": "Portfolio Optimization може зменшувати просадку, але іноді занадто душить PnL.",
+          "experiment": "Порівняти hybrid_quant_smc_lab з portfolio ON/OFF та volatility_target 0.08/0.10/0.12 на однаковому періоді.",
+          "expected_metric": "DD нижче мінімум на 10-20% при втраті PnL не більше 5-10%.",
+          "priority": 3,
+          "risk": "medium",
+          "source": "portfolio_layer"
+        }
+      ],
+      "warnings": [
+        "RL Risk увімкнений разом з risk_per_trade > 2%; для live краще знизити ризик до перевірки.",
+        "Experimental foundation runtime увімкнений. Це може сповільнювати UI/live і потребує окремого тесту."
+      ]
+    }
+  ],
+  "idea_scores": {
+    "Exploit best historical family with strict forward replay": {
+      "seen": 30,
+      "priority": 1,
+      "last_seen": "2026-06-04T19:07:23+00:00"
+    },
+    "No-trade blocker audit": {
+      "seen": 25,
+      "priority": 1,
+      "last_seen": "2026-05-31T19:31:29+00:00"
+    },
+    "Adaptive scalper lab-in-the-loop cycle": {
+      "seen": 30,
+      "priority": 1,
+      "last_seen": "2026-06-04T19:07:23+00:00"
+    },
+    "Win-rate preservation test": {
+      "seen": 30,
+      "priority": 2,
+      "last_seen": "2026-06-04T19:07:23+00:00"
+    },
+    "Regime-conditioned scenario routing": {
+      "seen": 30,
+      "priority": 2,
+      "last_seen": "2026-06-04T19:07:23+00:00"
+    },
+    "Portfolio risk budget ablation": {
+      "seen": 30,
+      "priority": 3,
+      "last_seen": "2026-06-04T19:07:23+00:00"
+    }
+  }
+}

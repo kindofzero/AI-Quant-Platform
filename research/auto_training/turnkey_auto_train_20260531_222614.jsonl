@@ -1,0 +1,12 @@
+{"ts": "2026-05-31T22:26:14", "kind": "run_start", "run_id": "20260531_222614", "root": "D:\\MT5_robot\\017_CatBoost"}
+{"ts": "2026-05-31T22:26:14", "kind": "context", "symbol": "XAUUSD", "timeframe": "M15", "start_date": "2021-01-01", "end_date": "2026-01-01", "manifest": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\stack_training_source\\XAUUSD_M15_20260530T185410_067f6e97.json"}
+{"ts": "2026-05-31T22:26:14", "kind": "plan_step", "index": 1, "total": 9, "group": "repair", "scenario": "mamba2_ssd_hybrid_systems", "resume": true}
+{"ts": "2026-05-31T22:26:14", "kind": "plan_step", "index": 2, "total": 9, "group": "repair", "scenario": "mamba2_ssd_wsl_lab", "resume": true}
+{"ts": "2026-05-31T22:26:14", "kind": "plan_step", "index": 3, "total": 9, "group": "resume_queue", "scenario": "mamba2_nexus_tick_intelligence", "resume": true}
+{"ts": "2026-05-31T22:26:14", "kind": "plan_step", "index": 4, "total": 9, "group": "resume_queue", "scenario": "mamba2_ssd_hybrid_systems", "resume": true}
+{"ts": "2026-05-31T22:26:14", "kind": "plan_step", "index": 5, "total": 9, "group": "batch2", "scenario": "renaissance_lab", "resume": false}
+{"ts": "2026-05-31T22:26:14", "kind": "plan_step", "index": 6, "total": 9, "group": "batch2", "scenario": "adaptive_ai_scalping_2026", "resume": false}
+{"ts": "2026-05-31T22:26:14", "kind": "plan_step", "index": 7, "total": 9, "group": "batch2", "scenario": "chronos_balanced", "resume": false}
+{"ts": "2026-05-31T22:26:14", "kind": "plan_step", "index": 8, "total": 9, "group": "batch2", "scenario": "microservice_alpha", "resume": false}
+{"ts": "2026-05-31T22:26:14", "kind": "plan_step", "index": 9, "total": 9, "group": "batch2", "scenario": "patchtst_tft_live", "resume": false}
+{"ts": "2026-05-31T22:26:14", "kind": "step_start", "scenario": "mamba2_ssd_hybrid_systems", "layers": [], "resume": true, "reason": "repair status=trained_with_warnings components={'training_dataset_builder': 'ready', 'catboost_meta': 'trained', 'tree_ensemble': 'trained', 'deep_director_stack': 'trained', 'regime_ml': 'trained', 'ai_exit_layer': 'trained', 'unsupervised_regime_service': 'trained', 'rl_risk_service': 'trained', 'wsl_mamba2_sidecar': 'error'}"}

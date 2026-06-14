@@ -1,0 +1,1197 @@
+{
+  "run_id": "school_factor_ev_20260609T155120_375751",
+  "created_at": "2026-06-09T13:51:30+00:00",
+  "source_pattern": "backtest_M004*_evoff_c10_schoolrisk_on_[mn]*_20260*01_20260*01_trades.csv",
+  "ev_mode": "evoff",
+  "row_count": 1448,
+  "school_feature_count": 38,
+  "school_features": [
+    "entry_gann_bias_score",
+    "entry_gann_lov_bartels_20",
+    "entry_gann_lov_bartels_40",
+    "entry_gann_lov_bartels_72",
+    "entry_gann_lov_bartels_144",
+    "entry_gann_lov_bartels_best",
+    "entry_gann_lov_dominant_cycle",
+    "entry_gann_lov_cycle_consensus",
+    "entry_gann_lov_damping_pressure",
+    "entry_cowan_pentagonal_phase_sin",
+    "entry_cowan_pentagonal_phase_cos",
+    "entry_cowan_pentagonal_turn_proximity",
+    "entry_cowan_5d_projection_residual",
+    "entry_gann_lov_vibration_energy",
+    "entry_cowan_5d_projection_momentum",
+    "entry_gann_time_price_balance_score",
+    "entry_gann_swing_age_bars",
+    "entry_gann_distance_from_major_swing",
+    "entry_gann_price_progress",
+    "entry_gann_time_progress",
+    "entry_gann_angle_support_distance",
+    "entry_gann_angle_resistance_distance",
+    "entry_gann_square_range_target_distance",
+    "entry_gann_turning_zone_score",
+    "entry_gann_confluence_score",
+    "entry_gann_geometry_phase",
+    "entry_cowan_phi_price_distance_atr",
+    "entry_cowan_phi_time_price_balance",
+    "entry_cowan_harmonic_3_distance",
+    "entry_cowan_harmonic_5_distance",
+    "entry_cowan_platonic_ratio_fit",
+    "entry_cowan_regime_alignment",
+    "entry_gann_trend_speed_ratio",
+    "entry_gann_trend_speed_signed",
+    "entry_gann_lov_hurst",
+    "entry_gann_lov_cycle_mode",
+    "entry_gann_lov_phase_sync",
+    "entry_cowan_musical_resonance"
+  ],
+  "variants": {
+    "school_only": {
+      "numeric": [
+        "entry_gann_bias_score",
+        "entry_gann_lov_bartels_20",
+        "entry_gann_lov_bartels_40",
+        "entry_gann_lov_bartels_72",
+        "entry_gann_lov_bartels_144",
+        "entry_gann_lov_bartels_best",
+        "entry_gann_lov_dominant_cycle",
+        "entry_gann_lov_cycle_consensus",
+        "entry_gann_lov_damping_pressure",
+        "entry_cowan_pentagonal_phase_sin",
+        "entry_cowan_pentagonal_phase_cos",
+        "entry_cowan_pentagonal_turn_proximity",
+        "entry_cowan_5d_projection_residual",
+        "entry_gann_lov_vibration_energy",
+        "entry_cowan_5d_projection_momentum",
+        "entry_gann_time_price_balance_score",
+        "entry_gann_swing_age_bars",
+        "entry_gann_distance_from_major_swing",
+        "entry_gann_price_progress",
+        "entry_gann_time_progress",
+        "entry_gann_angle_support_distance",
+        "entry_gann_angle_resistance_distance",
+        "entry_gann_square_range_target_distance",
+        "entry_gann_turning_zone_score",
+        "entry_gann_confluence_score",
+        "entry_gann_geometry_phase",
+        "entry_cowan_phi_price_distance_atr",
+        "entry_cowan_phi_time_price_balance",
+        "entry_cowan_harmonic_3_distance",
+        "entry_cowan_harmonic_5_distance",
+        "entry_cowan_platonic_ratio_fit",
+        "entry_cowan_regime_alignment",
+        "entry_gann_trend_speed_ratio",
+        "entry_gann_trend_speed_signed",
+        "entry_gann_lov_hurst",
+        "entry_gann_lov_cycle_mode",
+        "entry_gann_lov_phase_sync",
+        "entry_cowan_musical_resonance"
+      ],
+      "categorical": []
+    },
+    "school_regime": {
+      "numeric": [
+        "entry_gann_bias_score",
+        "entry_gann_lov_bartels_20",
+        "entry_gann_lov_bartels_40",
+        "entry_gann_lov_bartels_72",
+        "entry_gann_lov_bartels_144",
+        "entry_gann_lov_bartels_best",
+        "entry_gann_lov_dominant_cycle",
+        "entry_gann_lov_cycle_consensus",
+        "entry_gann_lov_damping_pressure",
+        "entry_cowan_pentagonal_phase_sin",
+        "entry_cowan_pentagonal_phase_cos",
+        "entry_cowan_pentagonal_turn_proximity",
+        "entry_cowan_5d_projection_residual",
+        "entry_gann_lov_vibration_energy",
+        "entry_cowan_5d_projection_momentum",
+        "entry_gann_time_price_balance_score",
+        "entry_gann_swing_age_bars",
+        "entry_gann_distance_from_major_swing",
+        "entry_gann_price_progress",
+        "entry_gann_time_progress",
+        "entry_gann_angle_support_distance",
+        "entry_gann_angle_resistance_distance",
+        "entry_gann_square_range_target_distance",
+        "entry_gann_turning_zone_score",
+        "entry_gann_confluence_score",
+        "entry_gann_geometry_phase",
+        "entry_cowan_phi_price_distance_atr",
+        "entry_cowan_phi_time_price_balance",
+        "entry_cowan_harmonic_3_distance",
+        "entry_cowan_harmonic_5_distance",
+        "entry_cowan_platonic_ratio_fit",
+        "entry_cowan_regime_alignment",
+        "entry_gann_trend_speed_ratio",
+        "entry_gann_trend_speed_signed",
+        "entry_gann_lov_hurst",
+        "entry_gann_lov_cycle_mode",
+        "entry_gann_lov_phase_sync",
+        "entry_cowan_musical_resonance",
+        "entry_regime_code",
+        "entry_model_confidence",
+        "entry_ml_probability",
+        "entry_signal_strength",
+        "entry_model_agreement",
+        "side_sign"
+      ],
+      "categorical": [
+        "side",
+        "entry_market_regime"
+      ]
+    },
+    "school_model_context": {
+      "numeric": [
+        "entry_gann_bias_score",
+        "entry_gann_lov_bartels_20",
+        "entry_gann_lov_bartels_40",
+        "entry_gann_lov_bartels_72",
+        "entry_gann_lov_bartels_144",
+        "entry_gann_lov_bartels_best",
+        "entry_gann_lov_dominant_cycle",
+        "entry_gann_lov_cycle_consensus",
+        "entry_gann_lov_damping_pressure",
+        "entry_cowan_pentagonal_phase_sin",
+        "entry_cowan_pentagonal_phase_cos",
+        "entry_cowan_pentagonal_turn_proximity",
+        "entry_cowan_5d_projection_residual",
+        "entry_gann_lov_vibration_energy",
+        "entry_cowan_5d_projection_momentum",
+        "entry_gann_time_price_balance_score",
+        "entry_gann_swing_age_bars",
+        "entry_gann_distance_from_major_swing",
+        "entry_gann_price_progress",
+        "entry_gann_time_progress",
+        "entry_gann_angle_support_distance",
+        "entry_gann_angle_resistance_distance",
+        "entry_gann_square_range_target_distance",
+        "entry_gann_turning_zone_score",
+        "entry_gann_confluence_score",
+        "entry_gann_geometry_phase",
+        "entry_cowan_phi_price_distance_atr",
+        "entry_cowan_phi_time_price_balance",
+        "entry_cowan_harmonic_3_distance",
+        "entry_cowan_harmonic_5_distance",
+        "entry_cowan_platonic_ratio_fit",
+        "entry_cowan_regime_alignment",
+        "entry_gann_trend_speed_ratio",
+        "entry_gann_trend_speed_signed",
+        "entry_gann_lov_hurst",
+        "entry_gann_lov_cycle_mode",
+        "entry_gann_lov_phase_sync",
+        "entry_cowan_musical_resonance",
+        "entry_regime_code",
+        "entry_model_confidence",
+        "entry_ml_probability",
+        "entry_signal_strength",
+        "entry_model_agreement",
+        "side_sign"
+      ],
+      "categorical": [
+        "model_id",
+        "family",
+        "symbol",
+        "timeframe",
+        "side",
+        "entry_market_regime"
+      ]
+    }
+  },
+  "folds": [
+    {
+      "variant": "school_only",
+      "month": "2026-03",
+      "train_rows": 967,
+      "test_rows": 481,
+      "feature_count": 38,
+      "numeric_count": 38,
+      "categorical_count": 0,
+      "mae": 1.5797862897021475,
+      "rmse": 2.610055889448857,
+      "spearman": -0.10627582864288584,
+      "baseline": {
+        "coverage": 1.0,
+        "trades": 481,
+        "mean_return_atr": 0.15079659037753163,
+        "median_return_atr": -0.038754325259556466,
+        "sum_pnl": 3469.531356942677,
+        "win_rate": 0.49064449064449067,
+        "profit_factor": 1.649575837897654
+      },
+      "thresholds": {
+        "positive": 0.0,
+        "train_top40": 0.1699997809204031,
+        "train_top30": 0.29598433902842475,
+        "train_top20": 0.4787256057089533,
+        "residual_median": 0.8257704466783511
+      },
+      "gates": {
+        "positive": {
+          "coverage": 0.5509355509355509,
+          "trades": 265,
+          "mean_return_atr": 0.012984598224686375,
+          "median_return_atr": -0.0885101704233168,
+          "sum_pnl": 1598.4162041619727,
+          "win_rate": 0.47547169811320755,
+          "profit_factor": 1.4730604477453406
+        },
+        "train_top40": {
+          "coverage": 0.41372141372141374,
+          "trades": 199,
+          "mean_return_atr": -0.20204362284447847,
+          "median_return_atr": -0.32687404385516744,
+          "sum_pnl": 457.2715394158749,
+          "win_rate": 0.41708542713567837,
+          "profit_factor": 1.1566824132143236
+        },
+        "train_top30": {
+          "coverage": 0.3264033264033264,
+          "trades": 157,
+          "mean_return_atr": -0.20707525507112337,
+          "median_return_atr": -0.41350210970443396,
+          "sum_pnl": 481.63081138395074,
+          "win_rate": 0.3885350318471338,
+          "profit_factor": 1.2063963628883168
+        },
+        "train_top20": {
+          "coverage": 0.22245322245322247,
+          "trades": 107,
+          "mean_return_atr": -0.22255532089357918,
+          "median_return_atr": -0.47637051039701617,
+          "sum_pnl": 401.3218349393132,
+          "win_rate": 0.40186915887850466,
+          "profit_factor": 1.236294150769461
+        },
+        "lcb_positive": {
+          "coverage": 0.0893970893970894,
+          "trades": 43,
+          "mean_return_atr": -0.4639166029921185,
+          "median_return_atr": -0.41350210970443396,
+          "sum_pnl": 67.26674611110941,
+          "win_rate": 0.4186046511627907,
+          "profit_factor": 1.0849713226504274
+        }
+      }
+    },
+    {
+      "variant": "school_only",
+      "month": "2026-04",
+      "train_rows": 959,
+      "test_rows": 489,
+      "feature_count": 38,
+      "numeric_count": 38,
+      "categorical_count": 0,
+      "mae": 1.5219037309141428,
+      "rmse": 2.249233554244714,
+      "spearman": -0.010721520832007751,
+      "baseline": {
+        "coverage": 1.0,
+        "trades": 489,
+        "mean_return_atr": 0.08758552322981425,
+        "median_return_atr": -0.06319590731264456,
+        "sum_pnl": 2342.185096026299,
+        "win_rate": 0.49079754601226994,
+        "profit_factor": 1.3771355994099144
+      },
+      "thresholds": {
+        "positive": 0.0,
+        "train_top40": 0.2549432285526329,
+        "train_top30": 0.3993559730663292,
+        "train_top20": 0.5640795799419497,
+        "residual_median": 0.834972710091081
+      },
+      "gates": {
+        "positive": {
+          "coverage": 0.7096114519427403,
+          "trades": 347,
+          "mean_return_atr": 0.07868505504987557,
+          "median_return_atr": 0.012052013954995729,
+          "sum_pnl": 1724.7732101706465,
+          "win_rate": 0.5014409221902018,
+          "profit_factor": 1.3673056446730392
+        },
+        "train_top40": {
+          "coverage": 0.4294478527607362,
+          "trades": 210,
+          "mean_return_atr": 0.007662102935910687,
+          "median_return_atr": -0.11901182370292965,
+          "sum_pnl": 918.0184753575425,
+          "win_rate": 0.48095238095238096,
+          "profit_factor": 1.2894791528365608
+        },
+        "train_top30": {
+          "coverage": 0.294478527607362,
+          "trades": 144,
+          "mean_return_atr": 0.012343876196833954,
+          "median_return_atr": -0.03159795365632228,
+          "sum_pnl": 501.3754763659274,
+          "win_rate": 0.4930555555555556,
+          "profit_factor": 1.258169486080451
+        },
+        "train_top20": {
+          "coverage": 0.18200408997955012,
+          "trades": 89,
+          "mean_return_atr": -0.18199403915622464,
+          "median_return_atr": -0.23301119803651466,
+          "sum_pnl": -19.384812455114286,
+          "win_rate": 0.43820224719101125,
+          "profit_factor": 0.9868716621084365
+        },
+        "lcb_positive": {
+          "coverage": 0.07157464212678936,
+          "trades": 35,
+          "mean_return_atr": -0.23600014508728434,
+          "median_return_atr": -0.3340272217774759,
+          "sum_pnl": -84.6167233033119,
+          "win_rate": 0.45714285714285713,
+          "profit_factor": 0.8637542346178291
+        }
+      }
+    },
+    {
+      "variant": "school_only",
+      "month": "2026-05",
+      "train_rows": 970,
+      "test_rows": 478,
+      "feature_count": 38,
+      "numeric_count": 38,
+      "categorical_count": 0,
+      "mae": 1.440979058067046,
+      "rmse": 2.201229990047611,
+      "spearman": 0.05452966648440242,
+      "baseline": {
+        "coverage": 1.0,
+        "trades": 478,
+        "mean_return_atr": 0.20069861468892594,
+        "median_return_atr": 0.05690585492443111,
+        "sum_pnl": 3222.0632046186865,
+        "win_rate": 0.5125523012552301,
+        "profit_factor": 1.6214194864541287
+      },
+      "thresholds": {
+        "positive": 0.0,
+        "train_top40": 0.22112318757429786,
+        "train_top30": 0.349972347777197,
+        "train_top20": 0.49593161017786447,
+        "residual_median": 0.8551994146466683
+      },
+      "gates": {
+        "positive": {
+          "coverage": 0.5690376569037657,
+          "trades": 272,
+          "mean_return_atr": 0.28057905411129136,
+          "median_return_atr": 0.08405361011857523,
+          "sum_pnl": 2732.833073421863,
+          "win_rate": 0.5257352941176471,
+          "profit_factor": 1.889137879407321
+        },
+        "train_top40": {
+          "coverage": 0.3619246861924686,
+          "trades": 173,
+          "mean_return_atr": 0.2248829304371267,
+          "median_return_atr": 0.08729734544804413,
+          "sum_pnl": 1575.6841285604467,
+          "win_rate": 0.5375722543352601,
+          "profit_factor": 1.7137164013137094
+        },
+        "train_top30": {
+          "coverage": 0.2698744769874477,
+          "trades": 129,
+          "mean_return_atr": 0.3171941673369279,
+          "median_return_atr": 0.19112627986333178,
+          "sum_pnl": 1527.8564905000574,
+          "win_rate": 0.5736434108527132,
+          "profit_factor": 1.9336579052110525
+        },
+        "train_top20": {
+          "coverage": 0.18200836820083682,
+          "trades": 87,
+          "mean_return_atr": 0.17200500532492666,
+          "median_return_atr": 0.03503778584749793,
+          "sum_pnl": 810.0293416972484,
+          "win_rate": 0.5172413793103449,
+          "profit_factor": 1.679793445864841
+        },
+        "lcb_positive": {
+          "coverage": 0.056485355648535567,
+          "trades": 27,
+          "mean_return_atr": 0.03508399488155635,
+          "median_return_atr": 0.20545722713861728,
+          "sum_pnl": 189.0358636623595,
+          "win_rate": 0.5555555555555556,
+          "profit_factor": 1.4839722130548085
+        }
+      }
+    },
+    {
+      "variant": "school_regime",
+      "month": "2026-03",
+      "train_rows": 967,
+      "test_rows": 481,
+      "feature_count": 46,
+      "numeric_count": 44,
+      "categorical_count": 2,
+      "mae": 1.5701249433924933,
+      "rmse": 2.61254342829809,
+      "spearman": -0.09754304655756937,
+      "baseline": {
+        "coverage": 1.0,
+        "trades": 481,
+        "mean_return_atr": 0.15079659037753163,
+        "median_return_atr": -0.038754325259556466,
+        "sum_pnl": 3469.531356942677,
+        "win_rate": 0.49064449064449067,
+        "profit_factor": 1.649575837897654
+      },
+      "thresholds": {
+        "positive": 0.0,
+        "train_top40": 0.16378426682717012,
+        "train_top30": 0.28742674428157605,
+        "train_top20": 0.4776687632666442,
+        "residual_median": 0.833457112662374
+      },
+      "gates": {
+        "positive": {
+          "coverage": 0.5654885654885655,
+          "trades": 272,
+          "mean_return_atr": -0.015521056326945958,
+          "median_return_atr": -0.06102847202854307,
+          "sum_pnl": 1514.6771980101803,
+          "win_rate": 0.47794117647058826,
+          "profit_factor": 1.4448576427338575
+        },
+        "train_top40": {
+          "coverage": 0.42203742203742206,
+          "trades": 203,
+          "mean_return_atr": -0.10718360776088054,
+          "median_return_atr": -0.3016296841911623,
+          "sum_pnl": 775.3758123549832,
+          "win_rate": 0.4433497536945813,
+          "profit_factor": 1.2702638305057847
+        },
+        "train_top30": {
+          "coverage": 0.34511434511434513,
+          "trades": 166,
+          "mean_return_atr": -0.12800716257598743,
+          "median_return_atr": -0.3983161888059503,
+          "sum_pnl": 894.9664072363855,
+          "win_rate": 0.4036144578313253,
+          "profit_factor": 1.3839902229449195
+        },
+        "train_top20": {
+          "coverage": 0.20374220374220375,
+          "trades": 98,
+          "mean_return_atr": -0.22104995486488835,
+          "median_return_atr": -0.47743553083250706,
+          "sum_pnl": 355.8213173984983,
+          "win_rate": 0.3979591836734694,
+          "profit_factor": 1.231517215162679
+        },
+        "lcb_positive": {
+          "coverage": 0.07484407484407485,
+          "trades": 36,
+          "mean_return_atr": -0.5764967153282399,
+          "median_return_atr": -0.4386122535904573,
+          "sum_pnl": -39.87059799787859,
+          "win_rate": 0.4166666666666667,
+          "profit_factor": 0.9439703644206654
+        }
+      }
+    },
+    {
+      "variant": "school_regime",
+      "month": "2026-04",
+      "train_rows": 959,
+      "test_rows": 489,
+      "feature_count": 46,
+      "numeric_count": 44,
+      "categorical_count": 2,
+      "mae": 1.5197801116977674,
+      "rmse": 2.2535423939479666,
+      "spearman": -0.010267812244076953,
+      "baseline": {
+        "coverage": 1.0,
+        "trades": 489,
+        "mean_return_atr": 0.08758552322981425,
+        "median_return_atr": -0.06319590731264456,
+        "sum_pnl": 2342.185096026299,
+        "win_rate": 0.49079754601226994,
+        "profit_factor": 1.3771355994099144
+      },
+      "thresholds": {
+        "positive": 0.0,
+        "train_top40": 0.2648637784447876,
+        "train_top30": 0.37984447475047184,
+        "train_top20": 0.5530092997413536,
+        "residual_median": 0.8506866567164966
+      },
+      "gates": {
+        "positive": {
+          "coverage": 0.721881390593047,
+          "trades": 353,
+          "mean_return_atr": 0.07745076800874112,
+          "median_return_atr": -0.057330057330117354,
+          "sum_pnl": 1715.4446793575291,
+          "win_rate": 0.49291784702549574,
+          "profit_factor": 1.3566595755140156
+        },
+        "train_top40": {
+          "coverage": 0.4212678936605317,
+          "trades": 206,
+          "mean_return_atr": -0.07991172192407257,
+          "median_return_atr": 0.006026006977497864,
+          "sum_pnl": 316.54075800303985,
+          "win_rate": 0.5,
+          "profit_factor": 1.0956377736919432
+        },
+        "train_top30": {
+          "coverage": 0.3067484662576687,
+          "trades": 150,
+          "mean_return_atr": -0.13168360266056103,
+          "median_return_atr": -0.11901182370292965,
+          "sum_pnl": 76.78702068466129,
+          "win_rate": 0.48,
+          "profit_factor": 1.0321116258793996
+        },
+        "train_top20": {
+          "coverage": 0.17586912065439672,
+          "trades": 86,
+          "mean_return_atr": -0.046105218202795645,
+          "median_return_atr": 0.12450665994672822,
+          "sum_pnl": 307.1220311122007,
+          "win_rate": 0.5116279069767442,
+          "profit_factor": 1.239569560763338
+        },
+        "lcb_positive": {
+          "coverage": 0.065439672801636,
+          "trades": 32,
+          "mean_return_atr": -0.3634562655383731,
+          "median_return_atr": -0.5949744657568496,
+          "sum_pnl": -116.6755354166311,
+          "win_rate": 0.375,
+          "profit_factor": 0.7952387589702303
+        }
+      }
+    },
+    {
+      "variant": "school_regime",
+      "month": "2026-05",
+      "train_rows": 970,
+      "test_rows": 478,
+      "feature_count": 46,
+      "numeric_count": 44,
+      "categorical_count": 2,
+      "mae": 1.4370204844088874,
+      "rmse": 2.192882766141877,
+      "spearman": 0.05811818907943168,
+      "baseline": {
+        "coverage": 1.0,
+        "trades": 478,
+        "mean_return_atr": 0.20069861468892594,
+        "median_return_atr": 0.05690585492443111,
+        "sum_pnl": 3222.0632046186865,
+        "win_rate": 0.5125523012552301,
+        "profit_factor": 1.6214194864541287
+      },
+      "thresholds": {
+        "positive": 0.0,
+        "train_top40": 0.23223398977830284,
+        "train_top30": 0.34158957285990627,
+        "train_top20": 0.49530832556493376,
+        "residual_median": 0.8541380742013658
+      },
+      "gates": {
+        "positive": {
+          "coverage": 0.5564853556485355,
+          "trades": 266,
+          "mean_return_atr": 0.25949356780086735,
+          "median_return_atr": 0.04646786456877784,
+          "sum_pnl": 2584.5237167664545,
+          "win_rate": 0.5150375939849624,
+          "profit_factor": 1.8202975239137056
+        },
+        "train_top40": {
+          "coverage": 0.3410041841004184,
+          "trades": 163,
+          "mean_return_atr": 0.2590231580348453,
+          "median_return_atr": 0.08729734544804413,
+          "sum_pnl": 1812.2940458691128,
+          "win_rate": 0.5276073619631901,
+          "profit_factor": 1.8598257999188779
+        },
+        "train_top30": {
+          "coverage": 0.2615062761506276,
+          "trades": 125,
+          "mean_return_atr": 0.26083927670078233,
+          "median_return_atr": 0.08080987478910634,
+          "sum_pnl": 1424.6861223544868,
+          "win_rate": 0.528,
+          "profit_factor": 1.9135101010387037
+        },
+        "train_top20": {
+          "coverage": 0.17364016736401675,
+          "trades": 83,
+          "mean_return_atr": 0.2994790708178261,
+          "median_return_atr": 0.08080987478910634,
+          "sum_pnl": 1051.2663893774268,
+          "win_rate": 0.5421686746987951,
+          "profit_factor": 2.0261649553203593
+        },
+        "lcb_positive": {
+          "coverage": 0.05439330543933055,
+          "trades": 26,
+          "mean_return_atr": 0.3670165844440285,
+          "median_return_atr": 0.018893463370514382,
+          "sum_pnl": 479.94027372615716,
+          "win_rate": 0.5384615384615384,
+          "profit_factor": 2.2687860516948724
+        }
+      }
+    },
+    {
+      "variant": "school_model_context",
+      "month": "2026-03",
+      "train_rows": 967,
+      "test_rows": 481,
+      "feature_count": 50,
+      "numeric_count": 44,
+      "categorical_count": 6,
+      "mae": 1.5701249433924933,
+      "rmse": 2.61254342829809,
+      "spearman": -0.09754304655756937,
+      "baseline": {
+        "coverage": 1.0,
+        "trades": 481,
+        "mean_return_atr": 0.15079659037753163,
+        "median_return_atr": -0.038754325259556466,
+        "sum_pnl": 3469.531356942677,
+        "win_rate": 0.49064449064449067,
+        "profit_factor": 1.649575837897654
+      },
+      "thresholds": {
+        "positive": 0.0,
+        "train_top40": 0.16378426682717012,
+        "train_top30": 0.287426744281576,
+        "train_top20": 0.4776687632666439,
+        "residual_median": 0.8334571126623738
+      },
+      "gates": {
+        "positive": {
+          "coverage": 0.5654885654885655,
+          "trades": 272,
+          "mean_return_atr": -0.015521056326945958,
+          "median_return_atr": -0.06102847202854307,
+          "sum_pnl": 1514.6771980101803,
+          "win_rate": 0.47794117647058826,
+          "profit_factor": 1.4448576427338575
+        },
+        "train_top40": {
+          "coverage": 0.42203742203742206,
+          "trades": 203,
+          "mean_return_atr": -0.10718360776088054,
+          "median_return_atr": -0.3016296841911623,
+          "sum_pnl": 775.3758123549832,
+          "win_rate": 0.4433497536945813,
+          "profit_factor": 1.2702638305057847
+        },
+        "train_top30": {
+          "coverage": 0.34511434511434513,
+          "trades": 166,
+          "mean_return_atr": -0.12800716257598743,
+          "median_return_atr": -0.3983161888059503,
+          "sum_pnl": 894.9664072363855,
+          "win_rate": 0.4036144578313253,
+          "profit_factor": 1.3839902229449195
+        },
+        "train_top20": {
+          "coverage": 0.20374220374220375,
+          "trades": 98,
+          "mean_return_atr": -0.22104995486488835,
+          "median_return_atr": -0.47743553083250706,
+          "sum_pnl": 355.8213173984983,
+          "win_rate": 0.3979591836734694,
+          "profit_factor": 1.231517215162679
+        },
+        "lcb_positive": {
+          "coverage": 0.07484407484407485,
+          "trades": 36,
+          "mean_return_atr": -0.5764967153282399,
+          "median_return_atr": -0.4386122535904573,
+          "sum_pnl": -39.87059799787859,
+          "win_rate": 0.4166666666666667,
+          "profit_factor": 0.9439703644206654
+        }
+      }
+    },
+    {
+      "variant": "school_model_context",
+      "month": "2026-04",
+      "train_rows": 959,
+      "test_rows": 489,
+      "feature_count": 50,
+      "numeric_count": 44,
+      "categorical_count": 6,
+      "mae": 1.5197801116977674,
+      "rmse": 2.2535423939479666,
+      "spearman": -0.010267812244076953,
+      "baseline": {
+        "coverage": 1.0,
+        "trades": 489,
+        "mean_return_atr": 0.08758552322981425,
+        "median_return_atr": -0.06319590731264456,
+        "sum_pnl": 2342.185096026299,
+        "win_rate": 0.49079754601226994,
+        "profit_factor": 1.3771355994099144
+      },
+      "thresholds": {
+        "positive": 0.0,
+        "train_top40": 0.26486377844478753,
+        "train_top30": 0.3798444747504719,
+        "train_top20": 0.5530092997413536,
+        "residual_median": 0.8506866567164961
+      },
+      "gates": {
+        "positive": {
+          "coverage": 0.721881390593047,
+          "trades": 353,
+          "mean_return_atr": 0.07745076800874112,
+          "median_return_atr": -0.057330057330117354,
+          "sum_pnl": 1715.4446793575291,
+          "win_rate": 0.49291784702549574,
+          "profit_factor": 1.3566595755140156
+        },
+        "train_top40": {
+          "coverage": 0.4212678936605317,
+          "trades": 206,
+          "mean_return_atr": -0.07991172192407257,
+          "median_return_atr": 0.006026006977497864,
+          "sum_pnl": 316.54075800303985,
+          "win_rate": 0.5,
+          "profit_factor": 1.0956377736919432
+        },
+        "train_top30": {
+          "coverage": 0.3067484662576687,
+          "trades": 150,
+          "mean_return_atr": -0.13168360266056103,
+          "median_return_atr": -0.11901182370292965,
+          "sum_pnl": 76.78702068466129,
+          "win_rate": 0.48,
+          "profit_factor": 1.0321116258793996
+        },
+        "train_top20": {
+          "coverage": 0.17586912065439672,
+          "trades": 86,
+          "mean_return_atr": -0.046105218202795645,
+          "median_return_atr": 0.12450665994672822,
+          "sum_pnl": 307.1220311122007,
+          "win_rate": 0.5116279069767442,
+          "profit_factor": 1.239569560763338
+        },
+        "lcb_positive": {
+          "coverage": 0.065439672801636,
+          "trades": 32,
+          "mean_return_atr": -0.3634562655383731,
+          "median_return_atr": -0.5949744657568496,
+          "sum_pnl": -116.6755354166311,
+          "win_rate": 0.375,
+          "profit_factor": 0.7952387589702303
+        }
+      }
+    },
+    {
+      "variant": "school_model_context",
+      "month": "2026-05",
+      "train_rows": 970,
+      "test_rows": 478,
+      "feature_count": 50,
+      "numeric_count": 44,
+      "categorical_count": 6,
+      "mae": 1.4369620946542616,
+      "rmse": 2.1928740823568775,
+      "spearman": 0.05821916434779763,
+      "baseline": {
+        "coverage": 1.0,
+        "trades": 478,
+        "mean_return_atr": 0.20069861468892594,
+        "median_return_atr": 0.05690585492443111,
+        "sum_pnl": 3222.0632046186865,
+        "win_rate": 0.5125523012552301,
+        "profit_factor": 1.6214194864541287
+      },
+      "thresholds": {
+        "positive": 0.0,
+        "train_top40": 0.23223398977830276,
+        "train_top30": 0.34158957285990627,
+        "train_top20": 0.4953083255649336,
+        "residual_median": 0.8541380742013657
+      },
+      "gates": {
+        "positive": {
+          "coverage": 0.5564853556485355,
+          "trades": 266,
+          "mean_return_atr": 0.25949356780086735,
+          "median_return_atr": 0.04646786456877784,
+          "sum_pnl": 2584.5237167664545,
+          "win_rate": 0.5150375939849624,
+          "profit_factor": 1.8202975239137056
+        },
+        "train_top40": {
+          "coverage": 0.3410041841004184,
+          "trades": 163,
+          "mean_return_atr": 0.2590231580348453,
+          "median_return_atr": 0.08729734544804413,
+          "sum_pnl": 1812.2940458691128,
+          "win_rate": 0.5276073619631901,
+          "profit_factor": 1.8598257999188779
+        },
+        "train_top30": {
+          "coverage": 0.2615062761506276,
+          "trades": 125,
+          "mean_return_atr": 0.26083927670078233,
+          "median_return_atr": 0.08080987478910634,
+          "sum_pnl": 1424.6861223544868,
+          "win_rate": 0.528,
+          "profit_factor": 1.9135101010387037
+        },
+        "train_top20": {
+          "coverage": 0.17364016736401675,
+          "trades": 83,
+          "mean_return_atr": 0.2994790708178261,
+          "median_return_atr": 0.08080987478910634,
+          "sum_pnl": 1051.2663893774268,
+          "win_rate": 0.5421686746987951,
+          "profit_factor": 2.0261649553203593
+        },
+        "lcb_positive": {
+          "coverage": 0.05439330543933055,
+          "trades": 26,
+          "mean_return_atr": 0.3670165844440285,
+          "median_return_atr": 0.018893463370514382,
+          "sum_pnl": 479.94027372615716,
+          "win_rate": 0.5384615384615384,
+          "profit_factor": 2.2687860516948724
+        }
+      }
+    }
+  ],
+  "aggregates": [
+    {
+      "variant": "school_only",
+      "gate": "positive",
+      "folds": 3,
+      "baseline_trades": 1448,
+      "baseline_sum_pnl": 9033.779657587664,
+      "baseline_mean_return_atr": 0.14592294105820336,
+      "gated_trades": 884,
+      "gated_sum_pnl": 6056.022487754482,
+      "gated_mean_return_atr": 0.1211110128395022,
+      "coverage": 0.6104972375690608,
+      "pnl_delta": -2977.7571698331813,
+      "mean_return_delta_atr": -0.024811928218701165,
+      "positive_months": 3,
+      "spearman_mean": -0.020822560996830393
+    },
+    {
+      "variant": "school_model_context",
+      "gate": "positive",
+      "folds": 3,
+      "baseline_trades": 1448,
+      "baseline_sum_pnl": 9033.779657587664,
+      "baseline_mean_return_atr": 0.14592294105820336,
+      "gated_trades": 891,
+      "gated_sum_pnl": 5814.645594134164,
+      "gated_mean_return_atr": 0.10341603010234235,
+      "coverage": 0.6153314917127072,
+      "pnl_delta": -3219.1340634535,
+      "mean_return_delta_atr": -0.04250691095586101,
+      "positive_months": 3,
+      "spearman_mean": -0.016530564817949567
+    },
+    {
+      "variant": "school_regime",
+      "gate": "positive",
+      "folds": 3,
+      "baseline_trades": 1448,
+      "baseline_sum_pnl": 9033.779657587664,
+      "baseline_mean_return_atr": 0.14592294105820336,
+      "gated_trades": 891,
+      "gated_sum_pnl": 5814.645594134164,
+      "gated_mean_return_atr": 0.10341603010234235,
+      "coverage": 0.6153314917127072,
+      "pnl_delta": -3219.1340634535,
+      "mean_return_delta_atr": -0.04250691095586101,
+      "positive_months": 3,
+      "spearman_mean": -0.016564223240738217
+    },
+    {
+      "variant": "school_only",
+      "gate": "train_top40",
+      "folds": 3,
+      "baseline_trades": 1448,
+      "baseline_sum_pnl": 9033.779657587664,
+      "baseline_mean_return_atr": 0.14592294105820336,
+      "gated_trades": 582,
+      "gated_sum_pnl": 2950.974143333864,
+      "gated_mean_return_atr": 0.0005276763507095286,
+      "coverage": 0.40193370165745856,
+      "pnl_delta": -6082.8055142538,
+      "mean_return_delta_atr": -0.14539526470749384,
+      "positive_months": 3,
+      "spearman_mean": -0.020822560996830393
+    },
+    {
+      "variant": "school_model_context",
+      "gate": "train_top40",
+      "folds": 3,
+      "baseline_trades": 1448,
+      "baseline_sum_pnl": 9033.779657587664,
+      "baseline_mean_return_atr": 0.14592294105820336,
+      "gated_trades": 572,
+      "gated_sum_pnl": 2904.2106162271357,
+      "gated_mean_return_atr": 0.006994209209549093,
+      "coverage": 0.39502762430939226,
+      "pnl_delta": -6129.569041360528,
+      "mean_return_delta_atr": -0.13892873184865426,
+      "positive_months": 3,
+      "spearman_mean": -0.016530564817949567
+    },
+    {
+      "variant": "school_regime",
+      "gate": "train_top40",
+      "folds": 3,
+      "baseline_trades": 1448,
+      "baseline_sum_pnl": 9033.779657587664,
+      "baseline_mean_return_atr": 0.14592294105820336,
+      "gated_trades": 572,
+      "gated_sum_pnl": 2904.2106162271357,
+      "gated_mean_return_atr": 0.006994209209549093,
+      "coverage": 0.39502762430939226,
+      "pnl_delta": -6129.569041360528,
+      "mean_return_delta_atr": -0.13892873184865426,
+      "positive_months": 3,
+      "spearman_mean": -0.016564223240738217
+    },
+    {
+      "variant": "school_only",
+      "gate": "train_top30",
+      "folds": 3,
+      "baseline_trades": 1448,
+      "baseline_sum_pnl": 9033.779657587664,
+      "baseline_mean_return_atr": 0.14592294105820336,
+      "gated_trades": 430,
+      "gated_sum_pnl": 2510.862778249935,
+      "gated_mean_return_atr": 0.02368546677358469,
+      "coverage": 0.2969613259668508,
+      "pnl_delta": -6522.9168793377285,
+      "mean_return_delta_atr": -0.12223747428461867,
+      "positive_months": 3,
+      "spearman_mean": -0.020822560996830393
+    },
+    {
+      "variant": "school_model_context",
+      "gate": "train_top30",
+      "folds": 3,
+      "baseline_trades": 1448,
+      "baseline_sum_pnl": 9033.779657587664,
+      "baseline_mean_return_atr": 0.14592294105820336,
+      "gated_trades": 441,
+      "gated_sum_pnl": 2396.4395502755333,
+      "gated_mean_return_atr": -0.019040407707710382,
+      "coverage": 0.30455801104972374,
+      "pnl_delta": -6637.34010731213,
+      "mean_return_delta_atr": -0.16496334876591373,
+      "positive_months": 3,
+      "spearman_mean": -0.016530564817949567
+    },
+    {
+      "variant": "school_regime",
+      "gate": "train_top30",
+      "folds": 3,
+      "baseline_trades": 1448,
+      "baseline_sum_pnl": 9033.779657587664,
+      "baseline_mean_return_atr": 0.14592294105820336,
+      "gated_trades": 441,
+      "gated_sum_pnl": 2396.4395502755333,
+      "gated_mean_return_atr": -0.019040407707710382,
+      "coverage": 0.30455801104972374,
+      "pnl_delta": -6637.34010731213,
+      "mean_return_delta_atr": -0.16496334876591373,
+      "positive_months": 3,
+      "spearman_mean": -0.016564223240738217
+    },
+    {
+      "variant": "school_model_context",
+      "gate": "train_top20",
+      "folds": 3,
+      "baseline_trades": 1448,
+      "baseline_sum_pnl": 9033.779657587664,
+      "baseline_mean_return_atr": 0.14592294105820336,
+      "gated_trades": 267,
+      "gated_sum_pnl": 1714.2097378881258,
+      "gated_mean_return_atr": -0.0028883200910858283,
+      "coverage": 0.18439226519337015,
+      "pnl_delta": -7319.569919699537,
+      "mean_return_delta_atr": -0.1488112611492892,
+      "positive_months": 3,
+      "spearman_mean": -0.016530564817949567
+    },
+    {
+      "variant": "school_regime",
+      "gate": "train_top20",
+      "folds": 3,
+      "baseline_trades": 1448,
+      "baseline_sum_pnl": 9033.779657587664,
+      "baseline_mean_return_atr": 0.14592294105820336,
+      "gated_trades": 267,
+      "gated_sum_pnl": 1714.2097378881258,
+      "gated_mean_return_atr": -0.0028883200910858283,
+      "coverage": 0.18439226519337015,
+      "pnl_delta": -7319.569919699537,
+      "mean_return_delta_atr": -0.1488112611492892,
+      "positive_months": 3,
+      "spearman_mean": -0.016564223240738217
+    },
+    {
+      "variant": "school_only",
+      "gate": "train_top20",
+      "folds": 3,
+      "baseline_trades": 1448,
+      "baseline_sum_pnl": 9033.779657587664,
+      "baseline_mean_return_atr": 0.14592294105820336,
+      "gated_trades": 283,
+      "gated_sum_pnl": 1191.9663641814473,
+      "gated_mean_return_atr": -0.08850336875352773,
+      "coverage": 0.19544198895027623,
+      "pnl_delta": -7841.813293406216,
+      "mean_return_delta_atr": -0.23442630981173107,
+      "positive_months": 2,
+      "spearman_mean": -0.020822560996830393
+    },
+    {
+      "variant": "school_only",
+      "gate": "lcb_positive",
+      "folds": 3,
+      "baseline_trades": 1448,
+      "baseline_sum_pnl": 9033.779657587664,
+      "baseline_mean_return_atr": 0.14592294105820336,
+      "gated_trades": 105,
+      "gated_sum_pnl": 171.68588647015702,
+      "gated_mean_return_atr": -0.2596300109039431,
+      "coverage": 0.07251381215469613,
+      "pnl_delta": -8862.093771117507,
+      "mean_return_delta_atr": -0.40555295196214647,
+      "positive_months": 2,
+      "spearman_mean": -0.020822560996830393
+    },
+    {
+      "variant": "school_model_context",
+      "gate": "lcb_positive",
+      "folds": 3,
+      "baseline_trades": 1448,
+      "baseline_sum_pnl": 9033.779657587664,
+      "baseline_mean_return_atr": 0.14592294105820336,
+      "gated_trades": 94,
+      "gated_sum_pnl": 323.39414031164745,
+      "gated_mean_return_atr": -0.24300054312233862,
+      "coverage": 0.0649171270718232,
+      "pnl_delta": -8710.385517276016,
+      "mean_return_delta_atr": -0.388923484180542,
+      "positive_months": 1,
+      "spearman_mean": -0.016530564817949567
+    },
+    {
+      "variant": "school_regime",
+      "gate": "lcb_positive",
+      "folds": 3,
+      "baseline_trades": 1448,
+      "baseline_sum_pnl": 9033.779657587664,
+      "baseline_mean_return_atr": 0.14592294105820336,
+      "gated_trades": 94,
+      "gated_sum_pnl": 323.39414031164745,
+      "gated_mean_return_atr": -0.24300054312233862,
+      "coverage": 0.0649171270718232,
+      "pnl_delta": -8710.385517276016,
+      "mean_return_delta_atr": -0.388923484180542,
+      "positive_months": 1,
+      "spearman_mean": -0.016564223240738217
+    }
+  ],
+  "best_candidate": {
+    "variant": "school_only",
+    "gate": "positive",
+    "folds": 3,
+    "baseline_trades": 1448,
+    "baseline_sum_pnl": 9033.779657587664,
+    "baseline_mean_return_atr": 0.14592294105820336,
+    "gated_trades": 884,
+    "gated_sum_pnl": 6056.022487754482,
+    "gated_mean_return_atr": 0.1211110128395022,
+    "coverage": 0.6104972375690608,
+    "pnl_delta": -2977.7571698331813,
+    "mean_return_delta_atr": -0.024811928218701165,
+    "positive_months": 3,
+    "spearman_mean": -0.020822560996830393
+  },
+  "operational_thresholds": {
+    "positive": 0.0,
+    "top40": 0.2151785910866078,
+    "top30": 0.3195227138989201,
+    "top20": 0.4374245289925685,
+    "residual_median": 0.8609634053211785,
+    "residual_q50": 0.8609634053211785,
+    "residual_q65": 1.2898617891642032,
+    "residual_q80": 1.9708417654424848,
+    "residual_quantiles": {
+      "global": {
+        "q50": 0.8609634053211785,
+        "q65": 1.2898617891642032,
+        "q80": 1.9708417654424848
+      },
+      "by_regime": {
+        "accumulation": {
+          "q50": 0.7778952339145679,
+          "q65": 1.2869711484102242,
+          "q80": 2.1598860584953945
+        },
+        "manipulation": {
+          "q50": 0.9324718029187471,
+          "q65": 1.2896363964729034,
+          "q80": 1.8390069801688063
+        },
+        "mean_reversion": {
+          "q50": 0.879833091630385,
+          "q65": 1.3080683483284032,
+          "q80": 2.011051769391893
+        },
+        "news_regime": {
+          "q50": 0.7880316480140176,
+          "q65": 1.0270779399235084,
+          "q80": 1.66165952434314
+        },
+        "trend": {
+          "q50": 1.0271817039641937,
+          "q65": 1.520113840139097,
+          "q80": 2.218808260032967
+        },
+        "volatility_expansion": {
+          "q50": 0.8853592865611943,
+          "q65": 1.3131048334737334,
+          "q80": 1.9271341128046355
+        }
+      },
+      "group_column": "entry_market_regime"
+    }
+  },
+  "promotion_assessment": {
+    "status": "research_only",
+    "reason": "edge_not_yet_stable_enough_for_execution_filter",
+    "next_step": "Use factor importances/buckets for regime diagnostics, not live filtering."
+  },
+  "artifact_paths": {
+    "dataset_path": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\school_factor_ev_20260609T155120_375751\\school_factor_ev_dataset.csv",
+    "summary_path": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\school_factor_ev_20260609T155120_375751\\summary.json",
+    "report_path": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\school_factor_ev_20260609T155120_375751\\REPORT.md",
+    "model_path": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\school_factor_ev_20260609T155120_375751\\school_factor_ev_model.joblib"
+  }
+}

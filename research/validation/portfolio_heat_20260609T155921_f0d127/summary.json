@@ -1,0 +1,39 @@
+{
+  "schema_version": "portfolio_heat_audit_v1",
+  "created_at": "2026-06-09T13:59:21Z",
+  "pattern": "backtest_M004[13]_evoff_c10_schoolrisk_*_[mn]*_20260*01_20260*01_trades.csv",
+  "status": "passed",
+  "errors": [],
+  "warnings": [
+    "high_symbol_concentration"
+  ],
+  "trade_rows": 3353,
+  "symbols": [
+    "EURUSD",
+    "XAUUSD"
+  ],
+  "symbol_pnl": {
+    "XAUUSD": 8572.888640955383,
+    "EURUSD": 7072.281100248809
+  },
+  "monthly_pnl_correlation": {
+    "EURUSD": {
+      "EURUSD": 1.0,
+      "XAUUSD": 0.0658
+    },
+    "XAUUSD": {
+      "EURUSD": 0.0658,
+      "XAUUSD": 1.0
+    }
+  },
+  "heat": {
+    "peak_active_symbols": 2,
+    "peak_abs_notional": 549365.2674387711,
+    "peak_signed_notional": 549365.2674387711,
+    "peak_symbol_concentration": 1.0
+  },
+  "artifact_paths": {
+    "output_dir": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\portfolio_heat_20260609T155921_f0d127",
+    "timeline_path": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\portfolio_heat_20260609T155921_f0d127\\portfolio_heat_timeline.csv"
+  }
+}

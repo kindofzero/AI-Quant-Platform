@@ -1,0 +1,90 @@
+2026-06-01 20:47:04 | Turnkey auto trainer started | run_id=20260601_204704 | root=D:\MT5_robot\017_CatBoost
+2026-06-01 20:47:04 | Resolved training context | symbol=XAUUSD | timeframe=M15 | period=2021-01-01..2026-01-01 | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\XAUUSD_M15_20260530T185410_067f6e97.json
+2026-06-01 20:47:04 | Planned steps: 5
+2026-06-01 20:47:04 | PLAN 1/5 | group=batch3_pro | scenario=meta_label_guardian_lab | resume=False
+2026-06-01 20:47:04 | PLAN 2/5 | group=batch3_pro | scenario=renaissance_lab | resume=False
+2026-06-01 20:47:04 | PLAN 3/5 | group=batch3_pro | scenario=renaissance_mamba_style | resume=False
+2026-06-01 20:47:04 | PLAN 4/5 | group=batch3_pro | scenario=hybrid_quant_smc_lab | resume=False
+2026-06-01 20:47:04 | PLAN 5/5 | group=batch3_pro | scenario=mamba2_ssd_hybrid_systems | resume=False
+2026-06-01 20:47:04 | QUEUE STEP 1/5 | group=batch3_pro
+2026-06-01 20:47:04 | STEP START | scenario=meta_label_guardian_lab | layers=['regime_ml', 'unsupervised', 'ensemble'] | resume=False | reason=Batch 3 Pro: De Prado Trader-B signal-quality filter
+2026-06-01 20:47:04 | Training from local manifest | scenario=meta_label_guardian_lab | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\XAUUSD_M15_20260530T185410_067f6e97.json
+2026-06-01 20:47:13 | [meta_label_guardian_lab] Training Dataset | running | 42.0% | Building dedicated training dataset | XAUUSD M15
+2026-06-01 20:47:23 | [meta_label_guardian_lab] Training Dataset | done | 50.0% | Training dataset built successfully. | samples=8391 | features=173
+2026-06-01 20:47:23 | [meta_label_guardian_lab] CatBoost Meta | running | 56.0% | Training CatBoost meta-model | XAUUSD M15
+2026-06-01 20:47:30 | [meta_label_guardian_lab] CatBoost Meta | done | 63.0% | Training completed successfully. | samples=8391 | features=173
+2026-06-01 20:47:30 | [meta_label_guardian_lab] Tree Ensemble | running | 66.0% | Training RandomForest/XGBoost ensemble | samples=8391
+2026-06-01 20:47:34 | [meta_label_guardian_lab] Tree Ensemble | done | 70.0% | RandomForest and XGBoost tabular ensemble trained. | samples=8391 | features=173
+2026-06-01 20:47:34 | [meta_label_guardian_lab] Deep Director | running | 78.0% | Training xLSTM / GRU / Mamba director stack | timeframes=M15
+2026-06-01 21:22:00 | [meta_label_guardian_lab] Deep Director | done | 92.0% | xLSTM/GRU/Mamba + XGBoost director trained from source market frame. | samples=118046 | timeframes=D1, H1, H4, M15, M30
+2026-06-01 21:22:00 | [meta_label_guardian_lab] Auxiliary AI Layers | done | 96.0% | Skipped scored-frame auxiliary layers for unattended queue safety. | Core stack, deep director and Mamba-2 sidecar stay trainable.
+2026-06-01 21:22:00 | [meta_label_guardian_lab] Finalize | done | 98.0% | Writing multi-model training report | D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_XAUUSD_M15_20260601T184723_7e772d69.json
+2026-06-01 21:22:00 | Releasing Python/CUDA memory | reason=meta_label_guardian_lab
+2026-06-01 21:22:00 | STEP FINISH | scenario=meta_label_guardian_lab | status=trained | components={'training_dataset_builder': 'ready', 'catboost_meta': 'trained', 'tree_ensemble': 'trained', 'deep_director_stack': 'trained', 'auxiliary_ai_layers': 'skipped'} | report=D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_XAUUSD_M15_20260601T184723_7e772d69.json
+2026-06-01 21:22:00 | QUEUE STEP 2/5 | group=batch3_pro
+2026-06-01 21:22:00 | STEP START | scenario=renaissance_lab | layers=['tcn', 'unsupervised'] | resume=False | reason=Batch 3 Pro: Renaissance-style anomaly and hidden-regime baseline
+2026-06-01 21:22:00 | Training from local manifest | scenario=renaissance_lab | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\XAUUSD_M15_20260530T185410_067f6e97.json
+2026-06-01 21:22:00 | [renaissance_lab] Training Dataset | running | 42.0% | Building dedicated training dataset | XAUUSD M15
+2026-06-01 21:22:11 | [renaissance_lab] Training Dataset | done | 50.0% | Training dataset built successfully. | samples=8391 | features=188
+2026-06-01 21:22:11 | [renaissance_lab] CatBoost Meta | running | 56.0% | Training CatBoost meta-model | XAUUSD M15
+2026-06-01 21:22:18 | [renaissance_lab] CatBoost Meta | done | 63.0% | Training completed successfully. | samples=8391 | features=188
+2026-06-01 21:22:18 | [renaissance_lab] Tree Ensemble | running | 66.0% | Training RandomForest/XGBoost ensemble | samples=8391
+2026-06-01 21:22:23 | [renaissance_lab] Tree Ensemble | done | 70.0% | RandomForest and XGBoost tabular ensemble trained. | samples=8391 | features=188
+2026-06-01 21:22:23 | [renaissance_lab] Deep Director | running | 78.0% | Training xLSTM / GRU / Mamba director stack | timeframes=M15
+2026-06-01 22:11:14 | [renaissance_lab] Deep Director | done | 92.0% | xLSTM/GRU/Mamba + XGBoost director trained from source market frame. | samples=118046 | timeframes=D1, H1, H4, M15, M30
+2026-06-01 22:11:14 | [renaissance_lab] Auxiliary AI Layers | done | 96.0% | Skipped scored-frame auxiliary layers for unattended queue safety. | Core stack, deep director and Mamba-2 sidecar stay trainable.
+2026-06-01 22:11:14 | [renaissance_lab] Finalize | done | 98.0% | Writing multi-model training report | D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_XAUUSD_M15_20260601T192211_76e596e0.json
+2026-06-01 22:11:14 | Releasing Python/CUDA memory | reason=renaissance_lab
+2026-06-01 22:11:15 | STEP FINISH | scenario=renaissance_lab | status=trained | components={'training_dataset_builder': 'ready', 'catboost_meta': 'trained', 'tree_ensemble': 'trained', 'deep_director_stack': 'trained', 'auxiliary_ai_layers': 'skipped'} | report=D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_XAUUSD_M15_20260601T192211_76e596e0.json
+2026-06-01 22:11:15 | QUEUE STEP 3/5 | group=batch3_pro
+2026-06-01 22:11:15 | STEP START | scenario=renaissance_mamba_style | layers=['mamba', 'orderflow'] | resume=False | reason=Batch 3 Pro: Renaissance anomaly lab with real Mamba-2 SSD bridge
+2026-06-01 22:11:15 | Stopping Mamba-2 bridge to free GPU memory | reason=before renaissance_mamba_style
+2026-06-01 22:11:23 | Training from local manifest | scenario=renaissance_mamba_style | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\XAUUSD_M15_20260530T185410_067f6e97.json
+2026-06-01 22:11:23 | [renaissance_mamba_style] Training Dataset | running | 42.0% | Building dedicated training dataset | XAUUSD M15
+2026-06-01 22:11:33 | [renaissance_mamba_style] Training Dataset | done | 50.0% | Training dataset built successfully. | samples=8391 | features=188
+2026-06-01 22:11:33 | [renaissance_mamba_style] CatBoost Meta | running | 56.0% | Training CatBoost meta-model | XAUUSD M15
+2026-06-01 22:11:41 | [renaissance_mamba_style] CatBoost Meta | done | 63.0% | Training completed successfully. | samples=8391 | features=188
+2026-06-01 22:11:41 | [renaissance_mamba_style] Tree Ensemble | running | 66.0% | Training RandomForest/XGBoost ensemble | samples=8391
+2026-06-01 22:11:45 | [renaissance_mamba_style] Tree Ensemble | done | 70.0% | RandomForest and XGBoost tabular ensemble trained. | samples=8391 | features=188
+2026-06-01 22:11:45 | [renaissance_mamba_style] Deep Director | running | 78.0% | Training xLSTM / GRU / Mamba director stack | timeframes=M15
+2026-06-02 00:58:38 | [renaissance_mamba_style] Deep Director | done | 92.0% | xLSTM/GRU/Mamba + XGBoost director trained from source market frame. | samples=118046 | timeframes=D1, H1, H4, M15, M30
+2026-06-02 00:58:38 | [renaissance_mamba_style] Auxiliary AI Layers | done | 96.0% | Skipped scored-frame auxiliary layers for unattended queue safety. | Core stack, deep director and Mamba-2 sidecar stay trainable.
+2026-06-02 00:58:38 | [renaissance_mamba_style] Finalize | done | 98.0% | Writing multi-model training report | D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_XAUUSD_M15_20260601T201133_f90a7730.json
+2026-06-02 00:58:38 | [renaissance_mamba_style] WSL Mamba-2 Sidecar | running | 90.0% | Training real Mamba-2 SSD sidecar in WSL | D:\MT5_robot\017_CatBoost\datasets\manifests\training_dataset\XAUUSD_M15_20260601T201133_f90a7730.json
+2026-06-02 00:59:29 | [renaissance_mamba_style] WSL Mamba-2 Sidecar | done | 92.0% | Real Mamba-2 SSD WSL sidecar trained and exported. | D:\MT5_robot\017_CatBoost\models\families\mamba2_ssd_lab\sequence\XAUUSD_M15_mamba2_ssd_wsl.pt
+2026-06-02 00:59:29 | Releasing Python/CUDA memory | reason=renaissance_mamba_style
+2026-06-02 00:59:30 | STEP FINISH | scenario=renaissance_mamba_style | status=trained | components={'training_dataset_builder': 'ready', 'catboost_meta': 'trained', 'tree_ensemble': 'trained', 'deep_director_stack': 'trained', 'auxiliary_ai_layers': 'skipped', 'wsl_mamba2_sidecar': 'trained'} | report=D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_XAUUSD_M15_20260601T201133_f90a7730.json
+2026-06-02 00:59:30 | QUEUE STEP 4/5 | group=batch3_pro
+2026-06-02 00:59:30 | STEP START | scenario=hybrid_quant_smc_lab | layers=['tft', 'timesnet', 'orderflow', 'rl_risk'] | resume=False | reason=Batch 3 Pro: practical SMC/quant/AI challenger
+2026-06-02 00:59:30 | Training from local manifest | scenario=hybrid_quant_smc_lab | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\XAUUSD_M15_20260530T185410_067f6e97.json
+2026-06-02 00:59:30 | [hybrid_quant_smc_lab] Training Dataset | running | 42.0% | Building dedicated training dataset | XAUUSD M15
+2026-06-02 00:59:39 | [hybrid_quant_smc_lab] Training Dataset | done | 50.0% | Training dataset built successfully. | samples=8391 | features=200
+2026-06-02 00:59:39 | [hybrid_quant_smc_lab] CatBoost Meta | running | 56.0% | Training CatBoost meta-model | XAUUSD M15
+2026-06-02 00:59:47 | [hybrid_quant_smc_lab] CatBoost Meta | done | 63.0% | Training completed successfully. | samples=8391 | features=200
+2026-06-02 00:59:47 | [hybrid_quant_smc_lab] Tree Ensemble | running | 66.0% | Training RandomForest/XGBoost ensemble | samples=8391
+2026-06-02 00:59:51 | [hybrid_quant_smc_lab] Tree Ensemble | done | 70.0% | RandomForest and XGBoost tabular ensemble trained. | samples=8391 | features=200
+2026-06-02 00:59:51 | [hybrid_quant_smc_lab] Deep Director | running | 78.0% | Training xLSTM / GRU / Mamba director stack | timeframes=M15
+2026-06-02 01:56:22 | [hybrid_quant_smc_lab] Deep Director | done | 92.0% | xLSTM/GRU/Mamba + XGBoost director trained from source market frame. | samples=118046 | timeframes=D1, H1, H4, M15, M30
+2026-06-02 01:56:22 | [hybrid_quant_smc_lab] Auxiliary AI Layers | done | 96.0% | Skipped scored-frame auxiliary layers for unattended queue safety. | Core stack, deep director and Mamba-2 sidecar stay trainable.
+2026-06-02 01:56:22 | [hybrid_quant_smc_lab] Finalize | done | 98.0% | Writing multi-model training report | D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_XAUUSD_M15_20260601T225939_14f19c46.json
+2026-06-02 01:56:22 | Releasing Python/CUDA memory | reason=hybrid_quant_smc_lab
+2026-06-02 01:56:22 | STEP FINISH | scenario=hybrid_quant_smc_lab | status=trained | components={'training_dataset_builder': 'ready', 'catboost_meta': 'trained', 'tree_ensemble': 'trained', 'deep_director_stack': 'trained', 'auxiliary_ai_layers': 'skipped'} | report=D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_XAUUSD_M15_20260601T225939_14f19c46.json
+2026-06-02 01:56:22 | QUEUE STEP 5/5 | group=batch3_pro
+2026-06-02 01:56:22 | STEP START | scenario=mamba2_ssd_hybrid_systems | layers=['xlstm', 'mamba', 'orderflow', 'rl_risk'] | resume=False | reason=Batch 3 Pro: clean real Mamba-2 SSD hybrid candidate
+2026-06-02 01:56:22 | Stopping Mamba-2 bridge to free GPU memory | reason=before mamba2_ssd_hybrid_systems
+2026-06-02 01:56:30 | Training from local manifest | scenario=mamba2_ssd_hybrid_systems | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\XAUUSD_M15_20260530T185410_067f6e97.json
+2026-06-02 01:56:30 | [mamba2_ssd_hybrid_systems] Training Dataset | running | 42.0% | Building dedicated training dataset | XAUUSD M15
+2026-06-02 01:56:31 | [mamba2_ssd_hybrid_systems] Training Dataset | done | 50.0% | Training dataset loaded from feature cache. | samples=8391 | features=204
+2026-06-02 01:56:31 | [mamba2_ssd_hybrid_systems] CatBoost Meta | running | 56.0% | Training CatBoost meta-model | XAUUSD M15
+2026-06-02 01:56:38 | [mamba2_ssd_hybrid_systems] CatBoost Meta | done | 63.0% | Training completed successfully. | samples=8391 | features=204
+2026-06-02 01:56:38 | [mamba2_ssd_hybrid_systems] Tree Ensemble | running | 66.0% | Training RandomForest/XGBoost ensemble | samples=8391
+2026-06-02 01:56:42 | [mamba2_ssd_hybrid_systems] Tree Ensemble | done | 70.0% | RandomForest and XGBoost tabular ensemble trained. | samples=8391 | features=204
+2026-06-02 01:56:42 | [mamba2_ssd_hybrid_systems] Deep Director | running | 78.0% | Training xLSTM / GRU / Mamba director stack | timeframes=M15
+2026-06-02 04:54:35 | [mamba2_ssd_hybrid_systems] Deep Director | done | 92.0% | xLSTM/GRU/Mamba + XGBoost director trained from source market frame. | samples=118046 | timeframes=D1, H1, H4, M15, M30
+2026-06-02 04:54:35 | [mamba2_ssd_hybrid_systems] Auxiliary AI Layers | done | 96.0% | Skipped scored-frame auxiliary layers for unattended queue safety. | Core stack, deep director and Mamba-2 sidecar stay trainable.
+2026-06-02 04:54:35 | [mamba2_ssd_hybrid_systems] Finalize | done | 98.0% | Writing multi-model training report | D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_XAUUSD_M15_20260601T235630_e4a154da.json
+2026-06-02 04:54:35 | [mamba2_ssd_hybrid_systems] WSL Mamba-2 Sidecar | running | 90.0% | Training real Mamba-2 SSD sidecar in WSL | D:\MT5_robot\017_CatBoost\datasets\manifests\training_dataset\XAUUSD_M15_20260601T235630_e4a154da.json
+2026-06-02 04:55:27 | [mamba2_ssd_hybrid_systems] WSL Mamba-2 Sidecar | done | 92.0% | Real Mamba-2 SSD WSL sidecar trained and exported. | D:\MT5_robot\017_CatBoost\models\families\mamba2_ssd_lab\sequence\XAUUSD_M15_mamba2_ssd_wsl.pt
+2026-06-02 04:55:27 | Releasing Python/CUDA memory | reason=mamba2_ssd_hybrid_systems
+2026-06-02 04:55:27 | STEP FINISH | scenario=mamba2_ssd_hybrid_systems | status=trained | components={'training_dataset_builder': 'ready', 'catboost_meta': 'trained', 'tree_ensemble': 'trained', 'deep_director_stack': 'trained', 'auxiliary_ai_layers': 'skipped', 'wsl_mamba2_sidecar': 'trained'} | report=D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_XAUUSD_M15_20260601T235630_e4a154da.json
+2026-06-02 04:55:27 | Turnkey auto trainer finished | completed=5 | failed=0 | total=5

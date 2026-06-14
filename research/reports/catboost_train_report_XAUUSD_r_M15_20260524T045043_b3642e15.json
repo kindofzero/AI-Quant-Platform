@@ -1,0 +1,66 @@
+{
+  "source_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\training_dataset\\XAUUSD_r_M15_20260524T045043_b3642e15.json",
+  "processed_parquet": "",
+  "features_parquet": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_r_M15_fs_eb85ac04f104_features.parquet",
+  "labels_parquet": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_r_M15_fs_eb85ac04f104_labels.parquet",
+  "weights_parquet": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_r_M15_fs_eb85ac04f104_weights.parquet",
+  "model_path": "D:\\MT5_robot\\017_CatBoost\\models\\XAUUSD.r_M15.cbm",
+  "sample_count": 8364,
+  "feature_count": 15,
+  "feature_columns": [
+    "return_1",
+    "return_3",
+    "log_return",
+    "ema_diff",
+    "atr",
+    "rsi",
+    "zscore_50",
+    "volatility_20",
+    "range_position",
+    "trend_strength",
+    "fracdiff_close",
+    "primary_signal",
+    "signal_strength",
+    "regime_score",
+    "regime_code"
+  ],
+  "split_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\splits\\split_manifest_60bbe7b1.json",
+  "status": "trained",
+  "message": "Training completed successfully.",
+  "label_distribution": {
+    "0": 4863,
+    "1": 3501
+  },
+  "weight_summary": {
+    "min": 1.0096181334502212,
+    "mean": 2.2156466871803415,
+    "max": 2.999641319942611
+  },
+  "walk_forward_metrics": [
+    {
+      "split": 1.0,
+      "accuracy": 0.5488789237668161,
+      "samples": 1115.0
+    },
+    {
+      "split": 2.0,
+      "accuracy": 0.568609865470852,
+      "samples": 1115.0
+    },
+    {
+      "split": 3.0,
+      "accuracy": 0.5838565022421525,
+      "samples": 1115.0
+    },
+    {
+      "split": 4.0,
+      "accuracy": 0.5533632286995516,
+      "samples": 1115.0
+    },
+    {
+      "split": 5.0,
+      "accuracy": 0.5614349775784754,
+      "samples": 1115.0
+    }
+  ]
+}

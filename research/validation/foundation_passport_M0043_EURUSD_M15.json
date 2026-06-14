@@ -1,0 +1,17 @@
+{
+  "model_id": "M0043",
+  "symbol": "EURUSD",
+  "timeframe": "M15",
+  "stack_family": "next_gen",
+  "generated_at": "2026-06-09T08:02:25.978673+00:00",
+  "validation_status": "candidate",
+  "validation_score": 83.75,
+  "validation_reason": "evidence_positive_but_not_strong_enough",
+  "validation_next_step": "Improve parity, reduce drawdown, or add more out-of-sample evidence.",
+  "backtest_count": 74,
+  "clean_paired_oos_periods": 3,
+  "observed_periods": 9,
+  "best_parity_score": 96.2,
+  "passport_path": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\foundation_passport_M0043_EURUSD_M15.json",
+  "version_status_path": "D:\\MT5_robot\\017_CatBoost\\models\\versions\\next_gen\\EURUSD_M15\\20260606020807_hybrid_quant_smc_lab_chronos_only\\version_status.json"
+}

@@ -1,0 +1,150 @@
+{
+  "source_plan": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\clean_oos_20260609T081829_d28d230c.json",
+  "queued_count": 18,
+  "queued_jobs": [
+    {
+      "kind": "backtest",
+      "job_id": "api_backtest_20260609_171004_74fe69b5",
+      "symbol": "XAUUSD",
+      "model_id": "M0041",
+      "start_date": "2026-03-01",
+      "end_date": "2026-04-01"
+    },
+    {
+      "kind": "mt5_backtest",
+      "job_id": "api_mt5_backtest_20260609_171004_f9c4ecb3",
+      "symbol": "XAUUSD",
+      "model_id": "M0041",
+      "start_date": "2026-03-01",
+      "end_date": "2026-04-01"
+    },
+    {
+      "kind": "backtest",
+      "job_id": "api_backtest_20260609_171004_54c7b0a9",
+      "symbol": "XAUUSD",
+      "model_id": "M0041",
+      "start_date": "2026-04-01",
+      "end_date": "2026-05-01"
+    },
+    {
+      "kind": "mt5_backtest",
+      "job_id": "api_mt5_backtest_20260609_171004_ade73cbb",
+      "symbol": "XAUUSD",
+      "model_id": "M0041",
+      "start_date": "2026-04-01",
+      "end_date": "2026-05-01"
+    },
+    {
+      "kind": "backtest",
+      "job_id": "api_backtest_20260609_171004_9fdfc9b8",
+      "symbol": "XAUUSD",
+      "model_id": "M0041",
+      "start_date": "2026-05-01",
+      "end_date": "2026-06-01"
+    },
+    {
+      "kind": "mt5_backtest",
+      "job_id": "api_mt5_backtest_20260609_171004_feede224",
+      "symbol": "XAUUSD",
+      "model_id": "M0041",
+      "start_date": "2026-05-01",
+      "end_date": "2026-06-01"
+    },
+    {
+      "kind": "backtest",
+      "job_id": "api_backtest_20260609_171004_49f767f0",
+      "symbol": "EURUSD",
+      "model_id": "M0043",
+      "start_date": "2026-03-01",
+      "end_date": "2026-04-01"
+    },
+    {
+      "kind": "mt5_backtest",
+      "job_id": "api_mt5_backtest_20260609_171004_923d881e",
+      "symbol": "EURUSD",
+      "model_id": "M0043",
+      "start_date": "2026-03-01",
+      "end_date": "2026-04-01"
+    },
+    {
+      "kind": "backtest",
+      "job_id": "api_backtest_20260609_171004_c5c79a5b",
+      "symbol": "EURUSD",
+      "model_id": "M0043",
+      "start_date": "2026-04-01",
+      "end_date": "2026-05-01"
+    },
+    {
+      "kind": "mt5_backtest",
+      "job_id": "api_mt5_backtest_20260609_171004_b3e37e67",
+      "symbol": "EURUSD",
+      "model_id": "M0043",
+      "start_date": "2026-04-01",
+      "end_date": "2026-05-01"
+    },
+    {
+      "kind": "backtest",
+      "job_id": "api_backtest_20260609_171004_ad5e1e06",
+      "symbol": "EURUSD",
+      "model_id": "M0043",
+      "start_date": "2026-05-01",
+      "end_date": "2026-06-01"
+    },
+    {
+      "kind": "mt5_backtest",
+      "job_id": "api_mt5_backtest_20260609_171004_d92a3df3",
+      "symbol": "EURUSD",
+      "model_id": "M0043",
+      "start_date": "2026-05-01",
+      "end_date": "2026-06-01"
+    },
+    {
+      "kind": "backtest",
+      "job_id": "api_backtest_20260609_171004_8d63de3b",
+      "symbol": "EURUSD",
+      "model_id": "M0039",
+      "start_date": "2026-03-01",
+      "end_date": "2026-04-01"
+    },
+    {
+      "kind": "mt5_backtest",
+      "job_id": "api_mt5_backtest_20260609_171004_0fcbe9d4",
+      "symbol": "EURUSD",
+      "model_id": "M0039",
+      "start_date": "2026-03-01",
+      "end_date": "2026-04-01"
+    },
+    {
+      "kind": "backtest",
+      "job_id": "api_backtest_20260609_171004_25a973b8",
+      "symbol": "EURUSD",
+      "model_id": "M0039",
+      "start_date": "2026-04-01",
+      "end_date": "2026-05-01"
+    },
+    {
+      "kind": "mt5_backtest",
+      "job_id": "api_mt5_backtest_20260609_171004_9cac22b6",
+      "symbol": "EURUSD",
+      "model_id": "M0039",
+      "start_date": "2026-04-01",
+      "end_date": "2026-05-01"
+    },
+    {
+      "kind": "backtest",
+      "job_id": "api_backtest_20260609_171004_71366b29",
+      "symbol": "EURUSD",
+      "model_id": "M0039",
+      "start_date": "2026-05-01",
+      "end_date": "2026-06-01"
+    },
+    {
+      "kind": "mt5_backtest",
+      "job_id": "api_mt5_backtest_20260609_171004_7bc21c8b",
+      "symbol": "EURUSD",
+      "model_id": "M0039",
+      "start_date": "2026-05-01",
+      "end_date": "2026-06-01"
+    }
+  ]
+}

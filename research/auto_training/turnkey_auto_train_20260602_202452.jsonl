@@ -1,0 +1,8 @@
+{"ts": "2026-06-02T20:24:52", "kind": "run_start", "run_id": "20260602_202452", "root": "D:\\MT5_robot\\017_CatBoost"}
+{"ts": "2026-06-02T20:24:52", "kind": "context", "symbol": "BTCUSD", "timeframe": "M15", "start_date": "2021-01-01", "end_date": "2026-01-01", "manifest": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\stack_training_source\\BTCUSD_M15_20260530T113451_d321f1f4.json"}
+{"ts": "2026-06-02T20:24:52", "kind": "plan_step", "index": 1, "total": 5, "group": "batch1_top5", "scenario": "mamba2_nexus_tick_intelligence", "resume": false}
+{"ts": "2026-06-02T20:24:52", "kind": "plan_step", "index": 2, "total": 5, "group": "batch1_top5", "scenario": "mamba2_ssd_hybrid_systems", "resume": false}
+{"ts": "2026-06-02T20:24:52", "kind": "plan_step", "index": 3, "total": 5, "group": "batch1_top5", "scenario": "renaissance_mamba_style", "resume": false}
+{"ts": "2026-06-02T20:24:52", "kind": "plan_step", "index": 4, "total": 5, "group": "batch1_top5", "scenario": "mamba2_ssd_ccd_lab", "resume": false}
+{"ts": "2026-06-02T20:24:52", "kind": "plan_step", "index": 5, "total": 5, "group": "batch1_top5", "scenario": "meta_label_guardian_lab", "resume": false}
+{"ts": "2026-06-02T20:24:52", "kind": "step_start", "scenario": "mamba2_nexus_tick_intelligence", "layers": ["tcn", "patchtst", "timesnet"], "resume": false, "reason": ""}

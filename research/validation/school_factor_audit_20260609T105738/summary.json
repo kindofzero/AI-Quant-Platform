@@ -1,0 +1,20 @@
+{
+  "run_id": "school_factor_audit_20260609T105738",
+  "created_at": "2026-06-09T08:57:39+00:00",
+  "source_pattern": "backtest_M*_evoff_*_trades.csv",
+  "ev_mode": "evoff",
+  "row_count": 1412,
+  "school_features": {
+    "gann_feature_count": 0,
+    "gann_features": [],
+    "cowan_feature_count": 0,
+    "cowan_features": []
+  },
+  "top_factor_buckets": [],
+  "artifact_paths": {
+    "dataset_path": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\school_factor_audit_20260609T105738\\school_factor_trade_dataset.csv",
+    "summary_path": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\school_factor_audit_20260609T105738\\summary.json",
+    "report_path": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\school_factor_audit_20260609T105738\\REPORT.md",
+    "buckets_path": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\school_factor_audit_20260609T105738\\factor_buckets.json"
+  }
+}

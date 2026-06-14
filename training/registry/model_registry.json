@@ -1,0 +1,3600 @@
+[
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\EURUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 65.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-23T05:42:26.077765+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\EURUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 105.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-23T05:50:05.990412+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\EURUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 105.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-23T05:50:48.329354+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\EURUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 84.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-23T05:50:57.667439+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\EURUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 43.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-23T06:08:16.774419+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\EURUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 84.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-23T06:08:16.776841+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "sequence_mlp",
+    "version": "EURUSD.r_M15_sequence",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\sequence\\EURUSD.r_M15_sequence.pkl",
+    "status": "trained",
+    "metrics": {
+      "samples": 1050.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "sequence_v1",
+    "created_at": "2026-05-23T06:08:17.606871+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 139.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-23T06:08:20.690548+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "sequence_mlp",
+    "version": "EURUSD.r_M15_sequence",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\sequence\\EURUSD.r_M15_sequence.pkl",
+    "status": "trained",
+    "metrics": {
+      "samples": 750.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "sequence_v1",
+    "created_at": "2026-05-23T06:08:20.885412+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\EURUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 43.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-23T06:17:22.791517+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "sequence_torch_lstm",
+    "version": "EURUSD.r_M15_sequence",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\sequence\\EURUSD.r_M15_sequence.pkl",
+    "status": "trained",
+    "metrics": {
+      "samples": 750.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "sequence_v2",
+    "created_at": "2026-05-23T06:17:29.801061+00:00",
+    "notes": "onnx=D:\\MT5_robot\\017_CatBoost\\models\\onnx\\EURUSD.r_M15_sequence.onnx"
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\EURUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 27.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-23T06:17:50.465125+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "sequence_torch_lstm",
+    "version": "EURUSD.r_M15_sequence",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\sequence\\EURUSD.r_M15_sequence.pkl",
+    "status": "trained",
+    "metrics": {
+      "samples": 550.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "sequence_v2",
+    "created_at": "2026-05-23T06:17:54.489478+00:00",
+    "notes": "onnx=D:\\MT5_robot\\017_CatBoost\\models\\onnx\\EURUSD.r_M15_sequence.onnx"
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUEUR.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\XAUEUR.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 292.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-23T06:23:02.841649+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "sequence_torch_lstm",
+    "version": "XAUEUR.r_M15_sequence",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\sequence\\XAUEUR.r_M15_sequence.pkl",
+    "status": "trained",
+    "metrics": {
+      "samples": 4850.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "sequence_v2",
+    "created_at": "2026-05-23T06:24:00.925643+00:00",
+    "notes": "onnx=D:\\MT5_robot\\017_CatBoost\\models\\onnx\\XAUEUR.r_M15_sequence.onnx"
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUEUR.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\XAUEUR.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 106.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-23T06:24:38.147295+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "sequence_torch_lstm",
+    "version": "XAUEUR.r_M15_sequence",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\sequence\\XAUEUR.r_M15_sequence.pkl",
+    "status": "trained",
+    "metrics": {
+      "samples": 1874.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "sequence_v2",
+    "created_at": "2026-05-23T06:24:59.456128+00:00",
+    "notes": "onnx=D:\\MT5_robot\\017_CatBoost\\models\\onnx\\XAUEUR.r_M15_sequence.onnx"
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUEUR.r_M5",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\XAUEUR.r_M5.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 383.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-23T06:25:45.735352+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "sequence_torch_lstm",
+    "version": "XAUEUR.r_M5_sequence",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\sequence\\XAUEUR.r_M5_sequence.pkl",
+    "status": "trained",
+    "metrics": {
+      "samples": 5922.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "sequence_v2",
+    "created_at": "2026-05-23T06:27:05.959393+00:00",
+    "notes": "onnx=D:\\MT5_robot\\017_CatBoost\\models\\onnx\\XAUEUR.r_M5_sequence.onnx"
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUEUR.r_M5",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\XAUEUR.r_M5.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 383.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-23T06:27:19.395200+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "sequence_torch_lstm",
+    "version": "XAUEUR.r_M5_sequence",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\sequence\\XAUEUR.r_M5_sequence.pkl",
+    "status": "trained",
+    "metrics": {
+      "samples": 5922.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "sequence_v2",
+    "created_at": "2026-05-23T06:28:34.810640+00:00",
+    "notes": "onnx=D:\\MT5_robot\\017_CatBoost\\models\\onnx\\XAUEUR.r_M5_sequence.onnx"
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 29.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T07:22:12.698710+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 29.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T07:22:13.360208+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 29.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T07:22:13.874270+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 29.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T07:24:00.719858+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 29.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T07:24:01.212652+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 29.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T07:24:01.730535+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 29.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T07:25:29.220311+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 29.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T07:25:29.726803+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 29.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T07:25:30.279585+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 112.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T07:50:51.173272+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 112.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T07:50:52.121444+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 112.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T07:50:53.546456+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 112.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T07:55:42.543882+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 112.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T08:22:26.740335+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 112.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T08:22:27.521298+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 112.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T08:22:28.735331+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 112.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T08:25:23.052064+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 112.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T08:41:34.647737+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 112.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T10:43:27.088196+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 112.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T10:45:28.581356+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 112.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T10:54:50.254417+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 112.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T10:56:58.440483+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 112.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T13:26:24.474928+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 124.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T13:55:31.326694+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 124.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T14:04:32.875935+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 128.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T14:13:12.314682+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 128.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T14:16:40.511197+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 128.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T14:27:59.321640+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 128.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T17:46:45.426282+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 144.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T18:02:46.321554+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 144.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-24T18:10:46.867607+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 298.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T04:19:00.915477+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 143.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T11:15:42.641904+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 143.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T11:31:05.007384+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 143.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T11:37:14.244900+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 143.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T11:49:23.762049+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 143.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T12:03:51.453201+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 143.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T12:09:21.151255+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 143.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T12:13:36.149127+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 143.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T12:29:26.158343+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 143.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T12:34:24.091119+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 143.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T12:54:06.762586+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 143.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T12:56:36.221235+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 143.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T13:10:46.309390+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 136.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T13:43:41.802950+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 138.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T13:49:44.830399+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 138.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T15:10:51.549805+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 128.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T18:55:27.818141+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 128.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T18:58:59.684328+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 128.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T19:02:03.284124+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 134.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T19:11:42.367848+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 134.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T19:15:43.451872+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 168.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T19:19:36.808960+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 168.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T19:23:33.134981+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T19:27:30.579441+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 168.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T19:28:34.666479+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 134.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T19:32:56.313299+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 134.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-25T19:35:55.614985+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 138.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T04:40:17.087231+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 138.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T04:44:41.228853+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 138.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T04:47:13.593308+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 107.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T04:52:06.049610+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 107.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T04:56:04.683284+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 107.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T05:09:06.446189+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 107.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T05:12:54.094003+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 107.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T05:17:52.035611+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 107.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T05:24:16.037143+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 107.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T05:28:02.435832+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\current\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 107.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T09:42:50.649573+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\current\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 107.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T09:43:15.207438+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 107.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T10:02:10.287545+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 107.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T10:05:25.698065+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 107.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T10:14:59.603146+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 107.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T10:18:10.668166+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 121.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T10:25:55.551747+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 121.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T10:29:27.900728+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "USDJPY_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\USDJPY_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 146.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T12:40:47.186073+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "USDJPY_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\USDJPY_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 146.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T12:47:42.497128+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 126.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T12:52:37.683050+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 126.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T12:56:19.807385+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 126.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T13:13:45.031882+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 126.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-26T13:43:49.257014+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\current\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 25.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-27T11:38:48.585615+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\current\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 25.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-27T11:39:27.396637+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\current\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 25.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-27T11:39:27.827512+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\current\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 25.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-27T11:39:29.170218+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\current\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 25.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-05-27T11:39:29.624688+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 21.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T16:59:10.548063+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 21.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T16:59:11.148825+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 21.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T16:59:58.723087+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 21.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T16:59:59.394495+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 21.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:00:58.987868+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 21.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:00:59.537143+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 21.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:01:49.549022+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 21.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:01:50.136273+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 21.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:02:40.547504+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 21.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:02:41.089495+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 21.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:06:22.106113+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 21.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:06:22.713731+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 21.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:07:10.245416+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 21.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:07:10.909073+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 21.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:08:10.709120+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 21.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:08:11.282354+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 21.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:09:01.724494+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 21.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:09:02.360897+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 21.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:09:52.911368+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 21.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:09:53.463924+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "BTCUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\BTCUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 12.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:28:35.361372+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "BTCUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\BTCUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 12.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:28:35.995190+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "BTCUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\BTCUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 12.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:29:09.921954+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "BTCUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\BTCUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 12.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:29:10.658918+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 15.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:29:50.539351+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 15.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:29:51.052786+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "USDJPY_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\USDJPY_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 18.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:30:52.439300+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "USDJPY_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\USDJPY_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 18.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:30:53.060125+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\current\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:31:39.135205+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\current\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:31:39.599877+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:33:17.500431+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:33:17.932820+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:33:59.932012+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:34:00.359943+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:34:42.750612+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:34:43.167568+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:35:26.295144+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:35:26.747466+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:36:17.388169+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:36:17.830175+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:37:46.287405+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:37:46.737812+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:38:37.424004+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:38:37.843467+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:39:29.122302+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:39:29.561281+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:40:18.374894+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:40:18.786507+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:41:00.917873+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:41:01.350942+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:44:01.993323+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:44:02.424052+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:44:53.376253+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:44:53.794570+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:45:41.813051+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:45:42.270204+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:46:28.945859+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:46:29.353149+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:47:09.646665+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:47:10.104536+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:48:30.147661+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:48:30.565038+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:49:11.935294+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:49:12.385271+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:50:06.611023+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:50:07.075437+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:51:08.071943+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:51:08.491041+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:51:49.215883+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:51:49.656573+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:53:18.980172+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:53:19.421951+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:54:20.094775+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:54:20.731953+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:55:03.193827+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:55:03.611607+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:55:52.679072+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:55:53.093246+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:56:42.023916+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:56:42.421268+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:58:07.561768+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:58:07.938091+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:59:04.745233+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:59:05.391092+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:59:54.104970+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T17:59:54.608915+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T18:00:42.992840+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T18:00:43.402733+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T18:01:31.477644+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T18:01:31.951668+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T18:02:49.758533+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T18:02:50.223887+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T18:03:39.026960+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T18:03:39.456921+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T18:04:30.726163+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T18:04:31.227923+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\current\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T18:05:14.880987+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\current\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T18:05:15.545756+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T18:05:59.472987+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD.r_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 8.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-01T18:05:59.969272+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "WTI_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\WTI_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 175.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:06:12.743268+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "WTI_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\WTI_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 175.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:06:16.817713+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "WTI_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\WTI_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 141.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:06:53.825814+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "WTI_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\WTI_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 141.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:06:56.628830+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 172.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:07:35.799183+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 172.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:07:39.209546+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 140.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:08:20.575636+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 140.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:08:23.237992+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 132.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:09:07.698525+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 132.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:09:09.732953+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 155.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:10:01.416782+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 155.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:10:04.720348+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 144.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:10:57.997457+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 144.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:11:01.183720+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 180.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:11:47.997400+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 180.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:11:52.719836+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "WTI_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\WTI_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 175.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:16:08.604882+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "WTI_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\WTI_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 175.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:16:12.752668+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "WTI_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\WTI_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 141.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:16:49.278748+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "WTI_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\WTI_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 141.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:16:51.931157+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 172.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:17:25.244685+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 172.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:17:28.716123+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 140.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:18:08.573255+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 140.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:18:11.264700+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 132.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:18:53.771075+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 132.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:18:55.733116+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 155.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:19:37.108277+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 155.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:19:40.291022+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 144.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:20:21.727289+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 144.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:20:24.765864+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 180.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:21:05.087833+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 180.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:21:09.797078+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 130.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:21:48.280381+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 130.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:21:50.387555+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 99.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:25:50.791314+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 99.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:25:52.456153+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "BTCUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\BTCUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 138.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:26:35.508454+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "BTCUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\BTCUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 138.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:26:37.617584+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "BTCUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\BTCUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 124.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:27:19.031740+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "BTCUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\BTCUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 124.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:27:20.943068+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "BTCUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\BTCUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 97.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:27:59.183352+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "BTCUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\BTCUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 97.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:28:00.671253+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "BTCUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\BTCUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 119.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:33:15.932112+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "BTCUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\BTCUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 119.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:33:17.353733+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 155.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:34:03.562607+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 155.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:34:06.189444+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 132.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:35:03.175082+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "EURUSD_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\EURUSD_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 132.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-08T04:35:05.378586+00:00",
+    "notes": ""
+  },
+  {
+    "model_name": "catboost_meta",
+    "version": "XAUEUR_M15",
+    "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba_style\\XAUEUR_M15.cbm",
+    "status": "trained",
+    "metrics": {
+      "samples": 39.0
+    },
+    "train_window": "",
+    "valid_window": "",
+    "features_version": "legacy_v1_modular",
+    "created_at": "2026-06-12T16:57:40.119548+00:00",
+    "notes": ""
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "version_id": "fs_eb85ac04f104",
+  "symbol": "XAUUSD.r",
+  "timeframe": "M15",
+  "created_at": "2026-05-24T04:50:43.187306+00:00",
+  "pipeline_mode": "legacy",
+  "feature_count": 15,
+  "feature_columns": [
+    "return_1",
+    "return_3",
+    "log_return",
+    "ema_diff",
+    "atr",
+    "rsi",
+    "zscore_50",
+    "volatility_20",
+    "range_position",
+    "trend_strength",
+    "fracdiff_close",
+    "primary_signal",
+    "signal_strength",
+    "regime_score",
+    "regime_code"
+  ],
+  "active_layers": [
+    "legacy_signal_pipeline",
+    "model_registry",
+    "ensemble_layer"
+  ],
+  "disabled_groups": [],
+  "disabled_features": [],
+  "metadata": {
+    "source_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\stack_training_source\\XAUUSD_r_M15_20260524T045031_602d3b6c.json",
+    "source_manifest_type": "stack_training_source"
+  }
+}

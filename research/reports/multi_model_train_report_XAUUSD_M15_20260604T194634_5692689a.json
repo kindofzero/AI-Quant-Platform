@@ -1,0 +1,367 @@
+{
+  "status": "trained",
+  "source_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\stack_training_source\\XAUUSD_M15_20260604T194631_30dd0ad8.json",
+  "training_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\training_dataset\\XAUUSD_M15_20260604T194634_5692689a.json",
+  "started_at": "2026-06-04T21:46:31",
+  "finished_at": "2026-06-04T23:38:46",
+  "duration_seconds": 6734.891,
+  "components": [
+    {
+      "component": "training_dataset_builder",
+      "status": "ready",
+      "message": "Training dataset built successfully.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\training_dataset\\XAUUSD_M15_20260604T194634_5692689a.json",
+      "report_path": "D:\\MT5_robot\\017_CatBoost\\features\\store\\versions\\fs_358b532596e4.json",
+      "sample_count": 6475,
+      "feature_count": 232,
+      "metrics": {
+        "feature_set_version_id": "fs_358b532596e4",
+        "features_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_M15_fs_358b532596e4_features.parquet",
+        "labels_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_M15_fs_358b532596e4_labels.parquet",
+        "weights_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_M15_fs_358b532596e4_weights.parquet"
+      }
+    },
+    {
+      "component": "catboost_meta",
+      "status": "trained",
+      "message": "Training completed successfully.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\XAUUSD.r_M15.cbm",
+      "report_path": "D:\\MT5_robot\\017_CatBoost\\research\\reports\\catboost_train_report_XAUUSD_M15_20260604T194634_5692689a.json",
+      "sample_count": 6475,
+      "feature_count": 232,
+      "metrics": {
+        "walk_forward_metrics": [
+          {
+            "split": 1.0,
+            "accuracy": 0.5504055619930475,
+            "samples": 863.0
+          },
+          {
+            "split": 2.0,
+            "accuracy": 0.6013904982618772,
+            "samples": 863.0
+          },
+          {
+            "split": 3.0,
+            "accuracy": 0.6002317497103129,
+            "samples": 863.0
+          },
+          {
+            "split": 4.0,
+            "accuracy": 0.5527230590961761,
+            "samples": 863.0
+          },
+          {
+            "split": 5.0,
+            "accuracy": 0.5840092699884125,
+            "samples": 863.0
+          }
+        ],
+        "label_distribution": {
+          "0": 3694,
+          "1": 2781
+        }
+      }
+    },
+    {
+      "component": "tree_ensemble",
+      "status": "trained",
+      "message": "RandomForest and XGBoost tabular ensemble trained.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\tabular\\XAUUSD.r_M15_trees.pkl",
+      "report_path": "",
+      "sample_count": 6475,
+      "feature_count": 232,
+      "metrics": {
+        "class_balance": {
+          "0": 3694,
+          "1": 2781
+        }
+      }
+    },
+    {
+      "component": "deep_director_stack",
+      "status": "trained",
+      "message": "xLSTM/GRU/Mamba + XGBoost director trained from source market frame.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\sequence\\XAUUSD.r_M15_multi_arch_stack.pkl",
+      "report_path": "",
+      "sample_count": 90016,
+      "feature_count": 232,
+      "metrics": {
+        "walk_forward_metrics": [
+          {
+            "split": 1.0,
+            "accuracy": 0.43054259432075725,
+            "samples": 15002.0
+          },
+          {
+            "split": 2.0,
+            "accuracy": 0.4341421143847487,
+            "samples": 15002.0
+          },
+          {
+            "split": 3.0,
+            "accuracy": 0.5065324623383549,
+            "samples": 15002.0
+          },
+          {
+            "split": 4.0,
+            "accuracy": 0.5132648980135982,
+            "samples": 15002.0
+          },
+          {
+            "split": 5.0,
+            "accuracy": 0.5173930427828869,
+            "samples": 15006.0
+          }
+        ],
+        "available_timeframes": [
+          "D1",
+          "H1",
+          "H4",
+          "M15",
+          "M30"
+        ],
+        "context_timeframes": [
+          "D1",
+          "H1",
+          "H4",
+          "M15",
+          "M30"
+        ],
+        "source_rows": 90016,
+        "training_windows": {
+          "M15": 30000,
+          "M30": 30000,
+          "H1": 29280,
+          "H4": 7490,
+          "D1": 1059
+        },
+        "training_windows_total": 97829,
+        "director_class_distribution": {
+          "0": 42904,
+          "1": 1901,
+          "2": 45211
+        },
+        "hud_rows": [
+          {
+            "timeframe": "M15",
+            "action": "HOLD",
+            "stack_probability": 0.26958420872688293,
+            "mean_probability": 0.2695841908454895,
+            "confidence": 0.3842635567590294,
+            "agreement": 0.8338481373951343,
+            "accuracy": 0.5090999999999999,
+            "samples": 30000,
+            "slstm_probability": 0.41311925649642944,
+            "tcn_probability": 0.2676067352294922,
+            "patchtst_probability": 0.2755926549434662,
+            "tft_probability": 0.15721455216407776,
+            "timesnet_probability": 0.5,
+            "orderflow_probability": 0.23438775539398193,
+            "gru_probability": 0.5,
+            "mamba_probability": 0.5,
+            "sell_probability": 0.4609394967556,
+            "hold_probability": 0.5389525890350342,
+            "buy_probability": 0.00010791090608108789,
+            "director_class": 1,
+            "state": "ready:mean_stack@cuda|ngse|router=0/0.00|router_mode=volatility_balance|risk=0.99",
+            "stack_family": "next_gen",
+            "stack_variant": "ngse",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.0033507964108139277,
+            "strict_risk_gate": 0.9860573410987854
+          },
+          {
+            "timeframe": "M30",
+            "action": "SELL",
+            "stack_probability": 0.16412560641765594,
+            "mean_probability": 0.1641255894675851,
+            "confidence": 0.5315138161678818,
+            "agreement": 0.7912389665953713,
+            "accuracy": 0.5046333333333334,
+            "samples": 30000,
+            "slstm_probability": 0.10409121960401535,
+            "tcn_probability": 0.280254065990448,
+            "patchtst_probability": 0.2789953052997589,
+            "tft_probability": 0.0094441594555974,
+            "timesnet_probability": 0.5,
+            "orderflow_probability": 0.14784319698810577,
+            "gru_probability": 0.5,
+            "mamba_probability": 0.5,
+            "sell_probability": 0.6718146204948425,
+            "hold_probability": 0.32811957597732544,
+            "buy_probability": 6.58137651043944e-05,
+            "director_class": 0,
+            "state": "ready:mean_stack@cuda|ngse|router=0/0.00|router_mode=volatility_balance|risk=0.99",
+            "stack_family": "next_gen",
+            "stack_variant": "ngse",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.0033507964108139277,
+            "strict_risk_gate": 0.9860573410987854
+          },
+          {
+            "timeframe": "H1",
+            "action": "SELL",
+            "stack_probability": 0.20732639729976654,
+            "mean_probability": 0.2073264017701149,
+            "confidence": 0.4483909085585694,
+            "agreement": 0.7660255390675377,
+            "accuracy": 0.5113387978142077,
+            "samples": 29280,
+            "slstm_probability": 0.20077888667583466,
+            "tcn_probability": 0.17057177424430847,
+            "patchtst_probability": 0.3983922004699707,
+            "tft_probability": 0.034416548907756805,
+            "timesnet_probability": 0.5,
+            "orderflow_probability": 0.23247259855270386,
+            "gru_probability": 0.5,
+            "mamba_probability": 0.5,
+            "sell_probability": 0.5854811072349548,
+            "hold_probability": 0.41438499093055725,
+            "buy_probability": 0.00013390849926508963,
+            "director_class": 0,
+            "state": "ready:mean_stack@cuda|ngse|router=0/0.00|router_mode=volatility_balance|risk=0.99",
+            "stack_family": "next_gen",
+            "stack_variant": "ngse",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.0033507964108139277,
+            "strict_risk_gate": 0.9860573410987854
+          },
+          {
+            "timeframe": "H4",
+            "action": "HOLD",
+            "stack_probability": 0.30292707681655884,
+            "mean_probability": 0.30292707681655884,
+            "confidence": 0.2951600674834672,
+            "agreement": 0.7488600227660999,
+            "accuracy": 0.5169559412550067,
+            "samples": 7490,
+            "slstm_probability": 0.08933767676353455,
+            "tcn_probability": 0.2762261927127838,
+            "patchtst_probability": 0.3337991237640381,
+            "tft_probability": 0.4770071506500244,
+            "timesnet_probability": 0.5,
+            "orderflow_probability": 0.33826524019241333,
+            "gru_probability": 0.5,
+            "mamba_probability": 0.5,
+            "sell_probability": 0.3946722149848938,
+            "hold_probability": 0.6048014163970947,
+            "buy_probability": 0.0005263628554530442,
+            "director_class": 1,
+            "state": "ready:mean_stack@cuda|ngse|router=0/0.00|router_mode=volatility_balance|risk=0.99",
+            "stack_family": "next_gen",
+            "stack_variant": "ngse",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.0033507964108139277,
+            "strict_risk_gate": 0.9860573410987854
+          },
+          {
+            "timeframe": "D1",
+            "action": "SELL",
+            "stack_probability": 0.2237291932106018,
+            "mean_probability": 0.22372919768095018,
+            "confidence": 0.41045377005878564,
+            "agreement": 0.7428468009862428,
+            "accuracy": 0.5415094339622641,
+            "samples": 1059,
+            "slstm_probability": 0.2286911904811859,
+            "tcn_probability": 0.2233753353357315,
+            "patchtst_probability": 0.4490751326084137,
+            "tft_probability": 0.056719787418842316,
+            "timesnet_probability": 0.5,
+            "orderflow_probability": 0.1607845425605774,
+            "gru_probability": 0.5,
+            "mamba_probability": 0.5,
+            "sell_probability": 0.5623601675033569,
+            "hold_probability": 0.4278213381767273,
+            "buy_probability": 0.009818529710173607,
+            "director_class": 0,
+            "state": "ready:mean_stack@cuda|ngse|router=0/0.00|router_mode=volatility_balance|risk=0.99",
+            "stack_family": "next_gen",
+            "stack_variant": "ngse",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.0033507964108139277,
+            "strict_risk_gate": 0.9860573410987854
+          },
+          {
+            "timeframe": "STACK/M15",
+            "action": "SELL",
+            "stack_probability": 0.29409730434417725,
+            "mean_probability": 0.29409730434417725,
+            "confidence": 0.4118053913116455,
+            "agreement": 1.0,
+            "accuracy": 0.48037502236806917,
+            "samples": 90016,
+            "slstm_probability": 0.29409730434417725,
+            "tcn_probability": 0.29409730434417725,
+            "patchtst_probability": 0.29409730434417725,
+            "tft_probability": 0.29409730434417725,
+            "timesnet_probability": 0.29409730434417725,
+            "orderflow_probability": 0.29409730434417725,
+            "gru_probability": 0.29409730434417725,
+            "mamba_probability": 0.29409730434417725,
+            "sell_probability": 0.40191468596458435,
+            "hold_probability": 0.3292192816734314,
+            "buy_probability": 0.26886603236198425,
+            "director_class": 0,
+            "state": "ready:xgboost|ngse|router=0/0.00|router_mode=volatility_balance|risk=0.99",
+            "stack_family": "next_gen",
+            "stack_variant": "ngse",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.0033507964108139277,
+            "strict_risk_gate": 0.9860573410987854
+          }
+        ],
+        "runtime_info": {
+          "requested_device": "auto",
+          "resolved_device": "cuda",
+          "device_type": "cuda",
+          "amp_enabled": true,
+          "pin_memory": true,
+          "non_blocking": true,
+          "num_workers": 0,
+          "prefetch_factor": null,
+          "persistent_workers": false,
+          "compile_enabled": false,
+          "batch_size": 128,
+          "torch_available": true,
+          "cuda_available": true,
+          "reason": "CUDA device detected automatically.",
+          "stack_family": "next_gen",
+          "stack_variant": "ngse",
+          "foundation_sources": [
+            "chronos"
+          ],
+          "foundation_status": {
+            "chronos": "loaded@cuda"
+          },
+          "regime_router": true,
+          "regime_router_mode": "volatility_balance",
+          "strict_risk_layer": true
+        }
+      }
+    },
+    {
+      "component": "unsupervised_regime_service",
+      "status": "trained",
+      "message": "Unsupervised regime service trained from scored source frame.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\intelligence\\XAUUSD.r_M15_unsupervised_regime.pkl",
+      "report_path": "",
+      "sample_count": 90016,
+      "feature_count": 16,
+      "metrics": {}
+    },
+    {
+      "component": "rl_risk_service",
+      "status": "trained",
+      "message": "RL risk/execution service trained from scored source frame.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\next_gen\\intelligence\\XAUUSD.r_M15_rl_risk",
+      "report_path": "",
+      "sample_count": 90016,
+      "feature_count": 232,
+      "metrics": {
+        "neutral_filled_features": []
+      }
+    }
+  ]
+}

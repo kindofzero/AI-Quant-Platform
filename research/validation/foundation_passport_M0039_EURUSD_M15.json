@@ -1,0 +1,17 @@
+{
+  "model_id": "M0039",
+  "symbol": "EURUSD",
+  "timeframe": "M15",
+  "stack_family": "mamba2_ssd_lab",
+  "generated_at": "2026-06-09T06:47:02.913013+00:00",
+  "validation_status": "candidate",
+  "validation_score": 75.99,
+  "validation_reason": "evidence_positive_but_not_strong_enough",
+  "validation_next_step": "Improve parity, reduce drawdown, or add more out-of-sample evidence.",
+  "backtest_count": 8,
+  "clean_paired_oos_periods": 2,
+  "observed_periods": 3,
+  "best_parity_score": 97.05,
+  "passport_path": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\foundation_passport_M0039_EURUSD_M15.json",
+  "version_status_path": "D:\\MT5_robot\\017_CatBoost\\models\\versions\\mamba2_ssd_lab\\EURUSD_M15\\20260604092053_mamba2_ssd_state_space_rl_disabled\\version_status.json"
+}

@@ -1,0 +1,990 @@
+{
+  "schema_version": "project_diagnostics_v1",
+  "created_at": "2026-06-11T06:24:18+00:00",
+  "root": "D:\\MT5_robot\\017_CatBoost",
+  "counts": {
+    "python_files": 182,
+    "test_files": 1,
+    "json_files": 3233,
+    "markdown_files": 123
+  },
+  "largest_python_files": [
+    {
+      "path": "ui.py",
+      "bytes": 1248068,
+      "lines": 21828,
+      "functions": 707,
+      "classes": 7,
+      "broad_excepts": 175
+    },
+    {
+      "path": "main.py",
+      "bytes": 432148,
+      "lines": 7932,
+      "functions": 182,
+      "classes": 1,
+      "broad_excepts": 58
+    },
+    {
+      "path": "layer_presets.py",
+      "bytes": 305560,
+      "lines": 6254,
+      "functions": 20,
+      "classes": 2,
+      "broad_excepts": 0
+    },
+    {
+      "path": "research/supervisor.py",
+      "bytes": 148284,
+      "lines": 2753,
+      "functions": 45,
+      "classes": 8,
+      "broad_excepts": 6
+    },
+    {
+      "path": "models/sequence/multi_arch_stack.py",
+      "bytes": 104827,
+      "lines": 2204,
+      "functions": 80,
+      "classes": 16,
+      "broad_excepts": 13
+    },
+    {
+      "path": "mt5_tester.py",
+      "bytes": 75230,
+      "lines": 1634,
+      "functions": 69,
+      "classes": 2,
+      "broad_excepts": 21
+    },
+    {
+      "path": "backtester.py",
+      "bytes": 81696,
+      "lines": 1591,
+      "functions": 35,
+      "classes": 4,
+      "broad_excepts": 4
+    },
+    {
+      "path": "features/builders/registry.py",
+      "bytes": 65465,
+      "lines": 1366,
+      "functions": 50,
+      "classes": 1,
+      "broad_excepts": 0
+    },
+    {
+      "path": "signal_engine.py",
+      "bytes": 76631,
+      "lines": 1326,
+      "functions": 25,
+      "classes": 2,
+      "broad_excepts": 6
+    },
+    {
+      "path": "orchestration/backtest_orchestrator.py",
+      "bytes": 71615,
+      "lines": 1243,
+      "functions": 11,
+      "classes": 1,
+      "broad_excepts": 2
+    },
+    {
+      "path": "tools/autonomous_auto_trainer.py",
+      "bytes": 47105,
+      "lines": 1043,
+      "functions": 30,
+      "classes": 0,
+      "broad_excepts": 10
+    },
+    {
+      "path": "training/experiment_leaderboard.py",
+      "bytes": 47246,
+      "lines": 1008,
+      "functions": 27,
+      "classes": 2,
+      "broad_excepts": 4
+    },
+    {
+      "path": "training/pipelines/multi_model_orchestrator.py",
+      "bytes": 48175,
+      "lines": 981,
+      "functions": 12,
+      "classes": 3,
+      "broad_excepts": 11
+    },
+    {
+      "path": "config.py",
+      "bytes": 32203,
+      "lines": 752,
+      "functions": 17,
+      "classes": 5,
+      "broad_excepts": 2
+    },
+    {
+      "path": "runtime/job_worker.py",
+      "bytes": 33195,
+      "lines": 713,
+      "functions": 30,
+      "classes": 1,
+      "broad_excepts": 8
+    },
+    {
+      "path": "models/sequence/lstm_model.py",
+      "bytes": 28697,
+      "lines": 686,
+      "functions": 30,
+      "classes": 7,
+      "broad_excepts": 7
+    },
+    {
+      "path": "tools/trading_ai_phase_suite.py",
+      "bytes": 29427,
+      "lines": 649,
+      "functions": 21,
+      "classes": 1,
+      "broad_excepts": 5
+    },
+    {
+      "path": "mt5_connector.py",
+      "bytes": 25014,
+      "lines": 597,
+      "functions": 38,
+      "classes": 3,
+      "broad_excepts": 4
+    },
+    {
+      "path": "models/version_manager.py",
+      "bytes": 29274,
+      "lines": 561,
+      "functions": 18,
+      "classes": 1,
+      "broad_excepts": 8
+    },
+    {
+      "path": "serving/mamba2_wsl/server.py",
+      "bytes": 25194,
+      "lines": 552,
+      "functions": 22,
+      "classes": 3,
+      "broad_excepts": 9
+    }
+  ],
+  "compile": [
+    {
+      "path": "config.py",
+      "status": "ok"
+    },
+    {
+      "path": "signal_engine.py",
+      "status": "ok"
+    },
+    {
+      "path": "backtester.py",
+      "status": "ok"
+    },
+    {
+      "path": "main.py",
+      "status": "ok"
+    },
+    {
+      "path": "ui.py",
+      "status": "ok"
+    },
+    {
+      "path": "training/runtime/device.py",
+      "status": "ok"
+    },
+    {
+      "path": "tools/audit_top_down_gate_impact.py",
+      "status": "ok"
+    },
+    {
+      "path": "tools/project_diagnostics.py",
+      "status": "ok"
+    },
+    {
+      "path": "tools/smoke_runtime_guards.py",
+      "status": "ok"
+    },
+    {
+      "path": "tools/smoke_training_recovery.py",
+      "status": "ok"
+    },
+    {
+      "path": "orchestration/backtest_orchestrator.py",
+      "status": "ok"
+    },
+    {
+      "path": "orchestration/dataset_loader.py",
+      "status": "ok"
+    },
+    {
+      "path": "orchestration/training_orchestrator.py",
+      "status": "ok"
+    },
+    {
+      "path": "ui_panels/backtest_panel.py",
+      "status": "ok"
+    },
+    {
+      "path": "ui_panels/training_panel.py",
+      "status": "ok"
+    },
+    {
+      "path": "ui_panels/live_panel.py",
+      "status": "ok"
+    },
+    {
+      "path": "ui_panels/winrate_filters_panel.py",
+      "status": "ok"
+    }
+  ],
+  "logs": {
+    "counts": {
+      "mt5_disconnect": 22,
+      "feature_mismatch": 77,
+      "traceback": 3
+    },
+    "samples": {
+      "traceback": [
+        "logs/app.log: Traceback (most recent call last):",
+        "logs/app.log: Traceback (most recent call last):",
+        "logs/app.log: Traceback (most recent call last):"
+      ],
+      "oom": [],
+      "mt5_disconnect": [
+        "logs/app.log: 2026-06-09 20:18:57,415 | WARNING | MT5Connector | MT5 terminal disconnected, reconnecting automatically: (-10001, 'IPC send failed')",
+        "logs/app.log: 2026-06-09 20:20:49,191 | WARNING | MT5Connector | MT5 terminal disconnected, reconnecting automatically: (-10001, 'IPC send failed')",
+        "logs/app.log: 2026-06-09 20:20:53,381 | WARNING | MT5Connector | MT5 terminal disconnected, reconnecting automatically: (-10001, 'IPC send failed')",
+        "logs/app.log: 2026-06-09 20:21:05,307 | WARNING | MT5Connector | MT5 terminal disconnected, reconnecting automatically: (-10001, 'IPC send failed')",
+        "logs/app.log: 2026-06-09 20:21:11,055 | WARNING | MT5Connector | MT5 terminal disconnected, reconnecting automatically: (-10001, 'IPC send failed')"
+      ],
+      "empty_data": [],
+      "feature_mismatch": [
+        "logs/app.log: 2026-06-10 06:42:56,696 | INFO | FinRLPolicyLayer | FinRL feature set mismatch, retraining required",
+        "logs/app.log: 2026-06-10 06:45:19,898 | INFO | FinRLPolicyLayer | FinRL feature set mismatch, retraining required",
+        "logs/app.log: 2026-06-10 06:47:04,324 | INFO | FinRLPolicyLayer | FinRL feature set mismatch, retraining required",
+        "logs/app.log: 2026-06-10 09:31:16,881 | WARNING | XLSTMChronosLabDirectorStack | Filled 42 missing M15/patchtst inference feature(s) with neutral defaults: sma_ratio_10_50, sma_ratio_20_100, trend_strength_21, trend_strength_55, mfi_14, obv, obv_roc_10, cci_20...",
+        "logs/app.log: 2026-06-10 09:31:17,524 | WARNING | XLSTMChronosLabDirectorStack | Filled 42 missing M15/tft inference feature(s) with neutral defaults: sma_ratio_10_50, sma_ratio_20_100, trend_strength_21, trend_strength_55, mfi_14, obv, obv_roc_10, cci_20..."
+      ]
+    },
+    "files_scanned": 24
+  },
+  "runtime_processes": [
+    {
+      "pid": 17068,
+      "name": "python.exe",
+      "created": "/Date(1781151715734)/",
+      "mode": "train-stack",
+      "symbol": "XAUUSD",
+      "timeframe": "M15",
+      "stack_family": "mamba3_lab",
+      "manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\stack_training_source\\XAUUSD_M15_20260610T161818_7ccd3778.json",
+      "command_line": "\"C:\\Users\\kindo\\AppData\\Local\\Programs\\Python\\Python311\\python.exe\" main.py --mode train-stack --manifest-path D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\stack_training_source\\XAUUSD_M15_20260610T161818_7ccd3778.json --symbols XAUUSD --timeframe M15 --stack-family mamba3_lab --training-quality-preset full_quality"
+    },
+    {
+      "pid": 10772,
+      "name": "pythonw.exe",
+      "created": "/Date(1781157484925)/",
+      "mode": "ui",
+      "symbol": "",
+      "timeframe": "",
+      "stack_family": "",
+      "manifest_path": "",
+      "command_line": "\"C:\\Users\\kindo\\AppData\\Local\\Programs\\Python\\Python311\\pythonw.exe\" \"D:\\MT5_robot\\017_CatBoost\\main.py\" --mode ui"
+    },
+    {
+      "pid": 18440,
+      "name": "terminal64.exe",
+      "created": "/Date(1781158633336)/",
+      "mode": "",
+      "symbol": "",
+      "timeframe": "",
+      "stack_family": "",
+      "manifest_path": "",
+      "command_line": "D:\\MT5_robot\\FPMarketsPortable\\terminal64.exe /portable /login:78004317 /config:D:\\MT5_robot\\FPMarketsPortable\\MQL5\\Profiles\\Tester\\CatBoostSignalReplayEA.XAUEUR.M15.ini"
+    },
+    {
+      "pid": 22736,
+      "name": "python.exe",
+      "created": "/Date(1781159011068)/",
+      "mode": "",
+      "symbol": "",
+      "timeframe": "M15",
+      "stack_family": "",
+      "manifest_path": "",
+      "command_line": "C:\\Users\\kindo\\AppData\\Local\\Programs\\Python\\Python311\\python.exe .\\tools\\winrate_sweep.py --symbol XAUUSD --timeframe M15 --start-date 2026-02-01 --end-date 2026-03-01 --deposit 500 --risk 0.01 --entry-confidence 0.05,0.10,0.15,0.20,0.25,0.30 --bearish-score 3,4,5 --countertrend-confidence 0.25,0.30,0.35,0.40 --countertrend-m15 0.45,0.55,0.65,0.80 --countertrend-h1 0.25,0.35,0.45,0.55 --bearish-m15 0.55,0.70,0.85 --bearish-h1 0.30,0.45,0.60 --top 12"
+    },
+    {
+      "pid": 24320,
+      "name": "python.exe",
+      "created": "/Date(1781159057806)/",
+      "mode": "",
+      "symbol": "",
+      "timeframe": "",
+      "stack_family": "",
+      "manifest_path": "",
+      "command_line": "\"C:\\Users\\kindo\\AppData\\Local\\Programs\\Python\\Python311\\python.exe\" tools\\project_diagnostics.py"
+    }
+  ],
+  "training_recovery": [
+    {
+      "path": ".runtime/training_recovery/XAUUSD_M15_mamba3_lab_aa2fb0df9a1d.json",
+      "status": "running",
+      "stage": "manifest_components_running",
+      "symbol": "XAUUSD",
+      "timeframe": "M15",
+      "stack_family": "mamba3_lab",
+      "pid": 17068,
+      "updated_at": "2026-06-11T06:22:02",
+      "source_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\stack_training_source\\XAUUSD_M15_20260610T161818_7ccd3778.json",
+      "progress": {}
+    },
+    {
+      "path": ".runtime/training_recovery/EURUSD_M15_mamba2_ssd_lab_7c577e188721.json",
+      "status": "completed",
+      "stage": "registered",
+      "symbol": "EURUSD",
+      "timeframe": "M15",
+      "stack_family": "mamba2_ssd_lab",
+      "pid": 26796,
+      "updated_at": "2026-06-10T17:07:36",
+      "source_manifest_path": "D:\\MT5_robot\\017_CatBoost\\models\\versions\\mamba2_ssd_lab\\EURUSD_M15\\20260604092053_mamba2_ssd_state_space_rl_disabled\\metadata\\source_manifest_path.json",
+      "progress": {}
+    },
+    {
+      "path": ".runtime/training_recovery/XAUUSD_M15_mamba2_ssd_lab_3d695936870a.json",
+      "status": "completed",
+      "stage": "registered",
+      "symbol": "XAUUSD",
+      "timeframe": "M15",
+      "stack_family": "mamba2_ssd_lab",
+      "pid": 32692,
+      "updated_at": "2026-06-10T17:07:36",
+      "source_manifest_path": "D:\\MT5_robot\\017_CatBoost\\models\\versions\\mamba2_ssd_lab\\XAUUSD_M15\\20260604211753_hybrid_quant_smc_lab_disabled\\metadata\\source_manifest_path.json",
+      "progress": {}
+    },
+    {
+      "path": ".runtime/training_recovery/XAUEUR_M15_mamba2_ssd_lab_e0d0a70fca2f.json",
+      "status": "completed",
+      "stage": "registered",
+      "symbol": "XAUEUR",
+      "timeframe": "M15",
+      "stack_family": "mamba2_ssd_lab",
+      "pid": 23252,
+      "updated_at": "2026-06-10T01:39:07",
+      "source_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\stack_training_source\\XAUEUR_M15_20260609T185256_ad7fc41d.json",
+      "progress": {}
+    },
+    {
+      "path": ".runtime/training_recovery/XAUEUR_M15_mamba2_ssd_lab_cbfea73cd065.json",
+      "status": "completed",
+      "stage": "registered",
+      "symbol": "XAUEUR",
+      "timeframe": "M15",
+      "stack_family": "mamba2_ssd_lab",
+      "pid": 28772,
+      "updated_at": "2026-06-09T18:47:59",
+      "source_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\stack_training_source\\XAUEUR_M15_20260609T153005_e8f0db50.json",
+      "progress": {}
+    },
+    {
+      "path": ".runtime/training_recovery/BTCUSD_M15_mamba2_ssd_lab_3ae98c60e16f.json",
+      "status": "completed",
+      "stage": "registered",
+      "symbol": "BTCUSD",
+      "timeframe": "M15",
+      "stack_family": "mamba2_ssd_lab",
+      "pid": 27824,
+      "updated_at": "2026-06-08T21:25:31",
+      "source_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\stack_training_source\\BTCUSD_M15_20260608T181542_2f4c928d.json",
+      "progress": {}
+    },
+    {
+      "path": ".runtime/training_recovery/XAUEUR_M15_mamba2_ssd_lab_f3226a2f4e07.json",
+      "status": "completed",
+      "stage": "registered",
+      "symbol": "XAUEUR",
+      "timeframe": "M15",
+      "stack_family": "mamba2_ssd_lab",
+      "pid": 19604,
+      "updated_at": "2026-06-08T18:29:31",
+      "source_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\stack_training_source\\XAUEUR_M15_20260608T151621_aae23e65.json",
+      "progress": {}
+    },
+    {
+      "path": ".runtime/training_recovery/XAUEUR_M15_next_gen_b3fe3ffc65b5.json",
+      "status": "completed",
+      "stage": "registered",
+      "symbol": "XAUEUR",
+      "timeframe": "M15",
+      "stack_family": "next_gen",
+      "pid": 19604,
+      "updated_at": "2026-06-08T16:03:58",
+      "source_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\stack_training_source\\XAUEUR_M15_20260608T130639_1c57cf10.json",
+      "progress": {}
+    }
+  ],
+  "latest_jobs": [
+    {
+      "path": ".runtime/jobs/mt5_backtest_20260611_081603_563367.jsonl",
+      "modified": "2026-06-11T08:17:57",
+      "bytes": 4567,
+      "last_event": {
+        "ts": "2026-06-11T06:17:57+00:00",
+        "event": "job_done",
+        "mode": "mt5_backtest",
+        "job_id": "mt5_backtest_20260611_081603_563367"
+      }
+    },
+    {
+      "path": ".runtime/jobs/scenario_contract_1781158563429.jsonl",
+      "modified": "2026-06-11T08:16:03",
+      "bytes": 1929,
+      "last_event": {
+        "ts": "2026-06-11T06:16:03+00:00",
+        "event": "scenario_contract",
+        "report": {
+          "contract": {
+            "schema_version": "scenario_contract_v1",
+            "created_at": "2026-06-11T06:16:03+00:00",
+            "scenario": "mamba2_super_four_ai",
+            "scenario_title": "Mamba-2 Super Four AI",
+            "stack_family": "mamba2_ssd_lab",
+            "layer_preset": "mamba2_super_four_ai_stack",
+            "sequence_backend": "multi_arch_stack",
+            "foundation_mode": "disabled",
+            "foundation_sources": [],
+            "router": "disabled",
+            "external_runtime": "mamba2_ssd_wsl",
+            "strict_risk": false,
+            "active_layers": [
+              "use_legacy_signal_pipeline",
+              "enable_feature_pipeline",
+              "enable_gann_layer",
+              "enable_triple_barrier_labeling",
+              "enable_meta_labeling",
+              "enable_sample_weighting",
+              "enable_model_registry",
+              "enable_sequence_models",
+              "enable_xlstm_layer",
+              "enable_patchtst_layer",
+              "enable_timesnet_layer",
+              "enable_orderflow_tick_ai_layer",
+              "enable_xgboost_stacker",
+              "enable_regime_ml",
+              "enable_sentiment_service",
+              "enable_unsupervised_regime_service",
+              "enable_rl_risk_service",
+              "enable_portfolio_optimization_layer",
+              "enable_ensemble_layer"
+            ],
+            "disabled_feature_groups": [
+              "sma_context",
+              "money_flow_stack",
+              "gann_cycles_advanced_stack",
+              "alternative_data_context_stack"
+            ],
+            "disabled_features": [],
+            "warnings": []
+          },
+          "validation": {
+            "schema_version": "scenario_contract_validation_v1",
+            "status": "ok",
+            "warnings": [],
+            "requires_mamba2_bridge": true,
+            "active_layer_count": 19
+          },
+          "mamba2_evidence": {
+            "schema_version": "mamba2_evidence_v1",
+            "status": "present",
+            "audit_path": "D:\\MT5_robot\\017_CatBoost\\outputs\\mamba2_wsl\\audit\\mamba2_sidecar_usage.jsonl",
+            "latest": {
+              "component": "wsl_mamba2_sidecar",
+              "status": "disabled",
+              "message": "blend_weight is 0.0; Mamba-2 sidecar did not affect probabilities.",
+              "blend_weight": 0.0,
+              "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\sequence\\XAUEUR_M15_mamba2_ssd_wsl.pt",
+              "timestamp": "2026-06-11T06:15:10.119894+00:00",
+              "row_count": 2024
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": ".runtime/jobs/dual_backtest_20260611_081422_462730.jsonl",
+      "modified": "2026-06-11T08:15:13",
+      "bytes": 4349,
+      "last_event": {
+        "ts": "2026-06-11T06:15:13+00:00",
+        "event": "job_done",
+        "mode": "dual_backtest",
+        "job_id": "dual_backtest_20260611_081422_462730"
+      }
+    },
+    {
+      "path": ".runtime/jobs/scenario_contract_1781158462744.jsonl",
+      "modified": "2026-06-11T08:14:22",
+      "bytes": 1929,
+      "last_event": {
+        "ts": "2026-06-11T06:14:22+00:00",
+        "event": "scenario_contract",
+        "report": {
+          "contract": {
+            "schema_version": "scenario_contract_v1",
+            "created_at": "2026-06-11T06:14:22+00:00",
+            "scenario": "mamba2_super_four_ai",
+            "scenario_title": "Mamba-2 Super Four AI",
+            "stack_family": "mamba2_ssd_lab",
+            "layer_preset": "mamba2_super_four_ai_stack",
+            "sequence_backend": "multi_arch_stack",
+            "foundation_mode": "disabled",
+            "foundation_sources": [],
+            "router": "disabled",
+            "external_runtime": "mamba2_ssd_wsl",
+            "strict_risk": false,
+            "active_layers": [
+              "use_legacy_signal_pipeline",
+              "enable_feature_pipeline",
+              "enable_gann_layer",
+              "enable_triple_barrier_labeling",
+              "enable_meta_labeling",
+              "enable_sample_weighting",
+              "enable_model_registry",
+              "enable_sequence_models",
+              "enable_xlstm_layer",
+              "enable_patchtst_layer",
+              "enable_timesnet_layer",
+              "enable_orderflow_tick_ai_layer",
+              "enable_xgboost_stacker",
+              "enable_regime_ml",
+              "enable_sentiment_service",
+              "enable_unsupervised_regime_service",
+              "enable_rl_risk_service",
+              "enable_portfolio_optimization_layer",
+              "enable_ensemble_layer"
+            ],
+            "disabled_feature_groups": [
+              "sma_context",
+              "money_flow_stack",
+              "gann_cycles_advanced_stack",
+              "alternative_data_context_stack"
+            ],
+            "disabled_features": [],
+            "warnings": []
+          },
+          "validation": {
+            "schema_version": "scenario_contract_validation_v1",
+            "status": "ok",
+            "warnings": [],
+            "requires_mamba2_bridge": true,
+            "active_layer_count": 19
+          },
+          "mamba2_evidence": {
+            "schema_version": "mamba2_evidence_v1",
+            "status": "present",
+            "audit_path": "D:\\MT5_robot\\017_CatBoost\\outputs\\mamba2_wsl\\audit\\mamba2_sidecar_usage.jsonl",
+            "latest": {
+              "component": "wsl_mamba2_sidecar",
+              "status": "disabled",
+              "message": "blend_weight is 0.0; Mamba-2 sidecar did not affect probabilities.",
+              "blend_weight": 0.0,
+              "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\sequence\\XAUEUR_M15_mamba2_ssd_wsl.pt",
+              "timestamp": "2026-06-11T05:16:28.816005+00:00",
+              "row_count": 2024
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": ".runtime/jobs/mt5_connection_20260611_075820_500331.jsonl",
+      "modified": "2026-06-11T07:58:20",
+      "bytes": 2498,
+      "last_event": {
+        "ts": "2026-06-11T05:58:20+00:00",
+        "event": "job_done",
+        "mode": "mt5_connection",
+        "job_id": "mt5_connection_20260611_075820_500331"
+      }
+    },
+    {
+      "path": ".runtime/jobs/scenario_contract_1781157500336.jsonl",
+      "modified": "2026-06-11T07:58:20",
+      "bytes": 1928,
+      "last_event": {
+        "ts": "2026-06-11T05:58:20+00:00",
+        "event": "scenario_contract",
+        "report": {
+          "contract": {
+            "schema_version": "scenario_contract_v1",
+            "created_at": "2026-06-11T05:58:20+00:00",
+            "scenario": "mamba2_super_four_ai",
+            "scenario_title": "Mamba-2 Super Four AI",
+            "stack_family": "mamba2_ssd_lab",
+            "layer_preset": "mamba2_super_four_ai_stack",
+            "sequence_backend": "multi_arch_stack",
+            "foundation_mode": "disabled",
+            "foundation_sources": [],
+            "router": "disabled",
+            "external_runtime": "mamba2_ssd_wsl",
+            "strict_risk": true,
+            "active_layers": [
+              "use_legacy_signal_pipeline",
+              "enable_feature_pipeline",
+              "enable_gann_layer",
+              "enable_triple_barrier_labeling",
+              "enable_meta_labeling",
+              "enable_sample_weighting",
+              "enable_model_registry",
+              "enable_sequence_models",
+              "enable_xlstm_layer",
+              "enable_patchtst_layer",
+              "enable_timesnet_layer",
+              "enable_orderflow_tick_ai_layer",
+              "enable_xgboost_stacker",
+              "enable_regime_ml",
+              "enable_sentiment_service",
+              "enable_unsupervised_regime_service",
+              "enable_rl_risk_service",
+              "enable_portfolio_optimization_layer",
+              "enable_ensemble_layer"
+            ],
+            "disabled_feature_groups": [
+              "sma_context",
+              "money_flow_stack",
+              "gann_cycles_advanced_stack",
+              "alternative_data_context_stack"
+            ],
+            "disabled_features": [],
+            "warnings": []
+          },
+          "validation": {
+            "schema_version": "scenario_contract_validation_v1",
+            "status": "ok",
+            "warnings": [],
+            "requires_mamba2_bridge": true,
+            "active_layer_count": 19
+          },
+          "mamba2_evidence": {
+            "schema_version": "mamba2_evidence_v1",
+            "status": "present",
+            "audit_path": "D:\\MT5_robot\\017_CatBoost\\outputs\\mamba2_wsl\\audit\\mamba2_sidecar_usage.jsonl",
+            "latest": {
+              "component": "wsl_mamba2_sidecar",
+              "status": "disabled",
+              "message": "blend_weight is 0.0; Mamba-2 sidecar did not affect probabilities.",
+              "blend_weight": 0.0,
+              "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\sequence\\XAUEUR_M15_mamba2_ssd_wsl.pt",
+              "timestamp": "2026-06-11T05:16:28.816005+00:00",
+              "row_count": 2024
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": ".runtime/jobs/mt5_backtest_20260611_071545_945449.jsonl",
+      "modified": "2026-06-11T07:17:17",
+      "bytes": 3915,
+      "last_event": {
+        "ts": "2026-06-11T05:17:17+00:00",
+        "event": "job_done",
+        "mode": "mt5_backtest",
+        "job_id": "mt5_backtest_20260611_071545_945449"
+      }
+    },
+    {
+      "path": ".runtime/jobs/scenario_contract_1781154945464.jsonl",
+      "modified": "2026-06-11T07:15:45",
+      "bytes": 1929,
+      "last_event": {
+        "ts": "2026-06-11T05:15:45+00:00",
+        "event": "scenario_contract",
+        "report": {
+          "contract": {
+            "schema_version": "scenario_contract_v1",
+            "created_at": "2026-06-11T05:15:45+00:00",
+            "scenario": "mamba2_super_four_ai",
+            "scenario_title": "Mamba-2 Super Four AI",
+            "stack_family": "mamba2_ssd_lab",
+            "layer_preset": "mamba2_super_four_ai_stack",
+            "sequence_backend": "multi_arch_stack",
+            "foundation_mode": "disabled",
+            "foundation_sources": [],
+            "router": "disabled",
+            "external_runtime": "mamba2_ssd_wsl",
+            "strict_risk": false,
+            "active_layers": [
+              "use_legacy_signal_pipeline",
+              "enable_feature_pipeline",
+              "enable_gann_layer",
+              "enable_triple_barrier_labeling",
+              "enable_meta_labeling",
+              "enable_sample_weighting",
+              "enable_model_registry",
+              "enable_sequence_models",
+              "enable_xlstm_layer",
+              "enable_patchtst_layer",
+              "enable_timesnet_layer",
+              "enable_orderflow_tick_ai_layer",
+              "enable_xgboost_stacker",
+              "enable_regime_ml",
+              "enable_sentiment_service",
+              "enable_unsupervised_regime_service",
+              "enable_rl_risk_service",
+              "enable_portfolio_optimization_layer",
+              "enable_ensemble_layer"
+            ],
+            "disabled_feature_groups": [
+              "sma_context",
+              "money_flow_stack",
+              "gann_cycles_advanced_stack",
+              "alternative_data_context_stack"
+            ],
+            "disabled_features": [],
+            "warnings": []
+          },
+          "validation": {
+            "schema_version": "scenario_contract_validation_v1",
+            "status": "ok",
+            "warnings": [],
+            "requires_mamba2_bridge": true,
+            "active_layer_count": 19
+          },
+          "mamba2_evidence": {
+            "schema_version": "mamba2_evidence_v1",
+            "status": "present",
+            "audit_path": "D:\\MT5_robot\\017_CatBoost\\outputs\\mamba2_wsl\\audit\\mamba2_sidecar_usage.jsonl",
+            "latest": {
+              "component": "wsl_mamba2_sidecar",
+              "status": "disabled",
+              "message": "blend_weight is 0.0; Mamba-2 sidecar did not affect probabilities.",
+              "blend_weight": 0.0,
+              "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\sequence\\XAUEUR_M15_mamba2_ssd_wsl.pt",
+              "timestamp": "2026-06-11T05:15:29.176907+00:00",
+              "row_count": 2024
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": ".runtime/jobs/dual_backtest_20260611_071447_887356.jsonl",
+      "modified": "2026-06-11T07:15:32",
+      "bytes": 4056,
+      "last_event": {
+        "ts": "2026-06-11T05:15:32+00:00",
+        "event": "job_done",
+        "mode": "dual_backtest",
+        "job_id": "dual_backtest_20260611_071447_887356"
+      }
+    },
+    {
+      "path": ".runtime/jobs/scenario_contract_1781154887414.jsonl",
+      "modified": "2026-06-11T07:14:47",
+      "bytes": 1929,
+      "last_event": {
+        "ts": "2026-06-11T05:14:47+00:00",
+        "event": "scenario_contract",
+        "report": {
+          "contract": {
+            "schema_version": "scenario_contract_v1",
+            "created_at": "2026-06-11T05:14:47+00:00",
+            "scenario": "mamba2_super_four_ai",
+            "scenario_title": "Mamba-2 Super Four AI",
+            "stack_family": "mamba2_ssd_lab",
+            "layer_preset": "mamba2_super_four_ai_stack",
+            "sequence_backend": "multi_arch_stack",
+            "foundation_mode": "disabled",
+            "foundation_sources": [],
+            "router": "disabled",
+            "external_runtime": "mamba2_ssd_wsl",
+            "strict_risk": false,
+            "active_layers": [
+              "use_legacy_signal_pipeline",
+              "enable_feature_pipeline",
+              "enable_gann_layer",
+              "enable_triple_barrier_labeling",
+              "enable_meta_labeling",
+              "enable_sample_weighting",
+              "enable_model_registry",
+              "enable_sequence_models",
+              "enable_xlstm_layer",
+              "enable_patchtst_layer",
+              "enable_timesnet_layer",
+              "enable_orderflow_tick_ai_layer",
+              "enable_xgboost_stacker",
+              "enable_regime_ml",
+              "enable_sentiment_service",
+              "enable_unsupervised_regime_service",
+              "enable_rl_risk_service",
+              "enable_portfolio_optimization_layer",
+              "enable_ensemble_layer"
+            ],
+            "disabled_feature_groups": [
+              "sma_context",
+              "money_flow_stack",
+              "gann_cycles_advanced_stack",
+              "alternative_data_context_stack"
+            ],
+            "disabled_features": [],
+            "warnings": []
+          },
+          "validation": {
+            "schema_version": "scenario_contract_validation_v1",
+            "status": "ok",
+            "warnings": [],
+            "requires_mamba2_bridge": true,
+            "active_layer_count": 19
+          },
+          "mamba2_evidence": {
+            "schema_version": "mamba2_evidence_v1",
+            "status": "present",
+            "audit_path": "D:\\MT5_robot\\017_CatBoost\\outputs\\mamba2_wsl\\audit\\mamba2_sidecar_usage.jsonl",
+            "latest": {
+              "component": "wsl_mamba2_sidecar",
+              "status": "disabled",
+              "message": "blend_weight is 0.0; Mamba-2 sidecar did not affect probabilities.",
+              "blend_weight": 0.0,
+              "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\sequence\\XAUEUR_M15_mamba2_ssd_wsl.pt",
+              "timestamp": "2026-06-11T05:02:03.407707+00:00",
+              "row_count": 2024
+            }
+          }
+        }
+      }
+    }
+  ],
+  "config": {
+    "symbols": [
+      "XAUEUR"
+    ],
+    "timeframe": "M15",
+    "stack_family": "mamba2_ssd_lab",
+    "selected_stack_scenario": "mamba2_super_four_ai",
+    "selected_layer_preset": "mamba2_super_four_ai_stack",
+    "backtest_start_date": "2026-04-01",
+    "backtest_end_date": "2026-05-01",
+    "backtest_initial_deposit": 500.0,
+    "entry_confidence_threshold": 0.25,
+    "backtest_close_on_flat_signal": true,
+    "top_down_gate_enabled": false,
+    "top_down_gate_mode": "soft",
+    "top_down_gate_timeframes": [
+      "D1",
+      "H4",
+      "H1"
+    ],
+    "top_down_gate_min_agreement": 2,
+    "ensemble_uncertainty_filter_enabled": false,
+    "sequence_num_workers": 0,
+    "sequence_use_amp": true,
+    "wsl_mamba2_train_sidecar": true,
+    "wsl_mamba2_training_max_windows": 120000
+  },
+  "latest_artifacts": [
+    {
+      "path": "datasets/manifests/mt5_backtest_launch/XAUEUR_M15_20260611T061755_2a8a21ae.json",
+      "bytes": 94714,
+      "modified": "2026-06-11T08:17:55"
+    },
+    {
+      "path": "datasets/manifests/mt5_backtest_launch/XAUEUR_M15_20260611T051715_56c8d366.json",
+      "bytes": 94711,
+      "modified": "2026-06-11T07:17:15"
+    },
+    {
+      "path": "datasets/manifests/mt5_backtest_launch/XAUEUR_M15_20260611T050255_676ba4d8.json",
+      "bytes": 94617,
+      "modified": "2026-06-11T07:02:55"
+    },
+    {
+      "path": "research/reports/catboost_train_report_XAUUSD_M15_20260611T042219_64760584.json",
+      "bytes": 8239,
+      "modified": "2026-06-11T06:22:30"
+    },
+    {
+      "path": "datasets/manifests/training_dataset/XAUUSD_M15_20260611T042219_64760584.json",
+      "bytes": 3779,
+      "modified": "2026-06-11T06:22:19"
+    },
+    {
+      "path": "research/reports/catboost_train_report_XAUUSD_M15_20260610T161836_1f2676bf.json",
+      "bytes": 9169,
+      "modified": "2026-06-10T18:18:46"
+    },
+    {
+      "path": "datasets/manifests/training_dataset/XAUUSD_M15_20260610T161836_1f2676bf.json",
+      "bytes": 4247,
+      "modified": "2026-06-10T18:18:36"
+    },
+    {
+      "path": "datasets/manifests/stack_training_source/XAUUSD_M15_20260610T161818_7ccd3778.json",
+      "bytes": 54097,
+      "modified": "2026-06-10T18:18:18"
+    },
+    {
+      "path": "research/reports/deep_sequence/XAUUSD_M15_deep_sequence_20260610T150447Z.json",
+      "bytes": 7851,
+      "modified": "2026-06-10T17:04:47"
+    },
+    {
+      "path": "research/reports/deep_sequence/XAUUSD_M15_deep_sequence_20260610T150338Z.json",
+      "bytes": 7552,
+      "modified": "2026-06-10T17:03:38"
+    },
+    {
+      "path": "research/reports/deep_sequence/XAUUSD_M15_deep_sequence_20260610T145149Z.json",
+      "bytes": 4962,
+      "modified": "2026-06-10T16:51:49"
+    },
+    {
+      "path": "research/reports/deep_sequence/XAUUSD_M15_deep_sequence_20260610T145113Z.json",
+      "bytes": 5368,
+      "modified": "2026-06-10T16:51:13"
+    },
+    {
+      "path": "models/catalog/mamba2_ssd_lab/XAUEUR_M15_stack_status.json",
+      "bytes": 41668,
+      "modified": "2026-06-10T16:40:34"
+    },
+    {
+      "path": "research/reports/multi_model_train_report_XAUEUR_M15_20260610T044818_29eeec47.json",
+      "bytes": 24342,
+      "modified": "2026-06-10T16:40:34"
+    },
+    {
+      "path": "research/reports/wsl_mamba2_sidecar_train_XAUEUR_M15_20260610T044810_b86fba00.json",
+      "bytes": 8433,
+      "modified": "2026-06-10T16:40:34"
+    },
+    {
+      "path": "research/validation/top_down_gate_20260610T073055Z/top_down_gate_signals.csv",
+      "bytes": 12466507,
+      "modified": "2026-06-10T09:31:39"
+    },
+    {
+      "path": "research/validation/top_down_gate_20260610T073055Z/REPORT.md",
+      "bytes": 663,
+      "modified": "2026-06-10T09:31:38"
+    },
+    {
+      "path": "research/validation/top_down_gate_20260610T073055Z/top_down_gate_impact.csv",
+      "bytes": 224,
+      "modified": "2026-06-10T09:31:38"
+    },
+    {
+      "path": "research/validation/top_down_gate_20260610T073055Z/top_down_gate_impact.json",
+      "bytes": 1394,
+      "modified": "2026-06-10T09:31:38"
+    },
+    {
+      "path": "research/reports/catboost_train_report_XAUEUR_M15_20260610T044818_29eeec47.json",
+      "bytes": 9181,
+      "modified": "2026-06-10T06:48:30"
+    }
+  ]
+}

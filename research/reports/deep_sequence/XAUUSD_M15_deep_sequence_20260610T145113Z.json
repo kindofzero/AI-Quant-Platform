@@ -1,0 +1,169 @@
+{
+  "created_at": "2026-06-10T14:51:13.596329+00:00",
+  "config": {
+    "symbol": "XAUUSD",
+    "timeframe": "M15",
+    "architectures": [
+      "vlstm"
+    ],
+    "sequence_length": 32,
+    "horizon": 3,
+    "min_samples": 80,
+    "walk_forward_splits": 4,
+    "epochs": 1,
+    "batch_size": 64,
+    "hidden_size": 16,
+    "learning_rate": 0.0008,
+    "probability_threshold": 0.57,
+    "max_train_samples": 320,
+    "cost_bps": 2.5,
+    "device": "cpu",
+    "use_amp": true,
+    "use_xgboost_stacker": true,
+    "foundation_mode": "features_only",
+    "llm_agent_mode": "disabled_research_only"
+  },
+  "metadata": {
+    "manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\training_dataset\\XAUUSD_M15_20260609T180518_72f9f0a1.json",
+    "manifest_type": "training_dataset",
+    "manifest_artifacts": {
+      "features_parquet": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_M15_fs_495c097a7ddf_features.parquet",
+      "labels_parquet": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_M15_fs_495c097a7ddf_labels.parquet",
+      "weights_parquet": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_M15_fs_495c097a7ddf_weights.parquet",
+      "feature_set_manifest_path": "D:\\MT5_robot\\017_CatBoost\\features\\store\\versions\\fs_495c097a7ddf.json",
+      "source_manifest_path": "D:\\MT5_robot\\017_CatBoost\\models\\versions\\mamba2_ssd_lab\\XAUUSD_M15\\20260604211753_hybrid_quant_smc_lab_disabled\\metadata\\source_manifest_path.json",
+      "source_snapshot_ids": [
+        "90153d40695c4c86a0eac9d142ff58b0",
+        "536ad7fb9baf43d39b0b0828529ab2ab",
+        "0625d0058cc240b7ab1b5e3edadc47ce",
+        "a9427ff5e25a47619dd0fddeaace240a",
+        "1bdcf4bff41a4794b2dbe8a88b574e33"
+      ]
+    }
+  },
+  "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\sequence\\XAUUSD_M15_deep_sequence_research.pkl",
+  "sample_count": 5150,
+  "feature_count": 16,
+  "feature_columns": [
+    "volume",
+    "high",
+    "close",
+    "open",
+    "low",
+    "swing_vwap_anchor_age",
+    "stoch_k_14",
+    "williams_r_14",
+    "stoch_d_3",
+    "rsi_7",
+    "rsi",
+    "rsi_21",
+    "adx_14",
+    "plus_di_14",
+    "minus_di_14",
+    "swing_vwap_anchor_distance_atr"
+  ],
+  "walk_forward_metrics": [
+    {
+      "split": 1.0,
+      "accuracy": 0.42718446601941745,
+      "samples": 1030.0
+    },
+    {
+      "split": 2.0,
+      "accuracy": 0.5776699029126213,
+      "samples": 1030.0
+    },
+    {
+      "split": 3.0,
+      "accuracy": 0.5922330097087378,
+      "samples": 1030.0
+    },
+    {
+      "split": 4.0,
+      "accuracy": 0.5864077669902913,
+      "samples": 1030.0
+    }
+  ],
+  "cost_aware_metrics": {
+    "net_return_sum": 0.0,
+    "net_return_mean": 0.0,
+    "sharpe_like": 0.0,
+    "max_drawdown": 0.0,
+    "trade_count_proxy": 0.0,
+    "active_bar_fraction": 0.0,
+    "directional_hit_rate": 0.0,
+    "buy_mean": 0.5051813721656799,
+    "hold_mean": 0.06546563655138016,
+    "sell_mean": 0.4293529689311981
+  },
+  "hud_rows": [
+    {
+      "timeframe": "M15",
+      "action": "SELL",
+      "stack_probability": 0.45638328790664673,
+      "mean_probability": 0.45638328790664673,
+      "confidence": 0.08723342418670654,
+      "agreement": 1.0,
+      "accuracy": 0.28125,
+      "samples": 320,
+      "slstm_probability": 0.5,
+      "vlstm_probability": 0.45638328790664673,
+      "tcn_probability": 0.5,
+      "patchtst_probability": 0.5,
+      "tft_probability": 0.5,
+      "timesnet_probability": 0.5,
+      "orderflow_probability": 0.5,
+      "gru_probability": 0.5,
+      "mamba_probability": 0.5,
+      "sell_probability": 0.41057106852531433,
+      "hold_probability": 0.26609137654304504,
+      "buy_probability": 0.323337584733963,
+      "director_class": 0,
+      "state": "ready:mean_stack@cpu"
+    },
+    {
+      "timeframe": "STACK/M15",
+      "action": "HOLD",
+      "stack_probability": 0.5652729868888855,
+      "mean_probability": 0.5652729868888855,
+      "confidence": 0.130545973777771,
+      "agreement": 1.0,
+      "accuracy": 0.545873786407767,
+      "samples": 5150,
+      "slstm_probability": 0.5652729868888855,
+      "vlstm_probability": 0.5652729868888855,
+      "tcn_probability": 0.5652729868888855,
+      "patchtst_probability": 0.5652729868888855,
+      "tft_probability": 0.5652729868888855,
+      "timesnet_probability": 0.5652729868888855,
+      "orderflow_probability": 0.5652729868888855,
+      "gru_probability": 0.5652729868888855,
+      "mamba_probability": 0.5652729868888855,
+      "sell_probability": 0.2877691686153412,
+      "hold_probability": 0.4283486604690552,
+      "buy_probability": 0.28388217091560364,
+      "director_class": 1,
+      "state": "ready:xgboost"
+    }
+  ],
+  "runtime_info": {
+    "requested_device": "cpu",
+    "resolved_device": "cpu",
+    "device_type": "cpu",
+    "amp_enabled": false,
+    "pin_memory": false,
+    "non_blocking": false,
+    "num_workers": 0,
+    "prefetch_factor": null,
+    "persistent_workers": false,
+    "compile_enabled": false,
+    "tf32_enabled": false,
+    "batch_size": 64,
+    "torch_available": true,
+    "cuda_available": true,
+    "reason": "CPU selected explicitly."
+  },
+  "training_windows": {
+    "M15": 320
+  }
+}

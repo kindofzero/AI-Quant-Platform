@@ -1,0 +1,17 @@
+{
+  "stage": "stage7_director_ensemble_v2",
+  "status": "completed_contract_audit_not_retrained",
+  "audit_dir": "D:/MT5_robot/017_CatBoost/research/validation/director_contract_20260609T155641_19056b",
+  "implemented": [
+    "tools/audit_director_decision_contract.py",
+    "required input schema for Director V2",
+    "diagnostics for final/director mismatch and model disagreement"
+  ],
+  "evidence": [
+    "contract passed on 4864 OOS trade rows",
+    "director_final_mismatch_rate ~0.2607",
+    "mean_model_agreement ~0.7969",
+    "optional specialist columns present: 8"
+  ],
+  "decision": "Ready to train Director V2 only after MT5 parity and no-contamination OOS are restored; do not replace current director yet."
+}

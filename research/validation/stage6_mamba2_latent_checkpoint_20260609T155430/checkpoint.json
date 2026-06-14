@@ -1,0 +1,17 @@
+{
+  "stage": "stage6_mamba2_ssd_latent_state_prototype",
+  "status": "completed_contract_audit_not_trading_promotion",
+  "audit_dir": "D:/MT5_robot/017_CatBoost/research/validation/mamba2_latent_contract_20260609T155430_dc2e13",
+  "implemented": [
+    "tools/audit_mamba2_latent_state_contract.py",
+    "latent schema hash from feature_columns, target, sequence_length, d_model, max_windows",
+    "required runtime output contract for mamba2_state/probability/uncertainty/embedding_norm",
+    "artifact existence and request/result feature-count consistency checks"
+  ],
+  "evidence": [
+    "latest 5 sidecar results passed contract audit",
+    "CUDA device confirmed in sidecar results",
+    "feature schema hashes differ across trainings, so ablations must be schema-hash scoped"
+  ],
+  "decision": "Mamba2 is ready as audited context artifact, not yet promoted as trading utility layer until with/without latent-state OOS ablation and MT5 parity are complete."
+}

@@ -1,0 +1,344 @@
+{
+  "status": "trained_with_warnings",
+  "source_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\stack_training_source\\XAUUSD_M15_20260530T185410_067f6e97.json",
+  "training_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\training_dataset\\XAUUSD_M15_20260601T124408_f391bfa5.json",
+  "started_at": "2026-06-01T14:43:56",
+  "finished_at": "2026-06-01T15:19:03",
+  "duration_seconds": 2106.313,
+  "components": [
+    {
+      "component": "training_dataset_builder",
+      "status": "ready",
+      "message": "Training dataset built successfully.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\training_dataset\\XAUUSD_M15_20260601T124408_f391bfa5.json",
+      "report_path": "D:\\MT5_robot\\017_CatBoost\\features\\store\\versions\\fs_35d656635cff.json",
+      "sample_count": 8391,
+      "feature_count": 131,
+      "metrics": {
+        "feature_set_version_id": "fs_35d656635cff",
+        "features_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_M15_fs_35d656635cff_features.parquet",
+        "labels_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_M15_fs_35d656635cff_labels.parquet",
+        "weights_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_M15_fs_35d656635cff_weights.parquet"
+      }
+    },
+    {
+      "component": "catboost_meta",
+      "status": "trained",
+      "message": "Training completed successfully.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\XAUUSD_M15.cbm",
+      "report_path": "D:\\MT5_robot\\017_CatBoost\\research\\reports\\catboost_train_report_XAUUSD_M15_20260601T124408_f391bfa5.json",
+      "sample_count": 8391,
+      "feature_count": 131,
+      "metrics": {
+        "walk_forward_metrics": [
+          {
+            "split": 1.0,
+            "accuracy": 0.5706618962432916,
+            "samples": 1118.0
+          },
+          {
+            "split": 2.0,
+            "accuracy": 0.5652951699463328,
+            "samples": 1118.0
+          },
+          {
+            "split": 3.0,
+            "accuracy": 0.6064400715563506,
+            "samples": 1118.0
+          },
+          {
+            "split": 4.0,
+            "accuracy": 0.554561717352415,
+            "samples": 1118.0
+          },
+          {
+            "split": 5.0,
+            "accuracy": 0.5742397137745975,
+            "samples": 1118.0
+          }
+        ],
+        "label_distribution": {
+          "0": 4872,
+          "1": 3519
+        }
+      }
+    },
+    {
+      "component": "tree_ensemble",
+      "status": "trained",
+      "message": "RandomForest and XGBoost tabular ensemble trained.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\tabular\\XAUUSD_M15_trees.pkl",
+      "report_path": "",
+      "sample_count": 8391,
+      "feature_count": 131,
+      "metrics": {
+        "class_balance": {
+          "0": 4872,
+          "1": 3519
+        }
+      }
+    },
+    {
+      "component": "deep_director_stack",
+      "status": "trained",
+      "message": "xLSTM/GRU/Mamba + XGBoost director trained from source market frame.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\xlstm_chronos_lab\\sequence\\XAUUSD_M15_multi_arch_stack.pkl",
+      "report_path": "",
+      "sample_count": 118046,
+      "feature_count": 131,
+      "metrics": {
+        "walk_forward_metrics": [
+          {
+            "split": 1.0,
+            "accuracy": 0.4888177289824133,
+            "samples": 19674.0
+          },
+          {
+            "split": 2.0,
+            "accuracy": 0.49461217850970823,
+            "samples": 19674.0
+          },
+          {
+            "split": 3.0,
+            "accuracy": 0.4850055911355088,
+            "samples": 19674.0
+          },
+          {
+            "split": 4.0,
+            "accuracy": 0.4615736505032022,
+            "samples": 19674.0
+          },
+          {
+            "split": 5.0,
+            "accuracy": 0.36999390119943076,
+            "samples": 19676.0
+          }
+        ],
+        "available_timeframes": [
+          "D1",
+          "H1",
+          "H4",
+          "M15",
+          "M30"
+        ],
+        "director_class_distribution": {
+          "0": 52043,
+          "1": 2097,
+          "2": 63906
+        },
+        "hud_rows": [
+          {
+            "timeframe": "M15",
+            "action": "HOLD",
+            "stack_probability": 0.297605961561203,
+            "mean_probability": 0.2976059416929881,
+            "confidence": 0.3954151717597239,
+            "agreement": 0.9768449081055705,
+            "accuracy": 0.5094438318206237,
+            "samples": 117888,
+            "slstm_probability": 0.28411656618118286,
+            "tcn_probability": 0.5,
+            "patchtst_probability": 0.31238722801208496,
+            "tft_probability": 0.2963140308856964,
+            "timesnet_probability": 0.5,
+            "orderflow_probability": 0.5,
+            "gru_probability": 0.5,
+            "mamba_probability": 0.5,
+            "sell_probability": 0.4048120081424713,
+            "hold_probability": 0.5951642394065857,
+            "buy_probability": 2.3846061594667844e-05,
+            "director_class": 1,
+            "state": "ready:mean_stack@cuda|xlstm_chronos_track|router=0/0.00|router_mode=heuristic|risk=0.99",
+            "stack_family": "xlstm_chronos_lab",
+            "stack_variant": "xlstm_chronos_track",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.0037247443106025457,
+            "strict_risk_gate": 0.9860573410987854
+          },
+          {
+            "timeframe": "M30",
+            "action": "HOLD",
+            "stack_probability": 0.29935717582702637,
+            "mean_probability": 0.29935718576113385,
+            "confidence": 0.37692344903553293,
+            "agreement": 0.9392896321838757,
+            "accuracy": 0.5222769474637681,
+            "samples": 58879,
+            "slstm_probability": 0.29434582591056824,
+            "tcn_probability": 0.5,
+            "patchtst_probability": 0.26493969559669495,
+            "tft_probability": 0.3387860357761383,
+            "timesnet_probability": 0.5,
+            "orderflow_probability": 0.5,
+            "gru_probability": 0.5,
+            "mamba_probability": 0.5,
+            "sell_probability": 0.4013380706310272,
+            "hold_probability": 0.598609447479248,
+            "buy_probability": 5.245067222858779e-05,
+            "director_class": 1,
+            "state": "ready:mean_stack@cuda|xlstm_chronos_track|router=0/0.00|router_mode=heuristic|risk=0.99",
+            "stack_family": "xlstm_chronos_lab",
+            "stack_variant": "xlstm_chronos_track",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.0037247443106025457,
+            "strict_risk_gate": 0.9860573410987854
+          },
+          {
+            "timeframe": "H1",
+            "action": "HOLD",
+            "stack_probability": 0.28622305393218994,
+            "mean_probability": 0.28622303406397503,
+            "confidence": 0.40455543864940574,
+            "agreement": 0.9462092290369812,
+            "accuracy": 0.5172765957446809,
+            "samples": 29374,
+            "slstm_probability": 0.28346195816993713,
+            "tcn_probability": 0.5,
+            "patchtst_probability": 0.25475049018859863,
+            "tft_probability": 0.3204566538333893,
+            "timesnet_probability": 0.5,
+            "orderflow_probability": 0.5,
+            "gru_probability": 0.5,
+            "mamba_probability": 0.5,
+            "sell_probability": 0.42804262042045593,
+            "hold_probability": 0.5714687705039978,
+            "buy_probability": 0.0004886556998826563,
+            "director_class": 1,
+            "state": "ready:mean_stack@cuda|xlstm_chronos_track|router=0/0.00|router_mode=heuristic|risk=0.99",
+            "stack_family": "xlstm_chronos_lab",
+            "stack_variant": "xlstm_chronos_track",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.0037247443106025457,
+            "strict_risk_gate": 0.9860573410987854
+          },
+          {
+            "timeframe": "H4",
+            "action": "HOLD",
+            "stack_probability": 0.3574668765068054,
+            "mean_probability": 0.3574668864409129,
+            "confidence": 0.2503666993501608,
+            "agreement": 0.8782754955977474,
+            "accuracy": 0.5372937293729373,
+            "samples": 7574,
+            "slstm_probability": 0.27160802483558655,
+            "tcn_probability": 0.5,
+            "patchtst_probability": 0.3951510787010193,
+            "tft_probability": 0.4056415557861328,
+            "timesnet_probability": 0.5,
+            "orderflow_probability": 0.5,
+            "gru_probability": 0.5,
+            "mamba_probability": 0.5,
+            "sell_probability": 0.2884855568408966,
+            "hold_probability": 0.7080950736999512,
+            "buy_probability": 0.0034193277824670076,
+            "director_class": 1,
+            "state": "ready:mean_stack@cuda|xlstm_chronos_track|router=0/0.00|router_mode=heuristic|risk=0.99",
+            "stack_family": "xlstm_chronos_lab",
+            "stack_variant": "xlstm_chronos_track",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.0037247443106025457,
+            "strict_risk_gate": 0.9860573410987854
+          },
+          {
+            "timeframe": "D1",
+            "action": "SELL",
+            "stack_probability": 0.1703905165195465,
+            "mean_probability": 0.17039050658543906,
+            "confidence": 0.59154656222327,
+            "agreement": 0.8973445726999991,
+            "accuracy": 0.5160818713450293,
+            "samples": 1139,
+            "slstm_probability": 0.2407332956790924,
+            "tcn_probability": 0.5,
+            "patchtst_probability": 0.11970394849777222,
+            "tft_probability": 0.15073427557945251,
+            "timesnet_probability": 0.5,
+            "orderflow_probability": 0.5,
+            "gru_probability": 0.5,
+            "mamba_probability": 0.5,
+            "sell_probability": 0.6723710894584656,
+            "hold_probability": 0.314476877450943,
+            "buy_probability": 0.013152073137462139,
+            "director_class": 0,
+            "state": "ready:mean_stack@cuda|xlstm_chronos_track|router=0/0.00|router_mode=heuristic|risk=0.99",
+            "stack_family": "xlstm_chronos_lab",
+            "stack_variant": "xlstm_chronos_track",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.0037247443106025457,
+            "strict_risk_gate": 0.9860573410987854
+          },
+          {
+            "timeframe": "STACK/M15",
+            "action": "BUY",
+            "stack_probability": 0.6740713715553284,
+            "mean_probability": 0.6740713715553284,
+            "confidence": 0.34814274311065674,
+            "agreement": 1.0,
+            "accuracy": 0.46000061006605264,
+            "samples": 118046,
+            "slstm_probability": 0.6740713715553284,
+            "tcn_probability": 0.6740713715553284,
+            "patchtst_probability": 0.6740713715553284,
+            "tft_probability": 0.6740713715553284,
+            "timesnet_probability": 0.6740713715553284,
+            "orderflow_probability": 0.6740713715553284,
+            "gru_probability": 0.6740713715553284,
+            "mamba_probability": 0.6740713715553284,
+            "sell_probability": 0.20238138735294342,
+            "hold_probability": 0.3301517367362976,
+            "buy_probability": 0.4674668312072754,
+            "director_class": 2,
+            "state": "ready:xgboost|xlstm_chronos_track|router=0/0.00|router_mode=heuristic|risk=0.99",
+            "stack_family": "xlstm_chronos_lab",
+            "stack_variant": "xlstm_chronos_track",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.0037247443106025457,
+            "strict_risk_gate": 0.9860573410987854
+          }
+        ],
+        "runtime_info": {
+          "requested_device": "auto",
+          "resolved_device": "cuda",
+          "device_type": "cuda",
+          "amp_enabled": true,
+          "pin_memory": true,
+          "non_blocking": true,
+          "num_workers": 0,
+          "prefetch_factor": null,
+          "persistent_workers": false,
+          "compile_enabled": false,
+          "batch_size": 64,
+          "torch_available": true,
+          "cuda_available": true,
+          "reason": "CUDA device detected automatically.",
+          "stack_family": "xlstm_chronos_lab",
+          "stack_variant": "xlstm_chronos_track",
+          "foundation_sources": [
+            "chronos2"
+          ],
+          "foundation_status": {
+            "chronos2": "loaded@cuda"
+          },
+          "regime_router": true,
+          "regime_router_mode": "heuristic",
+          "strict_risk_layer": true,
+          "lab_profile": "xlstm_chronos_parallel",
+          "chronos_priority": true,
+          "architectures": [
+            "slstm"
+          ]
+        }
+      }
+    },
+    {
+      "component": "auxiliary_ai_layers",
+      "status": "error",
+      "message": "Auxiliary AI layer training failed: ['of_spread_zscore', 'of_imbalance', 'of_delta_pressure', 'of_liquidity_sweep_score']",
+      "artifact_path": "",
+      "report_path": "",
+      "sample_count": 0,
+      "feature_count": 0,
+      "metrics": {}
+    }
+  ]
+}

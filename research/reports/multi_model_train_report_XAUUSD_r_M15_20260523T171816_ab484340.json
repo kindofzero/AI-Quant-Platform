@@ -1,0 +1,69 @@
+{
+  "status": "trained",
+  "source_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\research_dataset_large\\XAUUSD_r_M15_20260523T170824_fa558bf3.json",
+  "training_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\training_dataset\\XAUUSD_r_M15_20260523T171816_ab484340.json",
+  "components": [
+    {
+      "component": "training_dataset_builder",
+      "status": "ready",
+      "message": "Training dataset built successfully.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\training_dataset\\XAUUSD_r_M15_20260523T171816_ab484340.json",
+      "report_path": "D:\\MT5_robot\\017_CatBoost\\features\\store\\versions\\fs_ab0cb1fac3bd.json",
+      "sample_count": 124,
+      "feature_count": 15,
+      "metrics": {
+        "feature_set_version_id": "fs_ab0cb1fac3bd",
+        "features_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_r_M15_fs_ab0cb1fac3bd_features.parquet",
+        "labels_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_r_M15_fs_ab0cb1fac3bd_labels.parquet",
+        "weights_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_r_M15_fs_ab0cb1fac3bd_weights.parquet"
+      }
+    },
+    {
+      "component": "catboost_meta",
+      "status": "trained",
+      "message": "Training completed successfully.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\XAUUSD.r_M15.cbm",
+      "report_path": "D:\\MT5_robot\\017_CatBoost\\research\\reports\\catboost_train_report_XAUUSD_r_M15_20260523T171816_ab484340.json",
+      "sample_count": 124,
+      "feature_count": 15,
+      "metrics": {
+        "walk_forward_metrics": [
+          {
+            "split": 1.0,
+            "accuracy": 0.6,
+            "samples": 20.0
+          }
+        ],
+        "label_distribution": {
+          "0": 69,
+          "1": 55
+        }
+      }
+    },
+    {
+      "component": "tree_ensemble",
+      "status": "trained",
+      "message": "RandomForest and XGBoost tabular ensemble trained.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\tabular\\XAUUSD.r_M15_trees.pkl",
+      "report_path": "",
+      "sample_count": 124,
+      "feature_count": 15,
+      "metrics": {
+        "class_balance": {
+          "0": 69,
+          "1": 55
+        }
+      }
+    },
+    {
+      "component": "deep_director_stack",
+      "status": "error",
+      "message": "Deep director training failed: ['fracdiff_close', 'regime_code']",
+      "artifact_path": "",
+      "report_path": "",
+      "sample_count": 0,
+      "feature_count": 15,
+      "metrics": null
+    }
+  ]
+}

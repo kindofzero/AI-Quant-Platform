@@ -1,0 +1,29 @@
+[tool.pytest.ini_options]
+# Repo root on sys.path so tests can `import config`, `import risk_manager`, etc.
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "heavy: tests that import heavy ML deps (catboost/torch) or backtester; run after training is idle",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+# Artifact and backup areas must never be linted/reformatted.
+extend-exclude = [
+    ".runtime",
+    "_restore_points",
+    ".wsl_mamba2_env",
+    "external_models",
+    "external_model_envs",
+    "standalone_projects",
+    "catboost_info",
+    "books",
+    "docx_render_top10",
+]
+
+[tool.ruff.lint]
+# Advisory baseline — start small, tighten over time (Phase 4).
+select = ["E", "F", "I"]
+ignore = ["E501"]  # line length handled by formatter, not enforced yet

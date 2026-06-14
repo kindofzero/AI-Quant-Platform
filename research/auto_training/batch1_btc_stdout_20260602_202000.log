@@ -1,0 +1,245 @@
+2026-06-02 20:20:05 | Turnkey auto trainer started | run_id=20260602_202005 | root=D:\MT5_robot\017_CatBoost
+2026-06-02 20:20:05 | Resolved training context | symbol=BTCUSD | timeframe=M15 | period=2021-01-01..2026-01-01 | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\BTCUSD_M15_20260530T113451_d321f1f4.json
+2026-06-02 20:20:05 | Planned steps: 5
+2026-06-02 20:20:05 | PLAN 1/5 | group=batch1_top5 | scenario=mamba2_nexus_tick_intelligence | resume=False
+2026-06-02 20:20:05 | PLAN 2/5 | group=batch1_top5 | scenario=mamba2_ssd_hybrid_systems | resume=False
+2026-06-02 20:20:05 | PLAN 3/5 | group=batch1_top5 | scenario=renaissance_mamba_style | resume=False
+2026-06-02 20:20:05 | PLAN 4/5 | group=batch1_top5 | scenario=mamba2_ssd_ccd_lab | resume=False
+2026-06-02 20:20:05 | PLAN 5/5 | group=batch1_top5 | scenario=meta_label_guardian_lab | resume=False
+2026-06-02 20:20:05 | QUEUE STEP 1/5 | group=batch1_top5
+2026-06-02 20:20:05 | STEP START | scenario=mamba2_nexus_tick_intelligence | layers=['tcn', 'patchtst', 'timesnet'] | resume=False | reason=
+2026-06-02 20:20:05 | Stopping Mamba-2 bridge to free GPU memory | reason=before mamba2_nexus_tick_intelligence
+2026-06-02 20:20:13,114 | INFO | TradingApplication | Active layer stack: legacy_signal_pipeline, feature_pipeline, triple_barrier_labeling, meta_labeling, sample_weighting, model_registry, sequence_models, xlstm_layer, tcn_layer, patchtst_layer, tft_layer, timesnet_layer, orderflow_tick_ai_layer, ai_scalper_layer, xgboost_stacker, sentiment_service, portfolio_optimization_layer, ensemble_layer, finrl_layer | family=mamba2_ssd_lab
+2026-06-02 20:20:13 | Training from local manifest | scenario=mamba2_nexus_tick_intelligence | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\BTCUSD_M15_20260530T113451_d321f1f4.json
+2026-06-02 20:20:44 | [mamba2_nexus_tick_intelligence] Training Dataset | running | 42.0% | Building dedicated training dataset | BTCUSD M15
+2026-06-02 20:20:48 | [mamba2_nexus_tick_intelligence] Training Dataset | done | 50.0% | Training dataset built successfully. | samples=7582 | features=230
+2026-06-02 20:20:48 | [mamba2_nexus_tick_intelligence] CatBoost Meta | running | 56.0% | Training CatBoost meta-model | BTCUSD M15
+2026-06-02 20:20:55 | Releasing Python/CUDA memory | reason=mamba2_nexus_tick_intelligence
+2026-06-02 20:20:55 | STEP ERROR first attempt | scenario=mamba2_nexus_tick_intelligence | You can't change params of fitted model.
+2026-06-02 20:20:55 | Traceback (most recent call last):
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 731, in run_one_with_retry
+    summary = train_step(
+              ^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 682, in train_step
+    summary = app.train_model_stack_from_manifest(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\main.py", line 4967, in train_model_stack_from_manifest
+    result = self.multi_model_orchestrator.train_from_manifest(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\training\pipelines\multi_model_orchestrator.py", line 284, in train_from_manifest
+    catboost_result = self.catboost_pipeline.train_catboost_from_manifest(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\training\pipelines\manifest_training_pipeline.py", line 188, in train_catboost_from_manifest
+    meta_model.model.set_params(thread_count=catboost_thread_count("training"))
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\catboost\core.py", line 3839, in set_params
+    raise CatBoostError("You can't change params of fitted model.")
+_catboost.CatBoostError: You can't change params of fitted model.
+
+2026-06-02 20:20:55 | STEP RETRY with safer memory | scenario=mamba2_nexus_tick_intelligence | status=error | message=You can't change params of fitted model.
+2026-06-02 20:20:56,335 | INFO | TradingApplication | Active layer stack: legacy_signal_pipeline, feature_pipeline, triple_barrier_labeling, meta_labeling, sample_weighting, model_registry, sequence_models, xlstm_layer, tcn_layer, patchtst_layer, tft_layer, timesnet_layer, orderflow_tick_ai_layer, ai_scalper_layer, xgboost_stacker, sentiment_service, portfolio_optimization_layer, ensemble_layer, finrl_layer | family=mamba2_ssd_lab
+2026-06-02 20:20:56 | Training from local manifest | scenario=mamba2_nexus_tick_intelligence | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\BTCUSD_M15_20260530T113451_d321f1f4.json
+2026-06-02 20:20:56 | [mamba2_nexus_tick_intelligence resume safe] Training Dataset | running | 42.0% | Building dedicated training dataset | BTCUSD M15
+2026-06-02 20:20:56 | [mamba2_nexus_tick_intelligence resume safe] Training Dataset | done | 50.0% | Training dataset loaded from feature cache. | samples=7582 | features=230
+2026-06-02 20:20:56 | [mamba2_nexus_tick_intelligence resume safe] CatBoost Meta | running | 56.0% | Training CatBoost meta-model | BTCUSD M15
+2026-06-02 20:21:03 | Releasing Python/CUDA memory | reason=mamba2_nexus_tick_intelligence resume safe
+2026-06-02 20:21:03 | STEP ERROR safe retry | scenario=mamba2_nexus_tick_intelligence | You can't change params of fitted model.
+2026-06-02 20:21:03 | Traceback (most recent call last):
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 749, in run_one_with_retry
+    summary = train_step(
+              ^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 682, in train_step
+    summary = app.train_model_stack_from_manifest(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\main.py", line 4967, in train_model_stack_from_manifest
+    result = self.multi_model_orchestrator.train_from_manifest(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\training\pipelines\multi_model_orchestrator.py", line 284, in train_from_manifest
+    catboost_result = self.catboost_pipeline.train_catboost_from_manifest(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\training\pipelines\manifest_training_pipeline.py", line 188, in train_catboost_from_manifest
+    meta_model.model.set_params(thread_count=catboost_thread_count("training"))
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\catboost\core.py", line 3839, in set_params
+    raise CatBoostError("You can't change params of fitted model.")
+_catboost.CatBoostError: You can't change params of fitted model.
+
+2026-06-02 20:21:03 | STEP FINISH | scenario=mamba2_nexus_tick_intelligence | status=error | components={} | report=
+2026-06-02 20:21:03 | QUEUE STEP 2/5 | group=batch1_top5
+2026-06-02 20:21:03 | STEP START | scenario=mamba2_ssd_hybrid_systems | layers=['xlstm', 'mamba', 'orderflow', 'rl_risk'] | resume=False | reason=
+2026-06-02 20:21:03,916 | INFO | TradingApplication | Active layer stack: legacy_signal_pipeline, feature_pipeline, triple_barrier_labeling, meta_labeling, sample_weighting, model_registry, sequence_models, xlstm_layer, tcn_layer, patchtst_layer, tft_layer, orderflow_tick_ai_layer, mamba_layer, xgboost_stacker, sentiment_service, portfolio_optimization_layer, ensemble_layer | family=mamba2_ssd_lab
+2026-06-02 20:21:03 | Training from local manifest | scenario=mamba2_ssd_hybrid_systems | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\BTCUSD_M15_20260530T113451_d321f1f4.json
+2026-06-02 20:21:03 | [mamba2_ssd_hybrid_systems] Training Dataset | running | 42.0% | Building dedicated training dataset | BTCUSD M15
+2026-06-02 20:21:06 | [mamba2_ssd_hybrid_systems] Training Dataset | done | 50.0% | Training dataset built successfully. | samples=7582 | features=204
+2026-06-02 20:21:06 | [mamba2_ssd_hybrid_systems] CatBoost Meta | running | 56.0% | Training CatBoost meta-model | BTCUSD M15
+2026-06-02 20:21:13 | Releasing Python/CUDA memory | reason=mamba2_ssd_hybrid_systems
+2026-06-02 20:21:13 | STEP ERROR first attempt | scenario=mamba2_ssd_hybrid_systems | You can't change params of fitted model.
+2026-06-02 20:21:13 | Traceback (most recent call last):
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 731, in run_one_with_retry
+    summary = train_step(
+              ^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 682, in train_step
+    summary = app.train_model_stack_from_manifest(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\main.py", line 4967, in train_model_stack_from_manifest
+    result = self.multi_model_orchestrator.train_from_manifest(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\training\pipelines\multi_model_orchestrator.py", line 284, in train_from_manifest
+    catboost_result = self.catboost_pipeline.train_catboost_from_manifest(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\training\pipelines\manifest_training_pipeline.py", line 188, in train_catboost_from_manifest
+    meta_model.model.set_params(thread_count=catboost_thread_count("training"))
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\catboost\core.py", line 3839, in set_params
+    raise CatBoostError("You can't change params of fitted model.")
+_catboost.CatBoostError: You can't change params of fitted model.
+
+2026-06-02 20:21:13 | STEP RETRY with safer memory | scenario=mamba2_ssd_hybrid_systems | status=error | message=You can't change params of fitted model.
+2026-06-02 20:21:13,862 | INFO | TradingApplication | Active layer stack: legacy_signal_pipeline, feature_pipeline, triple_barrier_labeling, meta_labeling, sample_weighting, model_registry, sequence_models, xlstm_layer, tcn_layer, patchtst_layer, tft_layer, orderflow_tick_ai_layer, mamba_layer, xgboost_stacker, sentiment_service, portfolio_optimization_layer, ensemble_layer | family=mamba2_ssd_lab
+2026-06-02 20:21:13 | Training from local manifest | scenario=mamba2_ssd_hybrid_systems | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\BTCUSD_M15_20260530T113451_d321f1f4.json
+2026-06-02 20:21:13 | [mamba2_ssd_hybrid_systems resume safe] Training Dataset | running | 42.0% | Building dedicated training dataset | BTCUSD M15
+2026-06-02 20:21:14 | [mamba2_ssd_hybrid_systems resume safe] Training Dataset | done | 50.0% | Training dataset loaded from feature cache. | samples=7582 | features=204
+2026-06-02 20:21:14 | [mamba2_ssd_hybrid_systems resume safe] CatBoost Meta | running | 56.0% | Training CatBoost meta-model | BTCUSD M15
+2026-06-02 20:21:20 | Releasing Python/CUDA memory | reason=mamba2_ssd_hybrid_systems resume safe
+2026-06-02 20:21:20 | STEP ERROR safe retry | scenario=mamba2_ssd_hybrid_systems | You can't change params of fitted model.
+2026-06-02 20:21:20 | Traceback (most recent call last):
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 749, in run_one_with_retry
+    summary = train_step(
+              ^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 682, in train_step
+    summary = app.train_model_stack_from_manifest(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\main.py", line 4967, in train_model_stack_from_manifest
+    result = self.multi_model_orchestrator.train_from_manifest(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\training\pipelines\multi_model_orchestrator.py", line 284, in train_from_manifest
+    catboost_result = self.catboost_pipeline.train_catboost_from_manifest(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\training\pipelines\manifest_training_pipeline.py", line 188, in train_catboost_from_manifest
+    meta_model.model.set_params(thread_count=catboost_thread_count("training"))
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\catboost\core.py", line 3839, in set_params
+    raise CatBoostError("You can't change params of fitted model.")
+_catboost.CatBoostError: You can't change params of fitted model.
+
+2026-06-02 20:21:20 | STEP FINISH | scenario=mamba2_ssd_hybrid_systems | status=error | components={} | report=
+2026-06-02 20:21:20 | QUEUE STEP 3/5 | group=batch1_top5
+2026-06-02 20:21:20 | STEP START | scenario=renaissance_mamba_style | layers=['tcn', 'orderflow', 'ai_exit'] | resume=False | reason=
+2026-06-02 20:21:21,058 | INFO | TradingApplication | Active layer stack: legacy_signal_pipeline, feature_pipeline, triple_barrier_labeling, meta_labeling, sample_weighting, model_registry, sequence_models, xlstm_layer, tcn_layer, orderflow_tick_ai_layer, mamba_layer, xgboost_stacker, portfolio_optimization_layer, ensemble_layer | family=mamba2_ssd_lab
+2026-06-02 20:21:21 | Training from local manifest | scenario=renaissance_mamba_style | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\BTCUSD_M15_20260530T113451_d321f1f4.json
+2026-06-02 20:21:21 | [renaissance_mamba_style] Training Dataset | running | 42.0% | Building dedicated training dataset | BTCUSD M15
+2026-06-02 20:21:23 | [renaissance_mamba_style] Training Dataset | done | 50.0% | Training dataset built successfully. | samples=7582 | features=188
+2026-06-02 20:21:23 | [renaissance_mamba_style] CatBoost Meta | running | 56.0% | Training CatBoost meta-model | BTCUSD M15
+2026-06-02 20:21:29 | Releasing Python/CUDA memory | reason=renaissance_mamba_style
+2026-06-02 20:21:30 | STEP ERROR first attempt | scenario=renaissance_mamba_style | You can't change params of fitted model.
+2026-06-02 20:21:30 | Traceback (most recent call last):
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 731, in run_one_with_retry
+    summary = train_step(
+              ^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 682, in train_step
+    summary = app.train_model_stack_from_manifest(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\main.py", line 4967, in train_model_stack_from_manifest
+    result = self.multi_model_orchestrator.train_from_manifest(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\training\pipelines\multi_model_orchestrator.py", line 284, in train_from_manifest
+    catboost_result = self.catboost_pipeline.train_catboost_from_manifest(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\training\pipelines\manifest_training_pipeline.py", line 188, in train_catboost_from_manifest
+    meta_model.model.set_params(thread_count=catboost_thread_count("training"))
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\catboost\core.py", line 3839, in set_params
+    raise CatBoostError("You can't change params of fitted model.")
+_catboost.CatBoostError: You can't change params of fitted model.
+
+2026-06-02 20:21:30 | STEP RETRY with safer memory | scenario=renaissance_mamba_style | status=error | message=You can't change params of fitted model.
+2026-06-02 20:21:30,489 | INFO | TradingApplication | Active layer stack: legacy_signal_pipeline, feature_pipeline, triple_barrier_labeling, meta_labeling, sample_weighting, model_registry, sequence_models, xlstm_layer, tcn_layer, orderflow_tick_ai_layer, mamba_layer, xgboost_stacker, portfolio_optimization_layer, ensemble_layer | family=mamba2_ssd_lab
+2026-06-02 20:21:30 | Training from local manifest | scenario=renaissance_mamba_style | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\BTCUSD_M15_20260530T113451_d321f1f4.json
+2026-06-02 20:21:30 | [renaissance_mamba_style resume safe] Training Dataset | running | 42.0% | Building dedicated training dataset | BTCUSD M15
+2026-06-02 20:21:30 | [renaissance_mamba_style resume safe] Training Dataset | done | 50.0% | Training dataset loaded from feature cache. | samples=7582 | features=188
+2026-06-02 20:21:30 | [renaissance_mamba_style resume safe] CatBoost Meta | running | 56.0% | Training CatBoost meta-model | BTCUSD M15
+2026-06-02 20:21:36 | Releasing Python/CUDA memory | reason=renaissance_mamba_style resume safe
+2026-06-02 20:21:36 | STEP ERROR safe retry | scenario=renaissance_mamba_style | You can't change params of fitted model.
+2026-06-02 20:21:36 | Traceback (most recent call last):
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 749, in run_one_with_retry
+    summary = train_step(
+              ^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 682, in train_step
+    summary = app.train_model_stack_from_manifest(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\main.py", line 4967, in train_model_stack_from_manifest
+    result = self.multi_model_orchestrator.train_from_manifest(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\training\pipelines\multi_model_orchestrator.py", line 284, in train_from_manifest
+    catboost_result = self.catboost_pipeline.train_catboost_from_manifest(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\training\pipelines\manifest_training_pipeline.py", line 188, in train_catboost_from_manifest
+    meta_model.model.set_params(thread_count=catboost_thread_count("training"))
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\catboost\core.py", line 3839, in set_params
+    raise CatBoostError("You can't change params of fitted model.")
+_catboost.CatBoostError: You can't change params of fitted model.
+
+2026-06-02 20:21:36 | STEP FINISH | scenario=renaissance_mamba_style | status=error | components={} | report=
+2026-06-02 20:21:36 | QUEUE STEP 4/5 | group=batch1_top5
+2026-06-02 20:21:36 | STEP START | scenario=mamba2_ssd_ccd_lab | layers=['xlstm', 'tcn', 'orderflow', 'rl_risk'] | resume=False | reason=
+2026-06-02 20:21:37,357 | INFO | TradingApplication | Active layer stack: legacy_signal_pipeline, feature_pipeline, triple_barrier_labeling, meta_labeling, sample_weighting, model_registry, sequence_models, xlstm_layer, tcn_layer, orderflow_tick_ai_layer, xgboost_stacker, ensemble_layer | family=mamba2_ssd_lab
+2026-06-02 20:21:37 | Training from local manifest | scenario=mamba2_ssd_ccd_lab | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\BTCUSD_M15_20260530T113451_d321f1f4.json
+2026-06-02 20:21:37 | [mamba2_ssd_ccd_lab] Training Dataset | running | 42.0% | Building dedicated training dataset | BTCUSD M15
+2026-06-02 20:21:40 | [mamba2_ssd_ccd_lab] Training Dataset | done | 50.0% | Training dataset built successfully. | samples=7582 | features=204
+2026-06-02 20:21:40 | [mamba2_ssd_ccd_lab] CatBoost Meta | running | 56.0% | Training CatBoost meta-model | BTCUSD M15
+2026-06-02 20:21:46 | Releasing Python/CUDA memory | reason=mamba2_ssd_ccd_lab
+2026-06-02 20:21:47 | STEP ERROR first attempt | scenario=mamba2_ssd_ccd_lab | You can't change params of fitted model.
+2026-06-02 20:21:47 | Traceback (most recent call last):
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 731, in run_one_with_retry
+    summary = train_step(
+              ^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 682, in train_step
+    summary = app.train_model_stack_from_manifest(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\main.py", line 4967, in train_model_stack_from_manifest
+    result = self.multi_model_orchestrator.train_from_manifest(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\training\pipelines\multi_model_orchestrator.py", line 284, in train_from_manifest
+    catboost_result = self.catboost_pipeline.train_catboost_from_manifest(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\training\pipelines\manifest_training_pipeline.py", line 188, in train_catboost_from_manifest
+    meta_model.model.set_params(thread_count=catboost_thread_count("training"))
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\catboost\core.py", line 3839, in set_params
+    raise CatBoostError("You can't change params of fitted model.")
+_catboost.CatBoostError: You can't change params of fitted model.
+
+2026-06-02 20:21:47 | STEP RETRY with safer memory | scenario=mamba2_ssd_ccd_lab | status=error | message=You can't change params of fitted model.
+2026-06-02 20:21:47,405 | INFO | TradingApplication | Active layer stack: legacy_signal_pipeline, feature_pipeline, triple_barrier_labeling, meta_labeling, sample_weighting, model_registry, sequence_models, xlstm_layer, tcn_layer, orderflow_tick_ai_layer, xgboost_stacker, ensemble_layer | family=mamba2_ssd_lab
+2026-06-02 20:21:47 | Training from local manifest | scenario=mamba2_ssd_ccd_lab | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\BTCUSD_M15_20260530T113451_d321f1f4.json
+2026-06-02 20:21:47 | [mamba2_ssd_ccd_lab resume safe] Training Dataset | running | 42.0% | Building dedicated training dataset | BTCUSD M15
+2026-06-02 20:21:47 | [mamba2_ssd_ccd_lab resume safe] Training Dataset | done | 50.0% | Training dataset loaded from feature cache. | samples=7582 | features=204
+2026-06-02 20:21:47 | [mamba2_ssd_ccd_lab resume safe] CatBoost Meta | running | 56.0% | Training CatBoost meta-model | BTCUSD M15
+2026-06-02 20:21:53 | Releasing Python/CUDA memory | reason=mamba2_ssd_ccd_lab resume safe
+2026-06-02 20:21:54 | STEP ERROR safe retry | scenario=mamba2_ssd_ccd_lab | You can't change params of fitted model.
+2026-06-02 20:21:54 | Traceback (most recent call last):
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 749, in run_one_with_retry
+    summary = train_step(
+              ^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 682, in train_step
+    summary = app.train_model_stack_from_manifest(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\main.py", line 4967, in train_model_stack_from_manifest
+    result = self.multi_model_orchestrator.train_from_manifest(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\training\pipelines\multi_model_orchestrator.py", line 284, in train_from_manifest
+    catboost_result = self.catboost_pipeline.train_catboost_from_manifest(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\training\pipelines\manifest_training_pipeline.py", line 188, in train_catboost_from_manifest
+    meta_model.model.set_params(thread_count=catboost_thread_count("training"))
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\catboost\core.py", line 3839, in set_params
+    raise CatBoostError("You can't change params of fitted model.")
+_catboost.CatBoostError: You can't change params of fitted model.
+
+2026-06-02 20:21:54 | STEP FINISH | scenario=mamba2_ssd_ccd_lab | status=error | components={} | report=
+2026-06-02 20:21:54 | QUEUE STEP 5/5 | group=batch1_top5
+2026-06-02 20:21:54 | STEP START | scenario=meta_label_guardian_lab | layers=['regime_ml', 'unsupervised', 'rl_risk', 'ai_exit'] | resume=False | reason=
+2026-06-02 20:21:54,263 | INFO | TradingApplication | Active layer stack: legacy_signal_pipeline, feature_pipeline, triple_barrier_labeling, meta_labeling, sample_weighting, model_registry, sequence_models, xlstm_layer, tcn_layer, orderflow_tick_ai_layer, xgboost_stacker, ensemble_layer | family=xlstm_chronos_lab
+2026-06-02 20:21:54 | Training from local manifest | scenario=meta_label_guardian_lab | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\BTCUSD_M15_20260530T113451_d321f1f4.json
+2026-06-02 20:21:54 | [meta_label_guardian_lab] Training Dataset | running | 42.0% | Building dedicated training dataset | BTCUSD M15
+2026-06-02 20:21:56 | [meta_label_guardian_lab] Training Dataset | done | 50.0% | Training dataset built successfully. | samples=7582 | features=173
+2026-06-02 20:21:56 | [meta_label_guardian_lab] CatBoost Meta | running | 56.0% | Training CatBoost meta-model | BTCUSD M15
+2026-06-02 20:22:04 | [meta_label_guardian_lab] CatBoost Meta | done | 63.0% | Training completed successfully. | samples=7582 | features=173
+2026-06-02 20:22:04 | [meta_label_guardian_lab] Tree Ensemble | running | 66.0% | Training RandomForest/XGBoost ensemble | samples=7582
+2026-06-02 20:22:08,733 | INFO | TreeProbabilityEnsemble | Trained tree ensemble on 7582 samples
+2026-06-02 20:22:08 | [meta_label_guardian_lab] Tree Ensemble | done | 70.0% | RandomForest and XGBoost tabular ensemble trained. | samples=7582 | features=173
+2026-06-02 20:22:08 | [meta_label_guardian_lab] Deep Director | running | 78.0% | Training xLSTM / GRU / Mamba director stack | timeframes=M15

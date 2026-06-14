@@ -1,0 +1,1324 @@
+[
+  {
+    "feature": "entry_cowan_pentagonal_phase_cos",
+    "school": "cowan",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.9214701331735621,
+    "best_bucket": "low",
+    "worst_bucket": "mid",
+    "total_bucket_pnl": 1229.6939913559158,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": 260.8494777828851,
+        "mean_return_atr": 0.1464915545520352,
+        "median_return_atr": -0.10552763819090745,
+        "win_rate": 0.45714285714285713,
+        "bucket": "high"
+      },
+      {
+        "count": 73,
+        "pnl_sum": 1341.583639902683,
+        "mean_return_atr": 0.7121420006333381,
+        "median_return_atr": 0.2721382289414415,
+        "win_rate": 0.5616438356164384,
+        "bucket": "low"
+      },
+      {
+        "count": 69,
+        "pnl_sum": -372.7391263296521,
+        "mean_return_atr": -0.209328132540224,
+        "median_return_atr": -0.17468805704102816,
+        "win_rate": 0.43478260869565216,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_cowan_phi_price_distance_atr",
+    "school": "cowan",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.8467984139001561,
+    "best_bucket": "high",
+    "worst_bucket": "mid",
+    "total_bucket_pnl": 1370.1045485406585,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": 1366.100611901076,
+        "mean_return_atr": 0.756234267302503,
+        "median_return_atr": 0.015544041450879035,
+        "win_rate": 0.5,
+        "bucket": "high"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 167.6036853320856,
+        "mean_return_atr": 0.09278061152311591,
+        "median_return_atr": -0.02447057976728606,
+        "win_rate": 0.5,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": -163.59974869250317,
+        "mean_return_atr": -0.09056414659765315,
+        "median_return_atr": -0.10602178187869689,
+        "win_rate": 0.4714285714285714,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_angle_resistance_distance",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.7893734215376902,
+    "best_bucket": "high",
+    "worst_bucket": "low",
+    "total_bucket_pnl": 1370.1045485406582,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": 1110.2812597542425,
+        "mean_return_atr": 0.6146199830783453,
+        "median_return_atr": 0.20628370232202253,
+        "win_rate": 0.5571428571428572,
+        "bucket": "high"
+      },
+      {
+        "count": 70,
+        "pnl_sum": -315.6836307652001,
+        "mean_return_atr": -0.17475343845934488,
+        "median_return_atr": -0.19413699323240086,
+        "win_rate": 0.4142857142857143,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 575.506919551616,
+        "mean_return_atr": 0.3185841876089651,
+        "median_return_atr": 0.06844541530150627,
+        "win_rate": 0.5,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_angle_support_distance",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.7566644558934015,
+    "best_bucket": "low",
+    "worst_bucket": "mid",
+    "total_bucket_pnl": 1370.1045485406585,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": 279.0104806727176,
+        "mean_return_atr": 0.15445223037237105,
+        "median_return_atr": 0.17237415424397737,
+        "win_rate": 0.5142857142857142,
+        "bucket": "high"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 1228.9858973214373,
+        "mean_return_atr": 0.6803314788744981,
+        "median_return_atr": 0.22847757173635902,
+        "win_rate": 0.5571428571428572,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": -137.8918294534966,
+        "mean_return_atr": -0.07633297701890344,
+        "median_return_atr": -0.21391635556451705,
+        "win_rate": 0.4,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_cowan_musical_resonance",
+    "school": "cowan",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.7461512705490431,
+    "best_bucket": "low",
+    "worst_bucket": "mid",
+    "total_bucket_pnl": 1242.8276531746749,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": -27.219783939904417,
+        "mean_return_atr": -0.015068094680980039,
+        "median_return_atr": -0.2191431917003459,
+        "win_rate": 0.38571428571428573,
+        "bucket": "high"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 1308.6868062055773,
+        "mean_return_atr": 0.7244516248638682,
+        "median_return_atr": 0.40371222484777086,
+        "win_rate": 0.6285714285714286,
+        "bucket": "low"
+      },
+      {
+        "count": 69,
+        "pnl_sum": -38.63936909099806,
+        "mean_return_atr": -0.021699645685174913,
+        "median_return_atr": -0.21649484536064625,
+        "win_rate": 0.4492753623188406,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_cowan_pentagonal_phase_sin",
+    "school": "cowan",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.732733772388787,
+    "best_bucket": "low",
+    "worst_bucket": "high",
+    "total_bucket_pnl": 1229.693991355916,
+    "buckets": [
+      {
+        "count": 67,
+        "pnl_sum": -461.6646069695559,
+        "mean_return_atr": -0.271053083637483,
+        "median_return_atr": -0.06538081404044715,
+        "win_rate": 0.4925373134328358,
+        "bucket": "high"
+      },
+      {
+        "count": 74,
+        "pnl_sum": 881.661186260447,
+        "mean_return_atr": 0.461680688751304,
+        "median_return_atr": 0.049928673323937016,
+        "win_rate": 0.5,
+        "bucket": "low"
+      },
+      {
+        "count": 71,
+        "pnl_sum": 809.697412065025,
+        "mean_return_atr": 0.44191231996515523,
+        "median_return_atr": -0.10268948655326007,
+        "win_rate": 0.4647887323943662,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_trend_speed_signed",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.7231188597803359,
+    "best_bucket": "high",
+    "worst_bucket": "mid",
+    "total_bucket_pnl": 1242.8276531746747,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": 1086.2940578782477,
+        "mean_return_atr": 0.6013413534684108,
+        "median_return_atr": 0.006475485661467509,
+        "win_rate": 0.5,
+        "bucket": "high"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 373.37612266474673,
+        "mean_return_atr": 0.20669035361798846,
+        "median_return_atr": 0.049928673323937016,
+        "win_rate": 0.5,
+        "bucket": "low"
+      },
+      {
+        "count": 69,
+        "pnl_sum": -216.84252736831962,
+        "mean_return_atr": -0.1217775063119251,
+        "median_return_atr": -0.17468805704102816,
+        "win_rate": 0.463768115942029,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_cowan_pentagonal_turn_proximity",
+    "school": "cowan",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.6235605108195349,
+    "best_bucket": "high",
+    "worst_bucket": "mid",
+    "total_bucket_pnl": 1229.6939913559163,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": 964.9702386513768,
+        "mean_return_atr": 0.5341799535392351,
+        "median_return_atr": 0.2702357811373687,
+        "win_rate": 0.5714285714285714,
+        "bucket": "high"
+      },
+      {
+        "count": 72,
+        "pnl_sum": 426.18540456573464,
+        "mean_return_atr": 0.2326011891115938,
+        "median_return_atr": -0.06189213085750714,
+        "win_rate": 0.4722222222222222,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": -161.46165186119526,
+        "mean_return_atr": -0.08938055728029977,
+        "median_return_atr": -0.2782389937106725,
+        "win_rate": 0.4142857142857143,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_swing_age_bars",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.6200647765362715,
+    "best_bucket": "high",
+    "worst_bucket": "mid",
+    "total_bucket_pnl": 1370.104548540658,
+    "buckets": [
+      {
+        "count": 69,
+        "pnl_sum": 1039.2392791429797,
+        "mean_return_atr": 0.5836307545912912,
+        "median_return_atr": 0.09985734664787403,
+        "win_rate": 0.5217391304347826,
+        "bucket": "high"
+      },
+      {
+        "count": 76,
+        "pnl_sum": 391.9804029827929,
+        "mean_return_atr": 0.1998584291523977,
+        "median_return_atr": 0.05483834778609544,
+        "win_rate": 0.5131578947368421,
+        "bucket": "low"
+      },
+      {
+        "count": 65,
+        "pnl_sum": -61.11513358511449,
+        "mean_return_atr": -0.036434021944980216,
+        "median_return_atr": -0.17468805704102816,
+        "win_rate": 0.4307692307692308,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_time_progress",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.6200647765362715,
+    "best_bucket": "high",
+    "worst_bucket": "mid",
+    "total_bucket_pnl": 1370.104548540658,
+    "buckets": [
+      {
+        "count": 69,
+        "pnl_sum": 1039.2392791429797,
+        "mean_return_atr": 0.5836307545912912,
+        "median_return_atr": 0.09985734664787403,
+        "win_rate": 0.5217391304347826,
+        "bucket": "high"
+      },
+      {
+        "count": 76,
+        "pnl_sum": 391.9804029827929,
+        "mean_return_atr": 0.1998584291523977,
+        "median_return_atr": 0.05483834778609544,
+        "win_rate": 0.5131578947368421,
+        "bucket": "low"
+      },
+      {
+        "count": 65,
+        "pnl_sum": -61.11513358511449,
+        "mean_return_atr": -0.036434021944980216,
+        "median_return_atr": -0.17468805704102816,
+        "win_rate": 0.4307692307692308,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_geometry_phase",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.6200647765362715,
+    "best_bucket": "high",
+    "worst_bucket": "mid",
+    "total_bucket_pnl": 1370.104548540658,
+    "buckets": [
+      {
+        "count": 69,
+        "pnl_sum": 1039.2392791429797,
+        "mean_return_atr": 0.5836307545912912,
+        "median_return_atr": 0.09985734664787403,
+        "win_rate": 0.5217391304347826,
+        "bucket": "high"
+      },
+      {
+        "count": 76,
+        "pnl_sum": 391.9804029827929,
+        "mean_return_atr": 0.1998584291523977,
+        "median_return_atr": 0.05483834778609544,
+        "win_rate": 0.5131578947368421,
+        "bucket": "low"
+      },
+      {
+        "count": 65,
+        "pnl_sum": -61.11513358511449,
+        "mean_return_atr": -0.036434021944980216,
+        "median_return_atr": -0.17468805704102816,
+        "win_rate": 0.4307692307692308,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_lov_bartels_72",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.6138804425353033,
+    "best_bucket": "mid",
+    "worst_bucket": "high",
+    "total_bucket_pnl": 1229.6939913559163,
+    "buckets": [
+      {
+        "count": 71,
+        "pnl_sum": -214.99081942846996,
+        "mean_return_atr": -0.11733653877259598,
+        "median_return_atr": -0.2635983263596636,
+        "win_rate": 0.4225352112676056,
+        "bucket": "high"
+      },
+      {
+        "count": 71,
+        "pnl_sum": 547.7022749550648,
+        "mean_return_atr": 0.30319233077876356,
+        "median_return_atr": 0.11493552218113888,
+        "win_rate": 0.5070422535211268,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 896.9825358293214,
+        "mean_return_atr": 0.49654390376270724,
+        "median_return_atr": 0.1454918132556029,
+        "win_rate": 0.5285714285714286,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_price_progress",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.5600118825427997,
+    "best_bucket": "high",
+    "worst_bucket": "low",
+    "total_bucket_pnl": 1370.1045485406585,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": 930.212868098491,
+        "mean_return_atr": 0.5149392662688609,
+        "median_return_atr": 0.015544041450879035,
+        "win_rate": 0.5,
+        "bucket": "high"
+      },
+      {
+        "count": 70,
+        "pnl_sum": -81.42150036576929,
+        "mean_return_atr": -0.045072616273938784,
+        "median_return_atr": -0.11367333815601208,
+        "win_rate": 0.4714285714285714,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 521.3131808079366,
+        "mean_return_atr": 0.2885840822330434,
+        "median_return_atr": -0.03329724161107423,
+        "win_rate": 0.5,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_square_range_target_distance",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.5482697714714629,
+    "best_bucket": "low",
+    "worst_bucket": "mid",
+    "total_bucket_pnl": 1370.104548540658,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": 727.5779704004793,
+        "mean_return_atr": 0.40276637647177127,
+        "median_return_atr": 0.14932015405419685,
+        "win_rate": 0.5142857142857142,
+        "bucket": "high"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 816.4746955603795,
+        "mean_return_atr": 0.4519770636138287,
+        "median_return_atr": -0.02329450915143838,
+        "win_rate": 0.4857142857142857,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": -173.94811742020073,
+        "mean_return_atr": -0.09629270785763426,
+        "median_return_atr": -0.13549109182271224,
+        "win_rate": 0.4714285714285714,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_cowan_5d_projection_momentum",
+    "school": "cowan",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.5255745453451584,
+    "best_bucket": "low",
+    "worst_bucket": "high",
+    "total_bucket_pnl": 1229.6939913559163,
+    "buckets": [
+      {
+        "count": 71,
+        "pnl_sum": 85.83068710126676,
+        "mean_return_atr": 0.04684421303065003,
+        "median_return_atr": -0.21649484536064625,
+        "win_rate": 0.4507042253521127,
+        "bucket": "high"
+      },
+      {
+        "count": 71,
+        "pnl_sum": 1048.8188863142732,
+        "mean_return_atr": 0.5724187583758084,
+        "median_return_atr": 0.2721382289414415,
+        "win_rate": 0.5915492957746479,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 95.04441794037642,
+        "mean_return_atr": 0.05337639413318974,
+        "median_return_atr": -0.16545454545451702,
+        "win_rate": 0.4142857142857143,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_time_price_balance_score",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.5067474622514789,
+    "best_bucket": "low",
+    "worst_bucket": "high",
+    "total_bucket_pnl": 1370.104548540658,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": -71.86754100974588,
+        "mean_return_atr": -0.03978381734471917,
+        "median_return_atr": 0.006475485661467509,
+        "win_rate": 0.5,
+        "bucket": "high"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 843.5472295088646,
+        "mean_return_atr": 0.46696364490675973,
+        "median_return_atr": 0.015544041450879035,
+        "win_rate": 0.5,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 598.4248600415394,
+        "mean_return_atr": 0.3312709046659251,
+        "median_return_atr": -0.13407201600388854,
+        "win_rate": 0.4714285714285714,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_lov_bartels_best",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.5022997806484222,
+    "best_bucket": "low",
+    "worst_bucket": "mid",
+    "total_bucket_pnl": 1229.6939913559163,
+    "buckets": [
+      {
+        "count": 71,
+        "pnl_sum": 619.3964929418313,
+        "mean_return_atr": 0.3380509028379982,
+        "median_return_atr": 0.0,
+        "win_rate": 0.49295774647887325,
+        "bucket": "high"
+      },
+      {
+        "count": 71,
+        "pnl_sum": 758.8388736636227,
+        "mean_return_atr": 0.42007151934957376,
+        "median_return_atr": 0.11110718138254493,
+        "win_rate": 0.5070422535211268,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": -148.5413752495379,
+        "mean_return_atr": -0.08222826129884847,
+        "median_return_atr": -0.26016011330353533,
+        "win_rate": 0.45714285714285713,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_bias_score",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.4886289286881435,
+    "best_bucket": "high",
+    "worst_bucket": "low",
+    "total_bucket_pnl": 1229.6939913559158,
+    "buckets": [
+      {
+        "count": 71,
+        "pnl_sum": 878.1078275356,
+        "mean_return_atr": 0.47924899038039354,
+        "median_return_atr": 0.0,
+        "win_rate": 0.49295774647887325,
+        "bucket": "high"
+      },
+      {
+        "count": 71,
+        "pnl_sum": -17.186467608988465,
+        "mean_return_atr": -0.00937993830774996,
+        "median_return_atr": -0.06189213085750714,
+        "win_rate": 0.4788732394366197,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 368.77263142930434,
+        "mean_return_atr": 0.2071005719984195,
+        "median_return_atr": -0.07954545454508348,
+        "win_rate": 0.4857142857142857,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_lov_hurst",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.4812124819249918,
+    "best_bucket": "low",
+    "worst_bucket": "high",
+    "total_bucket_pnl": 1242.8276531746747,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": 70.51964167031778,
+        "mean_return_atr": 0.0390376587817948,
+        "median_return_atr": 0.006475485661467509,
+        "win_rate": 0.5,
+        "bucket": "high"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 939.8067057927664,
+        "mean_return_atr": 0.5202501407067865,
+        "median_return_atr": 0.2324713286390208,
+        "win_rate": 0.5285714285714286,
+        "bucket": "low"
+      },
+      {
+        "count": 69,
+        "pnl_sum": 232.5013057115906,
+        "mean_return_atr": 0.13057138545397687,
+        "median_return_atr": -0.12756264236915968,
+        "win_rate": 0.43478260869565216,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_lov_vibration_energy",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.4760151989615693,
+    "best_bucket": "mid",
+    "worst_bucket": "high",
+    "total_bucket_pnl": 1229.6939913559163,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": -137.36277560683862,
+        "mean_return_atr": -0.07604010792524468,
+        "median_return_atr": -0.1636521282185847,
+        "win_rate": 0.4714285714285714,
+        "bucket": "high"
+      },
+      {
+        "count": 71,
+        "pnl_sum": 644.5211186391571,
+        "mean_return_atr": 0.3517632865813106,
+        "median_return_atr": -0.07954545454508348,
+        "win_rate": 0.4788732394366197,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 722.5356483235978,
+        "mean_return_atr": 0.3999750910363246,
+        "median_return_atr": 0.1454918132556029,
+        "win_rate": 0.5142857142857142,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_lov_damping_pressure",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.44725376821748053,
+    "best_bucket": "mid",
+    "worst_bucket": "high",
+    "total_bucket_pnl": 1229.6939913559163,
+    "buckets": [
+      {
+        "count": 71,
+        "pnl_sum": -118.21804347925935,
+        "mean_return_atr": -0.06452041105385373,
+        "median_return_atr": -0.16545454545451702,
+        "win_rate": 0.4647887323943662,
+        "bucket": "high"
+      },
+      {
+        "count": 71,
+        "pnl_sum": 656.5227444751654,
+        "mean_return_atr": 0.36343223354883425,
+        "median_return_atr": -0.03977272727254174,
+        "win_rate": 0.4788732394366197,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 691.3892903600104,
+        "mean_return_atr": 0.3827333571636268,
+        "median_return_atr": 0.1454918132556029,
+        "win_rate": 0.5142857142857142,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_trend_speed_ratio",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.4399545894633057,
+    "best_bucket": "mid",
+    "worst_bucket": "low",
+    "total_bucket_pnl": 1242.8276531746747,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": 680.8190444068565,
+        "mean_return_atr": 0.376881971010971,
+        "median_return_atr": 0.06547271477481605,
+        "win_rate": 0.5285714285714286,
+        "bucket": "high"
+      },
+      {
+        "count": 70,
+        "pnl_sum": -111.49358381521967,
+        "mean_return_atr": -0.061719662469143496,
+        "median_return_atr": -0.17317509119095492,
+        "win_rate": 0.44285714285714284,
+        "bucket": "low"
+      },
+      {
+        "count": 69,
+        "pnl_sum": 673.5021925830379,
+        "mean_return_atr": 0.37823492699416217,
+        "median_return_atr": 0.0,
+        "win_rate": 0.4927536231884058,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_cowan_5d_projection_residual",
+    "school": "cowan",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.4180196899294848,
+    "best_bucket": "mid",
+    "worst_bucket": "low",
+    "total_bucket_pnl": 1229.6939913559163,
+    "buckets": [
+      {
+        "count": 71,
+        "pnl_sum": 632.2007728761291,
+        "mean_return_atr": 0.34503915421060344,
+        "median_return_atr": 0.38356164383570024,
+        "win_rate": 0.6056338028169014,
+        "bucket": "high"
+      },
+      {
+        "count": 71,
+        "pnl_sum": -78.81956230922113,
+        "mean_return_atr": -0.04363225770691522,
+        "median_return_atr": -0.13859488176589457,
+        "win_rate": 0.4647887323943662,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 676.3127807890082,
+        "mean_return_atr": 0.3743874322225696,
+        "median_return_atr": -0.2256478419675502,
+        "win_rate": 0.38571428571428573,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_distance_from_major_swing",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.39415923263224034,
+    "best_bucket": "high",
+    "worst_bucket": "mid",
+    "total_bucket_pnl": 1370.1045485406582,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": 912.4847085331385,
+        "mean_return_atr": 0.5051254636523829,
+        "median_return_atr": -0.06306723642398013,
+        "win_rate": 0.4857142857142857,
+        "bucket": "high"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 257.1647130033889,
+        "mean_return_atr": 0.14235903755544033,
+        "median_return_atr": -0.03094606542875357,
+        "win_rate": 0.4714285714285714,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 200.45512700413087,
+        "mean_return_atr": 0.11096623102014253,
+        "median_return_atr": 0.13485744626688229,
+        "win_rate": 0.5142857142857142,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_lov_cycle_consensus",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.37886576720084136,
+    "best_bucket": "low",
+    "worst_bucket": "high",
+    "total_bucket_pnl": 1229.6939913559163,
+    "buckets": [
+      {
+        "count": 71,
+        "pnl_sum": 102.29240182043681,
+        "mean_return_atr": 0.055828599585084855,
+        "median_return_atr": -0.06189213085750714,
+        "win_rate": 0.49295774647887325,
+        "bucket": "high"
+      },
+      {
+        "count": 71,
+        "pnl_sum": 785.2543400002215,
+        "mean_return_atr": 0.4346943667859262,
+        "median_return_atr": 0.24705542457082336,
+        "win_rate": 0.5352112676056338,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 342.14724953525797,
+        "mean_return_atr": 0.18940294170703978,
+        "median_return_atr": -0.16675591816176705,
+        "win_rate": 0.42857142857142855,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_lov_phase_sync",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.3764091431524482,
+    "best_bucket": "mid",
+    "worst_bucket": "low",
+    "total_bucket_pnl": 1242.8276531746749,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": 327.47071688642393,
+        "mean_return_atr": 0.1812784325621237,
+        "median_return_atr": -0.09111747054917177,
+        "win_rate": 0.45714285714285713,
+        "bucket": "high"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 123.43458403446925,
+        "mean_return_atr": 0.06832985901911888,
+        "median_return_atr": -0.11654514028003357,
+        "win_rate": 0.4714285714285714,
+        "bucket": "low"
+      },
+      {
+        "count": 69,
+        "pnl_sum": 791.9223522537817,
+        "mean_return_atr": 0.4447390021715671,
+        "median_return_atr": 0.19112627986333178,
+        "win_rate": 0.5362318840579711,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_lov_bartels_144",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.2770087021362213,
+    "best_bucket": "low",
+    "worst_bucket": "high",
+    "total_bucket_pnl": 1229.6939913559163,
+    "buckets": [
+      {
+        "count": 71,
+        "pnl_sum": 200.63819137398673,
+        "mean_return_atr": 0.10950323824991347,
+        "median_return_atr": -0.30333333333333906,
+        "win_rate": 0.39436619718309857,
+        "bucket": "high"
+      },
+      {
+        "count": 71,
+        "pnl_sum": 698.2151181167874,
+        "mean_return_atr": 0.3865119403861348,
+        "median_return_atr": 0.022019527112346546,
+        "win_rate": 0.5070422535211268,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 330.84068186514213,
+        "mean_return_atr": 0.18314394888964797,
+        "median_return_atr": 0.25529052566297117,
+        "win_rate": 0.5571428571428572,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_lov_bartels_40",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.2736575047108935,
+    "best_bucket": "low",
+    "worst_bucket": "mid",
+    "total_bucket_pnl": 1229.6939913559163,
+    "buckets": [
+      {
+        "count": 71,
+        "pnl_sum": 538.3964197006604,
+        "mean_return_atr": 0.29384311638594746,
+        "median_return_atr": 0.012950971322935018,
+        "win_rate": 0.5070422535211268,
+        "bucket": "high"
+      },
+      {
+        "count": 71,
+        "pnl_sum": 592.8233062115925,
+        "mean_return_atr": 0.3281700445100638,
+        "median_return_atr": 0.19495462066192573,
+        "win_rate": 0.5070422535211268,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 98.47426544366347,
+        "mean_return_atr": 0.05451253979917029,
+        "median_return_atr": -0.21256741303929583,
+        "win_rate": 0.44285714285714284,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_lov_cycle_mode",
+    "school": "gann",
+    "bucket_count": 2,
+    "edge_spread_return_atr": 0.2552881560111264,
+    "best_bucket": "positive",
+    "worst_bucket": "zero_or_negative",
+    "total_bucket_pnl": 1229.6939913559163,
+    "buckets": [
+      {
+        "count": 200,
+        "pnl_sum": 1234.277618252003,
+        "mean_return_atr": 0.23914128853635563,
+        "median_return_atr": -0.0707187927012953,
+        "win_rate": 0.48,
+        "bucket": "positive"
+      },
+      {
+        "count": 12,
+        "pnl_sum": -4.583626896086912,
+        "mean_return_atr": -0.016146867474770798,
+        "median_return_atr": 0.22795115332412477,
+        "win_rate": 0.5833333333333334,
+        "bucket": "zero_or_negative"
+      }
+    ]
+  },
+  {
+    "feature": "entry_cowan_harmonic_5_distance",
+    "school": "cowan",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.18931286664737995,
+    "best_bucket": "high",
+    "worst_bucket": "mid",
+    "total_bucket_pnl": 1370.104548540658,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": 646.4581836793741,
+        "mean_return_atr": 0.3578607802510862,
+        "median_return_atr": 0.015544041450879035,
+        "win_rate": 0.5,
+        "bucket": "high"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 419.1727144804523,
+        "mean_return_atr": 0.2320420383731732,
+        "median_return_atr": -0.09253654636799546,
+        "win_rate": 0.4714285714285714,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 304.4736503808316,
+        "mean_return_atr": 0.16854791360370625,
+        "median_return_atr": -0.012050436941413632,
+        "win_rate": 0.5,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_cowan_regime_alignment",
+    "school": "cowan",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.18514245675361266,
+    "best_bucket": "high",
+    "worst_bucket": "low",
+    "total_bucket_pnl": 1370.104548540658,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": 594.3410744149339,
+        "mean_return_atr": 0.3290102376225762,
+        "median_return_atr": 0.1616540983768085,
+        "win_rate": 0.5142857142857142,
+        "bucket": "high"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 259.8901847954734,
+        "mean_return_atr": 0.14386778086896354,
+        "median_return_atr": -0.13859488176589457,
+        "win_rate": 0.44285714285714284,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 515.8732893302506,
+        "mean_return_atr": 0.28557271373642584,
+        "median_return_atr": 0.14932015405419685,
+        "win_rate": 0.5142857142857142,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_lov_dominant_cycle",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.18462588611736544,
+    "best_bucket": "low",
+    "worst_bucket": "mid",
+    "total_bucket_pnl": 1229.693991355916,
+    "buckets": [
+      {
+        "count": 66,
+        "pnl_sum": 298.4635617415865,
+        "mean_return_atr": 0.1752342881437722,
+        "median_return_atr": -0.19424250867561596,
+        "win_rate": 0.42424242424242425,
+        "bucket": "high"
+      },
+      {
+        "count": 71,
+        "pnl_sum": 622.0686883105826,
+        "mean_return_atr": 0.3443594524576696,
+        "median_return_atr": 0.38753781323907477,
+        "win_rate": 0.5774647887323944,
+        "bucket": "low"
+      },
+      {
+        "count": 75,
+        "pnl_sum": 309.161741303747,
+        "mean_return_atr": 0.15973356634030414,
+        "median_return_atr": -0.23480083857445413,
+        "win_rate": 0.4533333333333333,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_cowan_phi_time_price_balance",
+    "school": "cowan",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.17866093117258214,
+    "best_bucket": "low",
+    "worst_bucket": "mid",
+    "total_bucket_pnl": 1370.104548540658,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": 513.5646203191426,
+        "mean_return_atr": 0.2842947005338606,
+        "median_return_atr": 0.20628370232202253,
+        "win_rate": 0.5142857142857142,
+        "bucket": "high"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 589.6411277505348,
+        "mean_return_atr": 0.32640848143334356,
+        "median_return_atr": -0.05134474327663004,
+        "win_rate": 0.4857142857142857,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 266.89880047098063,
+        "mean_return_atr": 0.14774755026076142,
+        "median_return_atr": -0.16855833539769935,
+        "win_rate": 0.4714285714285714,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_cowan_harmonic_3_distance",
+    "school": "cowan",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.1640756864547305,
+    "best_bucket": "high",
+    "worst_bucket": "low",
+    "total_bucket_pnl": 1370.1045485406582,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": 631.3494310676571,
+        "mean_return_atr": 0.3494970064839074,
+        "median_return_atr": 0.015544041450879035,
+        "win_rate": 0.5,
+        "bucket": "high"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 334.9546426332973,
+        "mean_return_atr": 0.1854213200291769,
+        "median_return_atr": -0.13859488176589457,
+        "win_rate": 0.45714285714285713,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 403.8004748397039,
+        "mean_return_atr": 0.2235324057148813,
+        "median_return_atr": 0.056404158985404525,
+        "win_rate": 0.5142857142857142,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_lov_bartels_20",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.1506310357154294,
+    "best_bucket": "high",
+    "worst_bucket": "low",
+    "total_bucket_pnl": 1229.6939913559163,
+    "buckets": [
+      {
+        "count": 71,
+        "pnl_sum": 550.7450731141884,
+        "mean_return_atr": 0.300582698354607,
+        "median_return_atr": 0.19112627986333178,
+        "win_rate": 0.5070422535211268,
+        "bucket": "high"
+      },
+      {
+        "count": 71,
+        "pnl_sum": 270.8804228320751,
+        "mean_return_atr": 0.14995166263917759,
+        "median_return_atr": 0.006475485661467509,
+        "win_rate": 0.49295774647887325,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 408.0684954096528,
+        "mean_return_atr": 0.22589505995898748,
+        "median_return_atr": -0.1636521282185847,
+        "win_rate": 0.45714285714285713,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_confluence_score",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.1279487942481272,
+    "best_bucket": "low",
+    "worst_bucket": "high",
+    "total_bucket_pnl": 1370.1045485406587,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": 322.8486051715948,
+        "mean_return_atr": 0.17871976357711697,
+        "median_return_atr": 0.1734609730018643,
+        "win_rate": 0.5142857142857142,
+        "bucket": "high"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 553.9819109100544,
+        "mean_return_atr": 0.30666855782524416,
+        "median_return_atr": 0.022019527112346546,
+        "win_rate": 0.5142857142857142,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 493.27403245900945,
+        "mean_return_atr": 0.27306241082560456,
+        "median_return_atr": -0.16675591816176705,
+        "win_rate": 0.44285714285714284,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_cowan_platonic_ratio_fit",
+    "school": "cowan",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.11517210220573626,
+    "best_bucket": "low",
+    "worst_bucket": "high",
+    "total_bucket_pnl": 1370.1045485406585,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": 339.42398691759803,
+        "mean_return_atr": 0.18789542132940062,
+        "median_return_atr": -0.02329450915143838,
+        "win_rate": 0.4857142857142857,
+        "bucket": "high"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 547.4768167085979,
+        "mean_return_atr": 0.3030675235351369,
+        "median_return_atr": 0.2791899048346904,
+        "win_rate": 0.5428571428571428,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 483.2037449144624,
+        "mean_return_atr": 0.26748778736342804,
+        "median_return_atr": -0.11654514028003357,
+        "win_rate": 0.44285714285714284,
+        "bucket": "mid"
+      }
+    ]
+  },
+  {
+    "feature": "entry_gann_turning_zone_score",
+    "school": "gann",
+    "bucket_count": 3,
+    "edge_spread_return_atr": 0.09158386166470611,
+    "best_bucket": "high",
+    "worst_bucket": "mid",
+    "total_bucket_pnl": 1370.1045485406585,
+    "buckets": [
+      {
+        "count": 70,
+        "pnl_sum": 551.2114879722723,
+        "mean_return_atr": 0.30513493084186905,
+        "median_return_atr": -0.2924074074075099,
+        "win_rate": 0.42857142857142855,
+        "bucket": "high"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 433.12338721611906,
+        "mean_return_atr": 0.2397647322089336,
+        "median_return_atr": 0.13330105079688143,
+        "win_rate": 0.5142857142857142,
+        "bucket": "low"
+      },
+      {
+        "count": 70,
+        "pnl_sum": 385.7696733522671,
+        "mean_return_atr": 0.21355106917716293,
+        "median_return_atr": 0.08922297965915342,
+        "win_rate": 0.5285714285714286,
+        "bucket": "mid"
+      }
+    ]
+  }
+]

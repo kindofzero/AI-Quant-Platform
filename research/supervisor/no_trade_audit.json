@@ -1,0 +1,36 @@
+{
+  "zero_trade_runs": 0,
+  "zero_trade_examples": [],
+  "likely_blockers": [
+    {
+      "blocker": "RL Risk Service",
+      "why": "RL risk can reduce position size/execution below practical threshold.",
+      "test": "Run same backtest with RL Risk OFF and fixed risk."
+    }
+  ],
+  "single_next_test": "First fix/refresh MT5 history for the selected symbol/timeframe, then repeat baseline without changing model settings.",
+  "log_keyword_counts": {
+    "confidence": 0,
+    "spread": 4,
+    "ai_exit": 0,
+    "strict": 0,
+    "skip": 0,
+    "blocked": 0,
+    "invalid params": 1,
+    "rates": 1
+  },
+  "matched_log_lines": [
+    "liquidity_grab_bull', 'scalper_liquidity_grab_bear', 'scalper_displacement_atr', 'scalper_volatility_compression', 'scalper_compression_breakout', 'scalper_fvg_retest_bull', 'scalper_fvg_retest_bear', 'scalper_london_open', 'scalper_ny_open', 'scalper_asia_range_position', 'scalper_spread_pressure']",
+    "liquidity_grab_bull', 'scalper_liquidity_grab_bear', 'scalper_displacement_atr', 'scalper_volatility_compression', 'scalper_compression_breakout', 'scalper_fvg_retest_bull', 'scalper_fvg_retest_bear', 'scalper_london_open', 'scalper_ny_open', 'scalper_asia_range_position', 'scalper_spread_pressure']",
+    "2026-06-04 19:33:50,182 | WARNING | DataManager | Full OHLCV range fetch failed for XAUUSD M15 2023-01-01..2026-01-01: Cannot fetch rates range for 'XAUUSD': (-2, 'Terminal: Invalid params'); retrying in chunks",
+    "2026-06-04 20:16:54,620 | WARNING | CatBoostMetaModel | Filled 4 missing CatBoost inference features with neutral 0.0 for XAUUSD_M15.cbm: gap_open_close, hl_spread_norm, co_spread_norm, close_to_vwap_bar",
+    "2026-06-04 20:16:54,861 | WARNING | SignalEngine | Ensemble layer fallback to neutral probability: ['gap_open_close', 'hl_spread_norm', 'co_spread_norm', 'close_to_vwap_bar']"
+  ],
+  "recommended_protocol": [
+    "1. Повтори той самий період як baseline.",
+    "2. Вимкни тільки AI Exit і повтори.",
+    "3. Поверни AI Exit, вимкни тільки strict risk і повтори.",
+    "4. Поверни strict risk, знизь confidence на 0.03-0.05 і повтори.",
+    "5. Якщо trades з'явились, порівняй PF/DD, а не тільки кількість угод."
+  ]
+}

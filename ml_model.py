@@ -1,0 +1,515 @@
+from __future__ import annotations
+
+import logging
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+import joblib
+import numpy as np
+import pandas as pd
+from catboost import CatBoostClassifier
+from joblib import Parallel, delayed
+
+from config import FeatureSelectionConfig, GannResearchConfig, LayerToggleConfig
+from features.feature_pipeline import FeaturePipeline, LEGACY_FEATURE_COLUMNS
+from labeling.meta_labeling import MetaLabelingDatasetBuilder
+from labeling.triple_barrier import TripleBarrierConfig, TripleBarrierLabeler
+from resource_profiles import catboost_thread_count
+from training.model_registry import FileModelRegistry, ModelRegistryEntry
+
+
+FEATURE_COLUMNS = LEGACY_FEATURE_COLUMNS
+
+
+@dataclass(slots=True)
+class WalkForwardResult:
+    probabilities: pd.Series
+    metrics: list[dict[str, float]]
+
+
+class CatBoostMetaModel:
+    def __init__(
+        self,
+        model_path: str | Path,
+        layer_toggles: LayerToggleConfig | None = None,
+        feature_selection: FeatureSelectionConfig | None = None,
+        gann_config: GannResearchConfig | None = None,
+        model_registry: FileModelRegistry | None = None,
+        probability_threshold: float = 0.57,
+        holding_period: int = 16,
+        profit_taking_multiple: float = 2.2,
+        stop_loss_multiple: float = 1.4,
+        walk_forward_splits: int = 5,
+        embargo_bars: int = 12,
+        calibrate_probabilities: bool = False,
+        calibration_method: str = "isotonic",
+    ) -> None:
+        self.model_path = Path(model_path)
+        self.model_path.parent.mkdir(parents=True, exist_ok=True)
+        self.layer_toggles = layer_toggles or LayerToggleConfig()
+        self.feature_selection = feature_selection or FeatureSelectionConfig()
+        self.gann_config = gann_config or GannResearchConfig()
+        self.model_registry = model_registry
+        self.probability_threshold = probability_threshold
+        self.holding_period = holding_period
+        self.profit_taking_multiple = profit_taking_multiple
+        self.stop_loss_multiple = stop_loss_multiple
+        self.walk_forward_splits = walk_forward_splits
+        self.embargo_bars = embargo_bars
+        # Fit walk-forward folds concurrently (Roadmap 2.1). Each fold is an
+        # independent CatBoost model seeded by ``42 + split_id``; results are
+        # assembled on the main thread in split order, so output is identical to
+        # the sequential path regardless of execution order. Set False to force
+        # the original sequential path (used to verify the speed-up is lossless).
+        self.walk_forward_parallel = True
+        # Probability calibration (Roadmap 3.1). The calibrator is fit on the
+        # out-of-fold walk-forward predictions and applied to live inference so
+        # ``catboost_probability`` reflects true frequencies. Persisted next to the
+        # model as a ``.calib.pkl`` sidecar. Default off → no behaviour change.
+        self.calibrate_probabilities = bool(calibrate_probabilities)
+        self.calibration_method = (calibration_method or "isotonic").strip().lower()
+        self._calibrator_path = self.model_path.with_suffix(".calib.pkl")
+        self._probability_calibrator: tuple[str, object] | None = None
+        self.triple_barrier_labeler = TripleBarrierLabeler(
+            TripleBarrierConfig(
+                holding_period=holding_period,
+                profit_taking_multiple=profit_taking_multiple,
+                stop_loss_multiple=stop_loss_multiple,
+            )
+        )
+        self.meta_dataset_builder = MetaLabelingDatasetBuilder(FEATURE_COLUMNS)
+        self.feature_pipeline = FeaturePipeline(self.layer_toggles, self.feature_selection, self.gann_config)
+        self.model = self._new_model(thread_count=catboost_thread_count("gui"))
+        self.logger = logging.getLogger(self.__class__.__name__)
+        self._is_trained = False
+        self._model_feature_columns: list[str] = []
+        self._reported_missing_inference_features: set[str] = set()
+        self.strict_inference_features = False
+        if self.model_path.exists():
+            self.load()
+
+    @staticmethod
+    def _new_model(*, thread_count: int) -> CatBoostClassifier:
+        return CatBoostClassifier(
+            loss_function="Logloss",
+            eval_metric="AUC",
+            iterations=250,
+            depth=6,
+            learning_rate=0.05,
+            random_seed=42,
+            thread_count=thread_count,
+            verbose=False,
+        )
+
+    @property
+    def feature_columns(self) -> list[str]:
+        if self.layer_toggles.enable_feature_pipeline:
+            return self.feature_pipeline.active_feature_columns
+        return FEATURE_COLUMNS
+
+    @property
+    def is_trained(self) -> bool:
+        return self._is_trained
+
+    def load(self) -> None:
+        self.model.load_model(str(self.model_path))
+        self._model_feature_columns = self._extract_model_feature_columns()
+        self._is_trained = True
+        self._load_calibrator()
+
+    def save(self) -> None:
+        self._model_feature_columns = self._extract_model_feature_columns() or self._model_feature_columns
+        self.model.save_model(str(self.model_path))
+        self._save_calibrator()
+
+    # ------------------------------------------------------------------
+    # Probability calibration (Roadmap 3.1)
+    # ------------------------------------------------------------------
+    def _build_calibrator(
+        self, probs: np.ndarray, labels: np.ndarray
+    ) -> tuple[str, object] | None:
+        """Fit an isotonic/Platt map from raw probabilities to outcome frequency.
+
+        Returns ``(method, fitted_model)`` or ``None`` when there is not enough
+        signal to calibrate (too few samples or a single class). Isotonic is the
+        default — non-parametric and monotone, so it never reorders the model's
+        ranking, only rescales it.
+        """
+        probs = np.asarray(probs, dtype=float)
+        labels = np.asarray(labels, dtype=int)
+        if probs.size < 50 or np.unique(labels).size < 2:
+            return None
+        if self.calibration_method == "platt":
+            from sklearn.linear_model import LogisticRegression
+
+            model = LogisticRegression(max_iter=1000)
+            model.fit(probs.reshape(-1, 1), labels)
+            return ("platt", model)
+        from sklearn.isotonic import IsotonicRegression
+
+        model = IsotonicRegression(out_of_bounds="clip", y_min=0.0, y_max=1.0)
+        model.fit(probs, labels)
+        return ("isotonic", model)
+
+    @staticmethod
+    def _transform_with_calibrator(
+        calibrator: tuple[str, object], probs: np.ndarray
+    ) -> np.ndarray:
+        method, model = calibrator
+        values = np.asarray(probs, dtype=float)
+        if method == "platt":
+            out = model.predict_proba(values.reshape(-1, 1))[:, 1]
+        else:
+            out = model.predict(values)
+        return np.clip(out, 0.0, 1.0)
+
+    def _apply_probability_calibrator(self, probs: np.ndarray) -> np.ndarray:
+        if not self.calibrate_probabilities or self._probability_calibrator is None:
+            return np.asarray(probs, dtype=float)
+        return self._transform_with_calibrator(self._probability_calibrator, probs)
+
+    def _save_calibrator(self) -> None:
+        if self._probability_calibrator is None:
+            # Remove a stale sidecar so a disabled/!fitted model never loads an old map.
+            if self._calibrator_path.exists():
+                self._calibrator_path.unlink()
+            return
+        joblib.dump(self._probability_calibrator, self._calibrator_path)
+
+    def _load_calibrator(self) -> None:
+        if not self.calibrate_probabilities or not self._calibrator_path.exists():
+            self._probability_calibrator = None
+            return
+        try:
+            self._probability_calibrator = joblib.load(self._calibrator_path)
+        except Exception as exc:  # pragma: no cover - corrupt/incompatible sidecar
+            self.logger.warning("Failed to load probability calibrator: %s", exc)
+            self._probability_calibrator = None
+
+    @property
+    def model_feature_columns(self) -> list[str]:
+        return list(self._model_feature_columns or self.feature_columns)
+
+    def _extract_model_feature_columns(self) -> list[str]:
+        names = getattr(self.model, "feature_names_", None) or []
+        return [str(name) for name in names if str(name)]
+
+    def _align_inference_features(self, frame: pd.DataFrame) -> pd.DataFrame:
+        required_columns = self.model_feature_columns
+        missing_columns = [column for column in required_columns if column not in frame.columns]
+        if missing_columns:
+            preview = ", ".join(missing_columns[:8])
+            if len(missing_columns) > 8:
+                preview = f"{preview}, ..."
+            if bool(getattr(self, "strict_inference_features", False)):
+                raise ValueError(
+                    f"Missing CatBoost inference features for {self.model_path.name}: "
+                    f"{len(missing_columns)} missing ({preview})"
+                )
+            warning_key = f"{self.model_path}:{','.join(missing_columns)}"
+            if warning_key not in self._reported_missing_inference_features:
+                self._reported_missing_inference_features.add(warning_key)
+                self.logger.warning(
+                    "Filled %s missing CatBoost inference features with neutral 0.0 for %s: %s",
+                    len(missing_columns),
+                    self.model_path.name,
+                    preview,
+                )
+        aligned = frame.reindex(columns=required_columns, fill_value=0.0)
+        aligned = aligned.apply(pd.to_numeric, errors="coerce")
+        return aligned.replace([np.inf, -np.inf], np.nan).fillna(0.0)
+
+    def fractional_differentiate(
+        self,
+        series: pd.Series,
+        d: float = 0.4,
+        threshold: float = 1e-4,
+    ) -> pd.Series:
+        weights = [1.0]
+        for k in range(1, min(len(series), 500)):
+            weight = -weights[-1] * (d - k + 1) / k
+            if abs(weight) < threshold:
+                break
+            weights.append(weight)
+        weights = np.array(weights[::-1], dtype=float)
+        width = len(weights)
+        values = series.astype(float).ffill()
+        output = pd.Series(index=series.index, dtype=float)
+        if width == 0 or len(values) < width:
+            return output
+        value_array = values.to_numpy(dtype=float)
+        # np.correlate matches the previous rolling dot product but runs in
+        # optimized native code instead of a Python loop.
+        output.iloc[width - 1 :] = np.correlate(value_array, weights, mode="valid")
+        return output
+
+    def add_meta_features(self, df: pd.DataFrame) -> pd.DataFrame:
+        frame = df.copy()
+        frame["fracdiff_close"] = self.fractional_differentiate(frame["close"])
+        regime_map = {
+            "neutral": 0,
+            "trend": 1,
+            "mean_reversion": -1,
+            "high_volatility": 2,
+        }
+        frame["regime_code"] = frame["market_regime"].map(regime_map).fillna(0)
+        return frame
+
+    def triple_barrier_labeling(self, df: pd.DataFrame) -> pd.DataFrame:
+        if self.layer_toggles.enable_triple_barrier_labeling:
+            return self.triple_barrier_labeler.apply(df)
+        return self.triple_barrier_labeler.apply(df)
+
+    def sample_weights(self, df: pd.DataFrame) -> pd.Series:
+        if self.layer_toggles.enable_sample_weighting:
+            return self.meta_dataset_builder.sample_weights(df)
+        volatility_rank = df["volatility_20"].rank(pct=True).fillna(0.5)
+        signal_weight = df["signal_strength"].abs().fillna(0.0)
+        return 1.0 + volatility_rank + signal_weight
+
+    def build_dataset(self, df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series, pd.Series]:
+        frame = self.add_meta_features(df)
+        frame = self.triple_barrier_labeling(frame)
+        self.meta_dataset_builder.feature_columns = self.feature_columns
+        if self.layer_toggles.enable_meta_labeling:
+            artifacts = self.meta_dataset_builder.build(frame)
+            return artifacts.features, artifacts.labels, artifacts.weights
+        signal_rows = frame["primary_signal"] != 0
+        dataset = frame.loc[signal_rows].copy()
+        dataset = dataset.dropna(subset=self.feature_columns + ["meta_label"])
+        if dataset.empty:
+            return dataset, pd.Series(dtype=float), pd.Series(dtype=float)
+        weights = self.sample_weights(dataset)
+        return dataset[self.feature_columns], dataset["meta_label"].astype(int), weights
+
+    def _prepare_labeled_dataset(
+        self, df: pd.DataFrame
+    ) -> tuple[pd.DataFrame, pd.Series, pd.DataFrame]:
+        """Return ``(features, labels, weight_source)`` for a fully labeled dataset.
+
+        ``weight_source`` keeps every column (e.g. ``volatility_20``,
+        ``signal_strength``) so that walk-forward sample weights can be recomputed
+        **per fold** from training rows only. Computing the volatility rank on the
+        whole series and slicing it per fold (the previous behaviour) leaked the
+        global distribution — including future test rows — into each training fold.
+
+        Filtering matches :meth:`build_dataset` exactly so features/labels are
+        identical; only the timing of the weight computation changes.
+        """
+        frame = self.add_meta_features(df)
+        frame = self.triple_barrier_labeling(frame)
+        self.meta_dataset_builder.feature_columns = self.feature_columns
+        signal_rows = frame["primary_signal"] != 0
+        dataset = frame.loc[signal_rows].copy()
+        dataset = dataset.dropna(subset=self.feature_columns + ["meta_label"])
+        if dataset.empty:
+            return (
+                pd.DataFrame(columns=self.feature_columns),
+                pd.Series(dtype=int),
+                dataset,
+            )
+        return dataset[self.feature_columns], dataset["meta_label"].astype(int), dataset
+
+    def purged_walk_forward_splits(self, sample_count: int) -> list[tuple[np.ndarray, np.ndarray]]:
+        min_train = max(80, sample_count // 3)
+        usable = sample_count - min_train
+        if usable <= self.walk_forward_splits:
+            return []
+        test_size = max(20, usable // self.walk_forward_splits)
+        splits: list[tuple[np.ndarray, np.ndarray]] = []
+
+        # Embargo must cover the label horizon: a training sample's triple-barrier
+        # label looks forward up to ``holding_period`` bars, so any training row
+        # within ``holding_period`` of the test window would peek into it (C6 fix).
+        effective_embargo = max(int(self.embargo_bars), int(self.holding_period))
+        for split_idx in range(self.walk_forward_splits):
+            test_start = min_train + split_idx * test_size
+            test_end = min(sample_count, test_start + test_size)
+            train_end = max(0, test_start - effective_embargo)
+            if test_end - test_start < 20 or train_end < 60:
+                continue
+            train_idx = np.arange(0, train_end)
+            test_idx = np.arange(test_start, test_end)
+            splits.append((train_idx, test_idx))
+        return splits
+
+    @staticmethod
+    def _walk_forward_n_jobs(n_splits: int, total_threads: int, parallel: bool) -> int:
+        """Number of folds to fit concurrently.
+
+        Caps workers at the split count (no point exceeding it) and at the CPU
+        budget, leaving one core for the OS/data loaders. The per-fold CatBoost
+        ``thread_count`` is then ``total_threads // n_jobs`` so the aggregate
+        thread pressure stays within the original backtest budget — many small
+        folds beat a few large ones because CatBoost scales sub-linearly with
+        threads, which is where the wall-clock win comes from.
+        """
+        if not parallel or n_splits <= 1:
+            return 1
+        cpus = max(2, int(os.cpu_count() or 2))
+        return max(1, min(n_splits, total_threads, cpus - 1))
+
+    def _fit_walk_forward_split(
+        self,
+        split_id: int,
+        train_idx: np.ndarray,
+        test_idx: np.ndarray,
+        x: pd.DataFrame,
+        y: pd.Series,
+        weight_source: pd.DataFrame,
+        fold_thread_count: int,
+    ) -> tuple[np.ndarray, np.ndarray, dict[str, float]] | None:
+        """Fit one walk-forward fold and return ``(test_idx, preds, metric)``.
+
+        Pure with respect to ``self`` (only reads config + the immutable
+        ``sample_weights`` helper) and operates on read-only ``.iloc`` slices, so
+        it is safe to call from joblib worker threads. Returns ``None`` for folds
+        skipped exactly as the sequential path did (degenerate train/test).
+        """
+        x_train = x.iloc[train_idx]
+        y_train = y.iloc[train_idx]
+        x_test = x.iloc[test_idx]
+        y_test = y.iloc[test_idx]
+        # Compute sample weights from the training fold only to avoid leaking
+        # the global (incl. future test) distribution into the fold (C1 fix).
+        weight_train = self.sample_weights(weight_source.iloc[train_idx])
+
+        if y_train.nunique() < 2 or y_test.empty:
+            return None
+
+        fold_model = CatBoostClassifier(
+            loss_function="Logloss",
+            eval_metric="AUC",
+            iterations=200,
+            depth=6,
+            learning_rate=0.05,
+            random_seed=42 + split_id,
+            thread_count=fold_thread_count,
+            verbose=False,
+        )
+        fold_model.fit(x_train, y_train, sample_weight=weight_train)
+        preds = fold_model.predict_proba(x_test)[:, 1]
+        predicted_class = (preds >= self.probability_threshold).astype(int)
+        accuracy = float((predicted_class == y_test.to_numpy()).mean())
+        metric = {
+            "split": float(split_id),
+            "accuracy": accuracy,
+            "samples": float(len(test_idx)),
+        }
+        return test_idx, preds, metric
+
+    def walk_forward_predict(
+        self,
+        df: pd.DataFrame,
+        refit_final_model: bool = True,
+    ) -> WalkForwardResult:
+        x, y, weight_source = self._prepare_labeled_dataset(df)
+        if x.empty or y.nunique() < 2:
+            probabilities = pd.Series(0.5, index=df.index, dtype=float)
+            return WalkForwardResult(probabilities=probabilities, metrics=[])
+
+        dataset_index = x.index
+        probabilities = pd.Series(np.nan, index=dataset_index, dtype=float)
+        metrics: list[dict[str, float]] = []
+        splits = self.purged_walk_forward_splits(len(x))
+
+        total_threads = catboost_thread_count("backtest")
+        n_jobs = self._walk_forward_n_jobs(len(splits), total_threads, self.walk_forward_parallel)
+        fold_thread_count = max(1, total_threads // n_jobs)
+
+        fold_args = [
+            (split_id, train_idx, test_idx, x, y, weight_source, fold_thread_count)
+            for split_id, (train_idx, test_idx) in enumerate(splits, start=1)
+        ]
+        if n_jobs == 1:
+            # Sequential path: identical to the original loop (and used to verify
+            # the parallel path is lossless).
+            fold_results = [self._fit_walk_forward_split(*a) for a in fold_args]
+        else:
+            # backend="threading": CatBoost releases the GIL during fit, so threads
+            # give real parallelism without pickling the shared frames. joblib
+            # preserves input order, so metrics/assembly stay deterministic.
+            fold_results = Parallel(n_jobs=n_jobs, backend="threading")(
+                delayed(self._fit_walk_forward_split)(*a) for a in fold_args
+            )
+
+        # Assemble on the main thread in split order — no shared-state writes
+        # happen inside the workers, so results match the sequential path exactly.
+        # When calibration is enabled (Roadmap 3.1), each fold's probabilities are
+        # rescaled by a map fit ONLY on strictly-earlier folds' out-of-fold pairs
+        # (expanding window) — leakage-free, exactly like the walk-forward itself.
+        # Fold 1 has no prior data, so it stays raw. The final calibrator (fit on
+        # all OOF) is kept for live inference in ``predict_probabilities``.
+        prior_probs: list[np.ndarray] = []
+        prior_labels: list[np.ndarray] = []
+        for item in fold_results:
+            if item is None:
+                continue
+            fold_test_idx, preds, metric = item
+            output_preds = preds
+            if self.calibrate_probabilities and prior_probs:
+                calibrator = self._build_calibrator(
+                    np.concatenate(prior_probs), np.concatenate(prior_labels)
+                )
+                if calibrator is not None:
+                    output_preds = self._transform_with_calibrator(calibrator, preds)
+            probabilities.iloc[fold_test_idx] = output_preds
+            metrics.append(metric)
+            if self.calibrate_probabilities:
+                prior_probs.append(np.asarray(preds, dtype=float))
+                prior_labels.append(y.iloc[fold_test_idx].to_numpy())
+
+        if self.calibrate_probabilities:
+            # Final calibrator for live inference uses every out-of-fold pair.
+            self._probability_calibrator = (
+                self._build_calibrator(
+                    np.concatenate(prior_probs), np.concatenate(prior_labels)
+                )
+                if prior_probs
+                else None
+            )
+
+        if refit_final_model:
+            self.fit(df)
+        full_probabilities = pd.Series(0.5, index=df.index, dtype=float)
+        full_probabilities.loc[dataset_index] = probabilities.fillna(0.5)
+        return WalkForwardResult(probabilities=full_probabilities, metrics=metrics)
+
+    def fit(self, df: pd.DataFrame) -> None:
+        x, y, weights = self.build_dataset(df)
+        if x.empty or y.nunique() < 2:
+            self.logger.warning("Skipping CatBoost training: insufficient labeled samples")
+            self._is_trained = False
+            return
+        self.model = self._new_model(thread_count=catboost_thread_count("training"))
+        self.model.fit(x, y, sample_weight=weights)
+        self._model_feature_columns = list(x.columns)
+        self.save()
+        self._is_trained = True
+        self.logger.info("Trained CatBoost meta-model on %s samples", len(x))
+        if self.layer_toggles.enable_model_registry and self.model_registry is not None:
+            self.model_registry.register(
+                ModelRegistryEntry(
+                    model_name="catboost_meta",
+                    version=self.model_path.stem,
+                    artifact_path=str(self.model_path.resolve()),
+                    status="trained",
+                    metrics={"samples": float(len(x))},
+                    features_version="legacy_v1_modular" if self.layer_toggles.enable_feature_pipeline else "legacy_v1",
+                )
+            )
+
+    def predict_probabilities(self, df: pd.DataFrame) -> pd.Series:
+        frame = self.add_meta_features(df)
+        result = pd.Series(0.5, index=frame.index, dtype=float)
+        if not self._is_trained:
+            return result
+        feature_frame = self._align_inference_features(frame)
+        dataset = feature_frame.loc[:, self.model_feature_columns]
+        if dataset.empty:
+            return result
+        probs = self.model.predict_proba(dataset)[:, 1]
+        probs = self._apply_probability_calibrator(probs)
+        result.loc[dataset.index] = probs
+        return result

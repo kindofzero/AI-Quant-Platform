@@ -1,0 +1,37 @@
+2026-05-31 22:37:16 | Turnkey auto trainer started | run_id=20260531_223716 | root=D:\MT5_robot\017_CatBoost
+2026-05-31 22:37:16 | Resolved training context | symbol=XAUUSD | timeframe=M15 | period=2021-01-01..2026-01-01 | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\XAUUSD_M15_20260530T185410_067f6e97.json
+2026-05-31 22:37:16 | Planned steps: 9
+2026-05-31 22:37:16 | PLAN 1/9 | group=repair | scenario=mamba2_ssd_hybrid_systems | resume=True
+2026-05-31 22:37:16 | PLAN 2/9 | group=repair | scenario=mamba2_ssd_wsl_lab | resume=True
+2026-05-31 22:37:16 | PLAN 3/9 | group=resume_queue | scenario=mamba2_nexus_tick_intelligence | resume=True
+2026-05-31 22:37:16 | PLAN 4/9 | group=resume_queue | scenario=mamba2_ssd_hybrid_systems | resume=True
+2026-05-31 22:37:16 | PLAN 5/9 | group=batch2 | scenario=renaissance_lab | resume=False
+2026-05-31 22:37:16 | PLAN 6/9 | group=batch2 | scenario=adaptive_ai_scalping_2026 | resume=False
+2026-05-31 22:37:16 | PLAN 7/9 | group=batch2 | scenario=chronos_balanced | resume=False
+2026-05-31 22:37:16 | PLAN 8/9 | group=batch2 | scenario=microservice_alpha | resume=False
+2026-05-31 22:37:16 | PLAN 9/9 | group=batch2 | scenario=patchtst_tft_live | resume=False
+2026-05-31 22:37:16 | QUEUE STEP 1/9 | group=repair
+2026-05-31 22:37:16 | STEP START | scenario=mamba2_ssd_hybrid_systems | layers=[] | resume=True | reason=repair status=trained_with_warnings components={'training_dataset_builder': 'ready', 'catboost_meta': 'trained', 'tree_ensemble': 'trained', 'deep_director_stack': 'trained', 'regime_ml': 'trained', 'ai_exit_layer': 'trained', 'unsupervised_regime_service': 'trained', 'rl_risk_service': 'trained', 'wsl_mamba2_sidecar': 'error'}
+2026-05-31 22:37:18 | Component-only repair | component=wsl_mamba2_sidecar | status=D:\MT5_robot\017_CatBoost\models\versions\mamba2_ssd_lab\XAUUSD_M15\20260531201257_renaissance_mamba2_lab_disabled\version_status.json | manifest=D:\MT5_robot\017_CatBoost\models\versions\mamba2_ssd_lab\XAUUSD_M15\20260531201257_renaissance_mamba2_lab_disabled\metadata\training_manifest_path.json
+2026-05-31 22:37:28 | [mamba2_ssd_hybrid_systems component-repair] WSL Mamba-2 Sidecar | running | 90.0% | Starting WSL Mamba-2 bridge for sidecar training | XAUUSD M15
+2026-05-31 22:38:40 | Releasing Python/CUDA memory | reason=component-only repair
+2026-05-31 22:38:41 | STEP FINISH | scenario=mamba2_ssd_hybrid_systems | status=trained | components={'training_dataset_builder': 'ready', 'catboost_meta': 'trained', 'tree_ensemble': 'trained', 'deep_director_stack': 'trained', 'regime_ml': 'trained', 'ai_exit_layer': 'trained', 'unsupervised_regime_service': 'trained', 'rl_risk_service': 'trained', 'wsl_mamba2_sidecar': 'trained'} | report=D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_XAUUSD_M15_20260531T223840_sidecar_repair.json
+2026-05-31 22:38:41 | QUEUE STEP 2/9 | group=repair
+2026-05-31 22:38:41 | STEP START | scenario=mamba2_ssd_wsl_lab | layers=[] | resume=True | reason=repair status=trained_with_warnings components={'training_dataset_builder': 'ready', 'catboost_meta': 'trained', 'tree_ensemble': 'trained', 'deep_director_stack': 'trained', 'ai_exit_layer': 'trained', 'unsupervised_regime_service': 'trained', 'wsl_mamba2_sidecar': 'error'}
+2026-05-31 22:38:41 | Stopping Mamba-2 bridge to free GPU memory | reason=component-only repair mamba2_ssd_wsl_lab
+2026-05-31 22:38:49 | Component-only repair | component=wsl_mamba2_sidecar | status=D:\MT5_robot\017_CatBoost\models\versions\mamba2_ssd_lab\XAUUSD_M15\20260529122556_mamba2_ssd_wsl_lab_disabled\version_status.json | manifest=D:\MT5_robot\017_CatBoost\models\versions\mamba2_ssd_lab\XAUUSD_M15\20260529122556_mamba2_ssd_wsl_lab_disabled\metadata\training_manifest_path.json
+2026-05-31 22:38:51 | [mamba2_ssd_wsl_lab component-repair] WSL Mamba-2 Sidecar | running | 90.0% | Starting WSL Mamba-2 bridge for sidecar training | XAUUSD M15
+2026-05-31 22:39:25 | Releasing Python/CUDA memory | reason=component-only repair
+2026-05-31 22:39:25 | STEP FINISH | scenario=mamba2_ssd_wsl_lab | status=trained | components={'training_dataset_builder': 'ready', 'catboost_meta': 'trained', 'tree_ensemble': 'trained', 'deep_director_stack': 'trained', 'ai_exit_layer': 'trained', 'unsupervised_regime_service': 'trained', 'wsl_mamba2_sidecar': 'trained'} | report=D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_XAUUSD_M15_20260531T223924_sidecar_repair.json
+2026-05-31 22:39:25 | QUEUE STEP 3/9 | group=resume_queue
+2026-05-31 22:39:25 | STEP START | scenario=mamba2_nexus_tick_intelligence | layers=['tcn', 'patchtst', 'timesnet'] | resume=True | reason=previous auto trainer step was left offline/incomplete
+2026-05-31 22:39:25 | Stopping Mamba-2 bridge to free GPU memory | reason=before mamba2_nexus_tick_intelligence resume
+2026-05-31 22:39:33 | Training from local manifest | scenario=mamba2_nexus_tick_intelligence | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\XAUUSD_M15_20260530T185410_067f6e97.json
+2026-05-31 22:39:33 | [mamba2_nexus_tick_intelligence resume] Training Dataset | running | 42.0% | Building dedicated training dataset | XAUUSD M15
+2026-05-31 22:39:44 | [mamba2_nexus_tick_intelligence resume] Training Dataset | done | 50.0% | Training dataset built successfully. | samples=8391 | features=238
+2026-05-31 22:39:44 | [mamba2_nexus_tick_intelligence resume] CatBoost Meta | running | 56.0% | Training CatBoost meta-model | XAUUSD M15
+2026-05-31 22:39:51 | [mamba2_nexus_tick_intelligence resume] CatBoost Meta | done | 63.0% | Training completed successfully. | samples=8391 | features=238
+2026-05-31 22:39:51 | [mamba2_nexus_tick_intelligence resume] Tree Ensemble | running | 66.0% | Training RandomForest/XGBoost ensemble | samples=8391
+2026-05-31 22:39:56 | [mamba2_nexus_tick_intelligence resume] Tree Ensemble | done | 70.0% | RandomForest and XGBoost tabular ensemble trained. | samples=8391 | features=238
+2026-05-31 22:39:56 | [mamba2_nexus_tick_intelligence resume] Deep Director | running | 78.0% | Training xLSTM / GRU / Mamba director stack | timeframes=M15
+2026-06-01 00:47:59 | [mamba2_nexus_tick_intelligence resume] Deep Director | done | 92.0% | xLSTM/GRU/Mamba + XGBoost director trained from source market frame. | samples=118046 | timeframes=D1, H1, H4, M15, M30

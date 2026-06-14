@@ -1,0 +1,159 @@
+{
+  "status": "trained",
+  "source_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\stack_training_source\\XAUUSD_r_M15_20260523T205548_73fc82a1.json",
+  "training_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\training_dataset\\XAUUSD_r_M15_20260523T205553_e31396ab.json",
+  "components": [
+    {
+      "component": "training_dataset_builder",
+      "status": "ready",
+      "message": "Training dataset built successfully.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\training_dataset\\XAUUSD_r_M15_20260523T205553_e31396ab.json",
+      "report_path": "D:\\MT5_robot\\017_CatBoost\\features\\store\\versions\\fs_a9cee41e7524.json",
+      "sample_count": 124,
+      "feature_count": 15,
+      "metrics": {
+        "feature_set_version_id": "fs_a9cee41e7524",
+        "features_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_r_M15_fs_a9cee41e7524_features.parquet",
+        "labels_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_r_M15_fs_a9cee41e7524_labels.parquet",
+        "weights_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_r_M15_fs_a9cee41e7524_weights.parquet"
+      }
+    },
+    {
+      "component": "catboost_meta",
+      "status": "trained",
+      "message": "Training completed successfully.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\XAUUSD.r_M15.cbm",
+      "report_path": "D:\\MT5_robot\\017_CatBoost\\research\\reports\\catboost_train_report_XAUUSD_r_M15_20260523T205553_e31396ab.json",
+      "sample_count": 124,
+      "feature_count": 15,
+      "metrics": {
+        "walk_forward_metrics": [
+          {
+            "split": 1.0,
+            "accuracy": 0.6,
+            "samples": 20.0
+          }
+        ],
+        "label_distribution": {
+          "0": 69,
+          "1": 55
+        }
+      }
+    },
+    {
+      "component": "tree_ensemble",
+      "status": "trained",
+      "message": "RandomForest and XGBoost tabular ensemble trained.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\tabular\\XAUUSD.r_M15_trees.pkl",
+      "report_path": "",
+      "sample_count": 124,
+      "feature_count": 15,
+      "metrics": {
+        "class_balance": {
+          "0": 69,
+          "1": 55
+        }
+      }
+    },
+    {
+      "component": "deep_director_stack",
+      "status": "trained",
+      "message": "xLSTM/GRU/Mamba + XGBoost director trained from source market frame.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\sequence\\XAUUSD.r_M15_multi_arch_stack.pkl",
+      "report_path": "",
+      "sample_count": 2024,
+      "feature_count": 15,
+      "metrics": {
+        "walk_forward_metrics": [
+          {
+            "split": 1.0,
+            "accuracy": 0.26409495548961426,
+            "samples": 337.0
+          },
+          {
+            "split": 2.0,
+            "accuracy": 0.34421364985163205,
+            "samples": 337.0
+          },
+          {
+            "split": 3.0,
+            "accuracy": 0.37388724035608306,
+            "samples": 337.0
+          },
+          {
+            "split": 4.0,
+            "accuracy": 0.40059347181008903,
+            "samples": 337.0
+          },
+          {
+            "split": 5.0,
+            "accuracy": 0.3746312684365782,
+            "samples": 339.0
+          }
+        ],
+        "available_timeframes": [
+          "M15"
+        ],
+        "director_class_distribution": {
+          "0": 531,
+          "1": 320,
+          "2": 1173
+        },
+        "hud_rows": [
+          {
+            "timeframe": "M15",
+            "action": "HOLD",
+            "stack_probability": 0.2830793559551239,
+            "mean_probability": 0.2830793509880702,
+            "confidence": 0.40301566099725744,
+            "agreement": 0.9289472257741462,
+            "accuracy": 0.5054080629301868,
+            "samples": 1692,
+            "slstm_probability": 0.2704751491546631,
+            "gru_probability": 0.2472621351480484,
+            "mamba_probability": 0.331500768661499,
+            "sell_probability": 0.4769095480442047,
+            "hold_probability": 0.4800221621990204,
+            "buy_probability": 0.04306827858090401,
+            "director_class": 1,
+            "state": "ready:mean_stack@cuda"
+          },
+          {
+            "timeframe": "STACK/M15",
+            "action": "BUY",
+            "stack_probability": 0.5935900807380676,
+            "mean_probability": 0.5935900807380676,
+            "confidence": 0.18718016147613525,
+            "agreement": 1.0,
+            "accuracy": 0.35148411718879935,
+            "samples": 2024,
+            "slstm_probability": 0.5935900807380676,
+            "gru_probability": 0.5935900807380676,
+            "mamba_probability": 0.5935900807380676,
+            "sell_probability": 0.2756836414337158,
+            "hold_probability": 0.3471934497356415,
+            "buy_probability": 0.3771229386329651,
+            "director_class": 2,
+            "state": "ready:xgboost"
+          }
+        ],
+        "runtime_info": {
+          "requested_device": "auto",
+          "resolved_device": "cuda",
+          "device_type": "cuda",
+          "amp_enabled": true,
+          "pin_memory": true,
+          "non_blocking": true,
+          "num_workers": 0,
+          "prefetch_factor": null,
+          "persistent_workers": false,
+          "compile_enabled": false,
+          "batch_size": 256,
+          "torch_available": true,
+          "cuda_available": true,
+          "reason": "CUDA device detected automatically."
+        }
+      }
+    }
+  ]
+}

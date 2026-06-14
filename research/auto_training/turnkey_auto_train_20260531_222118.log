@@ -1,0 +1,88 @@
+2026-05-31 22:21:18 | Turnkey auto trainer started | run_id=20260531_222118 | root=D:\MT5_robot\017_CatBoost
+2026-05-31 22:21:18 | Resolved training context | symbol=XAUUSD | timeframe=M15 | period=2021-01-01..2026-01-01 | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\XAUUSD_M15_20260530T185410_067f6e97.json
+2026-05-31 22:21:18 | Planned steps: 10
+2026-05-31 22:21:18 | PLAN 1/10 | group=repair | scenario=renaissance_mamba2_lab | resume=True
+2026-05-31 22:21:18 | PLAN 2/10 | group=repair | scenario=renaissance_mamba2_lab | resume=True
+2026-05-31 22:21:18 | PLAN 3/10 | group=repair | scenario=mamba2_ssd_wsl_lab | resume=True
+2026-05-31 22:21:18 | PLAN 4/10 | group=resume_queue | scenario=mamba2_nexus_tick_intelligence | resume=True
+2026-05-31 22:21:18 | PLAN 5/10 | group=resume_queue | scenario=mamba2_ssd_hybrid_systems | resume=True
+2026-05-31 22:21:18 | PLAN 6/10 | group=batch2 | scenario=renaissance_lab | resume=False
+2026-05-31 22:21:18 | PLAN 7/10 | group=batch2 | scenario=adaptive_ai_scalping_2026 | resume=False
+2026-05-31 22:21:18 | PLAN 8/10 | group=batch2 | scenario=chronos_balanced | resume=False
+2026-05-31 22:21:18 | PLAN 9/10 | group=batch2 | scenario=microservice_alpha | resume=False
+2026-05-31 22:21:18 | PLAN 10/10 | group=batch2 | scenario=patchtst_tft_live | resume=False
+2026-05-31 22:21:18 | QUEUE STEP 1/10 | group=repair
+2026-05-31 22:21:18 | STEP START | scenario=renaissance_mamba2_lab | layers=[] | resume=True | reason=repair status=trained_with_warnings components={'training_dataset_builder': 'ready', 'catboost_meta': 'trained', 'tree_ensemble': 'trained', 'deep_director_stack': 'trained', 'regime_ml': 'trained', 'ai_exit_layer': 'trained', 'unsupervised_regime_service': 'trained', 'rl_risk_service': 'trained', 'wsl_mamba2_sidecar': 'error'}
+2026-05-31 22:21:18 | STEP ERROR first attempt | scenario=renaissance_mamba2_lab | 'Unknown stack scenario: renaissance_mamba2_lab'
+2026-05-31 22:21:18 | Traceback (most recent call last):
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 486, in run_one_with_retry
+    summary = train_step(
+              ^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 423, in train_step
+    config = apply_step_config(base_config, step, conservative=conservative)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 229, in apply_step_config
+    apply_stack_scenario(config, scenario)
+  File "D:\MT5_robot\017_CatBoost\layer_presets.py", line 4871, in apply_stack_scenario
+    raise KeyError(f"Unknown stack scenario: {scenario_key}")
+KeyError: 'Unknown stack scenario: renaissance_mamba2_lab'
+
+2026-05-31 22:21:18 | STEP RETRY with safer memory | scenario=renaissance_mamba2_lab | status=error | message='Unknown stack scenario: renaissance_mamba2_lab'
+2026-05-31 22:21:18 | STEP ERROR safe retry | scenario=renaissance_mamba2_lab | 'Unknown stack scenario: renaissance_mamba2_lab'
+2026-05-31 22:21:18 | Traceback (most recent call last):
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 504, in run_one_with_retry
+    summary = train_step(
+              ^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 423, in train_step
+    config = apply_step_config(base_config, step, conservative=conservative)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 229, in apply_step_config
+    apply_stack_scenario(config, scenario)
+  File "D:\MT5_robot\017_CatBoost\layer_presets.py", line 4871, in apply_stack_scenario
+    raise KeyError(f"Unknown stack scenario: {scenario_key}")
+KeyError: 'Unknown stack scenario: renaissance_mamba2_lab'
+
+2026-05-31 22:21:18 | STEP FINISH | scenario=renaissance_mamba2_lab | status=error | components={} | report=
+2026-05-31 22:21:18 | QUEUE STEP 2/10 | group=repair
+2026-05-31 22:21:18 | STEP START | scenario=renaissance_mamba2_lab | layers=[] | resume=True | reason=repair status=trained_with_warnings components={'training_dataset_builder': 'ready', 'catboost_meta': 'trained', 'tree_ensemble': 'trained', 'deep_director_stack': 'trained', 'regime_ml': 'trained', 'ai_exit_layer': 'trained', 'unsupervised_regime_service': 'trained', 'rl_risk_service': 'trained', 'wsl_mamba2_sidecar': 'error'}
+2026-05-31 22:21:18 | STEP ERROR first attempt | scenario=renaissance_mamba2_lab | 'Unknown stack scenario: renaissance_mamba2_lab'
+2026-05-31 22:21:18 | Traceback (most recent call last):
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 486, in run_one_with_retry
+    summary = train_step(
+              ^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 423, in train_step
+    config = apply_step_config(base_config, step, conservative=conservative)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 229, in apply_step_config
+    apply_stack_scenario(config, scenario)
+  File "D:\MT5_robot\017_CatBoost\layer_presets.py", line 4871, in apply_stack_scenario
+    raise KeyError(f"Unknown stack scenario: {scenario_key}")
+KeyError: 'Unknown stack scenario: renaissance_mamba2_lab'
+
+2026-05-31 22:21:18 | STEP RETRY with safer memory | scenario=renaissance_mamba2_lab | status=error | message='Unknown stack scenario: renaissance_mamba2_lab'
+2026-05-31 22:21:18 | STEP ERROR safe retry | scenario=renaissance_mamba2_lab | 'Unknown stack scenario: renaissance_mamba2_lab'
+2026-05-31 22:21:18 | Traceback (most recent call last):
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 504, in run_one_with_retry
+    summary = train_step(
+              ^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 423, in train_step
+    config = apply_step_config(base_config, step, conservative=conservative)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MT5_robot\017_CatBoost\tools\autonomous_auto_trainer.py", line 229, in apply_step_config
+    apply_stack_scenario(config, scenario)
+  File "D:\MT5_robot\017_CatBoost\layer_presets.py", line 4871, in apply_stack_scenario
+    raise KeyError(f"Unknown stack scenario: {scenario_key}")
+KeyError: 'Unknown stack scenario: renaissance_mamba2_lab'
+
+2026-05-31 22:21:18 | STEP FINISH | scenario=renaissance_mamba2_lab | status=error | components={} | report=
+2026-05-31 22:21:18 | QUEUE STEP 3/10 | group=repair
+2026-05-31 22:21:18 | STEP START | scenario=mamba2_ssd_wsl_lab | layers=[] | resume=True | reason=repair status=trained_with_warnings components={'training_dataset_builder': 'ready', 'catboost_meta': 'trained', 'tree_ensemble': 'trained', 'deep_director_stack': 'trained', 'ai_exit_layer': 'trained', 'unsupervised_regime_service': 'trained', 'wsl_mamba2_sidecar': 'error'}
+2026-05-31 22:21:18 | Stopping Mamba-2 bridge to free GPU memory | reason=before mamba2_ssd_wsl_lab resume
+2026-05-31 22:21:26 | Training from local manifest | scenario=mamba2_ssd_wsl_lab | manifest=D:\MT5_robot\017_CatBoost\models\versions\mamba2_ssd_lab\XAUUSD_M15\20260529122556_mamba2_ssd_wsl_lab_disabled\metadata\source_manifest_path.json
+2026-05-31 22:21:34 | [mamba2_ssd_wsl_lab resume] Training Dataset | running | 42.0% | Building dedicated training dataset | XAUUSD M15
+2026-05-31 22:21:40 | [mamba2_ssd_wsl_lab resume] Training Dataset | done | 50.0% | Training dataset built successfully. | samples=5150 | features=192
+2026-05-31 22:21:40 | [mamba2_ssd_wsl_lab resume] CatBoost Meta | running | 56.0% | Training CatBoost meta-model | XAUUSD M15
+2026-05-31 22:21:48 | [mamba2_ssd_wsl_lab resume] CatBoost Meta | done | 63.0% | Training completed successfully. | samples=5150 | features=192
+2026-05-31 22:21:48 | [mamba2_ssd_wsl_lab resume] Tree Ensemble | running | 66.0% | Training RandomForest/XGBoost ensemble | samples=5150
+2026-05-31 22:21:52 | [mamba2_ssd_wsl_lab resume] Tree Ensemble | done | 70.0% | RandomForest and XGBoost tabular ensemble trained. | samples=5150 | features=192
+2026-05-31 22:21:52 | [mamba2_ssd_wsl_lab resume] Deep Director | running | 78.0% | Training xLSTM / GRU / Mamba director stack | timeframes=M15

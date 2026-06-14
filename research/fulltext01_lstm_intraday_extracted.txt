@@ -1,0 +1,1585 @@
+
+
+===== PAGE 1 =====
+ 
+Degree Project in Computer Science and Engineering First Cycle, 15 credits 
+LSTM-based Directional Stock Price Forecasting for Intraday Quantitative Trading   ISABELLA ROSS   
+Stockholm, Sweden 2023 
+
+
+===== PAGE 2 =====
+ LSTM-based Directional Stock Price Forecasting for Intraday Quantitative Trading  ISABELLA ROSS 
+ 
+ 
+ 
+          Degree Project in Computer Science and Engineering, First Cycle 15 credits Date: June 9, 2023 Supervisor: Jörg Conradt Examiner: Pawel Herman Swedish title: LSTM-baserad aktieprisprediktion för intradagshandel School of Electrical Engineering and Computer Science 
+
+
+===== PAGE 3 =====
+
+
+
+===== PAGE 4 =====
+Abstract
+Deep learning techniques have exhibited remarkable capabilities in capturing nonlinear
+patterns and dependencies in time series data. Therefore, this study investigates the
+application of the Long-Short-Term-Memory (LSTM) algorithm for stock price prediction
+in intraday quantitative trading using Swedish stocks in the OMXS30 index from February
+28, 2013, to March 1, 2023. Contrary to previous research [12,32] suggesting that past
+movements or trends in stock prices cannot predict future movements, our analysis finds
+limited evidence supporting this claim during periods of high volatility. We discover
+that incorporating stock-specific technical indicators does not significantly enhance the
+predictive capacity of the model. Instead, we observe a trade-off: by removing the
+seasonal component and leveraging feature engineering and hyperparameter tuning, the
+LSTM model becomes proficient at predicting stock price movements. Consequently,
+the model consistently demonstrates high accuracy in determining price direction due to
+consistent seasonality. Additionally, training the model on predicted return differences,
+rather than the magnitude of prices, further improves accuracy. By incorporating a
+novel long-only and long-short trading strategy using the one-day-ahead predictive price,
+our model effectively captures stock price movements and exploits market inefficiencies,
+ultimately maximizing portfolio returns.
+Consistent with prior research [14,15,31,32], our LSTM model outperforms the ARIMA
+model in accurately predicting one-day-ahead stock prices. Portfolio returns consistently
+outperforms the stock market index, generating profits over the entire time period.
+The optimal portfolio achieves an average daily return of 1.2%, surpassing the 0.1%
+average daily return of the OMXS30 Index. The algorithmic trading model demonstrates
+exceptional precision with a 0.996 accuracy rate in executing trades, leveraging predicted
+directional stock movements. The algorithmic trading model demonstrates an impressive
+0.996 accuracy when executing trades based on predicted directional stock movements.
+This remarkable performance leads to cumulative and annualized excessive returns that
+surpass the index return for the same period by a staggering factor of 800.
+Keywords
+Deep Learning, Long-Short-Term-Memory (LSTM), ARIMA, Financial Time Series
+Forecasting, Algorithmic Trading, Intraday Trading, Stock Prediction
+i
+
+
+===== PAGE 5 =====
+Abstract
+Djupinlärningstekniker har visat en enastående förmåga att fånga icke-linjära mönster
+och samband i tidsseriedata. Med detta som utgångspunkt undersöker denna
+studie användningen av Long-Short-Term-Memory (LSTM)-algoritmen för att förutsäga
+aktiepriser med svenska aktier i OMXS30-indexet från den 28 februari 2013 till den
+1 mars 2023. Vår analys finner begränsat stöd till tidigare forskning [ 12,32] som
+hävdar att historisk aktierörelse eller trend inte kan användas för att prognostisera
+framtida mönster. Genom att inkludera aktiespecifika tekniska indikatorer observerar
+vi ingen betydande förbättring i modellens prognosförmåga. genom att extrahera
+den periodiska komponenten och tillämpa metoder för egenskapskonstruktion och
+optimering av hyperparametrar, lär sig LSTM-modellen användbara egenskaper och blir
+därmed skicklig på att förutsäga akrieprisrörelser. Modellen visar konsekvent högre
+noggrannhet när det gäller att bestämma prisriktning på grund av den regelbundna
+säsongsvariationen. Genom att träna modellen att förutse avkastningsskillnader istället
+för absoluta prisvärden, förbättras noggrannheten avsevärt. Resultat tillämpas sedan
+på intradagshandel, där förutsagda stängningspriser för nästkommande dag integreras
+med både en lång och en lång-kort strategi. Vår modell lyckas effektivt fånga
+aktieprisrörelser och dra nytta av ineffektiviteter på marknaden, vilket resulterar i
+maximal portföljavkastning.
+LSTM-modellen är överlägset bättre än ARIMA-modellen när det gäller att korrekt
+förutsäga aktiepriser för nästkommande dag, i linje med tidigare forskning [ 14,15,
+31,32], är . Resultat från intradagshandeln visar att LSTM-modellen konsekvent
+genererar en bättre portföljavkastning jämfört med både ARIMA-modellen och
+dess jämförelseindex. Dessutom uppnår strategin positiv avkastning under hela
+den analyserade tidsperioden. Den optimala portföljen uppnår en genomsnittlig
+daglig avkastning på 1.2%, vilket överstiger OMXS30-indexets genomsnittliga dagliga
+avkastning på 0.1%. Handelsalgoritmen är oerhört exakt med en korrekthetsnivå på 0.996
+när den genomför affärer baserat på förutsagda rörelser i aktiepriset. Detta resulterar i
+en imponerande avkastning som växer exponentiellt och överträffar jämförelseindex med
+en faktor på 800 under samma period.
+Nyckelord
+Djupinlärning, LSTM, ARIMA, finansiella tidsserier, algoritmisk aktiehandel,
+intradagshandel, aktieprediktion
+ii
+
+
+===== PAGE 6 =====
+Acknowledgements
+I would like to thank my Supervisor, Jörg Conradt, for providing invaluable guidance in
+the field of deep learning and offering insightful comments throughout the process. I am
+especially appreciative of the support extended towards accommodating my decision to
+explore an alternative path for my thesis, allowing me to delve into a field of personal
+interest.
+iii
+
+
+===== PAGE 7 =====
+Author
+Isabella Ross, ismr@kth.se
+School of Electrical Engineering and Computer Science
+KTH Royal Institute of Technology
+Examiner
+Pawel Herman, paherman@kth.se
+Associate Professor
+School of Electrical Engineering and Computer Science
+Division of Computational Science and Technology
+KTH Royal Institute of Technology
+Supervisor
+Jörg Conradt, conr@kth.se
+Associate Professor
+School of Electrical Engineering and Computer Science
+Division of Computational Science and Technology
+KTH Royal Institute of Technology
+
+
+===== PAGE 8 =====
+Contents
+1 Introduction 1
+2 Background 5
+2.1 Characteristics of Financial Time Series .................... 5
+2.2 Time Series Analysis in Quantitative Trading ................. 6
+2.3 LSTM Networks for Financial Time Series Prediction ............ 7
+3 Data 9
+3.1 Description of the Dataset ............................ 9
+3.2 Data Partitioning. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+3.3 Data Pre-processing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+3.3.1 Technical Indicators . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+4 Method 14
+4.1 Long-Short-Term-Memory (LSTM) . . . . . . . . . . . . . . . . . . . . . . 14
+4.2 Autoregressive Integrated Moving Average (ARIMA) . . . . . . . . . . . . 16
+4.3 Hyperparameter Tuning. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+4.3.1 LSTM model architecture . . . . . . . . . . . . . . . . . . . . . . . . 20
+4.4 Trading Strategy . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+4.4.1 Evaluation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+5 Results 23
+5.1 Prediction. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+5.1.1 Distribution of Actual and Predicted Returns . . . . . . . . . . . . . 25
+5.2 Portfolio Evaluation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+5.2.1 Accuracy . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+6 Discussion 31
+Conclusion 34
+Appendices 36
+v
+
+
+===== PAGE 9 =====
+1 Introduction
+Over the past decades, researchers have diligently analyzed time-series data in search of
+ways to predict future values. Among the most challenging and potentially rewarding
+applications is the prediction of stock market prices, a task that defies conventional
+wisdom due to the widely accepted notion that stock prices follow a random walk
+[12].
+With financial time series being inherently volatile, noisy, non-linear and dynamic in
+nature, it is not surprising that stock price prediction is one of the most challenging tasks
+in financial research. In today’s society where financial markets are highly interconnected
+and information is gathered from every corner of the world, it is crucial for a model to be
+able to learn the pattern in order for it to accurately make stock price predictions.
+The predictability of stock prices has long been a subject of debate, considering the
+intrinsic unpredictability of the future and the notion that stock prices are informationally
+efficient, leaving no room for information asymmetry. If stock prices indeed reflect
+all currently available information, any price change not driven by newly revealed
+information becomes inherently unpredictable [10]. Nonetheless, proponents argue that
+advancements in technology, coupled with the existence of seasonality in time series data,
+make stock prices predictable [4,11,14,36].
+Techniques for finding patterns within time series financial data are mainly categorized
+into machine learning and statistical methods. In recent years the focus has shifted
+towards the use of deep learning and sequential learning algorithms. Researchers have
+shown promising results and demonstrated machine learning capabilities identifying
+nonlinear and volatile patterns in financial time series [1,7,20,23,36].
+One of these emerging algorithmic techniques is Long-Short-Term-Memory (LSTM).
+Compared to traditional linear methods, LSTM models are extremely powerful time-
+series models and have the capability to predict an arbitrary number of steps into the
+future. This type of sequential learning algorithm has frequently and successfully been
+used in areas of speech recognition and human interaction detection. Most recently,
+LSTM has proven to be capable of making highly accurate stock price predictions for
+assets on multiple indices such as S&P500 [ 4,11,15], Hong Kong [5] and Australia
+[14]. Most research concentrates on predicting future stock movement as a classification
+task over a period of time; few attempt a practical approach and apply LSTM models to
+real stock trading strategies [11,24]. Analyzing how deep reinforced learning impacts
+1
+
+
+===== PAGE 10 =====
+real life trading scenarios can provide further insight in the actual usability of these
+algorithms.
+One futile application for LSTM models is intraday Quantitative Trading. This particular
+strategy is infamously difficult, risky and relies on mathematical models for selecting
+stocks to buy and sell. Since all positions are closed within the same trading day success is
+contingent on degree of predictability of short-term fluctuations rather than actual future
+stock value. Traditional quantitative trading strategies rely on statistical linear regression
+models such as ARIMA and GARCH, and in light of improved algorithmic capabilities
+being used for trading, these models are seeing diminishing returns and loosing their
+effectiveness. Quantitative trading has therefore shifted into using more sophisticated
+algorithms such as LSTM with a focus on deep learning. Limited research has been done
+on integrating LSTM with intraday trading [19,21,34].
+More specifically, there is limited research in applying LSTM techniques for intraday
+trading strategies in the Swedish stock market. Hence, the scope is limited to applying
+LSTM techniques to predict next trading day return for stocks in the OMX Stockholm 30
+leading share index from February 28, 2013, to March 1, 2023.
+To evaluate performance of the LSTM model and assess its impact in predictability, the
+Auto-Regressive-Integrated-Moving-Average (ARIMA) is used for baseline. The ARIMA
+model is a widely used statistical linear regression technique, used by researchers and
+professionals alike, to benchmark quantitative trading strategies. It is regarded to be one
+of the most effective models for time series forecasting, and in the short-term, it has been
+shown to have superior predictive accuracy compared to more complex models[ 4,14].
+In other words, the prediction accuracy of the LSTM model is compared to the ARIMA
+model. The relative success of both models in playing the market is then compared to
+market average return for the same consecutive period.
+The purpose is to understand how recurrent neural networks can be used on time series
+stock data to improve accuracy of stock market predictability and ultimately generate
+superior returns. The primary objective of this study is to develop a LSTM model that
+can surpass existing methods in predicting the stock price for the upcoming trading day.
+Additionally, the aim is to establish an intraday trading strategy that is informed by the
+model’s predictions, and compare the next day predicted return with actual returns of the
+proposed approach against the ARIMA baseline model. Therefore, the research question
+is as follows:How does an LSTM model compare to traditional linear time series models
+in predicting stock price returns for quantitative intraday trading?
+2
+
+
+===== PAGE 11 =====
+In previous studies on stock price prediction using LSTM models, the focus has mainly
+been on accuracy rather than predicting price direction [ 1,14,15,27,28]. However,
+accurately predicting the direction of price movement is crucial for making informed
+trading decisions, as it determines the optimal entry and exit points in the market.
+Traditional linear models often struggle to handle volatility, which has led researchers to
+select periods of low volatility for their analysis [2]. Therefore, this study seeks to address
+limitations of linear models by investigating the performance of LSTM models in handling
+high volatility periods and reducing the emphasis on precise stock price predictions.
+Additionally, existing research [5,14,33] has primarily focused on optimizing model
+parameters for accuracy without considering the impact of stock price seasonality. Thus,
+this study aims to provide valuable insights into directional prediction and quantitative
+trading by evaluating the impact of predicting price direction instead of actual prices, and
+leveraging it as a basis for making trading decisions.
+The study follows a specific procedure outlined as follows: The dataset consists of all 30
+stocks within OMXS30, Stockholm Stock Exchange’s leading share index. Only active
+companies throughout the period from February 28, 2013, to March 1, 2023, are included.
+The top five most actively traded stocks are selected. The dataset is then divided into three
+parts: training (2013-2019), validation (2020-2021), and testing (2021-2023) sets. Daily
+stock price return coefficients, denoted asRi￿, are estimated for each stockion dayt.
+These coefficients are used to construct the feature space, denoted asV, by concatenating
+individual feature vectors for each stock. The LSTM model is trained using the joint
+dataset vector constructed from each company. Hyperparameter tuning is performed to
+minimize Mean Squared Error (MSE). Additionally, an ARIMA model is created for each
+stock using the stock prices as inputs.
+Two intraday quantitative trading strategies are developed: a long-focused (long-only)
+strategy and a strategy that allows shorting (long-short). These strategies are formulated
+as a decision problem (long, short, pass). Based on the predictions of each model,
+an iterative portfolio allocation process is conducted, selecting stocks with the highest
+predicted change for each day in the test set. All positions are bought and sold on the
+same day, with no positions held overnight. Finally, the performance of each stock
+portfolio is evaluated against a market portfolio (ARIMA), return rate (RR), Maximum
+Drawdown (MDD), and Sharpe Ratio (SR) metrics at the end of the testing period (March
+1, 2023).
+The study’s contribution lies in training the LSTM model based on the predicted difference
+3
+
+
+===== PAGE 12 =====
+in return, suggesting the presence of exploitable seasonal patterns in the data. Contrary
+to previous studies [4,19,21,29,34], results show that including stock-specific technical
+indicators does not significantly improve the predictive capacity of the LSTM model.
+Instead, the focus is on removing the seasonal component and training solely on the
+observed difference in return. Furthermore, the results highlight the trade-off between
+accurate price predictions and accuracy in predicting directional movements, and their
+ultimate impact on portfolio return. The LSTM model demonstrates higher accuracy
+in volatile returns compared to the ARIMA model, resulting in superior portfolio excess
+cumulative returns and outperforming other models.
+The remaining sections of the paper are organized as follows: Section 2 holds the basic
+motivation for this study and provides a literature review of relevant papers in the fields
+of quantitative trading and LSTM-based stock price prediction; Section 3 covers data
+selection and data preprocessing of stock and company data fed into each model; Section
+4 describes the LSTM and ARIMA models employed for stock price prediction, along with
+the two trading strategies used in the deployment of these models; results from both
+model and portfolio performance is presented in Section 5. Finally, Section 6 offers a
+discussion of the results and establishes a foundation for future research.
+4
+
+
+===== PAGE 13 =====
+2 Background
+2.1 Characteristics of Financial Time Series
+Financial time series data refers to a sequential record of observations taken at regular
+intervals, typically representing historical prices or returns of financial assets like stocks
+2.1. This sequential data plays a vital role in quantitative trading and serves as the primary
+input for stock price prediction models. Analyzing and predicting the behavior of financial
+time series is a highly challenging task in finance, owing to the inherent characteristics
+of financial markets. Time series data in finance exhibits distinctive features including
+volatility, non-linearity, and various market inefficiencies.
+Volatility represents the degree of variation in stock prices over time. Stock markets are
+known for their inherent volatility, with prices experiencing sudden and unpredictable
+fluctuations. These price movements can be attributed to factors such as economic news,
+corporate earnings reports, geopolitical events, or investor sentiment. The presence of
+volatility poses a significant challenge in accurately modeling and predicting stock price
+dynamics.
+Non-linearity is another important characteristic of financial time series. Stock price
+movements often display non-linear patterns, meaning that the relationship between
+input variables (e.g., market factors) and the output (stock prices) is not a simple linear
+relationship. Non-linear patterns can emerge due to market inefficiencies, investor
+behavior, or the influence of external factors.
+Seasonality and periodicity are also observed in financial time series. Seasonality refers to
+recurring patterns that occur at specific time intervals, whether daily, weekly, monthly, or
+even yearly. For example, stock prices may exhibit higher volatility during certain months
+of the year or demonstrate consistent patterns during trading hours.
+Serial correlation describes the relationship between past and future observations in a
+time series. Financial time series often exhibit serial correlation, indicating that values
+at one time point are dependent on values at previous time points. This autocorrelation
+implies that historical price data can provide valuable information for predicting future
+price movements. Models that capture and utilize this temporal dependence can enhance
+the accuracy of stock price predictions.
+Furthermore, financial markets are influenced by various market inefficiencies.
+These inefficiencies can arise from random shocks, market sentiment, informational
+5
+
+
+===== PAGE 14 =====
+asymmetry, or other external factors. For instance, unexpected news events can lead
+to sudden price movements that are challenging to predict. The presence of market
+inefficiencies adds complexity to the prediction task, necessitating sophisticated models
+that can account for these factors.
+As depicted in Figure2.1, all stocks in the OMXS30 index experience a simultaneous drop
+due to the market shock caused by COVID-19. Moreover, strong seasonal patterns can be
+observed, with stock prices declining around the same period each year, indicating signs
+of periodicity and autocorrelation.
+Figure 2.1: Adjusted close price for the five most traded stocks in the OMXS30 as well as
+their benchmark index over the 10 year period February 28, 2013, to March 1, 2023.
+2.2 Time Series Analysis in Quantitative Trading
+Quantitative trading, also known as algorithmic trading, utilizes mathematical and
+statistical models to guide trading decisions in financial markets. These models analyze
+historical and real-time data to identify patterns and anomalies, enabling traders to
+exploit market inefficiencies and generate profits. Time series analysis forms the basis
+for developing predictive models in quantitative trading, involving the understanding of
+underlying patterns, trends, and dependencies in financial time series data.
+Various techniques and models have been employed for time series analysis in
+quantitative trading. Mathematical techniques have been used for financial market
+forecasting since 1998 [14,33], including time series analysis, autoregression, moving
+averages and exponential smoothing. However, these methods were limited in capturing
+the complex relationships between financial variables and stock prices.
+6
+
+
+===== PAGE 15 =====
+The time series method Auto-Regressive Integrated Moving Average (ARIMA) model has
+been used to forecast stock prices using financial market data[ 8,22]. It relies on past
+values and previous error terms to explain a time series for forecasting purposes. Although
+the ARIMA model has robust predictive power for short-run forecasting and stock price
+prediction, it entails a degree of uncertainty. Despite this limitation, prior research has
+demonstrated that the ARIMA model possesses robust predictive power for short-run
+forecasting and stock price prediction [8,22]. With the ARIMA model widely being used
+by scholars and industry professionals alike it is selected as our baseline model.
+Machine learning models such as Artificial Neural Networks (ANNs) and Support Vector
+Regression (SVR) have been extensively employed for predicting financial time series with
+high accuracy. The random forest method has limitations when irrelevant variables are
+present in the data [13,14], whereas LSTM-hybrid models have seen rapid growth and
+widespread applications [1,15,26,35,36].
+The field of quantitative trading has experienced significant growth due to advancements
+in computational power, data availability, and machine learning techniques. Accurate
+prediction of stock prices is a key challenge in quantitative trading, and the utilization of
+Long Short-Term Memory (LSTM) networks has emerged as a promising approach for
+capturing temporal dependencies in time series data.
+2.3 LSTM Networks for Financial Time Series Prediction
+The introduction of Long Short-Term Memory (LSTM) Recurrent Neural Networks
+(RNNs) has garnered significant attention among financial researchers. These networks
+are highly regarded for their ability to process not only individual data points but also
+entire sequences of data, such as time series. Similar to conventional RNN frameworks,
+the LSTM model can learn from data through one or multiple layers. One of the
+main advantages of the LSTM model is its capability to address the issues of exploding
+and vanishing gradients commonly encountered in training traditional RNNs. This
+development has proven to be a significant breakthrough in effectively capturing long-
+term dependencies in sequential data.
+LSTM-based models have demonstrated promising results in predicting stock prices by
+leveraging historical price patterns, technical indicators, and other relevant features [6,
+31,32]. These models effectively capture both short-term fluctuations and long-term
+trends, equipping traders with enhanced prediction capabilities for making informed
+trading decisions. To further improve the predictive performance of these models,
+7
+
+
+===== PAGE 16 =====
+researchers have explored various architectural modifications, including stacked LSTMs,
+bidirectional LSTMs, and attention mechanisms [4,5,11,20,27,35]. However, some
+argue that the ability of these models to consistently outperform the market is constrained
+due to the inherently random nature of stock movements [ 12,32]. They contend that
+neither LSTM models nor any other machine learning models can accurately predict
+phenomena that are intrinsically random. By definition, randomness defies reliable
+prediction, and this ongoing discussion is where this study aims to contribute.
+Several researchers have used LSTM models to predict stock prices with promising results.
+For example, a study by [11] applied the LSTM network to daily prices of the S&P 500
+stocks from 1992 to 2015 and found it outperformed other models such as random forest,
+deep neural network, and logistic regression classifier. The researchers standardized daily
+returns of all stocks and trained their LSTM model with three years of data before testing it
+on the following year. Similarly, a study by [5] and [14] demonstrated accurate predictions
+of daily stock prices in the Chinese Stock Market and Australian Stock Market respectively,
+both using an LSTM-based method. To the best of our knowledge, the application of the
+LSTM model in the Swedish stock market is relatively underdeveloped. Hence, the focus
+of the study is to apply the LSTM model to predict stock price movement as the main
+objective. The one-step-ahead closing price is predicted for five selected stocks traded in
+the Swedish stock market which are then fed into a novel trading strategy. Specifically,
+the study compares stock price prediction using the LSTM technique and compares its
+performance with that of the ARIMA model.
+8
+
+
+===== PAGE 17 =====
+3 Data
+The OMX Stockholm 30 (OMXS30) index is a comprehensive representation of the
+Swedish equity market encompassing the 30 largest companies listed on the Nasdaq
+Stockholm Stock Exchange. The index is constructed based on market capitalization of
+the 30 most actively traded stocks within the exchange. Each stock’s weight in the index
+is determined by its market capitalization, hence reflecting the overall value of all its
+outstanding shares. Comprising diverse industries such as Utilities, Industrial, Finance,
+Energy, Information Technology, the OMXS30 serves as a fundamental benchmark
+for monitoring overall performance of the Swedish stock market, offering valuable
+insights into market trends and movements for the 30 selected stocks comprised in the
+index.
+3.1 Description of the Dataset
+Daily stock data for all 30 companies in the Swedish OMXS30 Index over a 10 year period
+from February 28, 2013, to March 1, 2023 is directly collected from Nasdaq. The total
+number of trading days for the period is 2512. As new stocks periodically enter the index,
+some stocks lack complete data for the entire study period and only exist within a subset
+of the specified time period. To ensure comparability across stocks, those that are not
+present for the entire duration are excluded from the analysis. This first step leaves
+26 companies left in the OMXS30 Index. The stocks exhibit a strong correlation, as is
+anticipated, given their weight in the index and shared contingency on the reference index.
+Choosing highly correlated stocks serves as a method to ensure the model will find leading
+features and converge. The correlation matrix or heatmap in3.2visually represents the
+correlation coefficients between selected stocks. The full list of companies in the OMXS30
+share a similar correlation patternA.1.
+Stock attributes of the OMXS30 dataset include ticker1, Date, Open, High, Low, Close,
+Adjusted Close2and Volume. The OMXS30 dataset has 99 017 rows in total. In line
+with previous research [5,11,14,27], Adjusted Close is selected since it provides a more
+accurate snapshot of a stock’s value. Moreover, the final selection is based on traded
+volume which reduces the sample to top 5 performers over the period. Volume is chosen
+as an exclusion method since it is a leading indicator when facilitating trades. It is also
+1A ticker symbol is an abbreviation used to uniquely identify publicly traded shares of a particular stock
+on a particular stock market2Adjusted closing price amends a stock’s closing price to reflect the stock’s value after accounting for any
+corporate actions such as stock splits and cash dividends
+9
+
+
+===== PAGE 18 =====
+observed that volume has a negative correlation with adjusted close, as confirmed by [5,
+11], thus making it a contender for price indication 3.1. The closing prices of the top 5
+trending OMXS30 equities over the period used in the study is included in the dataset as
+previously seen in Figure2.1. Average annualized returns, i.e. the average return accrued
+on a yearly basis over the 10 year period, for the top performing stocks is detailed in 3.1.
+For reference the overall scaled performance of the index is included.
+Stock Avg Return
+NIBE-B 0.325
+HEXA-B 0.161
+INVE-B 0.156
+BOL 0.151
+ATCO-B 0.102
+OMXS30 0.064
+Table 3.1: Average Stock Returns. The average annualized return is calculated as the mean
+of the annualized returns across the entire 10 year period.
+Figure 3.1: Volume relating to close price
+ Figure 3.2: Correlation between
+selected stocks
+In instances where missing values were encountered within the stock price data, a
+technique was employed to impute the null values with the preceding day’s stock price. As
+part of the data cleaning process, stocks exhibiting a pattern with more than 30 instances
+of the same stock price as the previous day’s closing price are excluded from the dataset.
+This aims to mitigate potential biases and anomalies in the data.
+This study employs daily stock price data derived from all companies listed in the
+OMXS30 index for the period March 3, 2013 to March 3, 2023. The selection of this
+particular time frame is motivated by several factors. Firstly, the duration encompasses
+a substantial number of data points, thereby enabling the algorithm to effectively discern
+seasonal patterns and temporal components inherent in the data. Secondly, the deliberate
+10
+
+
+===== PAGE 19 =====
+exclusion of the 2008 financial crisis aligns with prevailing methods of time series
+analysis, as the inclusion of this period would introduce considerable volatility that
+could impede accurate denoising efforts. Furthermore, the deliberate choice of a longer
+time period of 10 years distinguishes this study from prior research, as it is anticipated
+to capture the transformative progression and implementation of quantitative trading
+algorithms within the stock market.
+Data processing and modeling tasks are conducted using Python (version 3.10)
+programming language and deployed in Google CoLab. Several libraries and packages
+are used for this purpose [??]. The LSTM network is trained utilizing NVIDIA-GPUs to
+facilitate efficient computation and accelerate the training process.
+3.2 Data Partitioning
+The dataset is partitioned into two subsets, one training set comprising 80% of the data
+and the remaining 20% as validation and test set, i.e. predictions. The 10% before the
+predictions begin is the final part of the training data and used for validation to evaluate
+the loss and model metrics at the end of each epoch3.3. The train-test split must adhere to
+two crucial conditions: Firstly, the training set must consistently precede the time period
+in the test set, as the nature of the prediction task involves time series analysis. Secondly,
+the partitioning is executed prior to any normalization or scaling operations in order to
+prevent any introduction of look-ahead bias[25].
+Figure 3.3: Partitioning of data
+All available data preceding March 1, 2020 is used for training. Subsequently, the period
+after March 1, 2020 to September 1, 2020 is kept separate from testing data and reserved
+for validation. Data from September 2, 2020, to March 1, 2023 is used for prediction, i.e.
+11
+
+
+===== PAGE 20 =====
+Adj Close NIBE-B HEXA-B INVE-B BOL ATCO-B
+Count 2512 2512 2512 2512 2512
+Mean 38.401 68.316 110.549 229.411 71.198
+Std 34.235 33.557 48.353 94.077 25.109
+Min 5.960 23.714 43.250 80.500 34.575
+25% 14.768 42.311 74.144 144.175 49.494
+50% 20.494 60.922 97.038 237.250 64.700
+75% 56.163 91.322 140.175 290.700 87.981
+Max 136.850 151.450 232.800 504.400 136.250
+Table 3.2: Summary Adjusted Close
+evaluation and testing the model’s performance. Distribution of adjusted close price in
+SEK for the selected five stocks over the entire 10 year period is shown in 3.2. The total
+count represents number of trading days in the sample period and is thus lower compared
+to3.3.
+3.3 Data Pre-processing
+For each stockion dayt, the adjusted close price is denoted asPt, and the daily log return
+for stockion daytis calculated using the formula:
+log(Ri)=log(Pt)−log(Pt−1) (1)
+where the return for stock ion daytis represented byRi. To predict the return of
+stockion dayt, taking into account the returns of the past ldays, a feature vector is
+constructed asRi,Ri−1, ..., Ri−l, wherelis referred to as the look back period. The variable
+t−1,t−2, ..., t−lrepresents the number of past days’ returns. The look back period,l,
+is an adjustable parameter of the LSTM model that is optimized to improve stock price
+prediction.
+Every day, each stock has a feature vector Ri,Ri−1, ..., Ri−l. By concatenating these
+vectors, a large feature vectorVis created. The dimensions of vectorVare determined by
+the product of the number of stocks and the length of the training window. To standardize
+the stock returns from the training dataset, the average (µtrain) is subtracted from each
+return and then divided by the standard deviation ( σtrain), as shown in the following
+equation:
+Ri∗
+t=(Ri
+t−µtrain)/σtrain (2)
+The feature vectorVis constructed by concatenating individual feature vectors for each
+12
+
+
+===== PAGE 21 =====
+stock3.4. Each individual feature vector consists of the returns of a particular stockiover
+the pastldays. For example, if we have 3 stocks and a look back period of 5 days, the
+feature vectorVwould have dimensions of3×5. It would include the returns of each
+stock for the previous 5 days, arranged in a matrix-like structure.
+V=
+
+
+R(l)
+1 R(l−1)
+1 ... R(1)
+1
+R(l)
+2 R(l−1)
+2 ... R(1)
+2
+R(l)
+3 R(l−1)
+3 ... R(1)
+3
+
+
+Figure 3.4: The structure of the feature vectorV
+Each elementR(j)
+i in the matrix represents the return of stockion dayjrelative to the
+current day. By concatenating these individual feature vectors, the larger feature vector
+Vis created, which encapsulates the historical return information of all stocks in the
+dataset.
+The response variable for each stock ion daytis simply represented by the value of
+Ri∗.
+3.3.1 Technical Indicators
+In order to impede the model’s ability to draw accurate inferences from the available data
+several additional features are incorporated prior to commencing the training process.
+Previous research [6,14,19,21,34] suggest including technical indicators Balance
+Volume, Exponential Moving Average (EMA) and Bollinger Bands (BB) to be calculated
+on a daily basis. The technical indicators are described inA.2.
+13
+
+
+===== PAGE 22 =====
+4 Method
+This section briefly introduces the two models under study for this paper, the LSTM model
+and the ARIMA model.
+4.1 Long-Short-Term-Memory (LSTM)
+The Long-Short-Term-Memory (LSTM) model is an artificial Recurrent Neural Network
+(RNN) architecture specifically designed to handle sequential data such as time series
+data. Unlike traditional neural networks, which process contextual information as single
+data points, LSTM networks have the ability to effectively utilize sequential features
+and capture long-term dependencies. This helps to overcome the issue of vanishing
+gradients, often a challenge for traditional RNNs, where long sequences of data impedes
+the algorithm’s ability to effectively learn over time [ 3]. The LSTM selectively retains
+earlier information and incorporates relevant contextual information at each time step.
+Like other RNNs, the LSTM architecture comprises of an input layer, one or more hidden
+layers, and an output layer. However, hidden layers in LSTM models are organized
+as internal components within each LSTM cell, instead of being separate layers like in
+traditional RNNs.
+Each LSTM cell consists of three main components: an input gate, a forget gate, and an
+output gate. The gates dynamically regulate the flow of information within the cell, scaling
+the information between 0 and 1, thus allowing the system to selectively retain important
+data while discarding irrelevant information as it propagates between memory cells. Each
+cell gate employs sigmoidσactivation functions to control the information flow. Figure
+4.1illustrates information flow through a cell in the LSTM network.
+The input to an LSTM cell at time steptis a combination of the input at that time step (xt)
+and the output of the previous LSTM cell (ht−1), also known as the hidden layer. The input
+gate (it) determines how much of current input and hidden short-term state information
+to incorporate into the memory cell and is computed in the following manner,
+it=σ(Wi·[ht−1,xt]+bi) (3)
+whereWirepresents the weight matrix associated with the input gate,biis the bias vector,
+σdenotes the sigmoid activation function, and[ht−1,xt]denotes the concatenation of the
+previous cell output and the current input.
+14
+
+
+===== PAGE 23 =====
+Figure 4.1: The architecture of the LSTM model. Illustration of information flow at time
+t, where each gate is treated as a neuron within a multi-layer neural network. The flow of
+information is controlled by the sigmoidσactivation function located between each gate.
+The forget gate (ft) determines removal of information from each cell state, the input gate
+(it) determines which information should be added, and the output gate ( Ot) specifies
+information used as output. The peephole connections, represented by the three exit
+arrows from memory cells to gates, indicate that calculations at time steptalso consider
+activation of the memory cell at previous time steps,t−1.
+The forget gate (ft) regulates the amount of information retained in the memory cell from
+the previous time step as
+ft=σ(Wf·[ht−1,xt]+bf) (4)
+Here,Wfandbfrepresent the weight matrix and bias vectors associated with the forget
+gate calculated during training.
+The memory cell state (Ct) is then updated based on the input and forget gates. The update
+equation is as follows,
+Ct=ft·Ct−1+it·tanh(Wc·[ht−1,xt]+bc) (5)
+WhereWcandbcdenote the weight matrix and bias vectors for the cell state update.
+The hyperbolic tangent (tanh) activation function introduces non-linearity to the cell
+state.
+Finally, the information is passed through the output gate (ot), which controls information
+passed from memory cells to LSTM output,
+ot=σ(Wo·[ht−1,xt]+bo) (6)
+15
+
+
+===== PAGE 24 =====
+Just as previous gates,Woandbo, represent the weight matrix and bias vectors respectively
+associated with the output gate.
+Finally, the outputhtis computed. At time step thtthe output is passed to the cell state
+through the final equation,
+ht=ot·tanh(Ct) (7)
+The short-term and long-term memory output produced by these gates are then carried
+forward to the subsequent cell, initiating a repeated process. Like other machine learning
+methods, the weight matricesWsand bias vectorsbsare trained in iterations to minimize
+the Mean Squared Error (MSE) loss function across the training samples.
+4.2 Autoregressive Integrated Moving Average (ARIMA)
+An Autoregressive Integrated Moving Average (ARIMA) Model is a statistical model used
+for the analysis and prediction of time series data. It consists of three fundamental
+components:
+The Autoregression (AR) component models the dependence between an observation and
+a certain number of lagged observations. The parameterprepresents the number of lag
+observations included in the model. The AR(p) model is defined as:
+Xt=c+
+p∑
+i=1
+ϕiXt−i+εt fori=1,2,3,...,p (8)
+whereϕiare the parameters,cis a constant,trepresents stockt, andεtis white noise.
+The Integrated (I) component involves differencing the raw observations to achieve
+stationarity in the time series. The parameterdindicates the number of differencing steps
+applied to the raw observations. For example, an ARIMA(1,1,0) model can be expressed
+as:
+Xt−Xt−1=c+ϕ(Xt−1−Xt−2) (9)
+The Moving Average (MA) component utilizes the dependency between an observation
+and a residual error from a moving average model applied to lagged observations. The
+parameterqrepresents the size of the moving average window. The MA( q) model is
+defined as:
+Xt=µ+
+q∑
+i=1
+θiεt−i+εt fori=1,2,3,...,q (10)
+16
+
+
+===== PAGE 25 =====
+whereµis the mean of the time series,θiare the parameters of the model, andεtrepresents
+the white noise error terms.
+A linear model is constructed based on the orders ofp,d, andq. An ARIMA(p,d,q) model
+is given by,
+Φ(B)(1−B)dXt=θ(B)εt (11)
+where
+BXt=Xt−1 (12)
+Φ(B)=1−ϕ1B−ϕ2B2−...−ϕpBp (13)
+θ(B)=1−θ1B−θ2B2−...−θqBq (14)
+Unlike the setup in LSTM networks, where the vectors of all stocks are combined to
+construct the feature space, the ARIMA model is specifically designed for time series
+analysis. Therefore, each stock has its own individual ARIMA model. Furthermore, the
+stock prices serve as inputs for the ARIMA model. Since the stock prices are daily data
+without seasonality, the Akaike Information Criterion (AIC) is employed to select the
+appropriate model order. The AIC is defined as,
+AIC=−2log(L) + 2(p+q+k) (15)
+whereLis the likelihood of the data,pis the order of the AR part,qthe order of the MA,
+andkrepresents the intercept of the full ARIMA model. The best models are selected
+by minimizing the AIC. Furthermore, when fitting the time series data to the ARIMA
+model, the parameters are tuned in a incremental step-by-step manner to reduce risk of
+overfitting.
+The appropriate rolling window size is contingent on several factors and needs to consider
+the trade-off between capturing short-term fluctuations and long-term trends. Since the
+focus of the study is to investigate the predictive power of the LSTM algorithm, the ARIMA
+model will only be used as benchmark. Previous research [8,14] suggest an appropriate
+window size of 2 weeks, which is large enough to capture underlying seasonality and
+cycles in the stock market. Therefore, the ARIMA model is built on a rolling basis every
+2 weeks for each stock, as illustrated in Figure 4.2. We leave it to future research to
+experiment and fine-tune the window size based on the specific stock to achieve optimal
+performance.
+17
+
+
+===== PAGE 26 =====
+Figure 4.2: ARIMA rolling window with sizek. The number of consecutive observation
+per rolling window is fixed. Previously observed values are used as input to predict the
+next day’s closing price atm+1. Parametersp, d, qand regression coefficients are built
+on a rolling basis every 2 weeks.
+4.3 Hyperparameter Tuning
+In order to optimize the LSTM model, careful consideration was given to the following
+parameters: epochs, lookback, memory units, and batch size.
+The initial parameter values selected were as follows: the number of epochs was set to 150,
+the lookback period was set to 252 days, the number of memory units was set to 20, and
+the batch size was set to 1. The definitions and tuning procedures for these parameters
+are outlined below:
+(1) Epochs
+This parameter denotes the number of iterations the learning algorithm performs on the
+complete training dataset. Increasing the number of epochs can enhance the accuracy
+of the model, as it allows for a closer fit to the training data. However, excessively large
+numbers of epochs can indicate overfitting and may cause the model to learn the noise
+within the training data. Initially set to 150 as standard praxis [ 4,27], the number of
+epochs was observed until the Mean Squared Error (MSE) ceased to significantly decrease.
+Eventually, a suitable number of epochs was determined to be 120 (AppendixB.1).
+(2) Lookback
+18
+
+
+===== PAGE 27 =====
+The lookback parameter refers to the duration of the timestamps fed into the model.
+If the lookback period is too short, the model lacks sufficient information to make
+accurate predictions. Conversely, an excessively long lookback incorporates irrelevant
+data, thereby negatively affecting the performance of the model. The initial model was
+configured with a lookback of 252, which corresponds to approximately the number of
+trading days in a year. This rationale follows previous research [11,16,17,36]. Following
+the fine-tuning process, the lookback value was adjusted to 21 which corresponds to
+number of trading days in a month (Appendix??).
+(3) Memory Units (history points)
+LSTMs are recurrent networks in which each neuron is replaced by a memory unit
+consisting of an actual neuron with a recurrent self-connection. The initial number of
+memory units was set to 30, as suggested by and it was observed that the lowest MSE was
+obtained with a memory unit of 21.
+(4) Batch Size
+The batch size parameter determines the number of samples used to fine-tune the model’s
+parameters. In the case of sequence prediction problems, it is often advantageous to
+employ a large batch size during training, while a batch size of 1 is typically utilized for
+making predictions for the next step[14]. However, since we are dealing with seasonal
+and repetitive stock data, using a larger batch size can accommodate for a stocks natural
+cyclic pattern. Therefore in line with [27]. Consequently, the initial batch size was set to
+25 and the lowest MSE was attained at batch size 1 (2.7017 and with a batch size of 15
+(2.7035) it was not significant in reducing the model’s performance. However, allowing
+input data in the form of a tensor with dimensions allowed us to set the batch size to None,
+meaning the batch dimension is variable, any batch size will be accepted, which improved
+the model’s performance further.
+To determine the optimal combination of memory units and batch size, we performed a
+grid search, following the recommendation of [1,14]. The grid search results indicate that
+the most appropriate configuration for both memory units and batch size is 1, yielding a
+global minimum MSE of 0.0378. Upon fine-tuning all the parameters, the final model
+setup was determined as follows: Epochs = 120, Lookback = 21, memory units = 1, and
+batch size = 1.
+19
+
+
+===== PAGE 28 =====
+4.3.1 LSTM model architecture
+The first LSTM model leveraging technical indicators as described in 3.3.1was later
+omitted from the study and replaced by a sequential model where the first LSTM layer
+receives input directly from the input layer, and the second LSTM layer receives input
+from the first LSTM layer. The final LSTM model is described in 4.1and comprises a
+total of 146,531 parameters, all of which are trainable. These parameters are adjusted
+during the training process to optimize the model’s ability to predict stock prices
+accurately.
+Layer (type) Output Shape Param #
+input_for_lstm (InputLayer) [(None, 21, 5)] 0
+first_layer (LSTM) (None, 21, 21) 130410
+first_dropout_layer (Dropout) (None, 21, 21) 0
+lstm_1 (LSTM) (None, 32) 9616
+lstm_dropout_1 (Dropout) (None, 32) 0
+first_dense_layer (Dense) (None, 32) 5472
+dense_layer (Dense) (None, 1) 33
+output (Activation) (None, 1) 0
+Total params: 146,531
+Trainable params: 146,531
+Non-trainable params: 0
+Table 4.1: The LSTM Model
+The modified LSTM model trains on multiple stocks in order for the model to learn
+patterns from all the stocks simultaneously. The first layer in the LSTM receives input data
+in the form of a tensor with dimensions(N one,21,5), whereN oneindicates the variable
+batch size, 21 represents the sequence length, and 5 signifies a the feature and dimension
+in the input data. Setting the batch size dimension to None when defining the input shape
+of an LSTM layer allows the model to handle variable batch sizes during training and
+inference. Following the input layer the first LSTM layer is added to the model with
+output shape of(N one,21,21). This layer contains 2906 trainable parameters and is
+responsible for processing the sequential input data while retaining important temporal
+dependencies. A first drop-out layer is subsequently employed to prevent overfitting and
+applies dropout regularization to the output of the previous LSTM layer. Subsequently,
+another LSTM layer and drop-out layer is incorporated along with two dense layers to
+produce output of the model. Finally, an output layer with an activation function is
+appended to the output in order to give us a final predicted value.
+20
+
+
+===== PAGE 29 =====
+4.4 Trading Strategy
+The intraday quantitative trading strategy is modeled as a decision problem (long, pass,
+short) and adjusted according to predictions. All positions are bought and sold on
+the same day and no positions are held overnight. The trading goal is defined as a
+maximization problem.
+Long-Only: If the prediction is positive, we buy
+the stock at open price and sell the
+stock at close price in the same day
+If the prediction is negative, no action
+is taken
+Long-Short: If the prediction is positive, we buy
+the stock at open price and sell the
+stock at close price in the same day
+If the prediction is negative, we
+short-sell the stock at open price and
+close out our short-sell at close price
+Table 4.2: Two intraday trading strategies
+Figure 4.3: Trading Strategy
+The initial capital for the trading strategy is set at SEK 10,000. The trades are then
+conducted as illustrated in4.3. To mimic a more realistic trading scenario, certain
+assumptions and limitations are included, which are outlined inC.2. The proceeds from
+each day, which are calculated as sell price net acquisition cost and transaction fees,
+21
+
+
+===== PAGE 30 =====
+are added to the joined cash balance of the portfolio end of day. The performance
+of the weighted portfolios is then evaluated and compared across models (LSTM and
+ARIMA).
+4.4.1 Evaluation
+The weighted portfolios based on the two strategies4.2are implemented for the LSTM
+and ARIMA model. They are then evaluate based on Root Mean Square Error (RMSE),
+Return, Sharp Ratio (SR) and Maximum Drawdown (MDD). In portfolio evaluation, and
+in accordance with other studies [11,14,33,36], these techniques are chosen as evaluation
+criteria since they play crucial roles in assessing the accuracy of predictions, measuring
+performance, managing risk, and making informed investment decisions. Combining
+these metrics provides a comprehensive evaluation of a portfolio’s performance, taking
+into account both return and risk factors. In total we end up with 4 strategies, one long-
+only and one long-short for LSTM and ARIMA, which are against the overall performance
+of their benchmark index (OMXS30). Further details on how these metrics are calculated
+can be found inC.1
+22
+
+
+===== PAGE 31 =====
+5 Results
+The results of the study are first examined based on predicted adjusted close for the five
+stocks using the LSTM model. The real price and predicted price plotted against the
+number of days for the test set indicates the LSTM predicted stocks follow the actual stock
+price reasonably well5.1.
+Figure 5.1: Comparison of actual and LSTM predicted close price.
+The results of the LSTM prediction model is presented in Table 5.2,5.1. The
+corresponding predicted ARIMA values are presented in Table 5.3. For reference, the
+actual observed values are presented in Table 5.1. In order to benchmark the LSTM’s
+capability in prediction accuracy it is also compared to that of the ARIMA model,
+presented in section5.1.1.
+Results from each trading strategy 4.3, analyzed based on evaluation criteria C.1are
+presented in section5.2. Portfolio accuracy in terms of false positives is presented in
+5.2.1.
+5.1 Prediction
+To compare the results of the predictive models to the actual values, the performance
+metrics provided in Tables5.2and5.3are examined in relation to the actual stock metrics
+presented in Table5.1.
+23
+
+
+===== PAGE 32 =====
+When comparing the LSTM model’s predictions (Table5.2) to the actual stock metrics
+(Table5.1), it is observe that the LSTM model generally provides reasonably accurate
+predictions. For example, in terms of return, the LSTM model’s predicted values are
+relatively close to the actual values for most stocks. NIBE-B, which had the highest actual
+return of 0.816, is also predicted to have a high return of 0.797. Similarly, BOL, with
+an actual return of 0.684, is predicted to have a return of 0.623. This indicates that the
+LSTM model captures the general direction and magnitude of the stock returns reasonably
+well.
+However, there are instances where the LSTM model’s predictions deviate from the actual
+values. For instance, HEXA-B has an actual return of 0.248, but the LSTM model predicts
+a significantly higher return of 0.280. Such deviations suggest that the model may have
+difficulties capturing the specific dynamics of stocks with less volatility.
+Additionally, we note that the prediction accuracy of both models is relatively poor and
+exhibits characteristics consistent with the notion of pricing adhering to a random walk
+[12,32]. This observation remains valid during periods of low volatility. However, as
+volatility escalates, the predictive nature of the models becomes more evident.
+Stock Return Daily Return SD SR
+NIBE-B 0.816 0.001 0.025 0.050
+HEXA-B 0.248 0.001 0.018 0.028
+INVE-B 0.434 0.001 0.015 0.047
+BOL 0.684 0.001 0.022 0.048
+ATCO-B 0.243 0.001 0.019 0.028
+Table 5.1: Actual stock metrics for the test period September 2, 2020, to March 1, 2023
+Stock MSE RMSE Return Daily Return Accuracy SD SR
+NIBE-B 5.972 2.444 0.797 0.001 0.506 0.026 0.049
+HEXA-B 4.792 2.189 0.280 0.001 0.474 0.017 0.032
+INVE-B 7.300 2.702 0.461 0.001 0.436 0.014 0.049
+BOL 71.595 8.462 0.623 0.001 0.480 0.021 0.047
+ATCO-B 4.023 2.006 0.268 0.001 0.479 0.017 0.030
+Table 5.2: LSTM prediction metrics for test set
+Stock MSE RMSE Return Daily Return Accuracy SD SR
+NIBE-B 1.463 1.210 0.834 0.001 0.906 0.021 0.057
+HEXA-B 1.228 1.108 0.255 0.000 0.889 0.014 0.032
+INVE-B 9.634 3.104 0.464 0.001 0.441 0.012 0.058
+BOL 18.470 4.298 0.689 0.001 0.911 0.019 0.054
+ATCO-B 38.738 6.224 0.307 0.001 0.545 0.014 0.037
+Table 5.3: ARIMA prediction metrics for test set
+The ARIMA model’s predictions (Table5.3) share a similar pattern. The ARIMA predicted
+24
+
+
+===== PAGE 33 =====
+returns generally align with the actual returns. NIBE-B, which had an actual return of
+0.816, is predicted to have a high return of 0.834. BOL, with an actual return of 0.684,
+is predicted to have a return of 0.689. These predictions indicate that the ARIMA model
+captures the general trends in the stock returns reasonably well.
+Nevertheless, there are cases where the ARIMA model’s predictions deviate from the
+actual values. For instance, the ARIMA model significantly overpredicts the return for
+all stocks. This discrepancy suggests limitations in the ARIMA model’s ability to capture
+the specific dynamics of more volatile stocks.
+Both models demonstrate reasonably accurate predictions compared to the actual stock
+metrics. While there are instances of deviations between the predicted and actual values,
+these models generally capture the overall trends and magnitudes of the stock returns.
+The LSTM model demonstrated better accuracy and lower MSE and RMSE for most stocks
+compared to the ARIMA model. However, the ARIMA model outperformed the LSTM
+model in terms of accuracy for some stocks, such as BOL and ATCO-B. The Sharpe ratios
+for both models were relatively consistent with each other, indicating comparable risk-
+adjusted performance.
+The observed MSE for our LSTM model is higher compared to previous studies [ 5,
+14]. The higher values in our sample is most likely a result from a combination
+of hyperparameter settings, volatility and correlation of stocks and the selection of
+period analyzed. Compared to hybrid models [26,35], results from our LSTM register
+significantly lower MSE, indicating the LSTM models superiority as an better overall fit.
+However, the discrepancy in observed MSE between the LSTM and ARIMA is consistent
+with previous findings [4,14].
+5.1.1 Distribution of Actual and Predicted Returns
+Each bar in the histograms (a) and (b) in Figure5.2represent a specific range of return
+values, with the height of the bars indicating frequency or count of occurrences within
+that range. It is depicted that a prominent concentration of returns around 0% is evident,
+indicating that a significant portion of the analyzed values exhibits returns close to zero.
+Results aligns with the conclusions drawn by previous studies [ 14,22,27,36], and
+corresponds to observed actual daily returns.
+Comparing the performance of the LSTM and ARIMA models, we find that the LSTM
+model excels at predicting varying returns. Conversely, the ARIMA model consistently
+tends to overpredict when the return is less than zero, and underpredict when returns are
+25
+
+
+===== PAGE 34 =====
+(a) LSTM
+ (b) ARIMA
+Figure 5.2: Distribution of actual and predicted returns for all stocks. Actual returns and
+corresponding predicted returns are each grouped into bins of 50.
+above 0. The prevalence of peaks and high frequencies around 0 in the ARIMA model
+indicates that a substantial number of the analyzed values possess returns close to 0%,
+signifying a lower degree of variability or movement in the predicted returns compared to
+the actual returns.
+On the other hand, the LSTM model exhibits peaks and high frequencies at positive or
+negative values away from 0, implying a greater presence of returns in those specific
+ranges. This suggests a higher degree of variability or movement in the returns and
+highlights the LSTM’s superior performance with highly volatile stocks. These findings
+align with previous research, which confirms that the LSTM model typically performs
+better when higher levels of volatility are observed [14,27,36].
+5.2 Portfolio Evaluation
+Figure 5.3: Cumulative Daily Returns of Each Portfolio (logarithmic scale)
+The performance of each trading strategy is summarized in Figure 5.3and Table5.4.
+26
+
+
+===== PAGE 35 =====
+Results reveal interesting patterns: in the long portfolios, the ARIMA model tends to favor
+more stable stocks characterized by low volatility, such as ATCO-B. On the other hand,
+the LSTM model consistently leans towards NIBE-B across both strategies. This aligns
+with expectations and findings from other researchers (Lu et al., 2020) who have shown
+that LSTM models tend to excel in selecting stocks with high volatility, leading to more
+favorable outcomes. It is noteworthy that NIBE-B, which exhibits the highest volatility,
+also accumulates the largest return in real-life scenarios. To gain a more comprehensive
+understanding of how the allocation of stock weights impacts the return for each portfolio,
+please consult TableD.1inD. This table provides a detailed breakdown of the specific
+influence exerted by stock weights on the overall returns.
+Strategy Model Value (SEK) Return Daily Return Accuracy SD SR MDD
+Long-only LSTM 4,325,647 431.565 0.010 0.992 0.014 0.678 4.326
+ARIMA 33,565 2.356 0.002 0.629 0.014 0.142 0.034
+Long-short LSTM 11,616,031 1,160.603 0.011 0.996 0.012 0.954 11.616
+ARIMA 297,444 28.744 0.005 0.632 0.013 0.420 0.300
+Table 5.4: Key Descriptive Statistics of Each Portfolio
+Among the long-only strategies, the LSTM accumulates to the highest excess return, with a
+total portfolio value of 4,325,647 SEK. It achieved a return rate of 431.565, corresponding
+to a daily return of 0.010 which is higher than the observed daily return for each stock
+and the index as a whole. The strategy exhibited a high accuracy of 0.992, indicating a
+high proportion of correct predictions. The portfolio’s standard deviation was 0.014, and
+the Sharpe ratio (SR) was 0.678. The ARIMA Long-only strategy achieved a lower value
+of 33,565 SEK. It had a return of 2.356, resulting in a daily return of 0.002. The accuracy
+was 0.629, suggesting a lower proportion of correct predictions compared to the LSTM
+Long-only strategy. The SD was 0.014, and the SR was 0.142.
+The LSTM Long-short strategy demonstrated the highest value of 11,616,031 SEK. It
+achieved a return of 1,160.603, corresponding to a daily return of 0.011. The strategy
+exhibited a high accuracy of 0.996. The SD was 0.012, and the SR was 0.954. The ARIMA
+Long-short strategy performed worse and achieved a value of 297,444 SEK. It had a return
+of 28.744, resulting in a daily return of 0.005. The accuracy was 0.632. The standard
+deviation (SD) was 0.013, and the Sharpe ratio (SR) was 0.420.
+In terms of performance, the LSTM-based strategies, both long-only and long-short,
+consistently outperformed the ARIMA-based strategies. Notably, the LSTM Long-
+short strategy, which permits shorting, achieved the highest value. This outcome is
+unsurprising, as it enables the model to generate returns even when a stock’s price
+27
+
+
+===== PAGE 36 =====
+declines. However, it is important to acknowledge that despite the portfolio return
+surpassing that of the other weighted portfolios, it is adversely affected by lower returning
+stocks. Since the model only allowed for five highly correlated stocks, the portfolio lacks
+diversification. To select winning stocks, one should consider stocks with low correlation
+to diversify their investment.
+Moreover, by setting the threshold at 1.5%, the trading activity is constrained to a
+significant extent. As most returns of the selected stocks cluster around zero, only extreme
+values are considered for trading decisions. Consequently, trades occur infrequently,
+resulting in numerous days being labeled as ”pass” during the testing period. This
+approach of not having funds actively invested in the market incurs an opportunity cost, as
+potential gains are missed. As a consequence, the Sharpe ratio, which considers the risk-
+free return as a benchmark, appears relatively low when compared to other studies.
+The results indicate that portfolio Sharpe ratios significantly exceed those of the individual
+stocks, surpassing them by a magnitude of at least 2 and often reaching more than 10
+times their respective values over the analyzed period. Consequently, when compared to
+existing benchmarks, the performance is considered exceptionally strong.
+An acceptable SR threshold by investors for achieving strong performance, the results
+fall below expectations. This suggests that although the portfolios demonstrate improved
+risk-adjusted returns compared to individual stocks or the benchmark, they fail to meet
+the desired level of performance. To enhance the Sharpe ratio, one would need to increase
+the number of stocks available for the algorithm to select from, in conjunction with
+reducing the threshold, as described by [14]. This approach would provide a broader range
+of investment options and potentially improve the risk-return trade-off.
+The maximum drawdown (MDD), which indicates the associated risk with each strategy,
+varies between models as shown in Table5.4. The LSTM model had a higher MDD of
+4.326%, while the ARIMA model had an average MDD of 0.034%. This suggests that the
+LSTM model carried a higher risk of significant losses compared to the ARIMA model in
+this strategy. In the Long-short strategy, the LSTM model again exhibited a much higher
+MDD than ARIMA, with values of 11.616% and 0.300% respectively. Results demonstrate
+that by allowing shorting, the ARIMA model displays a greater aversion to risk, which
+aligns with previous findings indicating that ARIMA tends to underpredict and make more
+cautious decisions.
+The inclusion of all stocks in the sample for the portfolio trading strategy resulted in
+an increase in the maximum drawdown (MDD). This can be attributed to the stocks
+28
+
+
+===== PAGE 37 =====
+Stock Long LSTM MDD Long ARIMA MDD Long-short LSTM MDD Long-short ARIMA MDD
+NIBE-B 0.473 0.021 4.398 0.098
+HEXA-B 0.100 0.013 0.459 0.028
+INVE-B 0.052 0.025 0.010 0.050
+BOL 0.110 0.015 0.683 0.036
+ATCO-B 0.086 0.012 0.442 0.018
+Table 5.5: Maximum Drawdown for Different Stocks and Strategies
+exhibiting different levels of volatility, which leads to riskier decisions by the LSTM model
+when making short trades. The results, as indicated in Table5.5, confirm this observation
+when considering the stocks in isolation. The joint MDD is primarily caused by the LSTM
+model combining multiple stocks that trend at different magnitudes and allowing shorting
+in the model. Consequently, while the LSTM model performs well in terms of cumulative
+returns, it may be associated with higher risk and drawdowns in both the Long-only
+and Long-short strategies. For investors who prioritize risk management and portfolio
+stability, the ARIMA model proves to be more suitable as it minimizes drawdowns.
+5.2.1 Accuracy
+The accuracy metrics provided in Table5.2and5.3play a crucial role in evaluating the
+performance of trading strategies and individual stock predictions. The results presented
+in Table5.4and elaborated in TableDconsistently demonstrate that the LSTM model
+outperforms the ARIMA model in terms of accuracy. This superiority is observed in both
+the overall trading strategies and the individual stock predictions, highlighting the LSTM
+model’s ability to effectively capture market trends. These findings are consistent with
+previous research [20], which emphasizes the value of utilizing the LSTM model to capture
+pattern in volatile market conditions.
+Higher accuracy scores indicate a greater ability to predict market movements and
+generate profitable trades. The LSTM model consistently achieves higher accuracy scores
+compared to the ARIMA model for both long-only and long-short strategies, highlighting
+its superior reliability in capturing market trends. Examining individual stock predictions
+reveals variations in accuracy scores, indicating differences in predictability among
+stocks. This underscores the importance of considering accuracy scores on a stock-by-
+stock basis when making investment decisions.
+The results also shed light on the impact of setting a threshold for executing trades.
+A higher threshold significantly increases the LSTM model’s accuracy. Furthermore,
+the study finds that the accuracy is only slightly better than random selection when
+29
+
+
+===== PAGE 38 =====
+the predicted return is low. However, when the predicted return is high, the accuracy
+approaches 100%, indicating successful directional predictions.
+These findings align with economic theory, confirming the general random walk nature
+of stocks and the challenges of reliably predicting their prices. However, the presence of
+market inefficiencies, particularly in volatile stocks, may offer predictability in stock price
+direction. The study also provides some evidence supporting the random walk hypothesis
+for stocks with stable returns.
+30
+
+
+===== PAGE 39 =====
+6 Discussion
+The findings of this study demonstrate the superior performance of the LSTM model
+compared to the ARIMA model in predicting stock price returns for quantitative intraday
+trading. The LSTM model’s ability to capture long-term dependencies and leverage
+historical patterns contributes to its accurate predictions, capturing the general direction
+and magnitude of stock returns. These results are consistent with previous research that
+has shown the effectiveness of LSTM models in predicting stock prices in various markets
+[14,20,27,36].
+Nevertheless, it is crucial to acknowledge the limitations of the LSTM model and consider
+their potential implications for trading strategies. While the LSTM model demonstrates
+superior accuracy, there are instances where its predictions deviate from the actual
+values, particularly for stocks with lower volatility. This suggests that further refinement
+and improvement of the LSTM model are necessary to enhance its accuracy in such
+scenarios. The model is trained and deployed using a portfolio consisting of only
+five stocks. To adopt a more comprehensive intraday trading approach, it would be
+preferable to include a larger number of stocks and implement a carefully designed trading
+strategy. Furthermore, the current practice of tuning only specific parameters for the
+model as a whole lacks rigor when compared to a more comprehensive methodology that
+involves hyperparameter tuning for each individual stock. Future research could explore
+modifications to the LSTM architecture to address these limitations. Incorporating
+attention mechanisms into the LSTM model can help prioritize important information
+and improve accuracy in predicting stock prices [5,35]. Combining the LSTM model with
+other techniques, such as ensemble methods, may also enhance prediction accuracy by
+leveraging the strengths of different approaches [18].
+Additionally, the study highlights the trade-off between accurate price predictions and
+accuracy in predicting directional movements. The LSTM model focuses on predicting
+the direction of price movement rather than precise stock prices. This approach proves
+particularly relevant in high-volatility periods, where the ability to anticipate price
+direction can be more valuable for making high volume trading decisions. The findings
+suggest that the LSTM model can effectively contribute to constructing intraday trading
+strategies that capitalize on strong directional movements.
+However, it is important to acknowledge that stock market behavior is inherently
+random and influenced by numerous unpredictable factors. Despite the promising
+results of LSTM models, there is an ongoing debate regarding their ability to consistently
+31
+
+
+===== PAGE 40 =====
+outperform the market [36]. The random nature of stock movements poses challenges
+for any prediction model, including the LSTM model. Stock market behavior is shaped by
+various factors, such as economic conditions, investor sentiment, and unforeseen events
+[17,31]. While incorporating additional features in the LSTM model may seem like a
+way to capture more information and improve predictions, it is essential to consider the
+concept of market efficiency. According to the efficient market hypothesis, all available
+information is already reflected in a stock’s price[9]. Therefore, adding more features may
+not necessarily lead to better prediction accuracy.
+In this study, the focus is on utilizing seasonal patterns to predict stock price returns.
+Seasonality is a well-documented phenomenon in financial markets[ 30,31], and
+incorporating this information into the LSTM model allowed us to capture recurring
+patterns and exploit intraday trading opportunities. By relying solely on seasonal
+patterns, we implicitly incorporated the relevant information already reflected in a stock’s
+price.
+This study contributes to the existing body of research by demonstrating the effectiveness
+of LSTM models in predicting stock price returns for quantitative intraday trading. The
+LSTM model outperforms the ARIMA model in terms of accuracy, highlighting its ability
+to capture complex patterns in financial time series data. However, the LSTM model
+also has limitations, particularly in accurately predicting the prices of less volatile stocks.
+Given that linear models encounter challenges with volatility, the LSTM model addresses
+a crucial gap and is positioned as a strong contenders to become standard practice in
+financial time series analysis.
+To further explore the implications of our findings for quantitative trading, an extension
+of this study is warranted. The results of our research provide insight into a potential
+market inefficiency, which suggests the need to develop a straightforward trading model
+to exploit this inefficiency. Such a model could then be tested to evaluate its viability
+in overcoming transaction costs and potential losses during adverse market conditions.
+By conducting this study, valuable insights can be gained for individuals seeking to
+enhance their algorithmic trading capabilities. Since market inefficiencies and arbitrage
+opportunities are time-sensitive, continuous algorithmic improvement remains essential
+in quantitative trading. Thus, we defer the practical implications to skilled engineers who
+can delve into this area with precision.
+In terms of future research, it is crucial to emphasize the LSTM model’s strong
+performance in short-term predictions, specifically for one-day-ahead forecasts.
+32
+
+
+===== PAGE 41 =====
+However, the study did not investigate its efficacy in medium or long-term horizons,
+necessitating further research to evaluate the performance of LSTM networks in these
+contexts. Additionally, it would be valuable to explore how the inclusion of additional
+features, beyond seasonal patterns, affects the accuracy of the LSTM model in predicting
+stock price returns. Preliminary analyses indicate that incorporating technical indicators
+and increasing model complexity may actually lead to diminished accuracy, particularly
+as the model trains on data for an extended duration. Such behavior raises concerns about
+overfitting, where the model excels at fitting the training data but struggles to generalize
+to new, unseen data.
+Furthermore, although our results highlight the superiority of the LSTM model over
+ARIMA models for the Swedish stock market, it is prudent to conduct further research
+to gain a comprehensive understanding of the LSTM model’s performance in different
+geographical locations and when applied to multiple indices. This broader investigation
+will provide valuable insights into the model’s robustness and generalizability across
+diverse market conditions.
+33
+
+
+===== PAGE 42 =====
+Conclusion
+Results provide strong evidence supporting the effectiveness of LSTM models in
+predicting stock price returns and their application in quantitative intraday trading.
+By training the model on return differences and focusing on the seasonal component,
+our LSTM model demonstrates improved accuracy in identifying leading indicators and
+predicting stock price direction.
+Removing the trend during training allows the LSTM model to capture the inherent
+seasonality in time series data, leading to accurate predictions of stock price movements.
+While this approach may slightly reduce accuracy in price prediction, it provides valuable
+insights for executing trades based on optimal thresholds and effectively identifying
+profitable opportunities.
+The LSTM model outperforms the widely used ARIMA model in terms of prediction
+accuracy and performance metrics. It consistently generates profitable returns over the
+entire sample period and exhibits particular strength in handling high volatility and
+predicting varying returns. However, the LSTM model may have limitations in predicting
+less volatile stocks and occasionally deviates from actual values, similar to the ARIMA
+model.
+Portfolio evaluation shows that the LSTM model excels in selecting stocks with high
+volatility, resulting in more favorable returns in both long-only and long-short strategies.
+In contrast, the ARIMA model performs worse as it favors more stable stocks. The LSTM
+long-only strategy achieves the highest excess return, accuracy, and Sharpe ratio among
+all strategies considered. These findings emphasize the trade-off between accurate price
+predictions and accuracy in predicting directional movements. For quantitative intraday
+trading, where maximizing return is crucial, the LSTM model’s ability to accurately
+capture the direction of price movement is proven to be particularly valuable.
+Furthermore, our study demonstrates that the LSTM model can be constructed solely
+from seasonal patterns using one-day ahead stock price predictions for training. This
+highlights the predictability of stock prices to a certain extent and showcases the relative
+accuracy of the LSTM model, which can be effectively applied to intraday trading
+strategies, generating substantial excess returns and surpassing both the benchmark
+index and the ARIMA model.
+Our results contribute to the field of financial time series forecasting by confirming the
+superiority of LSTM models over linear models, such as ARIMA, in terms of prediction
+34
+
+
+===== PAGE 43 =====
+accuracy and performance metrics. The LSTM model proves successful in predicting
+stock price returns, capturing the general direction and magnitude of stock returns.
+While limitations exist, particularly with less volatile stocks, the LSTM model’s strength
+in handling high volatility and accurately predicting varying returns is evident. By
+leveraging the LSTM model’s ability to capture price direction, quantitative intraday
+trading strategies can effectively exploit volatility in both directions and maximize
+returns.
+35
+
+
+===== PAGE 44 =====
+Appendices
+36
+
+
+===== PAGE 45 =====
+Contents
+A Data exploration 38
+A.1 Correlation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+A.2 Technical Indicators. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+B Hyperparameter tuning 39
+B.1 Epochs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+C Assumptions 40
+C.1 Metrics used for portfolio evaluation . . . . . . . . . . . . . . . . . . . . . . 40
+C.2 Trading constraints . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+C.3 Risk-free Rate . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+D Detailed performance of each trading strategy 43
+References 44
+37
+
+
+===== PAGE 46 =====
+A Data exploration
+A.1 Correlation
+Figure A.1: Correlation plot of stocks in the OMXS30
+A.2 Technical Indicators
+In order to enhance the model’s performance, the following additional features are added
+prior to initiating any model training:
+(1) On Balance Volume
+This metric serves as a momentum technical indicator that leverages changes in volume
+to gauge fluctuations in stock prices. Specifically, we incorporate the volume when the
+closing price of the current day surpasses that of the previous day, while deducting it
+when the current day’s price is lower. A positive volume pressure indicates an upsurge
+in demand, resulting in higher prices, while a negative volume pressure eventually leads
+to lower prices.
+(2) Exponential Moving Average (EMA)
+The EMA represents a type of moving average that assigns greater importance to recent
+prices compared to those further in the past. This approach helps to reduce the amount
+of lag and allows for faster reaction to change in prices of the underlying asset.
+(3) Bollinger Bands
+38
+
+
+===== PAGE 47 =====
+Bollinger Bands comprise two lines positioned at a distance of two standard deviations
+from the simple moving average of the time series. The bands establish a threshold for
+the potential range of prices on the subsequent day, as the majority of price activity tends
+to occur within this region. The proximity of the bands serves as an indicator of price
+volatility, with narrower bands suggesting a volatile price movement, hence current trend
+is more likely to end or even be reversed.
+B Hyperparameter tuning
+B.1 Epochs
+Optimizing the number of epochs plays a pivotal role in model training. Increasing the
+number of epochs can reduce errors, but excessive epochs may cause the model to learn
+the noise within the training data. It is crucial to monitor the validation loss and halt
+training when it reaches its minimum, as further iterations would lead to overfitting,
+compromising the accuracy. To determine the optimal epoch count, the model was
+initially executed for 1200 epochs. To mitigate overfitting, an early stopping technique
+was implemented to cease training if the validation accuracy fails to improve for 10
+consecutive epochs. The progress of train and validation loss over time is displayed in
+B.1. After careful analysis, 120 epochs was set as a optimal point since it corresponds to
+the lowest validation loss.
+Figure B.1: Model loss against number of epochs
+39
+
+
+===== PAGE 48 =====
+C Assumptions
+C.1 Metrics used for portfolio evaluation
+Details regarding the evaluation metrics and corresponding calculations used in the study
+are as follows:
+Root Mean Square Error (RMSE)
+RMSE=
+√1
+n
+n∑
+i=1
+(Pi−Ai)2 (16)
+where
+Pi=predicted value of returns,
+Ai=actual value of returns,
+n=number of observations
+RMSE16is a statistical measure that assesses the accuracy of a forecasting or prediction
+model by measuring the difference between the predicted and actual values. In the context
+of portfolio evaluation, RMSE can be used to evaluate the performance of a portfolio’s
+return predictions against the actual returns. By calculating the square root of the average
+of squared differences between predicted and actual returns, RMSE provides a single
+value that represents the overall prediction error of the portfolio. A lower RMSE indicates
+better accuracy and thus a more reliable prediction model for portfolio evaluation.
+Return
+Portfolio Return=
+(Ending Portfolio Value−Starting Portfolio Value
+Starting Portfolio Value
+)
+×100 (17)
+The portfolio return, as represented by Equation 17, serves as a crucial metric for
+evaluating the performance of a weighted portfolio. It quantifies the overall gain or
+loss achieved by the portfolio during the testing period, presented as a percentage. The
+portfolio return incorporates the impact of individual asset returns, their respective
+weights within the portfolio, and the timing of investments and withdrawals. Comparing
+the portfolio return to the benchmark, such as the OMXS30 total return, enables investors
+to assess the effectiveness of their investment strategy. This evaluation assists in making
+informed decisions regarding portfolio allocation and the need for rebalancing.
+40
+
+
+===== PAGE 49 =====
+Sharpe Ratio (SR)
+SR=Rp−Rf
+σp
+(18)
+where
+Rp=portfolio expected return,
+Rf=risk-free rate of return,
+σp=standard deviation (SD) of portfolio returns
+SR18is a widely used measure for evaluating the risk-adjusted returns of an investment
+portfolio. It quantifies the excess return generated by a portfolio per unit of risk taken,
+measured by the standard deviation of returns. The higher the Sharpe Ratio, the better the
+risk-adjusted performance of the portfolio. This metric helps assess whether the returns
+generated by a portfolio adequately compensate for the level of risk taken. The risk-free
+rate used in the calculation is the average risk-free investment rate in Sweden during the
+trading periodC.2.
+Maximum Drawdown (MDD)
+MDD=maxt∈[0,T]
+(
+1− V(t)
+max0≤s≤tV(s)
+)
+(19)
+where:
+V(t)=portfolio value at timet,
+T=total period of observation,
+max0≤s≤t
+V(s)=peak portfolio value up to timet
+MDD19measures the largest peak-to-trough decline in the value of a portfolio during a
+specific period. It represents the maximum loss an investment could have experienced
+if a trade was entered in the portfolio at the peak and exited at the trough. MDD is
+an important metric for evaluating the downside risk and potential losses associated
+with a portfolio, thus providing insight into the portfolio’s resilience during market
+downturns. This metric assess risk tolerance, where a lower MDD indicates a more stable
+portfolio that has experienced smaller losses and recovered relatively quickly from market
+downturns.
+41
+
+
+===== PAGE 50 =====
+C.2 Trading constraints
+Initial value (SEK) Threshold Margin requirement Short sell volume cap
+10 000 +/- 1.5% 66.67% 0.5%
+Table C.1: Trading constraints
+Transaction costs are subject to a cap of 0.050% for trades up to SEK 150 000. For
+trades exceeding this amount, the transaction cost is fixed at SEK 100 per trade. These
+cost caps align with market pricing for similar transactions, ensuring consistency and
+fairness.
+The prediction threshold is set at 1.5%. When the predicted increase or decrease in stock
+price surpasses this threshold, the stock is classified as ”Long.” Conversely, if the predicted
+change is lower than the threshold, the stock is labeled as ”Short.” Any predictions within
+the threshold are labeled as ”Pass,” indicating no action is taken. After testing multiple
+thresholds, we settled on this value to provide the model with sufficient flexibility to close
+all trades in a single transaction and day. When multiple stocks have Long or Short
+decisions on the same day, the portfolio is weighted based on the expected return. This
+allows the model to take multiple positions within the same trading day. At the end
+of the day, all stocks are sold, and the portfolio is re-weighted based on the next day’s
+prediction.
+For short positions, the margin requirement (as shown in Table C.1) is set at 2/3. This
+means that in order to execute a short trade, we need to have the purchase price as well as
+additional margin in the bank. Additionally, short positions have a volume constraint,
+where the purchase of shares cannot exceed 0.05% of the total traded volume. This
+constraint ensures that short selling reflects realistic trading situations, as it requires
+availability of shares to borrow and matching traders willing to participate in the trade.
+Short selling above this threshold would not accurately represent real-world trading
+conditions.
+C.3 Risk-free Rate
+The average risk-free rate (investment or government borrowing rate) in Sweden from
+September 2, 2020, to March 1, 2023 is collected directly from Sweden’s Riksbank. It is
+intended to reflect the risk-free long-term market interest rate over the 632 trading days
+(test period). The average risk-free rate is calculated as the average market interest rate
+on government bonds with a remaining maturity of at least five years and an issued value
+42
+
+
+===== PAGE 51 =====
+Date Risk-free rate Days Weight Weighted Risk-free Rate
+2020-09-02 0.000 421 0.666 0.000
+2022-05-04 0.003 42 0.066 0.000
+2022-07-06 0.008 55 0.087 0.001
+2022-09-21 0.018 50 0.079 0.002
+2022-11-30 0.025 53 0.084 0.004
+2023-02-15 0.030 11 0.017 0.005
+Table C.2: Weighted average risk-free investment rate
+of over 20 billion kronor.
+The weighted risk-free rate is used to calculate Sharp Ratios (SR) 18for the portfolios.
+It is dynamically adjusted to account for varying interest rates. The Sharpe Ratio
+measures profit of an investment that exceeds the risk-free rate, per unit of standard
+deviation.
+D Detailed performance of each trading strategy
+Strategy Weight Value (SEK) Return Daily Return Accuracy SD SR
+LSTM Long-only 4,325,647 431.565 0.010 0.992 0.014 0.678
+NIBE-B 0.426 1,837,165 183.717 0.003 1.000 0.009 0.377
+HEXA-B 0.135 581,054 58.105 0.002 0.992 0.004 0.362
+INVE-B 0.080 347,369 34.737 0.001 1.000 0.003 0.334
+BOL 0.241 1,039,088 103.909 0.002 0.976 0.008 0.350
+ATCO-B 0.118 510,972 51.097 0.001 0.991 0.004 0.304
+ARIMA Long-only 1.000 33,565 2.356 0.002 0.629 0.014 0.142
+NIBE-B 0.297 8,041 0.699 0.001 0.586 0.007 0.085
+HEXA-B 0.025 690 0.060 0.000 0.494 0.004 0.026
+INVE-B 0.460 12,466 1.084 0.001 0.980 0.004 0.231
+BOL 0.153 4,135 0.360 0.000 0.604 0.008 0.079
+ATCO-B 0.065 -1,767 0.154 0.000 0.481 0.006 0.078
+LSTM Long-short 11,616,031 1,160.603 0.011 0.996 0.012 0.954
+NIBE-B 0.364 4,228,566 0.056 0.004 1.000 0.008 0.471
+HEXA-B 0.129 1,499,367 0.020 0.002 0.996 0.004 0.485
+INVE-B 0.111 1,284,225 0.017 0.001 1.000 0.003 0.419
+BOL 0.287 3,326,506 0.044 0.003 0.987 0.006 0.454
+ATCO-B 0.109 1,267,366 0.017 0.002 0.995 0.004 0.462
+ARIMA Long-short 297,444 28.744 0.005 0.632 0.013 0.420
+NIBE-B 0.362 104,188 10.419 0.002 0.552 0.007 0.272
+HEXA-B 0.146 42,092 4.209 0.001 0.481 0.003 0.250
+INVE-B 0.208 59,845 5.984 0.001 0.990 0.004 0.272
+BOL 0.210 60,291 6.029 0.001 0.593 0.007 0.173
+ATCO-B 0.073 21,029 2.103 0.001 0.544 0.004 0.136
+Table D.1: Detailed performance of each trading strategy with a weighted portfolio.
+43
+
+
+===== PAGE 52 =====
+References
+[1]Abu-Mostafa, Yaser and Atiya, Amir F. “Machine Learning Approaches for
+Predictive Modeling of Financial Time Series”. In: Journal of Financial Data
+Science1.1 (2019), pp. 39–59.
+[2]Andersen, Torben G et al. “Volatility and financial modeling”. In: The Review of
+Economics and Statistics85.3 (2003), pp. 661–683.
+[3]Basodi, Sunitha et al. “Gradient amplification: An efficient way to train deep neural
+networks”. In:Big Data Mining and Analytics3.3 (2020), pp. 196–207.
+[4]Bhandari, Hum Nath et al. “ Predicting stock market index using LSTM ”. In:
+Machine Learning with Applications9 (2022), p. 100320.
+[5]Chen, Shun and Ge, Lei. “Exploring the attention mechanism in LSTM-based Hong
+Kong stock price movement prediction”. In:Quantitative Finance19 (July 2019),
+pp. 1–9.
+[6]Chen, Xi and Liao, Yuting. “Do supply and demand dynamics drive stock prices?
+Evidence from the Chinese stock market”. In:Finance Research Letters40 (2021),
+p. 101921.
+[7]Dey, Arnab and Rao, P. Praveen. “Predicting Stock Prices using Machine Learning
+Techniques: A Comparative Study”. In: Journal of Ambient Intelligence and
+Humanized Computing12.7 (2021), pp. 6775–6786.
+[8]Dhaduk, Hardikkumar.Stock market forecasting using time series analysis with
+Arima Model. July 2021.
+[9]Fama, Eugene F. “Efficient capital markets: A review of theory and empirical work”.
+In:The Journal of Finance25.2 (1970), pp. 383–417.
+[10]Fama, Eugene F. “Efficient Capital Markets: A Review of Theory and Empirical
+Work”. In:The Journal of Finance25.2 (1970), pp. 383–417.
+[11]Fischer, T. and Krauss, C. “Deep learning with long-short-term-memory networks
+for financial market predictions”. In:European Journal of Operational Research
+270 (2018), pp. 654–669.
+[12]Godfrey, Michael D, Granger, Clive WJ, and Morgenstern, Oskar. “THE RANDOM-
+WALK HYPOTHESIS OF STOCK MARKET BEHAVIOR a”. In:Kyklos17.1 (1964),
+pp. 1–30.
+44
+
+
+===== PAGE 53 =====
+[13]Hapfelmeier, A. and Ulm, K. “A new variable selection approach using Random
+Forests”. In:Computational Statistics & Data Analysis60 (2013), pp. 50–69.
+[14]Hargreaves, Carol and Chen, Leran. “Stock Prediction Using Deep Learning with
+Long-Short-Term-Memory Networks”. In:International Journal of Electronic
+Engineering and Computer Science5.3 (Dec. 2020), pp. 22–32.
+[15]Hiransha, Ma et al. “NSE stock market prediction using deep-learning models”. In:
+Procedia computer science132 (2018), pp. 1351–1362.
+[16]Huang, Yu-Fen et al. “The Influence of Stock Buybacks on Stock Prices”. In:Journal
+of Risk and Financial Management13.9 (2020), p. 194.
+[17]Kesavan, G., Ravi, N., and Joseph, A. “Impact of Macroeconomic Variables on Stock
+Market Performance: Evidence from India”. In:Journal of Emerging Technologies
+and Innovative Research7.4 (2020), pp. 184–189.
+[18]Kumar, Saurabh and Ravi, Vikash. “A Review of Stock Price Prediction Using
+Machine Learning Techniques”. In:International Journal of Emerging Trends in
+Engineering Research9.2 (2021), pp. 4109–4112.
+[19]Lanbouri, Zineb and Achchab, Said. “Stock Market prediction on High frequency
+data using Long-Short Term Memory”. In:Procedia Computer Science175 (2020),
+pp. 603–608.
+[20]Lazo-Cortes, Marı￿a S, Garcia-Sanchez, Jose A, and Gomez-Gonzalez, Jose E.
+“Deep Learning for Volatility Forecasting: A Comparative Evaluation with GARCH
+Models”. In:Journal of Risk and Financial Management13.1 (2020), p. 9.
+[21]Li, Yingzi and Shen, Zhiqi. “Designing Technical Trading Rules in Chinese Stock
+Market: A Data-Mining Approach”. In: Expert Systems with Applications41.1
+(2014), pp. 237–244.
+[22]Li, Yitong, Wu, Kai, and Liu, Jing. “Self-paced ARIMA for robust time series
+prediction”. In:Knowledge-Based Systems269 (2023), p. 110489.
+[23]Liu, Wei and Cao, Zhi. “Deep Learning for Financial Time Series Forecasting: A
+Survey”. In:IEEE Transactions on Neural Networks and Learning Systems32.4
+(2021), pp. 1409–1429.
+[24]Liu, Xiao-Yang et al.Practical Deep Reinforcement Learning Approach for Stock
+Trading. 2018.
+[25]Lo, Andrew W and MacKinlay, A Craig. “Data-snooping biases in tests of financial
+asset pricing models”. In:Review of Financial Studies3.3 (1990), pp. 431–467.
+45
+
+
+===== PAGE 54 =====
+[26]Lu, Wenjie et al. “A CNN-LSTM-Based Model to Forecast Stock Prices”. In:
+Complexity2020 (2020), p. 6622927.
+[27]Moghar, Adil and Hamiche, Mhamed. “ Stock Market Prediction Using LSTM
+Recurrent Neural Network”. In:Procedia Computer Science170 (2020). The 11th
+International Conference on Ambient Systems, Networks and Technologies (ANT)
+/ The 3rd International Conference on Emerging Data and Industry 4.0 (EDI40) /
+Affiliated Workshops, pp. 1168–1173.
+[28]Narasimhaiah, Ashwini and Rao, N. Naga Malleswara. “Stock Price Prediction
+Using Machine Learning Techniques”. In: International Journal of Advanced
+Science and Technology29.7s (2020), pp. 506–516.
+[29]Nazário, Rodolfo Toríbio Farias et al. “A literature review of technical analysis on
+stock markets”. In:The Quarterly Review of Economics and Finance66 (2017),
+pp. 115–126.
+[30]Nelson, David MQ, Pereira, Adriano CM, and De Oliveira, Renato A. “Stock
+market’s price movement prediction with LSTM neural networks”. In: 2017
+International joint conference on neural networks (IJCNN). Ieee. 2017, pp. 1419–
+1426.
+[31]Rozeff, Michael S. and Kinney, William R. “Capital market seasonality: The case of
+stock returns”. In:Journal of Financial Economics3.4 (1976), pp. 379–402.
+[32]Siami-Namini, Sima and Namin, Akbar Siami. Forecasting Economics and
+Financial Time Series: ARIMA vs. LSTM. 2018. arXiv:1803.06386 [cs.LG].
+[33]Stoean, Catalin et al. “Deep architectures for long-term stock price prediction with a
+heuristic-based strategy for trading simulations”. In:PLOS ONE14.10 (Oct. 2019),
+pp. 1–19.
+[34]Yang, Chaolong, Peng, Hui, and Zhang, Wenjuan. “An Adaptive Stock Trading
+System Using Genetic Programming and Technical Analysis Indicators”. In:
+Computational Intelligence and Neuroscience2018 (2018), pp. 1–10.
+[35]Yin, Tao et al. “Graph-based stock correlation and prediction for high-frequency
+trading systems”. In:Pattern Recognition122 (2022), p. 108209.
+[36]Zhang, Yong and Wu, Jia. “Deep Learning for Financial Time Series Analysis”. In:
+Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition
+Workshops. 2019.
+46
+
+
+===== PAGE 55 =====
+TRITA-EECS-EX-2023:309 
+www.kth.se 

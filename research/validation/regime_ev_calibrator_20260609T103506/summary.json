@@ -1,0 +1,284 @@
+{
+  "run_id": "regime_ev_calibrator_20260609T103506",
+  "created_at": "2026-06-09T08:35:08+00:00",
+  "source_pattern": "backtest_M00*_evoff_*_trades.csv",
+  "ev_mode": "evoff",
+  "row_count": 1405,
+  "features": {
+    "numeric": [
+      "entry_price",
+      "entry_spread_points",
+      "entry_regime_code",
+      "entry_primary_signal",
+      "entry_signal_strength",
+      "entry_unsupervised_regime_confidence",
+      "entry_catboost_probability",
+      "entry_tree_probability",
+      "entry_sequence_probability",
+      "entry_sequence_aligned_probability",
+      "entry_director_signal",
+      "entry_strict_risk_gate",
+      "entry_strict_risk_bias",
+      "entry_regime_ml_confidence",
+      "entry_ai_exit_buy_hold_probability",
+      "entry_ai_exit_sell_hold_probability",
+      "entry_ml_probability",
+      "entry_model_confidence",
+      "entry_model_agreement",
+      "entry_finrl_probability",
+      "entry_final_signal",
+      "entry_countertrend_buy_blocked",
+      "entry_bearish_reversal_sell_active",
+      "entry_regime_ev_estimate_atr",
+      "entry_regime_ev_threshold_atr",
+      "entry_regime_ev_blocked",
+      "entry_portfolio_risk_multiplier",
+      "entry_atr",
+      "entry_volatility_20",
+      "side_sign"
+    ],
+    "categorical": [
+      "model_id",
+      "family",
+      "symbol",
+      "timeframe",
+      "side",
+      "month",
+      "entry_market_regime",
+      "entry_regime_ml_label",
+      "entry_unsupervised_regime_label",
+      "exit_reason"
+    ],
+    "count": 40
+  },
+  "testable_school_factors": {
+    "gann_feature_count": 0,
+    "gann_features": [],
+    "cowan_feature_count": 0,
+    "cowan_features": []
+  },
+  "folds": [
+    {
+      "month": "2026-03",
+      "train_rows": 922,
+      "test_rows": 483,
+      "mae": 1.658425536053528,
+      "rmse": 2.5906790296818887,
+      "spearman": -0.003671946769711354,
+      "baseline_mean_return_atr": 0.1473112280155111,
+      "pred_positive_coverage": 0.6066252587991718,
+      "pred_positive_mean_return_atr": 0.03418369202957625,
+      "pred_positive_sum_pnl": 258.47281973324743,
+      "all_sum_pnl": 1836.1631775867975,
+      "top30_coverage": 0.3002070393374741,
+      "top30_mean_return_atr": 0.058518796302915926,
+      "top30_sum_pnl": 218.97356035923775
+    },
+    {
+      "month": "2026-04",
+      "train_rows": 959,
+      "test_rows": 446,
+      "mae": 1.4956674531328806,
+      "rmse": 2.3304788576352924,
+      "spearman": 0.009937633971615548,
+      "baseline_mean_return_atr": 0.13557459520002382,
+      "pred_positive_coverage": 0.8026905829596412,
+      "pred_positive_mean_return_atr": 0.12629290394534773,
+      "pred_positive_sum_pnl": 1166.783473869144,
+      "all_sum_pnl": 1560.4198570117073,
+      "top30_coverage": 0.3004484304932735,
+      "top30_mean_return_atr": 0.17940893749202724,
+      "top30_sum_pnl": 620.407680617504
+    },
+    {
+      "month": "2026-05",
+      "train_rows": 929,
+      "test_rows": 476,
+      "mae": 1.3857815131352025,
+      "rmse": 2.0626047542254717,
+      "spearman": -0.021075442272464863,
+      "baseline_mean_return_atr": 0.17800812270654912,
+      "pred_positive_coverage": 0.5483193277310925,
+      "pred_positive_mean_return_atr": 0.18191779860155505,
+      "pred_positive_sum_pnl": 1225.304398322573,
+      "all_sum_pnl": 2186.6288105371063,
+      "top30_coverage": 0.3004201680672269,
+      "top30_mean_return_atr": 0.14438363668883072,
+      "top30_sum_pnl": 532.8221947483314
+    }
+  ],
+  "aggregate": {
+    "baseline_mean_return_atr": 0.15398538007047677,
+    "baseline_sum_pnl": 5583.211845135611,
+    "pred_positive_coverage_insample": 0.698932384341637,
+    "pred_positive_mean_return_atr_insample": 0.54177359503654,
+    "pred_positive_sum_pnl_insample": 13729.591492280138
+  },
+  "feature_importance_top40": [
+    {
+      "feature": "entry_unsupervised_regime_confidence",
+      "importance": 0.13694200676374085
+    },
+    {
+      "feature": "entry_signal_strength",
+      "importance": 0.11882503792446317
+    },
+    {
+      "feature": "entry_atr",
+      "importance": 0.0945149833488215
+    },
+    {
+      "feature": "entry_price",
+      "importance": 0.09378149603827368
+    },
+    {
+      "feature": "entry_model_agreement",
+      "importance": 0.08822729907219053
+    },
+    {
+      "feature": "entry_catboost_probability",
+      "importance": 0.08160619550764268
+    },
+    {
+      "feature": "entry_tree_probability",
+      "importance": 0.07219391045712939
+    },
+    {
+      "feature": "entry_ml_probability",
+      "importance": 0.0648170006049868
+    },
+    {
+      "feature": "entry_sequence_probability",
+      "importance": 0.061163398156428496
+    },
+    {
+      "feature": "entry_volatility_20",
+      "importance": 0.05725056802554233
+    },
+    {
+      "feature": "entry_strict_risk_bias",
+      "importance": 0.03546658734281587
+    },
+    {
+      "feature": "entry_strict_risk_gate",
+      "importance": 0.023176634276754544
+    },
+    {
+      "feature": "entry_model_confidence",
+      "importance": 0.016373271294222086
+    },
+    {
+      "feature": "entry_sequence_aligned_probability",
+      "importance": 0.014116430612179268
+    },
+    {
+      "feature": "entry_regime_ml_label_mean_reversion",
+      "importance": 0.00785793482218273
+    },
+    {
+      "feature": "side_sign",
+      "importance": 0.006984433549548935
+    },
+    {
+      "feature": "entry_regime_code",
+      "importance": 0.005483918984708102
+    },
+    {
+      "feature": "side_BUY",
+      "importance": 0.004474449352753527
+    },
+    {
+      "feature": "entry_portfolio_risk_multiplier",
+      "importance": 0.004404509150769753
+    },
+    {
+      "feature": "entry_market_regime_mean_reversion",
+      "importance": 0.004073793272438375
+    },
+    {
+      "feature": "entry_final_signal",
+      "importance": 0.004025579427822642
+    },
+    {
+      "feature": "side_SELL",
+      "importance": 0.0029788574479125522
+    },
+    {
+      "feature": "entry_bearish_reversal_sell_active",
+      "importance": 0.0012617045666723278
+    },
+    {
+      "feature": "entry_spread_points",
+      "importance": 0.0
+    },
+    {
+      "feature": "entry_primary_signal",
+      "importance": 0.0
+    },
+    {
+      "feature": "entry_director_signal",
+      "importance": 0.0
+    },
+    {
+      "feature": "entry_regime_ml_confidence",
+      "importance": 0.0
+    },
+    {
+      "feature": "entry_ai_exit_buy_hold_probability",
+      "importance": 0.0
+    },
+    {
+      "feature": "entry_ai_exit_sell_hold_probability",
+      "importance": 0.0
+    },
+    {
+      "feature": "entry_finrl_probability",
+      "importance": 0.0
+    },
+    {
+      "feature": "entry_countertrend_buy_blocked",
+      "importance": 0.0
+    },
+    {
+      "feature": "entry_regime_ev_estimate_atr",
+      "importance": 0.0
+    },
+    {
+      "feature": "entry_regime_ev_threshold_atr",
+      "importance": 0.0
+    },
+    {
+      "feature": "entry_regime_ev_blocked",
+      "importance": 0.0
+    },
+    {
+      "feature": "model_id_M0041",
+      "importance": 0.0
+    },
+    {
+      "feature": "model_id_M0043",
+      "importance": 0.0
+    },
+    {
+      "feature": "family_mamba2_ssd_lab",
+      "importance": 0.0
+    },
+    {
+      "feature": "family_next_gen",
+      "importance": 0.0
+    },
+    {
+      "feature": "symbol_EURUSD",
+      "importance": 0.0
+    },
+    {
+      "feature": "symbol_XAUUSD",
+      "importance": 0.0
+    }
+  ],
+  "artifact_paths": {
+    "dataset_path": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\regime_ev_calibrator_20260609T103506\\trade_level_dataset.csv",
+    "model_path": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\regime_ev_calibrator_20260609T103506\\regime_ev_calibrator.joblib",
+    "report_path": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\regime_ev_calibrator_20260609T103506\\REPORT.md"
+  }
+}

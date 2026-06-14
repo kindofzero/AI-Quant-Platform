@@ -1,0 +1,131 @@
+2026-06-02 21:44:03 | Turnkey auto trainer started | run_id=20260602_214403 | root=D:\MT5_robot\017_CatBoost
+2026-06-02 21:44:03 | Resolved training context | symbol=BTCUSD | timeframe=M15 | period=2021-01-01..2026-01-01 | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\BTCUSD_M15_20260530T113451_d321f1f4.json
+2026-06-02 21:44:03 | Start-step filter applied | start_step=2 | remaining=4
+2026-06-02 21:44:03 | Planned steps: 4
+2026-06-02 21:44:03 | PLAN 1/4 | group=batch1_top5 | scenario=mamba2_ssd_hybrid_systems | resume=False
+2026-06-02 21:44:03 | PLAN 2/4 | group=batch1_top5 | scenario=renaissance_mamba_style | resume=False
+2026-06-02 21:44:03 | PLAN 3/4 | group=batch1_top5 | scenario=mamba2_ssd_ccd_lab | resume=False
+2026-06-02 21:44:03 | PLAN 4/4 | group=batch1_top5 | scenario=meta_label_guardian_lab | resume=False
+2026-06-02 21:44:03 | QUEUE STEP 1/4 | group=batch1_top5
+2026-06-02 21:44:03 | STEP START | scenario=mamba2_ssd_hybrid_systems | layers=['xlstm', 'mamba', 'orderflow', 'rl_risk'] | resume=False | reason=
+2026-06-02 21:44:04,009 | INFO | TradingApplication | Active layer stack: legacy_signal_pipeline, feature_pipeline, triple_barrier_labeling, meta_labeling, sample_weighting, model_registry, sequence_models, xlstm_layer, xgboost_stacker, sentiment_service, portfolio_optimization_layer, ensemble_layer | family=mamba2_ssd_lab
+2026-06-02 21:44:04 | Training from local manifest | scenario=mamba2_ssd_hybrid_systems | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\BTCUSD_M15_20260530T113451_d321f1f4.json
+2026-06-02 21:44:12 | [mamba2_ssd_hybrid_systems safe] Training Dataset | running | 42.0% | Building dedicated training dataset | BTCUSD M15
+2026-06-02 21:44:12 | [mamba2_ssd_hybrid_systems safe] Training Dataset | done | 50.0% | Training dataset loaded from feature cache. | samples=7582 | features=184
+2026-06-02 21:44:12 | [mamba2_ssd_hybrid_systems safe] CatBoost Meta | running | 56.0% | Training CatBoost meta-model | BTCUSD M15
+2026-06-02 21:44:20 | [mamba2_ssd_hybrid_systems safe] CatBoost Meta | done | 63.0% | Training completed successfully. | samples=7582 | features=184
+2026-06-02 21:44:20 | [mamba2_ssd_hybrid_systems safe] Tree Ensemble | running | 66.0% | Training RandomForest/XGBoost ensemble | samples=7582
+2026-06-02 21:44:25,219 | INFO | TreeProbabilityEnsemble | Trained tree ensemble on 7582 samples
+2026-06-02 21:44:25 | [mamba2_ssd_hybrid_systems safe] Tree Ensemble | done | 70.0% | RandomForest and XGBoost tabular ensemble trained. | samples=7582 | features=184
+2026-06-02 21:44:25 | [mamba2_ssd_hybrid_systems safe] Deep Director | running | 78.0% | Training xLSTM / GRU / Mamba director stack | timeframes=M15
+2026-06-02 21:44:33 | [mamba2_ssd_hybrid_systems safe] Deep Director M15 | running | 78.0% | Preparing M15 sequence windows | architectures=slstm
+2026-06-02 21:44:33 | [mamba2_ssd_hybrid_systems safe] M15 SLSTM | running | 78.0% | Training SLSTM on M15 | samples=12000
+2026-06-02 21:45:10 | [mamba2_ssd_hybrid_systems safe] Deep epoch | M15 SLSTM | 1/4 | M15 / SLSTM | loss=0.76061
+2026-06-02 21:45:45 | [mamba2_ssd_hybrid_systems safe] Deep epoch | M15 SLSTM | 2/4 | M15 / SLSTM | loss=0.68455
+2026-06-02 21:46:20 | [mamba2_ssd_hybrid_systems safe] Deep epoch | M15 SLSTM | 3/4 | M15 / SLSTM | loss=0.66806
+2026-06-02 21:46:55 | [mamba2_ssd_hybrid_systems safe] Deep epoch | M15 SLSTM | 4/4 | M15 / SLSTM | loss=0.64116
+2026-06-02 21:47:10 | [mamba2_ssd_hybrid_systems safe] M15 SLSTM | done | 90.0% | Finished SLSTM on M15 | samples=12000 | acc=0.515 | device=cuda
+2026-06-02 21:47:10 | [mamba2_ssd_hybrid_systems safe] Deep Director M15 | done | 90.0% | Finished deep features for M15 | trained=1 architectures
+2026-06-02 21:47:17 | [mamba2_ssd_hybrid_systems safe] Deep Director | done | 92.0% | xLSTM/GRU/Mamba + XGBoost director trained from source market frame. | samples=124607 | timeframes=D1, H1, H4, M15, M30
+2026-06-02 21:47:17 | [mamba2_ssd_hybrid_systems safe] Auxiliary AI Layers | done | 96.0% | Skipped scored-frame auxiliary layers for unattended queue safety. | Core stack, deep director and Mamba-2 sidecar stay trainable.
+2026-06-02 21:47:17 | [mamba2_ssd_hybrid_systems safe] Finalize | done | 98.0% | Writing multi-model training report | D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_BTCUSD_M15_20260602T194412_1c1940d9.json
+2026-06-02 21:47:17 | [mamba2_ssd_hybrid_systems safe] WSL Mamba-2 Sidecar | running | 90.0% | Training real Mamba-2 SSD sidecar in WSL | D:\MT5_robot\017_CatBoost\datasets\manifests\training_dataset\BTCUSD_M15_20260602T194412_1c1940d9.json
+2026-06-02 21:48:10 | [mamba2_ssd_hybrid_systems safe] WSL Mamba-2 Sidecar | done | 92.0% | Real Mamba-2 SSD WSL sidecar trained and exported. | D:\MT5_robot\017_CatBoost\models\families\mamba2_ssd_lab\sequence\BTCUSD_M15_mamba2_ssd_wsl.pt
+2026-06-02 21:48:10,180 | INFO | TradingApplication | Completed multi-model training from manifest D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\BTCUSD_M15_20260530T113451_d321f1f4.json status=trained report=D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_BTCUSD_M15_20260602T194412_1c1940d9.json
+2026-06-02 21:48:10,218 | INFO | TradingApplication | Snapshotted model version | symbol=BTCUSD | timeframe=M15 | family=mamba2_ssd_lab | version=20260602214810_mamba2_ssd_hybrid_systems_disabled | files=5
+2026-06-02 21:48:10 | Releasing Python/CUDA memory | reason=mamba2_ssd_hybrid_systems safe
+2026-06-02 21:48:11 | STEP FINISH | scenario=mamba2_ssd_hybrid_systems | status=trained | components={'training_dataset_builder': 'ready', 'catboost_meta': 'trained', 'tree_ensemble': 'trained', 'deep_director_stack': 'trained', 'auxiliary_ai_layers': 'skipped', 'wsl_mamba2_sidecar': 'trained'} | report=D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_BTCUSD_M15_20260602T194412_1c1940d9.json
+2026-06-02 21:48:11 | QUEUE STEP 2/4 | group=batch1_top5
+2026-06-02 21:48:11 | STEP START | scenario=renaissance_mamba_style | layers=['tcn', 'orderflow', 'ai_exit'] | resume=False | reason=
+2026-06-02 21:48:11 | Stopping Mamba-2 bridge to free GPU memory | reason=before renaissance_mamba_style safe
+2026-06-02 21:48:19,075 | INFO | TradingApplication | Active layer stack: legacy_signal_pipeline, feature_pipeline, triple_barrier_labeling, meta_labeling, sample_weighting, model_registry, sequence_models, tcn_layer, xgboost_stacker, portfolio_optimization_layer, ensemble_layer | family=mamba2_ssd_lab
+2026-06-02 21:48:19 | Training from local manifest | scenario=renaissance_mamba_style | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\BTCUSD_M15_20260530T113451_d321f1f4.json
+2026-06-02 21:48:19 | [renaissance_mamba_style safe] Training Dataset | running | 42.0% | Building dedicated training dataset | BTCUSD M15
+2026-06-02 21:48:21 | [renaissance_mamba_style safe] Training Dataset | done | 50.0% | Training dataset built successfully. | samples=7582 | features=168
+2026-06-02 21:48:21 | [renaissance_mamba_style safe] CatBoost Meta | running | 56.0% | Training CatBoost meta-model | BTCUSD M15
+2026-06-02 21:48:28 | [renaissance_mamba_style safe] CatBoost Meta | done | 63.0% | Training completed successfully. | samples=7582 | features=168
+2026-06-02 21:48:28 | [renaissance_mamba_style safe] Tree Ensemble | running | 66.0% | Training RandomForest/XGBoost ensemble | samples=7582
+2026-06-02 21:48:32,803 | INFO | TreeProbabilityEnsemble | Trained tree ensemble on 7582 samples
+2026-06-02 21:48:32 | [renaissance_mamba_style safe] Tree Ensemble | done | 70.0% | RandomForest and XGBoost tabular ensemble trained. | samples=7582 | features=168
+2026-06-02 21:48:32 | [renaissance_mamba_style safe] Deep Director | running | 78.0% | Training xLSTM / GRU / Mamba director stack | timeframes=M15
+2026-06-02 21:48:39 | [renaissance_mamba_style safe] Deep Director M15 | running | 78.0% | Preparing M15 sequence windows | architectures=tcn
+2026-06-02 21:48:39 | [renaissance_mamba_style safe] M15 TCN | running | 78.0% | Training TCN on M15 | samples=12000
+2026-06-02 21:48:42 | [renaissance_mamba_style safe] Deep epoch | M15 TCN | 1/4 | M15 / TCN | loss=0.71230
+2026-06-02 21:48:43 | [renaissance_mamba_style safe] Deep epoch | M15 TCN | 2/4 | M15 / TCN | loss=0.68465
+2026-06-02 21:48:45 | [renaissance_mamba_style safe] Deep epoch | M15 TCN | 3/4 | M15 / TCN | loss=0.67227
+2026-06-02 21:48:47 | [renaissance_mamba_style safe] Deep epoch | M15 TCN | 4/4 | M15 / TCN | loss=0.65384
+2026-06-02 21:48:49 | [renaissance_mamba_style safe] M15 TCN | done | 90.0% | Finished TCN on M15 | samples=12000 | acc=0.503 | device=cuda
+2026-06-02 21:48:49 | [renaissance_mamba_style safe] Deep Director M15 | done | 90.0% | Finished deep features for M15 | trained=1 architectures
+2026-06-02 21:48:56 | [renaissance_mamba_style safe] Deep Director | done | 92.0% | xLSTM/GRU/Mamba + XGBoost director trained from source market frame. | samples=124607 | timeframes=D1, H1, H4, M15, M30
+2026-06-02 21:48:56 | [renaissance_mamba_style safe] Auxiliary AI Layers | done | 96.0% | Skipped scored-frame auxiliary layers for unattended queue safety. | Core stack, deep director and Mamba-2 sidecar stay trainable.
+2026-06-02 21:48:56 | [renaissance_mamba_style safe] Finalize | done | 98.0% | Writing multi-model training report | D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_BTCUSD_M15_20260602T194821_b2ad4da6.json
+2026-06-02 21:48:56 | [renaissance_mamba_style safe] WSL Mamba-2 Sidecar | running | 90.0% | Training real Mamba-2 SSD sidecar in WSL | D:\MT5_robot\017_CatBoost\datasets\manifests\training_dataset\BTCUSD_M15_20260602T194821_b2ad4da6.json
+2026-06-02 21:49:46 | [renaissance_mamba_style safe] WSL Mamba-2 Sidecar | done | 92.0% | Real Mamba-2 SSD WSL sidecar trained and exported. | D:\MT5_robot\017_CatBoost\models\families\mamba2_ssd_lab\sequence\BTCUSD_M15_mamba2_ssd_wsl.pt
+2026-06-02 21:49:46,119 | INFO | TradingApplication | Completed multi-model training from manifest D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\BTCUSD_M15_20260530T113451_d321f1f4.json status=trained report=D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_BTCUSD_M15_20260602T194821_b2ad4da6.json
+2026-06-02 21:49:46,157 | INFO | TradingApplication | Snapshotted model version | symbol=BTCUSD | timeframe=M15 | family=mamba2_ssd_lab | version=20260602214946_renaissance_mamba_style_disabled | files=5
+2026-06-02 21:49:46 | Releasing Python/CUDA memory | reason=renaissance_mamba_style safe
+2026-06-02 21:49:46 | STEP FINISH | scenario=renaissance_mamba_style | status=trained | components={'training_dataset_builder': 'ready', 'catboost_meta': 'trained', 'tree_ensemble': 'trained', 'deep_director_stack': 'trained', 'auxiliary_ai_layers': 'skipped', 'wsl_mamba2_sidecar': 'trained'} | report=D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_BTCUSD_M15_20260602T194821_b2ad4da6.json
+2026-06-02 21:49:46 | QUEUE STEP 3/4 | group=batch1_top5
+2026-06-02 21:49:46 | STEP START | scenario=mamba2_ssd_ccd_lab | layers=['xlstm', 'tcn', 'orderflow', 'rl_risk'] | resume=False | reason=
+2026-06-02 21:49:46 | Stopping Mamba-2 bridge to free GPU memory | reason=before mamba2_ssd_ccd_lab safe
+2026-06-02 21:49:55,030 | INFO | TradingApplication | Active layer stack: legacy_signal_pipeline, feature_pipeline, triple_barrier_labeling, meta_labeling, sample_weighting, model_registry, sequence_models, xlstm_layer, tcn_layer, xgboost_stacker, ensemble_layer | family=mamba2_ssd_lab
+2026-06-02 21:49:55 | Training from local manifest | scenario=mamba2_ssd_ccd_lab | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\BTCUSD_M15_20260530T113451_d321f1f4.json
+2026-06-02 21:49:55 | [mamba2_ssd_ccd_lab safe] Training Dataset | running | 42.0% | Building dedicated training dataset | BTCUSD M15
+2026-06-02 21:49:57 | [mamba2_ssd_ccd_lab safe] Training Dataset | done | 50.0% | Training dataset built successfully. | samples=7582 | features=184
+2026-06-02 21:49:57 | [mamba2_ssd_ccd_lab safe] CatBoost Meta | running | 56.0% | Training CatBoost meta-model | BTCUSD M15
+2026-06-02 21:50:05 | [mamba2_ssd_ccd_lab safe] CatBoost Meta | done | 63.0% | Training completed successfully. | samples=7582 | features=184
+2026-06-02 21:50:05 | [mamba2_ssd_ccd_lab safe] Tree Ensemble | running | 66.0% | Training RandomForest/XGBoost ensemble | samples=7582
+2026-06-02 21:50:10,569 | INFO | TreeProbabilityEnsemble | Trained tree ensemble on 7582 samples
+2026-06-02 21:50:10 | [mamba2_ssd_ccd_lab safe] Tree Ensemble | done | 70.0% | RandomForest and XGBoost tabular ensemble trained. | samples=7582 | features=184
+2026-06-02 21:50:10 | [mamba2_ssd_ccd_lab safe] Deep Director | running | 78.0% | Training xLSTM / GRU / Mamba director stack | timeframes=M15
+2026-06-02 21:50:18 | [mamba2_ssd_ccd_lab safe] Deep Director M15 | running | 78.0% | Preparing M15 sequence windows | architectures=slstm, tcn
+2026-06-02 21:50:18 | [mamba2_ssd_ccd_lab safe] M15 SLSTM | running | 78.0% | Training SLSTM on M15 | samples=12000
+2026-06-02 21:50:53 | [mamba2_ssd_ccd_lab safe] Deep epoch | M15 SLSTM | 1/4 | M15 / SLSTM | loss=0.74139
+2026-06-02 21:51:27 | [mamba2_ssd_ccd_lab safe] Deep epoch | M15 SLSTM | 2/4 | M15 / SLSTM | loss=0.68432
+2026-06-02 21:52:00 | [mamba2_ssd_ccd_lab safe] Deep epoch | M15 SLSTM | 3/4 | M15 / SLSTM | loss=0.66915
+2026-06-02 21:52:33 | [mamba2_ssd_ccd_lab safe] Deep epoch | M15 SLSTM | 4/4 | M15 / SLSTM | loss=0.64803
+2026-06-02 21:52:46 | [mamba2_ssd_ccd_lab safe] M15 SLSTM | done | 84.0% | Finished SLSTM on M15 | samples=12000 | acc=0.511 | device=cuda
+2026-06-02 21:52:46 | [mamba2_ssd_ccd_lab safe] M15 TCN | running | 84.0% | Training TCN on M15 | samples=12000
+2026-06-02 21:52:48 | [mamba2_ssd_ccd_lab safe] Deep epoch | M15 TCN | 1/4 | M15 / TCN | loss=0.71770
+2026-06-02 21:52:50 | [mamba2_ssd_ccd_lab safe] Deep epoch | M15 TCN | 2/4 | M15 / TCN | loss=0.68267
+2026-06-02 21:52:52 | [mamba2_ssd_ccd_lab safe] Deep epoch | M15 TCN | 3/4 | M15 / TCN | loss=0.66942
+2026-06-02 21:52:54 | [mamba2_ssd_ccd_lab safe] Deep epoch | M15 TCN | 4/4 | M15 / TCN | loss=0.65372
+2026-06-02 21:52:55 | [mamba2_ssd_ccd_lab safe] M15 TCN | done | 90.0% | Finished TCN on M15 | samples=12000 | acc=0.500 | device=cuda
+2026-06-02 21:52:55 | [mamba2_ssd_ccd_lab safe] Deep Director M15 | done | 90.0% | Finished deep features for M15 | trained=2 architectures
+2026-06-02 21:53:03 | [mamba2_ssd_ccd_lab safe] Deep Director | done | 92.0% | xLSTM/GRU/Mamba + XGBoost director trained from source market frame. | samples=124607 | timeframes=D1, H1, H4, M15, M30
+2026-06-02 21:53:03 | [mamba2_ssd_ccd_lab safe] Auxiliary AI Layers | done | 96.0% | Skipped scored-frame auxiliary layers for unattended queue safety. | Core stack, deep director and Mamba-2 sidecar stay trainable.
+2026-06-02 21:53:03 | [mamba2_ssd_ccd_lab safe] Finalize | done | 98.0% | Writing multi-model training report | D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_BTCUSD_M15_20260602T194957_16bd1c61.json
+2026-06-02 21:53:03 | [mamba2_ssd_ccd_lab safe] WSL Mamba-2 Sidecar | running | 90.0% | Training real Mamba-2 SSD sidecar in WSL | D:\MT5_robot\017_CatBoost\datasets\manifests\training_dataset\BTCUSD_M15_20260602T194957_16bd1c61.json
+2026-06-02 21:53:53 | [mamba2_ssd_ccd_lab safe] WSL Mamba-2 Sidecar | done | 92.0% | Real Mamba-2 SSD WSL sidecar trained and exported. | D:\MT5_robot\017_CatBoost\models\families\mamba2_ssd_lab\sequence\BTCUSD_M15_mamba2_ssd_wsl.pt
+2026-06-02 21:53:53,317 | INFO | TradingApplication | Completed multi-model training from manifest D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\BTCUSD_M15_20260530T113451_d321f1f4.json status=trained report=D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_BTCUSD_M15_20260602T194957_16bd1c61.json
+2026-06-02 21:53:53,364 | INFO | TradingApplication | Snapshotted model version | symbol=BTCUSD | timeframe=M15 | family=mamba2_ssd_lab | version=20260602215353_mamba2_ssd_ccd_lab_disabled | files=5
+2026-06-02 21:53:53 | Releasing Python/CUDA memory | reason=mamba2_ssd_ccd_lab safe
+2026-06-02 21:53:54 | STEP FINISH | scenario=mamba2_ssd_ccd_lab | status=trained | components={'training_dataset_builder': 'ready', 'catboost_meta': 'trained', 'tree_ensemble': 'trained', 'deep_director_stack': 'trained', 'auxiliary_ai_layers': 'skipped', 'wsl_mamba2_sidecar': 'trained'} | report=D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_BTCUSD_M15_20260602T194957_16bd1c61.json
+2026-06-02 21:53:54 | QUEUE STEP 4/4 | group=batch1_top5
+2026-06-02 21:53:54 | STEP START | scenario=meta_label_guardian_lab | layers=['regime_ml', 'unsupervised', 'rl_risk', 'ai_exit'] | resume=False | reason=
+2026-06-02 21:53:54,216 | INFO | TradingApplication | Active layer stack: legacy_signal_pipeline, feature_pipeline, triple_barrier_labeling, meta_labeling, sample_weighting, model_registry, sequence_models, tcn_layer, xgboost_stacker, ensemble_layer | family=xlstm_chronos_lab
+2026-06-02 21:53:54 | Training from local manifest | scenario=meta_label_guardian_lab | manifest=D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\BTCUSD_M15_20260530T113451_d321f1f4.json
+2026-06-02 21:53:54 | [meta_label_guardian_lab safe] Training Dataset | running | 42.0% | Building dedicated training dataset | BTCUSD M15
+2026-06-02 21:53:56 | [meta_label_guardian_lab safe] Training Dataset | done | 50.0% | Training dataset built successfully. | samples=7582 | features=159
+2026-06-02 21:53:56 | [meta_label_guardian_lab safe] CatBoost Meta | running | 56.0% | Training CatBoost meta-model | BTCUSD M15
+2026-06-02 21:54:03 | [meta_label_guardian_lab safe] CatBoost Meta | done | 63.0% | Training completed successfully. | samples=7582 | features=159
+2026-06-02 21:54:03 | [meta_label_guardian_lab safe] Tree Ensemble | running | 66.0% | Training RandomForest/XGBoost ensemble | samples=7582
+2026-06-02 21:54:07,329 | INFO | TreeProbabilityEnsemble | Trained tree ensemble on 7582 samples
+2026-06-02 21:54:07 | [meta_label_guardian_lab safe] Tree Ensemble | done | 70.0% | RandomForest and XGBoost tabular ensemble trained. | samples=7582 | features=159
+2026-06-02 21:54:07 | [meta_label_guardian_lab safe] Deep Director | running | 78.0% | Training xLSTM / GRU / Mamba director stack | timeframes=M15
+2026-06-02 21:54:24 | [meta_label_guardian_lab safe] Deep Director M15 | running | 78.0% | Preparing M15 sequence windows | architectures=tcn
+2026-06-02 21:54:24 | [meta_label_guardian_lab safe] M15 TCN | running | 78.0% | Training TCN on M15 | samples=12000
+2026-06-02 21:54:27 | [meta_label_guardian_lab safe] Deep epoch | M15 TCN | 1/4 | M15 / TCN | loss=0.72314
+2026-06-02 21:54:29 | [meta_label_guardian_lab safe] Deep epoch | M15 TCN | 2/4 | M15 / TCN | loss=0.68519
+2026-06-02 21:54:31 | [meta_label_guardian_lab safe] Deep epoch | M15 TCN | 3/4 | M15 / TCN | loss=0.67195
+2026-06-02 21:54:33 | [meta_label_guardian_lab safe] Deep epoch | M15 TCN | 4/4 | M15 / TCN | loss=0.65488
+2026-06-02 21:54:35 | [meta_label_guardian_lab safe] M15 TCN | done | 90.0% | Finished TCN on M15 | samples=12000 | acc=0.510 | device=cuda
+2026-06-02 21:54:35 | [meta_label_guardian_lab safe] Deep Director M15 | done | 90.0% | Finished deep features for M15 | trained=1 architectures
+2026-06-02 21:54:43 | [meta_label_guardian_lab safe] Deep Director | done | 92.0% | xLSTM/GRU/Mamba + XGBoost director trained from source market frame. | samples=124607 | timeframes=D1, H1, H4, M15, M30
+2026-06-02 21:54:43 | [meta_label_guardian_lab safe] Auxiliary AI Layers | done | 96.0% | Skipped scored-frame auxiliary layers for unattended queue safety. | Core stack, deep director and Mamba-2 sidecar stay trainable.
+2026-06-02 21:54:43 | [meta_label_guardian_lab safe] Finalize | done | 98.0% | Writing multi-model training report | D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_BTCUSD_M15_20260602T195356_3f824f01.json
+2026-06-02 21:54:43,190 | INFO | TradingApplication | Completed multi-model training from manifest D:\MT5_robot\017_CatBoost\datasets\manifests\stack_training_source\BTCUSD_M15_20260530T113451_d321f1f4.json status=trained report=D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_BTCUSD_M15_20260602T195356_3f824f01.json
+2026-06-02 21:54:43,219 | INFO | TradingApplication | Snapshotted model version | symbol=BTCUSD | timeframe=M15 | family=xlstm_chronos_lab | version=20260602215443_meta_label_guardian_lab_chronos_only | files=3
+2026-06-02 21:54:43 | Releasing Python/CUDA memory | reason=meta_label_guardian_lab safe
+2026-06-02 21:54:44 | STEP FINISH | scenario=meta_label_guardian_lab | status=trained | components={'training_dataset_builder': 'ready', 'catboost_meta': 'trained', 'tree_ensemble': 'trained', 'deep_director_stack': 'trained', 'auxiliary_ai_layers': 'skipped'} | report=D:\MT5_robot\017_CatBoost\research\reports\multi_model_train_report_BTCUSD_M15_20260602T195356_3f824f01.json
+2026-06-02 21:54:44 | Turnkey auto trainer finished | completed=4 | failed=0 | total=4

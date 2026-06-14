@@ -1,0 +1,21 @@
+START HERE
+==========
+
+This folder is a ready-to-deploy copy of the trading application.
+
+Recommended order on a new PC:
+
+1. Install Python 3.11.x
+2. Open this folder
+3. Run:
+   SETUP_ON_NEW_PC.bat
+4. Read:
+   INSTALL_ON_ANOTHER_PC.md
+5. Launch the app:
+   run_app.bat
+
+Important:
+- MT5 portable is not included in this deploy copy.
+- On the new computer, point the app to your local MT5 terminal path.
+- Exact Python package versions are pinned in:
+  requirements-lock.txt

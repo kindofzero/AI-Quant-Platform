@@ -1,0 +1,224 @@
+{
+  "schema_version": "ev_lower_bound_audit_v1",
+  "created_at": "2026-06-09T13:43:32Z",
+  "pattern": "backtest_M004*_evoff_c10_schoolrisk_on_*_20260*01_20260*01_trades.csv",
+  "score_column": "entry_school_ev_score_atr",
+  "group_column": "entry_market_regime",
+  "residual_quantile": 0.65,
+  "min_group_rows": 50,
+  "baseline": {
+    "rows": 1448,
+    "net_pnl": 9007.02533867618,
+    "mean_return_atr": 0.14592294105820336,
+    "profit_factor": 1.5373015968116834,
+    "win_rate": 0.4979281767955801
+  },
+  "stress_reports": [
+    {
+      "cost_stress_atr": 0.0,
+      "lcb_column": "ev_lcb_q65_cost_0_0",
+      "gate": {
+        "coverage": 0.015193370165745856,
+        "rows": 22,
+        "net_pnl": 2667.5447372791596,
+        "mean_return_atr": 3.7588130388935515,
+        "profit_factor": 16.263090993220196,
+        "win_rate": 0.8636363636363636
+      },
+      "monthly": [
+        {
+          "coverage": 0.01511879049676026,
+          "rows": 7,
+          "net_pnl": 919.3379631139138,
+          "mean_return_atr": 4.071353836647332,
+          "profit_factor": 37.54221825259076,
+          "win_rate": 0.8571428571428571,
+          "month": "2026-03"
+        },
+        {
+          "coverage": 0.014799154334038054,
+          "rows": 7,
+          "net_pnl": 950.4943680393068,
+          "mean_return_atr": 4.20933220131693,
+          "profit_factor": 19.88660895590481,
+          "win_rate": 0.8571428571428571,
+          "month": "2026-04"
+        },
+        {
+          "coverage": 0.01440329218106996,
+          "rows": 7,
+          "net_pnl": 744.4784839359129,
+          "mean_return_atr": 3.2969761431453546,
+          "profit_factor": 8.49829778327956,
+          "win_rate": 0.8571428571428571,
+          "month": "2026-05"
+        },
+        {
+          "coverage": 0.038461538461538464,
+          "rows": 1,
+          "net_pnl": 53.233922190026206,
+          "mean_return_atr": 1.6502515878908124,
+          "profit_factor": Infinity,
+          "win_rate": 1.0,
+          "month": "2026-06"
+        }
+      ]
+    },
+    {
+      "cost_stress_atr": 0.02,
+      "lcb_column": "ev_lcb_q65_cost_0_02",
+      "gate": {
+        "coverage": 0.015193370165745856,
+        "rows": 22,
+        "net_pnl": 2667.5447372791596,
+        "mean_return_atr": 3.7588130388935515,
+        "profit_factor": 16.263090993220196,
+        "win_rate": 0.8636363636363636
+      },
+      "monthly": [
+        {
+          "coverage": 0.01511879049676026,
+          "rows": 7,
+          "net_pnl": 919.3379631139138,
+          "mean_return_atr": 4.071353836647332,
+          "profit_factor": 37.54221825259076,
+          "win_rate": 0.8571428571428571,
+          "month": "2026-03"
+        },
+        {
+          "coverage": 0.014799154334038054,
+          "rows": 7,
+          "net_pnl": 950.4943680393068,
+          "mean_return_atr": 4.20933220131693,
+          "profit_factor": 19.88660895590481,
+          "win_rate": 0.8571428571428571,
+          "month": "2026-04"
+        },
+        {
+          "coverage": 0.01440329218106996,
+          "rows": 7,
+          "net_pnl": 744.4784839359129,
+          "mean_return_atr": 3.2969761431453546,
+          "profit_factor": 8.49829778327956,
+          "win_rate": 0.8571428571428571,
+          "month": "2026-05"
+        },
+        {
+          "coverage": 0.038461538461538464,
+          "rows": 1,
+          "net_pnl": 53.233922190026206,
+          "mean_return_atr": 1.6502515878908124,
+          "profit_factor": Infinity,
+          "win_rate": 1.0,
+          "month": "2026-06"
+        }
+      ]
+    },
+    {
+      "cost_stress_atr": 0.05,
+      "lcb_column": "ev_lcb_q65_cost_0_05",
+      "gate": {
+        "coverage": 0.013121546961325966,
+        "rows": 19,
+        "net_pnl": 2602.9413800413886,
+        "mean_return_atr": 4.246904356909857,
+        "profit_factor": 21.916471470962705,
+        "win_rate": 0.8947368421052632
+      },
+      "monthly": [
+        {
+          "coverage": 0.01511879049676026,
+          "rows": 7,
+          "net_pnl": 919.3379631139138,
+          "mean_return_atr": 4.071353836647332,
+          "profit_factor": 37.54221825259076,
+          "win_rate": 0.8571428571428571,
+          "month": "2026-03"
+        },
+        {
+          "coverage": 0.010570824524312896,
+          "rows": 5,
+          "net_pnl": 958.4962886948015,
+          "mean_return_atr": 5.942676989907778,
+          "profit_factor": Infinity,
+          "win_rate": 1.0,
+          "month": "2026-04"
+        },
+        {
+          "coverage": 0.012345679012345678,
+          "rows": 6,
+          "net_pnl": 671.8732060426473,
+          "mean_return_atr": 3.471344897887709,
+          "profit_factor": 7.767026153502902,
+          "win_rate": 0.8333333333333334,
+          "month": "2026-05"
+        },
+        {
+          "coverage": 0.038461538461538464,
+          "rows": 1,
+          "net_pnl": 53.233922190026206,
+          "mean_return_atr": 1.6502515878908124,
+          "profit_factor": Infinity,
+          "win_rate": 1.0,
+          "month": "2026-06"
+        }
+      ]
+    },
+    {
+      "cost_stress_atr": 0.1,
+      "lcb_column": "ev_lcb_q65_cost_0_1",
+      "gate": {
+        "coverage": 0.012430939226519336,
+        "rows": 18,
+        "net_pnl": 2596.313727553046,
+        "mean_return_atr": 4.471429197452704,
+        "profit_factor": 21.863213604590907,
+        "win_rate": 0.8888888888888888
+      },
+      "monthly": [
+        {
+          "coverage": 0.01511879049676026,
+          "rows": 7,
+          "net_pnl": 919.3379631139138,
+          "mean_return_atr": 4.071353836647332,
+          "profit_factor": 37.54221825259076,
+          "win_rate": 0.8571428571428571,
+          "month": "2026-03"
+        },
+        {
+          "coverage": 0.010570824524312896,
+          "rows": 5,
+          "net_pnl": 958.4962886948015,
+          "mean_return_atr": 5.942676989907778,
+          "profit_factor": Infinity,
+          "win_rate": 1.0,
+          "month": "2026-04"
+        },
+        {
+          "coverage": 0.0102880658436214,
+          "rows": 5,
+          "net_pnl": 665.2455535543048,
+          "mean_return_atr": 4.124522432037527,
+          "profit_factor": 7.700273234467618,
+          "win_rate": 0.8,
+          "month": "2026-05"
+        },
+        {
+          "coverage": 0.038461538461538464,
+          "rows": 1,
+          "net_pnl": 53.233922190026206,
+          "mean_return_atr": 1.6502515878908124,
+          "profit_factor": Infinity,
+          "win_rate": 1.0,
+          "month": "2026-06"
+        }
+      ]
+    }
+  ],
+  "artifact_paths": {
+    "output_dir": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\ev_lcb_audit_20260609T154332_2834f8",
+    "dataset_path": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\ev_lcb_audit_20260609T154332_2834f8\\ev_lcb_dataset.csv",
+    "report_path": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\ev_lcb_audit_20260609T154332_2834f8\\REPORT.md",
+    "summary_path": "D:\\MT5_robot\\017_CatBoost\\research\\validation\\ev_lcb_audit_20260609T154332_2834f8\\summary.json"
+  }
+}

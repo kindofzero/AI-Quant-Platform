@@ -1,0 +1,89 @@
+{
+  "status": "trained_with_warnings",
+  "source_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\stack_training_source\\XAUUSD_r_M15_20260524T053425_bc8e3502.json",
+  "training_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\training_dataset\\XAUUSD_r_M15_20260524T053435_6c6f493c.json",
+  "components": [
+    {
+      "component": "training_dataset_builder",
+      "status": "ready",
+      "message": "Training dataset built successfully.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\training_dataset\\XAUUSD_r_M15_20260524T053435_6c6f493c.json",
+      "report_path": "D:\\MT5_robot\\017_CatBoost\\features\\store\\versions\\fs_b3d6617d3646.json",
+      "sample_count": 8370,
+      "feature_count": 97,
+      "metrics": {
+        "feature_set_version_id": "fs_b3d6617d3646",
+        "features_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_r_M15_fs_b3d6617d3646_features.parquet",
+        "labels_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_r_M15_fs_b3d6617d3646_labels.parquet",
+        "weights_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\XAUUSD_r_M15_fs_b3d6617d3646_weights.parquet"
+      }
+    },
+    {
+      "component": "catboost_meta",
+      "status": "trained",
+      "message": "Training completed successfully.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\XAUUSD.r_M15.cbm",
+      "report_path": "D:\\MT5_robot\\017_CatBoost\\research\\reports\\catboost_train_report_XAUUSD_r_M15_20260524T053435_6c6f493c.json",
+      "sample_count": 8370,
+      "feature_count": 97,
+      "metrics": {
+        "walk_forward_metrics": [
+          {
+            "split": 1.0,
+            "accuracy": 0.5672043010752689,
+            "samples": 1116.0
+          },
+          {
+            "split": 2.0,
+            "accuracy": 0.5707885304659498,
+            "samples": 1116.0
+          },
+          {
+            "split": 3.0,
+            "accuracy": 0.5976702508960573,
+            "samples": 1116.0
+          },
+          {
+            "split": 4.0,
+            "accuracy": 0.5734767025089605,
+            "samples": 1116.0
+          },
+          {
+            "split": 5.0,
+            "accuracy": 0.5770609318996416,
+            "samples": 1116.0
+          }
+        ],
+        "label_distribution": {
+          "0": 4864,
+          "1": 3506
+        }
+      }
+    },
+    {
+      "component": "tree_ensemble",
+      "status": "trained",
+      "message": "RandomForest and XGBoost tabular ensemble trained.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\tabular\\XAUUSD.r_M15_trees.pkl",
+      "report_path": "",
+      "sample_count": 8370,
+      "feature_count": 97,
+      "metrics": {
+        "class_balance": {
+          "0": 4864,
+          "1": 3506
+        }
+      }
+    },
+    {
+      "component": "deep_director_stack",
+      "status": "error",
+      "message": "Deep director training failed: CUDA out of memory. Tried to allocate 47.36 GiB. GPU 0 has a total capacity of 24.00 GiB of which 8.29 GiB is free. Of the allocated memory 10.95 GiB is allocated by PyTorch, and 3.48 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+      "artifact_path": "",
+      "report_path": "",
+      "sample_count": 0,
+      "feature_count": 97,
+      "metrics": null
+    }
+  ]
+}

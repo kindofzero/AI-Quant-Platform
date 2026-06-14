@@ -1,0 +1,386 @@
+{
+  "status": "trained",
+  "source_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\stack_training_source\\BTCUSD_M15_20260602T203404_d4dbb42a.json",
+  "training_manifest_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\training_dataset\\BTCUSD_M15_20260602T211622_d26f8b50.json",
+  "started_at": "2026-06-02T23:16:19",
+  "finished_at": "2026-06-02T23:48:36",
+  "duration_seconds": 1937.011,
+  "components": [
+    {
+      "component": "training_dataset_builder",
+      "status": "ready",
+      "message": "Training dataset built successfully.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\manifests\\training_dataset\\BTCUSD_M15_20260602T211622_d26f8b50.json",
+      "report_path": "D:\\MT5_robot\\017_CatBoost\\features\\store\\versions\\fs_1f0e5f270476.json",
+      "sample_count": 5445,
+      "feature_count": 212,
+      "metrics": {
+        "feature_set_version_id": "fs_1f0e5f270476",
+        "features_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\BTCUSD_M15_fs_1f0e5f270476_features.parquet",
+        "labels_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\BTCUSD_M15_fs_1f0e5f270476_labels.parquet",
+        "weights_path": "D:\\MT5_robot\\017_CatBoost\\datasets\\processed\\BTCUSD_M15_fs_1f0e5f270476_weights.parquet"
+      }
+    },
+    {
+      "component": "catboost_meta",
+      "status": "trained",
+      "message": "Training completed successfully.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\BTCUSD_M15.cbm",
+      "report_path": "D:\\MT5_robot\\017_CatBoost\\research\\reports\\catboost_train_report_BTCUSD_M15_20260602T211622_d26f8b50.json",
+      "sample_count": 5445,
+      "feature_count": 212,
+      "metrics": {
+        "walk_forward_metrics": [
+          {
+            "split": 1.0,
+            "accuracy": 0.581267217630854,
+            "samples": 726.0
+          },
+          {
+            "split": 2.0,
+            "accuracy": 0.6046831955922864,
+            "samples": 726.0
+          },
+          {
+            "split": 3.0,
+            "accuracy": 0.6115702479338843,
+            "samples": 726.0
+          },
+          {
+            "split": 4.0,
+            "accuracy": 0.5922865013774105,
+            "samples": 726.0
+          },
+          {
+            "split": 5.0,
+            "accuracy": 0.6115702479338843,
+            "samples": 726.0
+          }
+        ],
+        "label_distribution": {
+          "0": 3278,
+          "1": 2167
+        }
+      }
+    },
+    {
+      "component": "tree_ensemble",
+      "status": "trained",
+      "message": "RandomForest and XGBoost tabular ensemble trained.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\tabular\\BTCUSD_M15_trees.pkl",
+      "report_path": "",
+      "sample_count": 5445,
+      "feature_count": 212,
+      "metrics": {
+        "class_balance": {
+          "0": 3278,
+          "1": 2167
+        }
+      }
+    },
+    {
+      "component": "deep_director_stack",
+      "status": "trained",
+      "message": "xLSTM/GRU/Mamba + XGBoost director trained from source market frame.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\sequence\\BTCUSD_M15_multi_arch_stack.pkl",
+      "report_path": "",
+      "sample_count": 89648,
+      "feature_count": 212,
+      "metrics": {
+        "walk_forward_metrics": [
+          {
+            "split": 1.0,
+            "accuracy": 0.40633157084532495,
+            "samples": 14941.0
+          },
+          {
+            "split": 2.0,
+            "accuracy": 0.4444146978113915,
+            "samples": 14941.0
+          },
+          {
+            "split": 3.0,
+            "accuracy": 0.4835017736429958,
+            "samples": 14941.0
+          },
+          {
+            "split": 4.0,
+            "accuracy": 0.494411351315173,
+            "samples": 14941.0
+          },
+          {
+            "split": 5.0,
+            "accuracy": 0.4816971157063508,
+            "samples": 14943.0
+          }
+        ],
+        "available_timeframes": [
+          "D1",
+          "H1",
+          "H4",
+          "M15",
+          "M30"
+        ],
+        "context_timeframes": [
+          "D1",
+          "H1",
+          "H4",
+          "M15",
+          "M30"
+        ],
+        "source_rows": 89648,
+        "training_windows": {
+          "M15": 30000,
+          "M30": 30000,
+          "H1": 30000,
+          "H4": 7559,
+          "D1": 1069
+        },
+        "training_windows_total": 98628,
+        "director_class_distribution": {
+          "0": 41921,
+          "1": 3360,
+          "2": 44367
+        },
+        "hud_rows": [
+          {
+            "timeframe": "M15",
+            "action": "SELL",
+            "stack_probability": 0.21697136759757996,
+            "mean_probability": 0.21697136163711547,
+            "confidence": 0.5162766454721157,
+            "agreement": 0.9120572733045176,
+            "accuracy": 0.5111000000000001,
+            "samples": 30000,
+            "slstm_probability": 0.22492818534374237,
+            "tcn_probability": 0.23192723095417023,
+            "patchtst_probability": 0.2564363181591034,
+            "tft_probability": 0.13157254457473755,
+            "timesnet_probability": 0.5,
+            "orderflow_probability": 0.23999252915382385,
+            "gru_probability": 0.5,
+            "mamba_probability": 0.5,
+            "sell_probability": 0.5662845373153687,
+            "hold_probability": 0.43348821997642517,
+            "buy_probability": 0.00022725609596818686,
+            "director_class": 0,
+            "state": "ready:mean_stack@cuda|mamba2_ssd_wsl|router=0/0.15|router_mode=volatility_balance|risk=0.99",
+            "stack_family": "mamba2_ssd_lab",
+            "stack_variant": "mamba2_ssd_wsl",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.1516341269016266,
+            "strict_risk_gate": 0.9867832660675049
+          },
+          {
+            "timeframe": "M30",
+            "action": "SELL",
+            "stack_probability": 0.13895469903945923,
+            "mean_probability": 0.13895471021533012,
+            "confidence": 0.6016593692864038,
+            "agreement": 0.8332186676931161,
+            "accuracy": 0.5132000000000001,
+            "samples": 30000,
+            "slstm_probability": 0.09288378804922104,
+            "tcn_probability": 0.1658507138490677,
+            "patchtst_probability": 0.2776089310646057,
+            "tft_probability": 0.02648249641060829,
+            "timesnet_probability": 0.5,
+            "orderflow_probability": 0.1319476217031479,
+            "gru_probability": 0.5,
+            "mamba_probability": 0.5,
+            "sell_probability": 0.7224138975143433,
+            "hold_probability": 0.27726274728775024,
+            "buy_probability": 0.000323326385114342,
+            "director_class": 0,
+            "state": "ready:mean_stack@cuda|mamba2_ssd_wsl|router=0/0.15|router_mode=volatility_balance|risk=0.99",
+            "stack_family": "mamba2_ssd_lab",
+            "stack_variant": "mamba2_ssd_wsl",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.1516341269016266,
+            "strict_risk_gate": 0.9867832660675049
+          },
+          {
+            "timeframe": "H1",
+            "action": "HOLD",
+            "stack_probability": 0.33256372809410095,
+            "mean_probability": 0.332563704252243,
+            "confidence": 0.30895904920138517,
+            "agreement": 0.9226168430667862,
+            "accuracy": 0.5134000000000001,
+            "samples": 30000,
+            "slstm_probability": 0.36830711364746094,
+            "tcn_probability": 0.2786884605884552,
+            "patchtst_probability": 0.37261149287223816,
+            "tft_probability": 0.3486342132091522,
+            "timesnet_probability": 0.5,
+            "orderflow_probability": 0.2945772409439087,
+            "gru_probability": 0.5,
+            "mamba_probability": 0.5,
+            "sell_probability": 0.3350173532962799,
+            "hold_probability": 0.6648379564285278,
+            "buy_probability": 0.00014475725765805691,
+            "director_class": 1,
+            "state": "ready:mean_stack@cuda|mamba2_ssd_wsl|router=0/0.15|router_mode=volatility_balance|risk=0.99",
+            "stack_family": "mamba2_ssd_lab",
+            "stack_variant": "mamba2_ssd_wsl",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.1516341269016266,
+            "strict_risk_gate": 0.9867832660675049
+          },
+          {
+            "timeframe": "H4",
+            "action": "HOLD",
+            "stack_probability": 0.3327166438102722,
+            "mean_probability": 0.33271664679050444,
+            "confidence": 0.27276727569381093,
+            "agreement": 0.8152851601818846,
+            "accuracy": 0.5054232804232803,
+            "samples": 7559,
+            "slstm_probability": 0.23365157842636108,
+            "tcn_probability": 0.4034286141395569,
+            "patchtst_probability": 0.22423173487186432,
+            "tft_probability": 0.4590325355529785,
+            "timesnet_probability": 0.5,
+            "orderflow_probability": 0.3432387709617615,
+            "gru_probability": 0.5,
+            "mamba_probability": 0.5,
+            "sell_probability": 0.33608385920524597,
+            "hold_probability": 0.6623989939689636,
+            "buy_probability": 0.0015171427512541413,
+            "director_class": 1,
+            "state": "ready:mean_stack@cuda|mamba2_ssd_wsl|router=0/0.15|router_mode=volatility_balance|risk=0.99",
+            "stack_family": "mamba2_ssd_lab",
+            "stack_variant": "mamba2_ssd_wsl",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.1516341269016266,
+            "strict_risk_gate": 0.9867832660675049
+          },
+          {
+            "timeframe": "D1",
+            "action": "HOLD",
+            "stack_probability": 0.32829296588897705,
+            "mean_probability": 0.328292977809906,
+            "confidence": 0.31830956547977485,
+            "agreement": 0.9268972792167649,
+            "accuracy": 0.4822429906542056,
+            "samples": 1069,
+            "slstm_probability": 0.32280296087265015,
+            "tcn_probability": 0.2887042164802551,
+            "patchtst_probability": 0.395825058221817,
+            "tft_probability": 0.3286840319633484,
+            "timesnet_probability": 0.5,
+            "orderflow_probability": 0.30544862151145935,
+            "gru_probability": 0.5,
+            "mamba_probability": 0.5,
+            "sell_probability": 0.39022883772850037,
+            "hold_probability": 0.5629563331604004,
+            "buy_probability": 0.046814799308776855,
+            "director_class": 1,
+            "state": "ready:mean_stack@cuda|mamba2_ssd_wsl|router=0/0.15|router_mode=volatility_balance|risk=0.99",
+            "stack_family": "mamba2_ssd_lab",
+            "stack_variant": "mamba2_ssd_wsl",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.1516341269016266,
+            "strict_risk_gate": 0.9867832660675049
+          },
+          {
+            "timeframe": "STACK/M15",
+            "action": "SELL",
+            "stack_probability": 0.17812934517860413,
+            "mean_probability": 0.17812934517860413,
+            "confidence": 0.6437413096427917,
+            "agreement": 1.0,
+            "accuracy": 0.46207130186424716,
+            "samples": 89648,
+            "slstm_probability": 0.17812934517860413,
+            "tcn_probability": 0.17812934517860413,
+            "patchtst_probability": 0.17812934517860413,
+            "tft_probability": 0.17812934517860413,
+            "timesnet_probability": 0.17812934517860413,
+            "orderflow_probability": 0.17812934517860413,
+            "gru_probability": 0.17812934517860413,
+            "mamba_probability": 0.17812934517860413,
+            "sell_probability": 0.532242476940155,
+            "hold_probability": 0.2783760726451874,
+            "buy_probability": 0.1893814504146576,
+            "director_class": 0,
+            "state": "ready:xgboost|mamba2_ssd_wsl|router=0/0.15|router_mode=volatility_balance|risk=0.99",
+            "stack_family": "mamba2_ssd_lab",
+            "stack_variant": "mamba2_ssd_wsl",
+            "regime_router_code": 0.0,
+            "regime_router_confidence": 0.1516341269016266,
+            "strict_risk_gate": 0.9867832660675049
+          }
+        ],
+        "runtime_info": {
+          "requested_device": "auto",
+          "resolved_device": "cuda",
+          "device_type": "cuda",
+          "amp_enabled": true,
+          "pin_memory": false,
+          "non_blocking": true,
+          "num_workers": 0,
+          "prefetch_factor": null,
+          "persistent_workers": false,
+          "compile_enabled": false,
+          "batch_size": 128,
+          "torch_available": true,
+          "cuda_available": true,
+          "reason": "CUDA device detected automatically.",
+          "stack_family": "mamba2_ssd_lab",
+          "stack_variant": "mamba2_ssd_wsl",
+          "foundation_sources": [
+            "chronos"
+          ],
+          "foundation_status": {},
+          "regime_router": true,
+          "regime_router_mode": "volatility_balance",
+          "strict_risk_layer": true,
+          "lab_profile": "mamba2_ssd_wsl_director",
+          "chronos_priority": false,
+          "architectures": [
+            "slstm"
+          ]
+        }
+      }
+    },
+    {
+      "component": "auxiliary_ai_layers",
+      "status": "skipped",
+      "message": "Skipped auxiliary scored-frame services for unattended auto-training safety.",
+      "artifact_path": "",
+      "report_path": "",
+      "sample_count": 0,
+      "feature_count": 0,
+      "metrics": {}
+    },
+    {
+      "component": "wsl_mamba2_sidecar",
+      "status": "trained",
+      "message": "Real Mamba-2 SSD WSL sidecar trained and exported.",
+      "artifact_path": "D:\\MT5_robot\\017_CatBoost\\models\\families\\mamba2_ssd_lab\\sequence\\BTCUSD_M15_mamba2_ssd_wsl.pt",
+      "report_path": "D:\\MT5_robot\\017_CatBoost\\research\\reports\\wsl_mamba2_sidecar_train_BTCUSD_M15_20260602T211622_d26f8b50.json",
+      "sample_count": 5445,
+      "feature_count": 212,
+      "metrics": {
+        "train_loss": 0.20299860123921804,
+        "train_accuracy": 0.9529898458066942,
+        "window_count": 5318,
+        "row_count": 5445,
+        "trained_epochs": 8,
+        "resumed_from_artifact": false,
+        "class_balance": {
+          "0": 917,
+          "1": 3195,
+          "2": 1206
+        },
+        "started_at": "2026-06-02T23:48:21",
+        "finished_at": "2026-06-02T23:48:36",
+        "duration_seconds": 15.538,
+        "duration_human": "16s",
+        "device": "cuda",
+        "requested_epochs": 8
+      }
+    }
+  ]
+}
