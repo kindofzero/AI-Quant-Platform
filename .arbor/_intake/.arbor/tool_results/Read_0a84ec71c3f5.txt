@@ -1,0 +1,802 @@
+1	from __future__ import annotations
+2	
+3	import json
+4	import os
+5	import re
+6	from dataclasses import asdict, dataclass, field
+7	from pathlib import Path
+8	
+9	from stack_aliases import canonical_stack_family
+10	
+11	
+12	# Resolve installation paths without hardcoding an absolute drive layout.
+13	# Priority: explicit environment variable -> path relative to the MT5 robot root.
+14	# MT5_ROBOT_ROOT defaults to the parent of this repository (e.g. ``D:\MT5_robot``),
+15	# which keeps existing single-machine setups working while remaining portable.
+16	_REPO_ROOT = Path(__file__).resolve().parent
+17	_MT5_ROOT = Path(os.getenv("MT5_ROBOT_ROOT", str(_REPO_ROOT.parent)))
+18	
+19	
+20	def _default_terminal_path() -> str:
+21	    return os.getenv("MT5_TERMINAL_PATH") or str(_MT5_ROOT / "FPMarketsPortable" / "terminal64.exe")
+22	
+23	
+24	def _default_password_file() -> str:
+25	    return os.getenv("MT5_PASSWORD_FILE") or str(_MT5_ROOT / "FPMarketsPortable" / "password.txt")
+26	
+27	
+28	def _default_external_model_env_root() -> str:
+29	    return os.getenv("MT5_EXTERNAL_MODEL_ENV_ROOT") or str(_MT5_ROOT / "00__Forecasting Plus" / ".model_envs")
+30	
+31	
+32	PASSWORD_PATTERNS = {
+33	    "login": r"(?:логін|login)\s+(\d+)",
+34	    "password": r"(?:пасворд|password)\s+([^\r\n]+)",
+35	    "server": r"(?:сервер|server)\s+([^\r\n]+)",
+36	}
+37	
+38	
+39	@dataclass(slots=True)
+40	class MT5Credentials:
+41	    login: int
+42	    password: str
+43	    server: str
+44	
+45	
+46	@dataclass(slots=True)
+47	class LayerToggleConfig:
+48	    use_legacy_signal_pipeline: bool = True
+49	    enable_feature_pipeline: bool = False
+50	    enable_gann_layer: bool = False
+51	    enable_triple_barrier_labeling: bool = False
+52	    enable_meta_labeling: bool = False
+53	    enable_sample_weighting: bool = False
+54	    enable_model_registry: bool = False
+55	    enable_sequence_models: bool = False
+56	    enable_xlstm_layer: bool = False
+57	    enable_tcn_layer: bool = False
+58	    enable_patchtst_layer: bool = False
+59	    enable_tft_layer: bool = False
+60	    enable_timesnet_layer: bool = False
+61	    enable_orderflow_tick_ai_layer: bool = False
+62	    enable_ai_scalper_layer: bool = False
+63	    enable_gru_layer: bool = False
+64	    enable_mamba_layer: bool = False
+65	    enable_xgboost_stacker: bool = True
+66	    enable_regime_ml: bool = False
+67	    enable_ai_exit_layer: bool = False
+68	    enable_sentiment_service: bool = False
+69	    enable_unsupervised_regime_service: bool = False
+70	    enable_rl_risk_service: bool = False
+71	    enable_portfolio_optimization_layer: bool = False
+72	    enable_ensemble_layer: bool = False
+73	    enable_finrl_layer: bool = False
+74	    enable_onnx_inference: bool = False
+75	    skip_training_auxiliary_scored_frame: bool = False
+76	
+77	    def active_layers(self) -> list[str]:
+78	        active: list[str] = []
+79	        if self.use_legacy_signal_pipeline:
+80	            active.append("legacy_signal_pipeline")
+81	        if self.enable_feature_pipeline:
+82	            active.append("feature_pipeline")
+83	        if self.enable_gann_layer:
+84	            active.append("gann_layer")
+85	        if self.enable_triple_barrier_labeling:
+86	            active.append("triple_barrier_labeling")
+87	        if self.enable_meta_labeling:
+88	            active.append("meta_labeling")
+89	        if self.enable_sample_weighting:
+90	            active.append("sample_weighting")
+91	        if self.enable_model_registry:
+92	            active.append("model_registry")
+93	        if self.enable_sequence_models:
+94	            active.append("sequence_models")
+95	            if self.enable_xlstm_layer:
+96	                active.append("xlstm_layer")
+97	            if self.enable_tcn_layer:
+98	                active.append("tcn_layer")
+99	            if self.enable_patchtst_layer:
+100	                active.append("patchtst_layer")
+101	            if self.enable_tft_layer:
+102	                active.append("tft_layer")
+103	            if self.enable_timesnet_layer:
+104	                active.append("timesnet_layer")
+105	            if self.enable_orderflow_tick_ai_layer:
+106	                active.append("orderflow_tick_ai_layer")
+107	            if self.enable_ai_scalper_layer:
+108	                active.append("ai_scalper_layer")
+109	            if self.enable_gru_layer:
+110	                active.append("gru_layer")
+111	            if self.enable_mamba_layer:
+112	                active.append("mamba_layer")
+113	            if self.enable_xgboost_stacker:
+114	                active.append("xgboost_stacker")
+115	        if self.enable_regime_ml:
+116	            active.append("regime_ml")
+117	        if self.enable_ai_exit_layer:
+118	            active.append("ai_exit_layer")
+119	        if self.enable_sentiment_service:
+120	            active.append("sentiment_service")
+121	        if self.enable_unsupervised_regime_service:
+122	            active.append("unsupervised_regime_service")
+123	        if self.enable_rl_risk_service:
+124	            active.append("rl_risk_service")
+125	        if self.enable_portfolio_optimization_layer:
+126	            active.append("portfolio_optimization_layer")
+127	        if self.enable_ensemble_layer:
+128	            active.append("ensemble_layer")
+129	        if self.enable_finrl_layer:
+130	            active.append("finrl_layer")
+131	        if self.enable_onnx_inference:
+132	            active.append("onnx_inference")
+133	        return active
+134	
+135	
+136	@dataclass(slots=True)
+137	class FeatureSelectionConfig:
+138	    disabled_groups: list[str] = field(default_factory=list)
+139	    disabled_features: list[str] = field(default_factory=list)
+140	
+141	
+142	@dataclass(slots=True)
+143	class GannResearchConfig:
+144	    enabled: bool = False
+145	    mode: str = "off"
+146	    apply_in_training: bool = True
+147	    apply_in_backtest: bool = True
+148	    apply_in_live: bool = False
+149	    modules: list[str] = field(default_factory=lambda: ["time_price", "geometry", "cycles", "events"])
+150	    weight: float = 1.0
+151	    standalone_threshold: float = 0.15
+152	    feature_prefix: str = "gann_"
+153	    require_confluence: bool = False
+154	
+155	    def normalized_mode(self) -> str:
+156	        mode = (self.mode or "off").strip().lower()
+157	        return mode if mode in {"off", "standalone", "stacked"} else "off"
+158	
+159	    def normalized_modules(self) -> list[str]:
+160	        allowed = {"time_price", "geometry", "cycles", "events"}
+161	        values = [str(value).strip().lower() for value in self.modules]
+162	        selected = [value for value in values if value in allowed]
+163	        return selected or ["time_price", "geometry", "cycles", "events"]
+164	
+165	
+166	@dataclass(slots=True)
+167	class AppConfig:
+168	    terminal_path: str = field(default_factory=_default_terminal_path)
+169	    tester_terminal_path: str | None = None
+170	    password_file: str = field(default_factory=_default_password_file)
+171	    mt5_login: int = 0
+172	    mt5_password: str = ""
+173	    mt5_server: str = ""
+174	    symbols: list[str] = field(default_factory=lambda: ["XAUUSD.r"])
+175	    symbol_search_filter: str = ""
+176	    stack_family: str = "current"
+177	    selected_stack_scenario: str = "safe"
+178	    selected_layer_preset: str = "legacy_safe"
+179	    timeframe: str = "M15"
+180	    history_bars: int = 5000
+181	    backtest_start_date: str = ""
+182	    backtest_end_date: str = ""
+183	    training_start_date: str = ""
+184	    training_end_date: str = ""
+185	    training_quality_preset: str = "full_quality"
+186	    training_quality_mode: str = ""
+187	    training_smoke_test_mode: bool = False
+188	    training_smoke_block_promotion: bool = True
+189	    training_smoke_sequence_epochs: int = 1
+190	    training_smoke_sequence_length: int = 32
+191	    training_smoke_sequence_hidden_size: int = 16
+192	    training_smoke_sequence_train_max_samples: int = 1200
+193	    training_smoke_sequence_min_samples: int = 24
+194	    training_smoke_foundation_max_windows: int = 16
+195	    training_smoke_wsl_mamba2_training_epochs: int = 1
+196	    training_smoke_wsl_mamba2_max_windows: int = 256
+197	    training_smoke_wsl_mamba2_max_rows: int = 1200
+198	    training_smoke_linux_mamba3_training_epochs: int = 1
+199	    training_smoke_linux_mamba3_max_windows: int = 256
+200	    training_smoke_linux_mamba3_max_rows: int = 1200
+201	    training_offline_after_data_download: bool = True
+202	    training_force_local_model_files: bool = True
+203	    clean_retrain_enabled: bool = False
+204	    clean_retrain_force_new_version: bool = True
+205	    clean_retrain_ignore_existing_artifacts: bool = True
+206	    clean_retrain_rebuild_feature_contract: bool = True
+207	    clean_retrain_block_activation_until_gates: bool = True
+208	    auto_resume_training_after_crash: bool = False
+209	    training_recovery_max_age_hours: int = 72
+210	    backtest_initial_deposit: float = 10000.0
+211	    backtest_engine: str = "custom_event"
+212	    backtest_allow_engine_fallback: bool = False
+213	    backtest_freeze_wsl_mamba2_sidecar: bool = True
+214	    backtest_wsl_mamba2_blend_weight: float = 0.0
+215	    backtest_lot_mode: str = "auto"
+216	    backtest_fixed_lot: float = 0.10
+217	    refresh_seconds: int = 30
+218	    live_market_hours_enforced: bool = True
+219	    live_market_daily_close_hour: int = 23
+220	    live_market_daily_reopen_hour: int = 1
+221	    live_entry_on_new_bar_only: bool = True
+222	    live_manage_positions_intrabar: bool = True
+223	    live_lightweight_intrabar_management: bool = True
+224	    live_prepare_bars: int = 512
+225	    live_analysis_bars: int = 768
+226	    live_context_bars: int = 1024
+227	    live_reconnect_attempts: int = 3
+228	    live_reconnect_delay_seconds: int = 3
+229	    auto_resume_live_after_disconnect: bool = False
+230	    auto_launch_and_resume_live_on_windows_startup: bool = False
+231	    last_live_session_armed: bool = False
+232	    last_live_symbols: list[str] = field(default_factory=list)
+233	    last_live_timeframe: str = ""
+234	    last_live_bars: int = 0
+235	    last_live_refresh_seconds: int = 0
+236	    last_live_dry_run: bool = True
+237	    risk_per_trade: float = 0.01
+238	    max_drawdown: float = 0.0
+239	    profit_lock_trigger: float = 0.0
+240	    profit_lock_giveback: float = 0.0
+241	    max_trades_per_day: int = 0
+242	    atr_stop_multiple: float = 1.8
+243	    take_profit_multiple: float = 2.4
+244	    ml_probability_threshold: float = 0.57
+245	    entry_confidence_threshold: float = 0.18
+246	    countertrend_buy_filter_enabled: bool = True
+247	    countertrend_buy_confidence_ceiling: float = 0.35
+248	    countertrend_buy_m15_drop_atr: float = 0.65
+249	    countertrend_buy_h1_drop_atr: float = 0.35
+250	    countertrend_buy_atr_expansion: float = 1.10
+251	    bearish_reversal_sell_enabled: bool = True
+252	    bearish_reversal_sell_min_score: int = 4
+253	    bearish_reversal_sell_m15_drop_atr: float = 0.85
+254	    bearish_reversal_sell_h1_drop_atr: float = 0.50
+255	    bearish_reversal_sell_atr_expansion: float = 1.05
+256	    regime_ev_filter_enabled: bool = False
+257	    regime_ev_min_atr: float = 0.02
+258	    regime_ev_high_risk_min_atr: float = 0.08
+259	    regime_ev_cost_atr: float = 0.03
+260	    school_risk_multiplier_enabled: bool = False
+261	    school_risk_allow_missing: bool = False
+262	    school_ev_model_path: str = ""
+263	    school_ev_residual_quantile: float = 0.50
+264	    school_ev_cost_stress_atr: float = 0.0
+265	    school_risk_min_multiplier: float = 0.50
+266	    school_risk_neutral_multiplier: float = 0.75
+267	    school_risk_good_multiplier: float = 1.00
+268	    school_risk_elite_multiplier: float = 1.25
+269	    spread_points_backtest: float = 12.0
+270	    backtest_slippage_points: float = 3.0
+271	    backtest_intrabar_mode: str = "pessimistic"
+272	    backtest_execution_mode: str = "m1_replay"
+273	    backtest_execution_timeframe: str = "M1"
+274	    backtest_use_historical_spread: bool = True
+275	    backtest_close_open_positions_at_end: bool = True
+276	    backtest_close_on_flat_signal: bool = True
+277	    backtest_mt5_parity_mode: bool = True
+278	    backtest_allow_walk_forward_refit: bool = False
+279	    backtest_use_model_risk_multiplier: bool = False
+280	    backtest_forward_mode: bool = True
+281	    backtest_forward_require_explicit_dates: bool = True
+282	    backtest_forward_require_training_period: bool = True
+283	    backtest_validate_primary_data: bool = True
+284	    backtest_min_primary_bars: int = 300
+285	    backtest_min_short_primary_bars: int = 50
+286	    backtest_currency: str = "EUR"
+287	    commission_per_lot: float = 7.0
+288	    mt5_tester_model: int = 4
+289	    mt5_execution_delay_ms: int = 150
+290	    walk_forward_splits: int = 5
+291	    embargo_bars: int = 12
+292	    # Probability calibration (Roadmap 3.1): fit an isotonic/Platt map on the
+293	    # out-of-fold walk-forward predictions so catboost_probability reflects true
+294	    # outcome frequencies (better position sizing). Default OFF — enabling changes
+295	    # the probability scale, so re-validate ml_probability_threshold on backtest.
+296	    probability_calibration_enabled: bool = False
+297	    probability_calibration_method: str = "isotonic"  # "isotonic" | "platt"
+298	    sequence_length: int = 48
+299	    sequence_horizon: int = 3
+300	    sequence_min_samples: int = 120
+301	    sequence_blend_weight: float = 0.35
+302	    sequence_backend: str = "torch_lstm"
+303	    sequence_timeframes: list[str] = field(default_factory=lambda: ["M1", "M2", "M3", "M4", "M5", "M6", "M10", "M12", "M15", "M20", "M30", "H1", "H2", "H3", "H4", "H6", "H8", "H12", "D1", "W1", "MN1"])
+304	    sequence_architectures: list[str] = field(default_factory=lambda: ["slstm", "gru", "mamba"])
+305	    orderflow_tick_window: int = 128
+306	    orderflow_book_depth_levels: int = 10
+307	    orderflow_sequence_blend_weight: float = 0.18
+308	    orderflow_min_ticks: int = 256
+309	    orderflow_use_market_book: bool = True
+310	    orderflow_use_ticks: bool = True
+311	    sequence_hidden_size: int = 32
+312	    sequence_num_layers: int = 1
+313	    sequence_dropout: float = 0.0
+314	    sequence_epochs: int = 12
+315	    sequence_batch_size: int = 64
+316	    sequence_gpu_batch_size: int = 256
+317	    sequence_cpu_batch_size: int = 64
+318	    sequence_train_max_samples: int = 0
+319	    sequence_learning_rate: float = 0.001
+320	    sequence_export_onnx: bool = True
+321	    next_gen_router_mode: str = "heuristic"
+322	    next_gen_foundation_mode: str = "all"
+323	    next_gen_use_foundation_features: bool = True
+324	    next_gen_foundation_sources: list[str] = field(default_factory=lambda: ["timesfm", "chronos", "moirai"])
+325	    next_gen_use_regime_router: bool = True
+326	    next_gen_use_strict_risk_layer: bool = True
+327	    next_gen_foundation_device: str = "auto"
+328	    next_gen_foundation_context_length: int = 256
+329	    next_gen_foundation_prediction_length: int = 16
+330	    next_gen_foundation_stride: int = 64
+331	    next_gen_foundation_max_windows: int = 96
+332	    next_gen_timesfm_model_path: str = "external_models/timesfm-2.0-500m-pytorch"
+333	    next_gen_chronos_model_path: str = "external_models/chronos-bolt-tiny"
+334	    next_gen_chronos2_model_path: str = "external_models/chronos-2"
+335	    next_gen_moirai_model_path: str = "external_models/moirai-1.0-R-small"
+336	    external_model_env_root: str = field(default_factory=_default_external_model_env_root)
+337	    experimental_foundation_runtime: str = "disabled"
+338	    wsl_mamba2_bridge_enabled: bool = False
+339	    wsl_mamba2_bridge_auto_start: bool = False
+340	    wsl_mamba2_bridge_host: str = "127.0.0.1"
+341	    wsl_mamba2_bridge_port: int = 8765
+342	    wsl_mamba2_bridge_distro: str = "Ubuntu-24.04"
+343	    wsl_mamba2_bridge_venv_path: str = "~/.venvs/mamba2_bot"
+344	    wsl_mamba2_bridge_timeout_seconds: float = 3.0
+345	    wsl_mamba2_train_sidecar: bool = True
+346	    wsl_mamba2_blend_weight: float = 0.25
+347	    wsl_mamba2_training_epochs: int = 4
+348	    wsl_mamba2_training_batch_size: int = 64
+349	    wsl_mamba2_training_learning_rate: float = 0.0007
+350	    wsl_mamba2_training_d_model: int = 128
+351	    wsl_mamba2_sidecar_max_rows: int = 30000
+352	    wsl_mamba2_full_training_max_rows: int = 30000
+353	    wsl_mamba2_training_max_windows: int = 30000
+354	    wsl_mamba2_sidecar_isolate_process: bool = True
+355	    wsl_mamba2_sidecar_retry_enabled: bool = True
+356	    wsl_mamba2_full_training_enabled: bool = False
+357	    wsl_mamba2_full_training_use_source_rows: bool = True
+358	    wsl_mamba2_min_full_windows: int = 30000
+359	    wsl_mamba2_min_full_epochs: int = 12
+360	    wsl_mamba2_full_training_timeout_seconds: float = 21600.0
+361	    wsl_mamba2_full_training_return_deadzone_vol_multiple: float = 0.12
+362	    linux_mamba3_bridge_enabled: bool = False
+363	    linux_mamba3_bridge_auto_start: bool = False
+364	    linux_mamba3_bridge_host: str = "127.0.0.1"
+365	    linux_mamba3_bridge_port: int = 8766
+366	    linux_mamba3_bridge_distro: str = "Ubuntu-24.04"
+367	    linux_mamba3_bridge_venv_path: str = "~/.venvs/mamba2_bot"
+368	    linux_mamba3_bridge_timeout_seconds: float = 3.0
+369	    linux_mamba3_train_sidecar: bool = True
+370	    mamba3_blend_weight: float = 0.30
+371	    linux_mamba3_training_epochs: int = 12
+372	    linux_mamba3_training_batch_size: int = 4
+373	    linux_mamba3_training_learning_rate: float = 0.00055
+374	    linux_mamba3_training_d_model: int = 96
+375	    linux_mamba3_training_max_windows: int = 30000
+376	    linux_mamba3_sidecar_max_rows: int = 30000
+377	    linux_mamba3_sidecar_isolate_process: bool = True
+378	    linux_mamba3_sidecar_retry_enabled: bool = True
+379	    backtest_freeze_linux_mamba3_sidecar: bool = True
+380	    backtest_mamba3_blend_weight: float = 0.30
+381	    full_quality_sequence_train_max_samples: int = 120000
+382	    full_quality_sequence_epochs: int = 36
+383	    full_quality_sequence_hidden_size: int = 96
+384	    full_quality_sequence_length: int = 192
+385	    full_quality_foundation_max_windows: int = 1536
+386	    full_quality_wsl_mamba2_training_epochs: int = 32
+387	    full_quality_wsl_mamba2_training_d_model: int = 192
+388	    full_quality_wsl_mamba2_training_batch_size: int = 8
+389	    full_quality_wsl_mamba2_max_windows: int = 120000
+390	    full_quality_wsl_mamba2_max_rows: int = 160000
+391	    full_quality_min_catboost_wf_accuracy: float = 0.52
+392	    full_quality_min_deep_wf_accuracy: float = 0.50
+393	    full_quality_min_last_wf_accuracy: float = 0.52
+394	    full_quality_min_backtest_score: float = 70.0
+395	    full_quality_min_profit_factor: float = 1.25
+396	    full_quality_min_win_rate: float = 0.52
+397	    full_quality_max_drawdown_pct: float = 0.20
+398	    full_quality_require_deep_director: bool = True
+399	    full_quality_require_backtest_metrics: bool = False
+400	    full_quality_respect_manifest_contract: bool = False
+401	    quantum_institutional_profile_enabled: bool = True
+402	    quantum_require_institutional_contract: bool = True
+403	    bayesian_meta_learner_enabled: bool = True
+404	    quantum_min_trade_confidence: float = 0.52
+405	    quantum_max_ensemble_uncertainty: float = 0.34
+406	    ensemble_uncertainty_filter_enabled: bool = False
+407	    ensemble_uncertainty_filter_max_uncertainty: float = 0.70
+408	    ensemble_uncertainty_filter_min_components: int = 2
+409	    top_down_gate_enabled: bool = False
+410	    top_down_gate_mode: str = "soft"
+411	    top_down_gate_timeframes: list[str] = field(default_factory=lambda: ["D1", "H4", "H1"])
+412	    top_down_gate_min_agreement: int = 2
+413	    quantum_max_volatility_pressure: float = 1.65
+414	    portfolio_risk_overlay_enabled: bool = True
+415	    pattern_detector_hawkes_enabled: bool = True
+416	    pattern_detector_gnn_enabled: bool = True
+417	    pattern_detector_vit_enabled: bool = False
+418	    training_device: str = "auto"
+419	    sequence_device: str = "auto"
+420	    sequence_use_amp: bool = True
+421	    sequence_pin_memory: bool = True
+422	    sequence_num_workers: int = 2
+423	    sequence_prefetch_factor: int = 2
+424	    sequence_persistent_workers: bool = True
+425	    sequence_use_torch_compile: bool = False
+426	    sequence_xgb_estimators: int = 120
+427	    sequence_xgb_max_depth: int = 3
+428	    sequence_xgb_learning_rate: float = 0.05
+429	    ensemble_blend_weight: float = 0.20
+430	    finrl_blend_weight: float = 0.15
+431	    finrl_algorithm: str = "ppo"
+432	    finrl_runtime: str = "stable_baselines3"
+433	    finrl_total_timesteps: int = 1500
+434	    finrl_reward_scaling: float = 0.0001
+435	    finrl_cost_pct: float = 0.001
+436	    sentiment_model_mode: str = "finbert"
+437	    sentiment_news_feed_path: str = "data/news/live_headlines.jsonl"
+438	    sentiment_finbert_model_path: str = "external_models/finbert"
+439	    sentiment_finbert_model_id: str = "ProsusAI/finbert"
+440	    sentiment_allow_model_download: bool = True
+441	    sentiment_allow_insecure_ssl_fallback: bool = True
+442	    sentiment_llm_model_path: str = ""
+443	    sentiment_lookback_minutes: int = 180
+444	    sentiment_min_confidence: float = 0.55
+445	    news_ingest_enabled: bool = True
+446	    news_ingest_refresh_minutes: int = 15
+447	    news_ingest_request_timeout_seconds: int = 15
+448	    news_ingest_allow_insecure_ssl_fallback: bool = True
+449	    news_ingest_max_entries_per_source: int = 10
+450	    news_ingest_max_total_records: int = 400
+451	    news_ingest_google_news_enabled: bool = True
+452	    news_ingest_google_news_language: str = "en-US"
+453	    news_ingest_google_news_region: str = "US"
+454	    news_ingest_google_news_ceid: str = "US:en"
+455	    news_ingest_extra_rss_urls: list[str] = field(default_factory=list)
+456	    anomaly_detection_enabled: bool = False
+457	    anomaly_detection_method: str = "robust_zscore_hmm"
+458	    anomaly_zscore_window: int = 96
+459	    anomaly_zscore_threshold: float = 2.5
+460	    anomaly_min_regime_confidence: float = 0.58
+461	    anomaly_use_isolation_forest: bool = True
+462	    anomaly_use_liquidity_sweep: bool = True
+463	    anomaly_use_temporal_vae: bool = False
+464	    anomaly_use_tcn_detector: bool = False
+465	    risk_engine_mode: str = "strict_rules"
+466	    bayesian_risk_enabled: bool = False
+467	    monte_carlo_risk_enabled: bool = False
+468	    monte_carlo_risk_paths: int = 500
+469	    kelly_sizing_enabled: bool = False
+470	    dynamic_leverage_enabled: bool = False
+471	    cross_market_reasoning_enabled: bool = False
+472	    cross_market_reference_symbols: list[str] = field(default_factory=lambda: ["DXY", "US100", "US500", "BTCUSD", "XAUUSD"])
+473	    multi_timeframe_context_map: str = "H4=context,H1=bias,M15=setup,M5=execution,tick=micro_timing"
+474	    unsupervised_regime_method: str = "gmm"
+475	    unsupervised_regime_states: int = 6
+476	    unsupervised_regime_min_samples: int = 240
+477	    unsupervised_regime_min_confidence: float = 0.55
+478	    rl_risk_total_timesteps: int = 2000
+479	    rl_risk_algorithm: str = "ppo"
+480	    rl_risk_runtime: str = "stable_baselines3"
+481	    rl_risk_reward_scaling: float = 0.0001
+482	    rl_risk_cost_pct: float = 0.001
+483	    rl_risk_min_fraction: float = 0.25
+484	    rl_risk_max_fraction: float = 1.00
+485	    rl_execution_max_slices: int = 3
+486	    rl_execution_limit_bias_threshold: float = 0.62
+487	    portfolio_optimization_method: str = "volatility_parity"
+488	    portfolio_volatility_target: float = 0.12
+489	    portfolio_correlation_lookback: int = 96
+490	    portfolio_max_symbol_weight: float = 0.35
+491	    portfolio_min_symbol_weight: float = 0.02
+492	    portfolio_rebalance_bars: int = 16
+493	    regime_ml_horizon_bars: int = 8
+494	    regime_ml_min_confidence: float = 0.58
+495	    ai_exit_preset: str = "balanced"
+496	    ai_exit_entry_gate_enabled: bool = True
+497	    ai_exit_close_management_enabled: bool = True
+498	    ai_exit_horizon_bars: int = 6
+499	    ai_exit_entry_hold_threshold: float = 0.52
+500	    ai_exit_close_threshold: float = 0.42
+501	    ai_exit_force_close_threshold: float = 0.25
+502	    ai_exit_min_profit_atr: float = 0.25
+503	    scalper_confidence_threshold: float = 0.78
+504	    scalper_max_spread_points: float = 35.0
+505	    scalper_min_displacement_atr: float = 0.65
+506	    scalper_min_volatility_compression: float = 0.18
+507	    scalper_session_filter: str = "london_ny"
+508	    scalper_allow_signal_override: bool = False
+509	    scalper_use_rl_constraints: bool = True
+510	    adaptive_scalper_enabled: bool = False
+511	    adaptive_scalper_min_score: float = 0.72
+512	    adaptive_scalper_use_online_learning: bool = False
+513	    adaptive_scalper_self_retraining: bool = False
+514	    tick_collector_enabled: bool = True
+515	    tick_collector_max_ticks: int = 50000
+516	    research_supervisor_enabled: bool = True
+517	    research_supervisor_auto_on_startup: bool = False
+518	    research_supervisor_max_leaderboard_rows: int = 500
+519	    research_supervisor_min_trades_for_claim: int = 20
+520	    research_supervisor_output_dir: str = "research/supervisor"
+521	    research_supervisor_dialogue_enabled: bool = True
+522	    research_supervisor_auto_codex_request: bool = True
+523	    scalper_stop_atr_multiple: float = 0.8
+524	    scalper_take_profit_atr_multiple: float = 1.2
+525	    scalper_trailing_atr_multiple: float = 0.55
+526	    cache_dir: str = "cache"
+527	    model_dir: str = "models"
+528	    model_catalog_dir: str = "models/catalog"
+529	    log_dir: str = "logs"
+530	    dataset_dir: str = "datasets"
+531	    feature_store_dir: str = "features/store"
+532	    registry_dir: str = "training/registry"
+533	    dry_run: bool = True
+534	    magic_number: int = 170017
+535	    enable_school_factor_context: bool = False
+536	    session_enable_school_factor_context_override: bool = False
+537	    session_school_risk_multiplier_override: bool = False
+538	    layer_toggles: LayerToggleConfig = field(default_factory=LayerToggleConfig)
+539	    feature_selection: FeatureSelectionConfig = field(default_factory=FeatureSelectionConfig)
+540	    gann: GannResearchConfig = field(default_factory=GannResearchConfig)
+541	
+542	    def normalized_stack_family(self) -> str:
+543	        return canonical_stack_family(self.stack_family)
+544	
+545	    def normalized_next_gen_foundation_mode(self) -> str:
+546	        mode = (self.next_gen_foundation_mode or "all").strip().lower()
+547	        allowed = {
+548	            "all",
+549	            "timesfm_only",
+550	            "chronos_only",
+551	            "chronos2_only",
+552	            "moirai_only",
+553	            "timesfm_chronos",
+554	            "timesfm_chronos2",
+555	            "timesfm_moirai",
+556	            "chronos_moirai",
+557	            "chronos2_moirai",
+558	            "timesfm_chronos2_moirai",
+559	            "timegpt_only",
+560	            "ttm_only",
+561	            "timegpt_ttm",
+562	            "disabled",
+563	        }
+564	        return mode if mode in allowed else "all"
+565	
+566	    def normalized_experimental_foundation_runtime(self) -> str:
+567	        runtime = (self.experimental_foundation_runtime or "disabled").strip().lower()
+568	        allowed = {
+569	            "disabled",
+570	            "chronosx",
+571	            "fincast_tsfm",
+572	            "kronos",
+573	            "moirai_moe",
+574	            "sundial",
+575	            "timemoe",
+576	            "tirex",
+577	            "timesfm_env",
+578	            "mamba2_ssd_wsl",
+579	            "mamba3_ssm_linux",
+580	        }
+581	        return runtime if runtime in allowed else "disabled"
+582	
+583	    def resolved_next_gen_foundation_sources(self) -> list[str]:
+584	        mode = self.normalized_next_gen_foundation_mode()
+585	        mapping = {
+586	            "all": ["timesfm", "chronos", "moirai"],
+587	            "timesfm_only": ["timesfm"],
+588	            "chronos_only": ["chronos"],
+589	            "chronos2_only": ["chronos2"],
+590	            "moirai_only": ["moirai"],
+591	            "timesfm_chronos": ["timesfm", "chronos"],
+592	            "timesfm_chronos2": ["timesfm", "chronos2"],
+593	            "timesfm_moirai": ["timesfm", "moirai"],
+594	            "chronos_moirai": ["chronos", "moirai"],
+595	            "chronos2_moirai": ["chronos2", "moirai"],
+596	            "timesfm_chronos2_moirai": ["timesfm", "chronos2", "moirai"],
+597	            "timegpt_only": ["timegpt"],
+598	            "ttm_only": ["ttm"],
+599	            "timegpt_ttm": ["timegpt", "ttm"],
+600	            "disabled": [],
+601	        }
+602	        return list(mapping.get(mode, ["timesfm", "chronos", "moirai"]))
+603	
+604	    def active_deep_sequence_architectures(self) -> list[str]:
+605	        selected: list[str] = []
+606	        if self.layer_toggles.enable_xlstm_layer:
+607	            selected.append("slstm")
+608	            selected.append("vlstm")
+609	        if self.layer_toggles.enable_tcn_layer:
+610	            selected.append("tcn")
+611	        if self.layer_toggles.enable_patchtst_layer:
+612	            selected.append("patchtst")
+613	        if self.layer_toggles.enable_tft_layer:
+614	            selected.append("tft")
+615	        if self.layer_toggles.enable_timesnet_layer:
+616	            selected.append("timesnet")
+617	        if self.layer_toggles.enable_orderflow_tick_ai_layer:
+618	            selected.append("orderflow_cnn_transformer")
+619	        if self.layer_toggles.enable_gru_layer:
+620	            selected.append("gru")
+621	        if self.layer_toggles.enable_mamba_layer:
+622	            selected.append("mamba")
+623	        return selected or list(self.sequence_architectures)
+624	
+625	    @property
+626	    def gann_enabled(self) -> bool:
+627	        return bool(self.gann.enabled) and self.gann.normalized_mode() != "off"
+628	
+629	    def normalized_gann_mode(self) -> str:
+630	        return self.gann.normalized_mode()
+631	
+632	    def resolved_gann_modules(self) -> list[str]:
+633	        return self.gann.normalized_modules()
+634	
+635	    def ensure_runtime_dirs(self, root: Path) -> None:
+636	        for relative in (
+637	            self.cache_dir,
+638	            self.model_dir,
+639	            self.model_catalog_dir,
+640	            self.log_dir,
+641	            self.dataset_dir,
+642	            "data",
+643	            "data/lake",
+644	            "data/lake/raw",
+645	            "data/lake/normalized",
+646	            "data/lake/features",
+647	            "data/lake/labels",
+648	            "data/lake/trades",
+649	            "data/quality",
+650	            "data/snapshots",
+651	            "data/news",
+652	            self.feature_store_dir,
+653	            self.registry_dir,
+654	            "outputs",
+655	            "outputs/gann",
+656	            "research/experiments",
+657	            "research/gann",
+658	            "research/gann/reports",
+659	            "research/reports",
+660	            "datasets/raw",
+661	            "datasets/processed",
+662	            "datasets/manifests",
+663	            "datasets/splits",
+664	            "external_model_envs",
+665	            "features/builders",
+666	            "labeling",
+667	            "models/tabular",
+668	            "models/sequence",
+669	            "models/regime",
+670	            "models/onnx",
+671	            "serving/onnx_runtime",
+672	            "serving/mamba2_wsl",
+673	            "portfolio",
+674	            "monitoring",
+675	            "notebooks",
+676	        ):
+677	            (root / relative).mkdir(parents=True, exist_ok=True)
+678	
+679	
+680	def load_password_file(path: str | Path) -> MT5Credentials:
+681	    raw_text = Path(path).read_text(encoding="cp1251")
+682	    values: dict[str, str] = {}
+683	    for key, pattern in PASSWORD_PATTERNS.items():
+684	        match = re.search(pattern, raw_text, flags=re.IGNORECASE)
+685	        if not match:
+686	            raise ValueError(f"Cannot parse '{key}' from password file: {path}")
+687	        values[key] = match.group(1).strip()
+688	    return MT5Credentials(
+689	        login=int(values["login"]),
+690	        password=values["password"],
+691	        server=values["server"],
+692	    )
+693	
+694	
+695	def save_password_file(path: str | Path, credentials: MT5Credentials) -> Path:
+696	    target = Path(path)
+697	    target.parent.mkdir(parents=True, exist_ok=True)
+698	    payload = (
+699	        f"login {int(credentials.login)}\n"
+700	        f"password {credentials.password}\n"
+701	        f"server {credentials.server}\n"
+702	    )
+703	    target.write_text(payload, encoding="cp1251")
+704	    return target
+705	
+706	
+707	def load_config(path: str | Path | None = None) -> AppConfig:
+708	    if path is None:
+709	        default_path = Path("config.json")
+710	        if default_path.exists():
+711	            path = default_path
+712	        else:
+713	            module_default_path = Path(__file__).resolve().with_name("config.json")
+714	            if module_default_path.exists():
+715	                path = module_default_path
+716	    if path is None:
+717	        return AppConfig()
+718	
+719	    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+720	    if "layer_toggles" in payload and isinstance(payload["layer_toggles"], dict):
+721	        payload["layer_toggles"] = LayerToggleConfig(**payload["layer_toggles"])
+722	    if "feature_selection" in payload and isinstance(payload["feature_selection"], dict):
+723	        payload["feature_selection"] = FeatureSelectionConfig(**payload["feature_selection"])
+724	    if "gann" in payload and isinstance(payload["gann"], dict):
+725	        payload["gann"] = GannResearchConfig(**payload["gann"])
+726	    payload.pop("mamba2_entry_confidence_threshold", None)
+727	    if str(payload.get("selected_stack_scenario", "") or "").strip().lower() in {"ssd_parallel", "mamba2_ssd_lab"}:
+728	        payload["selected_stack_scenario"] = "microservice_alpha"
+729	    if str(payload.get("experimental_foundation_runtime", "") or "").strip().lower() == "mamba2_ssd":
+730	        payload["experimental_foundation_runtime"] = "mamba2_ssd_wsl"
+731	    if str(payload.get("experimental_foundation_runtime", "") or "").strip().lower() in {"mamba3", "mamba3_linux"}:
+732	        payload["experimental_foundation_runtime"] = "mamba3_ssm_linux"
+733	    # Research overlays are deliberately session-local unless a caller enables
+734	    # them after load. Persisting them silently changes old model contracts and
+735	    # can make a previously validated artifact backtest through a different
+736	    # signal path after an application restart.
+737	    payload["regime_ev_filter_enabled"] = False
+738	    payload["enable_school_factor_context"] = False
+739	    payload["school_risk_multiplier_enabled"] = False
+740	    config = AppConfig(**payload)
+741	    if not str(getattr(config, "mt5_password", "") or "").strip():
+742	        password_file = str(getattr(config, "password_file", "") or "").strip()
+743	        if password_file and Path(password_file).exists():
+744	            try:
+745	                credentials = load_password_file(password_file)
+746	                config.mt5_login = credentials.login
+747	                config.mt5_password = credentials.password
+748	                config.mt5_server = credentials.server
+749	            except Exception:
+750	                pass
+751	    config.stack_family = config.normalized_stack_family()
+752	    normalized_family = config.normalized_stack_family()
+753	    normalized_runtime = config.normalized_experimental_foundation_runtime()
+754	    normalized_scenario = str(getattr(config, "selected_stack_scenario", "") or "").strip().lower()
+755	    explicit_mamba2_ssd = normalized_family == "mamba2_ssd_lab" or "mamba2_ssd" in normalized_scenario
+756	    explicit_mamba3 = normalized_family == "mamba3_lab" or "mamba3" in normalized_scenario
+757	    mamba2_ssd_context = explicit_mamba2_ssd or (normalized_runtime == "mamba2_ssd_wsl" and not explicit_mamba3)
+758	    mamba3_context = explicit_mamba3 or (normalized_runtime == "mamba3_ssm_linux" and not explicit_mamba2_ssd)
+759	    if mamba2_ssd_context:
+760	        config.experimental_foundation_runtime = "mamba2_ssd_wsl"
+761	        config.wsl_mamba2_bridge_enabled = True
+762	        config.wsl_mamba2_bridge_auto_start = True
+763	        config.wsl_mamba2_train_sidecar = True
+764	        config.wsl_mamba2_blend_weight = max(0.0, min(float(config.wsl_mamba2_blend_weight or 0.0), 1.0))
+765	    if mamba3_context:
+766	        config.experimental_foundation_runtime = "mamba3_ssm_linux"
+767	        config.linux_mamba3_bridge_enabled = True
+768	        config.linux_mamba3_bridge_auto_start = True
+769	        config.linux_mamba3_train_sidecar = True
+770	        config.mamba3_blend_weight = max(0.0, min(float(config.mamba3_blend_weight or 0.30), 1.0))
+771	    return config
+772	
+773	
+774	def save_default_config(path: str | Path = "config.json") -> Path:
+775	    config = AppConfig()
+776	    target = Path(path)
+777	    payload = asdict(config)
+778	    payload["mt5_password"] = ""
+779	    target.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+780	    return target
+781	
+782	
+783	def save_config(config: AppConfig, path: str | Path = "config.json") -> Path:
+784	    target = Path(path)
+785	    config.stack_family = canonical_stack_family(config.stack_family)
+786	    payload = asdict(config)
+787	    password = str(payload.get("mt5_password", "") or "")
+788	    if password:
+789	        try:
+790	            save_password_file(
+791	                payload.get("password_file") or config.password_file,
+792	                MT5Credentials(
+793	                    login=int(payload.get("mt5_login", 0) or 0),
+794	                    password=password,
+795	                    server=str(payload.get("mt5_server", "") or ""),
+796	                ),
+797	            )
+798	        except Exception:
+799	            pass
+800	    payload["mt5_password"] = ""
+801	    target.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+802	    return target
