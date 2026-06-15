@@ -24,31 +24,33 @@
 
 План розділено на 3 основні фази: **Оптимізація Швидкодії**, **Дані**, та **Систематизація (Рефакторинг)**.
 
-### Phase 1: Algorithmic & ML Optimizations
+> **Статус (2026-06-15):** Phase 1 ✅ завершено · Phase 2 ✅ завершено · Phase 3 ❌ не розпочато.
+
+### Phase 1: Algorithmic & ML Optimizations ✅ DONE
 
 Оптимізація математичного ядра та ML-навчання для прискорення (3x - 20x).
 
-#### [MODIFY] `ml_model.py`
-- **Векторизація Fractional Differentiation:** Заміна Python-циклу в `fractional_differentiate` на використання `np.correlate` або `np.convolve` (частково вже є, але потребує аудиту для уникнення будь-яких зайвих циклів).
-- **CatBoost Налаштування:** Додавання `task_type="GPU"` (за наявності), `thread_count=-1`, та `early_stopping_rounds` у методи `_new_model` та `walk_forward_predict`.
-- **Паралельний Walk-Forward:** Використання `joblib.Parallel` та `delayed` для паралельного тренування сплітів у `walk_forward_predict`.
+#### [MODIFY] `ml_model.py` ✅
+- **Векторизація Fractional Differentiation:** ✅ Згортка через `np.correlate`; обчислення ваг векторизовано через `np.cumprod` (Python-циклів не лишилось). Паритет зі старою реалізацією <1e-6 (фактично 5.7e-14).
+- **CatBoost Налаштування:** ✅ Авто `task_type="GPU"` з fallback на CPU (`_detect_catboost_task_type`), `thread_count` через профілі ресурсів, `early_stopping_rounds` у `_new_model`. Фінальний `fit()` — дводетапний early stopping на GPU (probe → refit на всіх даних), walk-forward фолди — CPU з leakage-free holdout.
+- **Паралельний Walk-Forward:** ✅ `joblib.Parallel`/`delayed` (`backend="threading"`) у `walk_forward_predict`.
 
-#### [MODIFY] `labeling/triple_barrier.py` (або відповідний файл)
-- **Numba Acceleration:** Додавання декораторів `@numba.njit` для прискорення логіки пошуку бар'єрів.
+#### [MODIFY] `labeling/triple_barrier.py` (або відповідний файл) ✅
+- **Numba Acceleration:** ✅ `_triple_barrier_numba = njit(cache=True)(_triple_barrier_numpy)` з безпечним fallback на чистий Python, коли numba недоступна.
 
 ---
 
-### Phase 2: Data Infrastructure
+### Phase 2: Data Infrastructure ✅ DONE
 
 Перехід на швидкі та оптимізовані формати збереження.
 
-#### [MODIFY] `data_manager.py` (та `data_lake.py`)
-- **Parquet-First Strategy:** Переведення всіх методів збереження/читання кешу з CSV/JSON на Parquet (`.parquet`). Це значно зменшить I/O навантаження.
-- **DuckDB Інтеграція:** Інтеграція DuckDB для швидких SQL-запитів, агрегацій (OHLCV resampling) та роботи з data lake. Створення каталогу в `data/lake/`.
+#### [MODIFY] `data_manager.py` (та `data_lake.py`) ✅
+- **Parquet-First Strategy:** ✅ `_read_ohlcv_cache`/`_write_ohlcv_cache` пишуть/читають `.parquet` першочергово, з CSV лише як fallback/legacy.
+- **DuckDB Інтеграція:** ✅ Каталог `data/lake/catalog.duckdb`, зберігання снапшотів parquet, SQL-завантаження через `read_parquet`. OHLCV resampling/агрегації через DuckDB `time_bucket` — `resample_ohlcv_frame` та `resample_market_frame` (open=first/high=max/low=min/close=last/volume=sum), правило INTERVAL валідується whitelist-регуляркою.
 
 ---
 
-### Phase 3: Systematization & Target Architecture (Phase 2.1)
+### Phase 3: Systematization & Target Architecture (Phase 2.1) ❌ NOT STARTED
 
 Очищення `main.py` та розділення архітектури на логічні шари згідно `QUANT_PLATFORM_TARGET_ARCHITECTURE.md`.
 

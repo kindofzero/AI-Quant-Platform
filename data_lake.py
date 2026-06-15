@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import uuid
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
@@ -20,6 +21,23 @@ def _utc_now() -> datetime:
 
 def _safe_symbol(symbol: str) -> str:
     return symbol.replace("/", "_").replace(".", "_")
+
+
+# DuckDB INTERVAL units we accept for OHLCV resampling. The rule is interpolated
+# into the query (INTERVAL cannot be a bound parameter), so it is validated
+# against this whitelist to keep it injection-safe.
+_RESAMPLE_RULE_RE = re.compile(
+    r"^\s*\d+\s+(second|minute|hour|day|week|month|year)s?\s*$", re.IGNORECASE
+)
+
+
+def _validate_resample_rule(rule: str) -> str:
+    text = str(rule).strip().lower()
+    if not _RESAMPLE_RULE_RE.match(text):
+        raise ValueError(
+            f"Invalid resample rule {rule!r}; expected e.g. '1 hour', '4 hours', '1 day'"
+        )
+    return text
 
 
 @dataclass(slots=True)
@@ -312,6 +330,86 @@ class LocalDataLake:
         frame["time"] = pd.to_datetime(frame["time"], utc=True)
         frame = frame.sort_values("time").drop_duplicates(subset=["time"], keep="last").set_index("time")
         return frame
+
+    @staticmethod
+    def resample_ohlcv_frame(
+        frame: pd.DataFrame,
+        rule: str,
+        *,
+        time_column: str = "time",
+    ) -> pd.DataFrame:
+        """Resample an OHLCV frame to a coarser bar size with DuckDB.
+
+        ``rule`` is a DuckDB INTERVAL spec, e.g. ``"1 hour"``, ``"4 hours"``,
+        ``"1 day"``. Aggregation uses the standard OHLCV convention: open = first
+        bar's open, high = max high, low = min low, close = last bar's close,
+        volume = sum. Only the columns present in ``frame`` are aggregated, so this
+        works on bare OHLCV as well as feature-enriched frames (extra columns are
+        dropped). Returns a frame indexed by the bucket start time (UTC).
+        """
+        interval = _validate_resample_rule(rule)
+        work = frame.copy()
+        if time_column not in work.columns:
+            # Accept a time-indexed frame (as returned by load_market_frame).
+            if work.index.name == time_column or isinstance(work.index, pd.DatetimeIndex):
+                work = work.reset_index()
+        if time_column not in work.columns:
+            raise ValueError(f"Frame has no '{time_column}' column or index to resample on")
+        work[time_column] = pd.to_datetime(work[time_column], utc=True)
+
+        columns = set(work.columns)
+        selects = [f'time_bucket(INTERVAL \'{interval}\', "{time_column}") AS "{time_column}"']
+        if "open" in columns:
+            selects.append(f'arg_min("open", "{time_column}") AS "open"')
+        if "high" in columns:
+            selects.append('max("high") AS "high"')
+        if "low" in columns:
+            selects.append('min("low") AS "low"')
+        if "close" in columns:
+            selects.append(f'arg_max("close", "{time_column}") AS "close"')
+        if "volume" in columns:
+            selects.append('sum("volume") AS "volume"')
+        query = f"SELECT {', '.join(selects)} FROM frame GROUP BY 1 ORDER BY 1"
+
+        connection = duckdb.connect()
+        try:
+            connection.register("frame", work)
+            resampled = connection.execute(query).fetch_df()
+        finally:
+            connection.close()
+        resampled[time_column] = pd.to_datetime(resampled[time_column], utc=True)
+        return resampled.set_index(time_column)
+
+    def resample_market_frame(
+        self,
+        *,
+        symbol: str,
+        timeframe: str,
+        rule: str,
+        zone: str = "raw",
+        start_time: str | None = None,
+        end_time: str | None = None,
+        source: str | None = None,
+        role: str | None = None,
+        limit_snapshots: int | None = None,
+    ) -> pd.DataFrame:
+        """Load stored OHLCV from the lake and resample it to ``rule`` via DuckDB.
+
+        Convenience wrapper over :meth:`load_market_frame` +
+        :meth:`resample_ohlcv_frame` for building coarser timeframes (e.g. H1/H4
+        bars) on demand from finer cached data without re-fetching from MT5.
+        """
+        frame = self.load_market_frame(
+            symbol=symbol,
+            timeframe=timeframe,
+            zone=zone,
+            start_time=start_time,
+            end_time=end_time,
+            source=source,
+            role=role,
+            limit_snapshots=limit_snapshots,
+        )
+        return self.resample_ohlcv_frame(frame, rule)
 
     def list_dataset_manifests(
         self,

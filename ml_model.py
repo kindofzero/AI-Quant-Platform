@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import functools
 import logging
 import os
 from dataclasses import dataclass
@@ -20,6 +21,25 @@ from training.model_registry import FileModelRegistry, ModelRegistryEntry
 
 
 FEATURE_COLUMNS = LEGACY_FEATURE_COLUMNS
+
+
+@functools.lru_cache(maxsize=1)
+def _detect_catboost_task_type() -> str:
+    """Return ``"GPU"`` when CatBoost can see a CUDA device, else ``"CPU"``.
+
+    Cached for the process: the probe is cheap but non-trivial and the answer
+    cannot change mid-run. Any failure (CPU-only CatBoost build, missing driver,
+    import error) falls back to ``"CPU"`` so training never hard-fails on GPU
+    detection.
+    """
+    try:
+        from catboost.utils import get_gpu_device_count
+
+        if int(get_gpu_device_count()) > 0:
+            return "GPU"
+    except Exception:  # pragma: no cover - depends on local CUDA/runtime
+        pass
+    return "CPU"
 
 
 @dataclass(slots=True)
@@ -80,7 +100,9 @@ class CatBoostMetaModel:
         )
         self.meta_dataset_builder = MetaLabelingDatasetBuilder(FEATURE_COLUMNS)
         self.feature_pipeline = FeaturePipeline(self.layer_toggles, self.feature_selection, self.gann_config)
-        self.model = self._new_model(thread_count=catboost_thread_count("gui"))
+        # Placeholder/inference container: kept on CPU so inference-only models
+        # loaded from disk never bind the GPU. fit() builds the GPU model.
+        self.model = self._new_model(thread_count=catboost_thread_count("gui"), task_type="CPU")
         self.logger = logging.getLogger(self.__class__.__name__)
         self._is_trained = False
         self._model_feature_columns: list[str] = []
@@ -90,17 +112,70 @@ class CatBoostMetaModel:
             self.load()
 
     @staticmethod
-    def _new_model(*, thread_count: int) -> CatBoostClassifier:
-        return CatBoostClassifier(
+    def _new_model(
+        *,
+        thread_count: int,
+        task_type: str | None = None,
+        iterations: int = 250,
+        early_stopping_rounds: int | None = 50,
+        random_seed: int = 42,
+    ) -> CatBoostClassifier:
+        """Build a CatBoost meta-model.
+
+        ``task_type=None`` auto-selects ``"GPU"`` when a CUDA device is visible
+        (cached probe) and ``"CPU"`` otherwise. Callers that must stay on CPU
+        (parallel walk-forward folds, which would otherwise contend for the single
+        GPU) pass ``"CPU"`` explicitly. ``early_stopping_rounds`` only takes effect
+        when an ``eval_set`` is supplied to ``fit`` -- it is a harmless no-op for
+        the full-data refit, which passes ``None``.
+        """
+        resolved_task_type = (task_type or _detect_catboost_task_type()).upper()
+        params: dict[str, object] = dict(
             loss_function="Logloss",
             eval_metric="AUC",
-            iterations=250,
+            iterations=int(iterations),
             depth=6,
             learning_rate=0.05,
-            random_seed=42,
+            random_seed=int(random_seed),
             thread_count=thread_count,
             verbose=False,
         )
+        if early_stopping_rounds:
+            params["early_stopping_rounds"] = int(early_stopping_rounds)
+        if resolved_task_type == "GPU":
+            params["task_type"] = "GPU"
+            params["devices"] = "0"
+        return CatBoostClassifier(**params)
+
+    @staticmethod
+    def _chronological_holdout(
+        x: pd.DataFrame,
+        y: pd.Series,
+        weights: pd.Series | None,
+        *,
+        val_fraction: float = 0.15,
+        min_rows: int = 120,
+    ) -> tuple[pd.DataFrame, pd.Series, pd.Series | None, pd.DataFrame, pd.Series] | None:
+        """Carve a *chronological* tail validation split for early stopping.
+
+        Rows are already time-ordered, so the last ``val_fraction`` of them are
+        strictly later than the training rows -- using that tail as the
+        early-stopping eval set is leakage-free (unlike a random split). Returns
+        ``None`` when there are too few rows or either side would be single-class,
+        in which case the caller fits on everything with no early stopping.
+        """
+        n = len(x)
+        if n < min_rows:
+            return None
+        split = int(n * (1.0 - val_fraction))
+        if split < 60 or n - split < 20:
+            return None
+        x_tr, x_val = x.iloc[:split], x.iloc[split:]
+        y_tr, y_val = y.iloc[:split], y.iloc[split:]
+        if y_tr.nunique() < 2 or y_val.nunique() < 2:
+            return None
+        w_tr = weights.iloc[:split] if weights is not None else None
+        return x_tr, y_tr, w_tr, x_val, y_val
 
     @property
     def feature_columns(self) -> list[str]:
@@ -226,13 +301,21 @@ class CatBoostMetaModel:
         d: float = 0.4,
         threshold: float = 1e-4,
     ) -> pd.Series:
-        weights = [1.0]
-        for k in range(1, min(len(series), 500)):
-            weight = -weights[-1] * (d - k + 1) / k
-            if abs(weight) < threshold:
-                break
-            weights.append(weight)
-        weights = np.array(weights[::-1], dtype=float)
+        # Fracdiff weights follow the recurrence w_0 = 1, w_k = w_{k-1}*(k-1-d)/k,
+        # which is a cumulative product -- computed here with np.cumprod instead of
+        # a Python loop. The threshold cut is preserved exactly: the original loop
+        # stopped at the first |w_k| < threshold *without* keeping that weight, so
+        # we slice up to (not including) the first sub-threshold index.
+        max_k = min(len(series), 500)
+        if max_k <= 1:
+            weights = np.array([1.0], dtype=float)
+        else:
+            k = np.arange(1, max_k, dtype=float)
+            full = np.concatenate(([1.0], np.cumprod((k - 1.0 - d) / k)))
+            below = np.abs(full) < threshold
+            cut = int(np.argmax(below)) if below.any() else full.size
+            weights = full[:cut] if cut > 0 else full
+        weights = weights[::-1]
         width = len(weights)
         values = series.astype(float).ffill()
         output = pd.Series(index=series.index, dtype=float)
@@ -378,17 +461,31 @@ class CatBoostMetaModel:
         if y_train.nunique() < 2 or y_test.empty:
             return None
 
-        fold_model = CatBoostClassifier(
-            loss_function="Logloss",
-            eval_metric="AUC",
-            iterations=200,
-            depth=6,
-            learning_rate=0.05,
-            random_seed=42 + split_id,
+        # Folds stay on CPU: they are small and already run concurrently across
+        # CPU cores (joblib threading), so routing them to the single GPU would add
+        # transfer overhead and make parallel folds contend for one device.
+        fold_model = self._new_model(
             thread_count=fold_thread_count,
-            verbose=False,
+            task_type="CPU",
+            iterations=200,
+            early_stopping_rounds=50,
+            random_seed=42 + split_id,
         )
-        fold_model.fit(x_train, y_train, sample_weight=weight_train)
+        # Early stopping on a leakage-free chronological tail of the *training*
+        # fold (never the test window). Deterministic w.r.t. thread_count, so the
+        # parallel path stays identical to the sequential one.
+        holdout = self._chronological_holdout(x_train, y_train, weight_train)
+        if holdout is not None:
+            x_fit, y_fit, w_fit, x_val, y_val = holdout
+            fold_model.fit(
+                x_fit,
+                y_fit,
+                sample_weight=w_fit,
+                eval_set=(x_val, y_val),
+                use_best_model=True,
+            )
+        else:
+            fold_model.fit(x_train, y_train, sample_weight=weight_train)
         preds = fold_model.predict_proba(x_test)[:, 1]
         predicted_class = (preds >= self.probability_threshold).astype(int)
         accuracy = float((predicted_class == y_test.to_numpy()).mean())
@@ -476,14 +573,55 @@ class CatBoostMetaModel:
         full_probabilities.loc[dataset_index] = probabilities.fillna(0.5)
         return WalkForwardResult(probabilities=full_probabilities, metrics=metrics)
 
+    def _fit_final_model(
+        self, x: pd.DataFrame, y: pd.Series, weights: pd.Series
+    ) -> CatBoostClassifier:
+        """Fit the production meta-model on GPU (when available) with early stopping.
+
+        Two-stage so early stopping never costs us the most recent data:
+
+        1. **Probe** -- fit on the earlier rows with the chronological tail as an
+           early-stopping eval set to discover the best iteration count.
+        2. **Refit** a fresh model on *all* rows, capped at that iteration count
+           (no eval set, so no data is held out of the shipped model).
+
+        When there is too little data to hold out, fall back to a single full-data
+        fit at the default iteration budget.
+        """
+        thread_count = catboost_thread_count("training")
+        task_type = _detect_catboost_task_type()
+        best_iterations = 250
+        holdout = self._chronological_holdout(x, y, weights)
+        if holdout is not None:
+            x_fit, y_fit, w_fit, x_val, y_val = holdout
+            probe = self._new_model(
+                thread_count=thread_count,
+                task_type=task_type,
+                iterations=250,
+                early_stopping_rounds=50,
+            )
+            probe.fit(
+                x_fit, y_fit, sample_weight=w_fit, eval_set=(x_val, y_val), use_best_model=True
+            )
+            best = probe.get_best_iteration()
+            if best is not None and int(best) > 0:
+                best_iterations = int(best) + 1
+        final = self._new_model(
+            thread_count=thread_count,
+            task_type=task_type,
+            iterations=best_iterations,
+            early_stopping_rounds=None,
+        )
+        final.fit(x, y, sample_weight=weights)
+        return final
+
     def fit(self, df: pd.DataFrame) -> None:
         x, y, weights = self.build_dataset(df)
         if x.empty or y.nunique() < 2:
             self.logger.warning("Skipping CatBoost training: insufficient labeled samples")
             self._is_trained = False
             return
-        self.model = self._new_model(thread_count=catboost_thread_count("training"))
-        self.model.fit(x, y, sample_weight=weights)
+        self.model = self._fit_final_model(x, y, weights)
         self._model_feature_columns = list(x.columns)
         self.save()
         self._is_trained = True
