@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from ui_leaderboard_formatting import (
+from ui_controllers.leaderboard.ui_leaderboard_formatting import (
     leaderboard_drawdown_amount,
     leaderboard_drawdown_fraction,
     leaderboard_float,

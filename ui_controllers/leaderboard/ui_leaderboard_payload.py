@@ -7,7 +7,7 @@ from typing import Callable
 import pandas as pd
 
 from stack_aliases import LEGACY_MAMBA_STYLE_FAMILY, MAMBA_STYLE_FAMILY, canonical_stack_family
-from ui_leaderboard_formatting import (
+from ui_controllers.leaderboard.ui_leaderboard_formatting import (
     build_leaderboard_tree_record,
     format_leaderboard_best,
     leaderboard_zero_filter_reason,

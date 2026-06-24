@@ -5,7 +5,7 @@ import time
 import tkinter as tk
 from typing import Any
 
-from ui_leaderboard_payload import load_leaderboard_payload
+from ui_controllers.leaderboard.ui_leaderboard_payload import load_leaderboard_payload
 
 
 def refresh_leaderboard(ui: Any, *, silent: bool = False, force: bool = False) -> None:

@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from training.experiment_leaderboard import ExperimentLeaderboard
-from ui_leaderboard_formatting import leaderboard_text
+from ui_controllers.leaderboard.ui_leaderboard_formatting import leaderboard_text
 
 DELETE_KEY_FIELDS = (
     "created_at",

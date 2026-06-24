@@ -7,7 +7,7 @@ from pathlib import Path
 from tkinter import ttk
 from typing import Any
 
-from ui_leaderboard_formatting import format_compact_number
+from ui_controllers.leaderboard.ui_leaderboard_formatting import format_compact_number
 from ui_table_schemas import TREE_HEADING_LABELS
 
 

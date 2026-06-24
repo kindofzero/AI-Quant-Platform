@@ -11,21 +11,21 @@ import pandas as pd
 
 from performance_score import calculate_backtest_score
 from stack_aliases import canonical_stack_family
-from ui_leaderboard_controller import (
+from ui_controllers.leaderboard.ui_leaderboard_controller import (
     handle_leaderboard_error,
     load_leaderboard_payload_for_ui,
     refresh_leaderboard,
     run_scheduled_leaderboard_refresh,
     schedule_leaderboard_refresh,
 )
-from ui_leaderboard_delete import (
+from ui_controllers.leaderboard.ui_leaderboard_delete import (
     delete_leaderboard_backtests,
     is_deletable_leaderboard_backtest,
     leaderboard_delete_key,
     split_deletable_rows,
 )
-from ui_leaderboard_details import format_leaderboard_run_details
-from ui_leaderboard_formatting import (
+from ui_controllers.leaderboard.ui_leaderboard_details import format_leaderboard_run_details
+from ui_controllers.leaderboard.ui_leaderboard_formatting import (
     format_leaderboard_best,
     leaderboard_drawdown_amount,
     leaderboard_drawdown_fraction,
@@ -34,14 +34,14 @@ from ui_leaderboard_formatting import (
     leaderboard_text,
     leaderboard_zero_filter_reason,
 )
-from ui_leaderboard_hidden import (
+from ui_controllers.leaderboard.ui_leaderboard_hidden import (
     HIDDEN_LEADERBOARD_COLUMN_WIDTHS,
     HIDDEN_LEADERBOARD_COLUMNS,
     build_hidden_leaderboard_values,
 )
-from ui_leaderboard_panel import build_leaderboard_panel
-from ui_leaderboard_renderer import apply_leaderboard_payload
-from ui_leaderboard_run_loader import build_leaderboard_run_restore_plan
+from ui_controllers.leaderboard.ui_leaderboard_panel import build_leaderboard_panel
+from ui_controllers.leaderboard.ui_leaderboard_renderer import apply_leaderboard_payload
+from ui_controllers.leaderboard.ui_leaderboard_run_loader import build_leaderboard_run_restore_plan
 from ui_table_schemas import (
     LEADERBOARD_DEFAULT_DESC_COLUMNS,
     LEADERBOARD_NUMERIC_SORT_COLUMNS,
