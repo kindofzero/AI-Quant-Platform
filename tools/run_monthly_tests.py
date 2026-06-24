@@ -1,5 +1,12 @@
 #!/usr/bin/env python
 """Run monthly backtests for 2026 and collect results."""
+
+import sys as _sys
+from pathlib import Path as _Path
+_ROOT=_Path(__file__).resolve().parents[1]
+if str(_ROOT) not in _sys.path:
+    _sys.path.insert(0, str(_ROOT))
+
 import csv
 import json
 import os

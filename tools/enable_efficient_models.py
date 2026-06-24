@@ -1,3 +1,10 @@
+
+import sys as _sys
+from pathlib import Path as _Path
+_ROOT=_Path(__file__).resolve().parents[1]
+if str(_ROOT) not in _sys.path:
+    _sys.path.insert(0, str(_ROOT))
+
 import os
 import re
 
@@ -7,15 +14,13 @@ files_to_modify = [
 ]
 
 replacements_py = [
-    (re.compile(r'"enable_mamba_layer":\s*True'), '"enable_mamba_layer": False'),
-    (re.compile(r'"enable_timesnet_layer":\s*True'), '"enable_timesnet_layer": False'),
-    (re.compile(r'"enable_gru_layer":\s*True'), '"enable_gru_layer": False')
+    (re.compile(r'"enable_timesnet_layer":\s*False'), '"enable_timesnet_layer": True'),
+    (re.compile(r'"enable_gru_layer":\s*False'), '"enable_gru_layer": True')
 ]
 
 replacements_json = [
-    (re.compile(r'"enable_mamba_layer":\s*true'), '"enable_mamba_layer": false'),
-    (re.compile(r'"enable_timesnet_layer":\s*true'), '"enable_timesnet_layer": false'),
-    (re.compile(r'"enable_gru_layer":\s*true'), '"enable_gru_layer": false')
+    (re.compile(r'"enable_timesnet_layer":\s*false'), '"enable_timesnet_layer": true'),
+    (re.compile(r'"enable_gru_layer":\s*false'), '"enable_gru_layer": true')
 ]
 
 for filepath in files_to_modify:

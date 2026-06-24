@@ -1,5 +1,12 @@
 #!/usr/bin/env python
 """Ultra-fast sweep: XAUUSD M0041."""
+
+import sys as _sys
+from pathlib import Path as _Path
+_ROOT=_Path(__file__).resolve().parents[1]
+if str(_ROOT) not in _sys.path:
+    _sys.path.insert(0, str(_ROOT))
+
 import csv, json, os, subprocess, sys, tempfile, time
 from itertools import product
 from pathlib import Path
