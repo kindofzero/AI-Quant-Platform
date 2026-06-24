@@ -10,7 +10,6 @@ from stack_aliases import (
     canonical_stack_family,
 )
 
-
 _IMPORTANT_LAYER_SET = {
     "feature_pipeline",
     "triple_barrier_labeling",
@@ -160,9 +159,13 @@ def _model_context(status: dict[str, Any]) -> dict[str, Any]:
         "has_core_stack": bool(status.get("has_core_stack", False)),
         "artifact_exists": dict(status.get("artifact_exists", {}) or {}),
         "feature_contract": feature_contract,
-        "feature_profile_hash": _clean(feature_contract.get("feature_profile_hash", status.get("feature_profile_hash", ""))),
+        "feature_profile_hash": _clean(
+            feature_contract.get("feature_profile_hash", status.get("feature_profile_hash", ""))
+        ),
         "feature_count": feature_contract.get("feature_count", status.get("feature_count", "")),
-        "feature_set_version_id": _clean(feature_contract.get("feature_set_version_id", status.get("feature_set_version_id", ""))),
+        "feature_set_version_id": _clean(
+            feature_contract.get("feature_set_version_id", status.get("feature_set_version_id", ""))
+        ),
     }
 
 
@@ -192,14 +195,18 @@ def evaluate_model_compatibility(status: dict[str, Any], config: Any) -> ModelCo
             severity="danger" if summary_status in {"corrupt", "error"} else "warning",
             summary="Cannot prove model compatibility because trained model metadata is missing or incomplete.",
             issues=[f"model_status={summary_status or 'unknown'}"],
-            recommendations=["Select a trained model with complete metadata or retrain the model with the current scenario."],
+            recommendations=[
+                "Select a trained model with complete metadata or retrain the model with the current scenario."
+            ],
             current_context=current,
             model_context=model,
         )
 
     if model["stack_family"] != current["stack_family"]:
         severity = "danger"
-        _append_mismatch(issues, "Stack family mismatch", model["stack_family"], current["stack_family"], severity_hint="danger")
+        _append_mismatch(
+            issues, "Stack family mismatch", model["stack_family"], current["stack_family"], severity_hint="danger"
+        )
 
     for label, key in (
         ("Scenario mismatch", "scenario"),
@@ -227,14 +234,20 @@ def evaluate_model_compatibility(status: dict[str, Any], config: Any) -> ModelCo
             severity = "warning"
         issues.append("Current GUI enables layers that were not stored in this model: " + ", ".join(missing_in_model))
         if any(layer not in _RUNTIME_ONLY_LAYERS for layer in missing_in_model):
-            recommendations.append("For a clean comparison, retrain a new model version with the currently enabled layers.")
+            recommendations.append(
+                "For a clean comparison, retrain a new model version with the currently enabled layers."
+            )
         else:
-            recommendations.append("Runtime-only layers can be tested separately, but compare them on the same dates and model.")
+            recommendations.append(
+                "Runtime-only layers can be tested separately, but compare them on the same dates and model."
+            )
     if missing_in_current:
         if severity != "danger":
             severity = "warning"
         issues.append("The model was trained with layers currently disabled in GUI: " + ", ".join(missing_in_current))
-        recommendations.append("Use the trained model's saved settings or apply the same scenario before backtesting/live.")
+        recommendations.append(
+            "Use the trained model's saved settings or apply the same scenario before backtesting/live."
+        )
 
     model_feature_hash = _clean(model.get("feature_profile_hash", ""))
     current_feature_hash = _clean(current.get("feature_profile_hash", ""))
@@ -248,25 +261,37 @@ def evaluate_model_compatibility(status: dict[str, Any], config: Any) -> ModelCo
             f"model_hash={model_feature_hash} | current_hash={current_feature_hash} | "
             f"model_features={model_feature_count or '-'} | current_features={current_feature_count or '-'}"
         )
-        recommendations.append("For fair results, load the model's saved settings or retrain after changing features/layers.")
+        recommendations.append(
+            "For fair results, load the model's saved settings or retrain after changing features/layers."
+        )
     elif model_feature_count and current_feature_count and str(model_feature_count) != str(current_feature_count):
         if severity != "danger":
             severity = "warning"
         issues.append(f"Feature count differs: model={model_feature_count} | current={current_feature_count}")
-        recommendations.append("Feature count changed; compare carefully and retrain for a clean apples-to-apples test.")
+        recommendations.append(
+            "Feature count changed; compare carefully and retrain for a clean apples-to-apples test."
+        )
     elif not model_feature_hash:
         if severity != "danger":
             severity = "warning"
         issues.append("Model has no stored feature contract; it may be an older model version.")
-        recommendations.append("Old models can still be tested, but retrain important candidates to store a full feature contract.")
+        recommendations.append(
+            "Old models can still be tested, but retrain important candidates to store a full feature contract."
+        )
 
     artifacts = dict(model.get("artifact_exists", {}) or {})
     if artifacts:
-        missing_core = [key for key in ("catboost", "director", "sequence", "trees") if key in artifacts and not bool(artifacts.get(key))]
+        missing_core = [
+            key
+            for key in ("catboost", "director", "sequence", "trees")
+            if key in artifacts and not bool(artifacts.get(key))
+        ]
         if "catboost" in missing_core or ("director" in missing_core and "sequence" in missing_core):
             severity = "danger"
             issues.append("Core model artifacts are missing: " + ", ".join(missing_core))
-            recommendations.append("Do not use this model for live trading until artifacts are restored or the model is retrained.")
+            recommendations.append(
+                "Do not use this model for live trading until artifacts are restored or the model is retrained."
+            )
 
     if not issues:
         return ModelCompatibilityResult(
@@ -274,20 +299,26 @@ def evaluate_model_compatibility(status: dict[str, Any], config: Any) -> ModelCo
             severity="good",
             summary="Selected model metadata matches the current GUI stack settings.",
             issues=[],
-            recommendations=["You can backtest or run live with this model; still validate with MT5 parity before real money."],
+            recommendations=[
+                "You can backtest or run live with this model; still validate with MT5 parity before real money."
+            ],
             current_context=current,
             model_context=model,
         )
 
     if severity == "danger":
-        summary = "Selected model is not aligned with the current GUI setup. Use its saved settings or retrain before live."
+        summary = (
+            "Selected model is not aligned with the current GUI setup. Use its saved settings or retrain before live."
+        )
         status_text = "mismatch"
     else:
         summary = "Selected model differs from the current GUI setup. Backtest is allowed, but results may not be apples-to-apples."
         status_text = "warning"
 
     if not recommendations:
-        recommendations.append("Load the selected model settings, then rerun Python and MT5 backtests on the same period.")
+        recommendations.append(
+            "Load the selected model settings, then rerun Python and MT5 backtests on the same period."
+        )
 
     return ModelCompatibilityResult(
         status=status_text,

@@ -6,17 +6,17 @@ from typing import Any
 from ml_model import CatBoostMetaModel
 from models.exits.ai_exit_model import AIExitModel, AIExitModelConfig
 from models.regime.ml_regime_classifier import RegimeMLClassifier, RegimeMLConfig
-from models.sequence.lstm_model import SequenceModelConfig, SequenceProbabilityModel
 from models.sequence.linux_mamba3_sidecar import LinuxMamba3SequenceSidecar
+from models.sequence.lstm_model import SequenceModelConfig, SequenceProbabilityModel
 from models.sequence.mamba_style_director import MambaStyleDirectorConfig, MambaStyleDirectorStack
-from models.sequence.multi_arch_stack import MultiArchStackConfig, MultiArchitectureSequenceStack
+from models.sequence.multi_arch_stack import MultiArchitectureSequenceStack, MultiArchStackConfig
 from models.sequence.next_gen_director import NextGenDirectorConfig, NextGenDirectorStack
 from models.sequence.wsl_mamba2_sidecar import WSLMamba2SequenceSidecar
 from models.sequence.xlstm_chronos_lab_director import XLSTMChronosLabDirectorConfig, XLSTMChronosLabDirectorStack
 from models.tabular.tree_ensemble import TreeProbabilityEnsemble
-from signal_engine import SignalEngine
 from serving.mamba2_wsl.client import Mamba2BridgeClient
 from serving.mamba3_linux.client import Mamba3BridgeClient
+from signal_engine import SignalEngine
 from stack_aliases import ADVANCED_STACK_FAMILIES, is_mamba_style_family
 
 
@@ -39,7 +39,10 @@ class SignalStackFactory:
         from models.foundation.next_gen_foundation_service import NextGenFoundationConfig
         from models.rl.finrl_policy import FinRLPolicyConfig, FinRLPolicyLayer
         from serving.market_intelligence.orchestrator import MarketIntelligenceOrchestrator
-        from serving.market_intelligence.risk_execution_service import RLRiskExecutionService, RLRiskExecutionServiceConfig
+        from serving.market_intelligence.risk_execution_service import (
+            RLRiskExecutionService,
+            RLRiskExecutionServiceConfig,
+        )
         from serving.market_intelligence.sentiment_service import NewsSentimentService, SentimentServiceConfig
         from serving.market_intelligence.unsupervised_regime_service import (
             UnsupervisedRegimeService,

@@ -11,7 +11,6 @@ from feature_contract import validate_feature_contract
 from model_artifact_health import validate_model_artifact_health
 from monitoring.drift_detection import drift_report
 
-
 PASSING_STATUSES = {"trained"}
 REVIEW_STATUSES = {"trained_with_warnings"}
 BLOCKED_STATUSES = {"", "failed", "error", "fallback", "trained_with_fallback", "quality_failed"}

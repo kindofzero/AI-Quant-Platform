@@ -17,8 +17,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from datasets.builders.dataset_manifest import DatasetManifest, DatasetManifestStore
-from models.sequence.multi_arch_stack import MultiArchStackConfig, MultiArchitectureSequenceStack
-
+from models.sequence.multi_arch_stack import MultiArchitectureSequenceStack, MultiArchStackConfig
 
 RESERVED_FEATURE_COLUMNS = {
     "time",

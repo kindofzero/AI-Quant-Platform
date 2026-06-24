@@ -9,7 +9,6 @@ from typing import Any
 from training.experiment_leaderboard import ExperimentLeaderboard
 from ui_leaderboard_formatting import leaderboard_text
 
-
 DELETE_KEY_FIELDS = (
     "created_at",
     "run_type",

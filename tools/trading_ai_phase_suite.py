@@ -33,7 +33,6 @@ from sklearn.linear_model import ElasticNet, RidgeClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-
 RESERVED_COLUMNS = {
     "time",
     "label",
@@ -590,7 +589,7 @@ def run(args: argparse.Namespace) -> Path:
         },
         "phase3_baselines": baseline_result,
         "phase4_5_deep_sequence": {
-            "implemented_architectures": ["slstm", "vlstm", "patchtst", "tft", "gru", "mamba"],
+            "implemented_architectures": ["slstm", "vlstm", "patchtst", "tft"],
             "runner": str((PROJECT_ROOT / "tools" / "deep_sequence_research_runner.py").resolve()),
             "recommended_command": (
                 "python tools\\deep_sequence_research_runner.py "

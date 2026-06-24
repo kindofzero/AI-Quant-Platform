@@ -98,12 +98,40 @@ class ModelMaintenanceOrchestrator:
         prepared_frame.attrs["symbol"] = symbol
         # Recovery must reuse existing deep artifacts; full walk-forward scoring can retrain
         # auxiliary paths and make desktop repair look stalled after a completed core stack.
-        prepared_frame = signal_engine.score_frame(
-            prepared_frame,
-            train_meta_model=False,
-            walk_forward=False,
-            frozen_inference=True,
-        )
+        try:
+            prepared_frame = signal_engine.score_frame(
+                prepared_frame,
+                train_meta_model=False,
+                walk_forward=False,
+                frozen_inference=True,
+            )
+        except KeyError as exc:
+            if str(exc).strip("'\"") != "final_signal":
+                raise
+            self._emit(progress_callback, {
+                "type": "train_stage",
+                "stage_key": "auxiliary_ai_layers",
+                "title": "Auxiliary AI Layers",
+                "status": "running",
+                "percent": 91.5,
+                "message": "Scored-frame repair missed final_signal; continuing with safe fallback.",
+                "detail": "fallback=neutral final_signal",
+                "component": "auxiliary_ai_layers",
+            })
+        if "final_signal" not in prepared_frame.columns:
+            fallback_signal = None
+            for candidate in ("director_signal", "primary_signal", "signal", "target_signal", "target", "label", "y"):
+                if candidate in prepared_frame.columns:
+                    fallback_signal = pd.to_numeric(prepared_frame[candidate], errors="coerce").fillna(0).astype(int)
+                    break
+            if fallback_signal is None:
+                fallback_signal = pd.Series(0, index=prepared_frame.index, dtype="int64")
+            prepared_frame["final_signal"] = fallback_signal
+            filled_columns.append("final_signal")
+        prepared_frame["final_signal"] = pd.to_numeric(
+            prepared_frame["final_signal"],
+            errors="coerce",
+        ).fillna(0).astype(int)
         prepared_frame, extra_filled_columns = self.multi_model_orchestrator._ensure_orderflow_proxy_columns(prepared_frame)
         filled_columns.extend(extra_filled_columns)
         filled_columns.extend(

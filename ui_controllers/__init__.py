@@ -1,4 +1,5 @@
 from .backtest_controller import BacktestController
+from .common_controller import UiCommonController
 from .compute_device_controller import ComputeDeviceController
 from .diagnostics_controller import DiagnosticsController
 from .info_controller import InfoController
@@ -19,7 +20,6 @@ from .startup_controller import StartupController
 from .style_controller import UiStyleController
 from .symbol_scanner_controller import SymbolScannerController
 from .task_monitor_controller import TaskMonitorController
-from .common_controller import UiCommonController
 from .training_catalog_controller import TrainingCatalogController
 from .training_controller import TrainingController
 from .training_monitor_controller import TrainingMonitorController

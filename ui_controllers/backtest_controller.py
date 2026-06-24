@@ -1,17 +1,16 @@
 from __future__ import annotations
-from stack_aliases import canonical_stack_family
 
-import json
-import math
-import time
+import tkinter as tk
 from datetime import date, datetime
 from pathlib import Path
 from tkinter import messagebox, ttk
 from typing import Any
-import tkinter as tk
 
+from layer_presets import apply_stack_scenario
 from performance_score import calculate_backtest_score
-from stack_aliases import LEGACY_MAMBA_STYLE_SETTINGS_KEY, MAMBA_STYLE_SETTINGS_KEY
+from runtime.job_client import LocalJobClient
+from runtime.job_worker import JobWorker
+from stack_aliases import LEGACY_MAMBA_STYLE_SETTINGS_KEY, MAMBA_STYLE_SETTINGS_KEY, canonical_stack_family
 from ui_table_schemas import (
     BACKTEST_DEFAULT_DESC_COLUMNS,
     BACKTEST_NUMERIC_SORT_COLUMNS,
@@ -740,7 +739,7 @@ class BacktestController:
             )
 
     def _run_backtest(self) -> None:
-            self._append_log(f"DIAG: _run_backtest called")
+            self._append_log("DIAG: _run_backtest called")
             self._sync_layer_toggles_to_config()
             symbols = self._selected_symbols()
             if not symbols:
@@ -1241,7 +1240,7 @@ class BacktestController:
             initial_deposit = float(payload.get("initial_deposit", 0.0))
             risk_per_trade = float(payload.get("risk_per_trade", self.config.risk_per_trade))
             entry_confidence_threshold = float(payload.get("entry_confidence_threshold", self.config.entry_confidence_threshold))
-            forward_mode = bool(payload.get("forward_mode", self.config.backtest_forward_mode))
+            _forward_mode = bool(payload.get("forward_mode", self.config.backtest_forward_mode))
             lot_mode = str(payload.get("lot_mode", "auto"))
             fixed_lot = float(payload.get("fixed_lot", 0.0))
             requested_engine = str(payload.get("backtest_engine", getattr(self.config, "backtest_engine", "custom_event")) or "custom_event")
@@ -1277,8 +1276,8 @@ class BacktestController:
             if score < 0.0:
                 score = calculate_backtest_score(stats, initial_deposit=initial_deposit)
             model_id = self._model_display_id_from_sources(model_status, payload)
-            director_snapshot = self._extract_director_snapshot(payload)
-            details_text = (
+            _director_snapshot = self._extract_director_snapshot(payload)
+            _details_text = (
                 f"profit={net_pnl:.2f} | "
                 f"total_return={total_return_pct:.2f}% | "
                 f"sharpe={sharpe_text} ({sharpe_status}) | "
@@ -1321,7 +1320,7 @@ class BacktestController:
                 f"{drawdown_amount:.2f}",
                 f"{drawdown:.2%}",
             )
-            item_id = self._append_backtest_row(row_values, dict(payload), (self._backtest_sharpe_tag(stats),))
+            _item_id = self._append_backtest_row(row_values, dict(payload), (self._backtest_sharpe_tag(stats),))
             self._apply_hud_rows(list(payload.get("hud_rows", [])))
             self._apply_model_health_rows(list(payload.get("model_health_rows", [])))
 
@@ -1361,13 +1360,13 @@ class BacktestController:
             initial_deposit = float(payload.get("initial_deposit", 0.0))
             risk_per_trade = float(payload.get("risk_per_trade", self.config.risk_per_trade))
             entry_confidence_threshold = float(payload.get("entry_confidence_threshold", self.config.entry_confidence_threshold))
-            forward_mode = bool(payload.get("forward_mode", self.config.backtest_forward_mode))
+            _forward_mode = bool(payload.get("forward_mode", self.config.backtest_forward_mode))
             lot_mode = str(payload.get("lot_mode", "auto"))
             fixed_lot = float(payload.get("fixed_lot", 0.0))
             active_layers = list(payload.get("active_layers", []))
             model_status = dict(payload.get("model_status", {}))
             stats = dict(payload.get("stats", {}) or {})
-            director_snapshot = self._extract_director_snapshot(payload)
+            _director_snapshot = self._extract_director_snapshot(payload)
             period_text = (
                 f"{start_date}..{end_date}"
                 if start_date and end_date
@@ -1442,7 +1441,7 @@ class BacktestController:
                 f"{drawdown_amount:.2f}" if stats else "-",
                 f"{drawdown:.2%}" if drawdown_value is not None else "-",
             )
-            item_id = self._append_backtest_row(row_values, dict(payload), (self._backtest_sharpe_tag(stats),))
+            _item_id = self._append_backtest_row(row_values, dict(payload), (self._backtest_sharpe_tag(stats),))
             self._apply_hud_rows(list(payload.get("hud_rows", [])))
             self._apply_model_health_rows(list(payload.get("model_health_rows", [])))
 
@@ -1512,7 +1511,7 @@ class BacktestController:
             score = self._leaderboard_float(stats.get("score"), default=-1.0)
             if score < 0.0:
                 score = calculate_backtest_score(stats, initial_deposit=initial_deposit)
-            details_text = (
+            _details_text = (
                 f"research=gann_standalone | modules={', '.join(gann_modules) if gann_modules else 'none'} | "
                 f"total_return={total_return_pct:.2f}% | sharpe={sharpe_text} ({sharpe_status}) | "
                 f"sortino={sortino_text} | calmar={calmar_text} | expectancy={expectancy_text} | "
@@ -1549,7 +1548,7 @@ class BacktestController:
                 f"{drawdown_amount:.2f}",
                 f"{drawdown:.2%}",
             )
-            item_id = self._append_backtest_row(row_values, dict(payload), (self._backtest_sharpe_tag(stats),))
+            _item_id = self._append_backtest_row(row_values, dict(payload), (self._backtest_sharpe_tag(stats),))
             self.mode_var.set("Gann Backtest")
             self.signal_var.set(f"{symbol}: {int(float(stats.get('trades', 0.0)))} Gann trades")
             self._append_log(

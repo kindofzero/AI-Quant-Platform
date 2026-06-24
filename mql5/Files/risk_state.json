@@ -1,0 +1,11 @@
+{
+  "timestamp_utc": "2026-06-16T18:15:41Z",
+  "risk_multiplier": 0.2,
+  "mode": "spread_stress",
+  "reason": "spread_above_gate",
+  "spread_points": 77.99999999997453,
+  "max_spread_points": 60.0,
+  "volatility_ratio": 1.110003,
+  "symbol": "XAUEUR",
+  "timeframe": "M15"
+}

@@ -84,8 +84,8 @@ class Mamba3Runtime(Mamba2Runtime):
             "ready": False,
         }
         try:
-            import torch
             import mamba_ssm
+            import torch
 
             self._import_mamba3()
             payload.update(
@@ -103,7 +103,6 @@ class Mamba3Runtime(Mamba2Runtime):
         return payload
 
     def _build_trading_model(self, input_size: int, d_model: int) -> Any:
-        import torch
         from torch import nn
 
         d_model = max(64, int(d_model or self.d_model))

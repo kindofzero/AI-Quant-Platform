@@ -6,10 +6,12 @@ from typing import Callable
 import numpy as np
 import pandas as pd
 
-from strategies import _rsi, _true_range, _zscore
-from features.scalper import SCALPER_FEATURE_COLUMNS, build_scalper_features
-from features.gann.cycles import CYCLE_FEATURE_COLUMNS, build_cycle_features
 from features.cowan import COWAN_FEATURE_COLUMNS, build_cowan_features
+from features.gann.cycles import CYCLE_FEATURE_COLUMNS, build_cycle_features
+from features.scalper import SCALPER_FEATURE_COLUMNS, build_scalper_features
+from features.rm_structure import RM_STRUCTURE_COLUMNS, build_rm_structure_features
+from features.pairs_spread import PAIRS_SPREAD_COLUMNS, PairsSpreadAnalyzer
+from strategies import _rsi, _true_range, _zscore
 
 
 def _safe_ratio(numerator: pd.Series, denominator: pd.Series) -> pd.Series:
@@ -165,6 +167,29 @@ def _minutes_to_daily_event(index: pd.Index, event_minute: int) -> pd.Series:
     return signed.astype(float)
 
 
+
+def _rm_structure_stack(frame: pd.DataFrame) -> pd.DataFrame:
+    return build_rm_structure_features(frame)
+
+
+def _pairs_spread_stack(frame: pd.DataFrame) -> pd.DataFrame:
+    close = pd.to_numeric(frame.get("close"), errors="coerce").astype(float)
+    if close.empty:
+        for column in PAIRS_SPREAD_COLUMNS:
+            frame[column] = 0.0
+        return frame
+    reference = None
+    for column in ("reference_close", "pair_close", "dxy_close", "us100_close", "btc_close", "xau_close"):
+        if column in frame.columns:
+            reference = pd.to_numeric(frame[column], errors="coerce").astype(float)
+            break
+    if reference is None or reference.dropna().empty:
+        reference = close.rolling(96, min_periods=24).mean().bfill().ffill()
+    features = PairsSpreadAnalyzer().compute_pair_features(close, reference)
+    for column in PAIRS_SPREAD_COLUMNS:
+        frame[column] = pd.to_numeric(features.get(column, 0.0), errors="coerce").replace([np.inf, -np.inf], np.nan).fillna(0.0)
+    return frame
+
 @dataclass(frozen=True, slots=True)
 class FeatureBuilderSpec:
     key: str
@@ -311,10 +336,7 @@ def _calendar_session_stack(frame: pd.DataFrame) -> pd.DataFrame:
     index = pd.DatetimeIndex(frame.index)
     day_of_week = pd.Series(index.dayofweek, index=frame.index, dtype=float)
     hour = pd.Series(index.hour, index=frame.index, dtype=float)
-    minute = pd.Series(index.minute, index=frame.index, dtype=float)
-    month = pd.Series(index.month, index=frame.index, dtype=float)
     week_of_year = pd.Series(index.isocalendar().week.astype(int), index=frame.index, dtype=float)
-    asia, europe, us, overlap = _session_hour_flags(frame.index)
     calendar_features = pd.DataFrame(
         {
             "day_of_week": day_of_week,
@@ -323,16 +345,8 @@ def _calendar_session_stack(frame: pd.DataFrame) -> pd.DataFrame:
             "hour": hour,
             "hour_sin": np.sin(2 * np.pi * hour / 24.0),
             "hour_cos": np.cos(2 * np.pi * hour / 24.0),
-            "minute_sin": np.sin(2 * np.pi * minute / 60.0),
-            "minute_cos": np.cos(2 * np.pi * minute / 60.0),
-            "month_sin": np.sin(2 * np.pi * month / 12.0),
-            "month_cos": np.cos(2 * np.pi * month / 12.0),
             "week_of_year_sin": np.sin(2 * np.pi * week_of_year / 52.0),
             "week_of_year_cos": np.cos(2 * np.pi * week_of_year / 52.0),
-            "session_asia": asia,
-            "session_europe": europe,
-            "session_us": us,
-            "session_overlap": overlap,
         },
         index=frame.index,
     )
@@ -799,7 +813,7 @@ def _robust_zscore(series: pd.Series, window: int = 96) -> pd.Series:
 
 
 def _anomaly_inefficiency_stack(frame: pd.DataFrame) -> pd.DataFrame:
-    close = frame["close"].astype(float)
+    _close = frame["close"].astype(float)
     high = frame["high"].astype(float)
     low = frame["low"].astype(float)
     volume = frame["volume"].astype(float)
@@ -996,6 +1010,20 @@ def get_default_feature_builders() -> list[FeatureBuilderSpec]:
             apply=_identity,
         ),
         FeatureBuilderSpec(
+            key="rm_structure_stack",
+            title="RM Structure",
+            description="Lightweight volatility regime, momentum quality, mean-reversion pressure, breakout probability and VWAP distance features.",
+            columns=RM_STRUCTURE_COLUMNS,
+            apply=_rm_structure_stack,
+        ),
+        FeatureBuilderSpec(
+            key="pairs_spread_stack",
+            title="Pairs Spread",
+            description="Lightweight pair-spread and correlation proxy features with safe fallback when reference symbols are unavailable.",
+            columns=tuple(PAIRS_SPREAD_COLUMNS),
+            apply=_pairs_spread_stack,
+        ),
+        FeatureBuilderSpec(
             key="return_stack",
             title="Return Stack",
             description="Multi-horizon simple and log returns.",
@@ -1066,13 +1094,6 @@ def get_default_feature_builders() -> list[FeatureBuilderSpec]:
             apply=_candle_volume_stack,
         ),
         FeatureBuilderSpec(
-            key="distribution_stack",
-            title="Distribution Shape",
-            description="Rolling skewness and kurtosis of returns.",
-            columns=("rolling_skew_20", "rolling_kurt_20"),
-            apply=_distribution_stack,
-        ),
-        FeatureBuilderSpec(
             key="trend_indicators_stack",
             title="Trend Indicators",
             description="MACD family, ADX and directional movement features.",
@@ -1096,7 +1117,7 @@ def get_default_feature_builders() -> list[FeatureBuilderSpec]:
         FeatureBuilderSpec(
             key="calendar_session_stack",
             title="Calendar and Sessions",
-            description="Day-of-week, hour cyclic encoding and market session flags.",
+            description="Day-of-week, hour cyclic encoding.",
             columns=(
                 "day_of_week",
                 "day_of_week_sin",
@@ -1104,16 +1125,8 @@ def get_default_feature_builders() -> list[FeatureBuilderSpec]:
                 "hour",
                 "hour_sin",
                 "hour_cos",
-                "minute_sin",
-                "minute_cos",
-                "month_sin",
-                "month_cos",
                 "week_of_year_sin",
                 "week_of_year_cos",
-                "session_asia",
-                "session_europe",
-                "session_us",
-                "session_overlap",
             ),
             apply=_calendar_session_stack,
         ),
@@ -1171,32 +1184,6 @@ def get_default_feature_builders() -> list[FeatureBuilderSpec]:
             apply=_smart_money_flow_cloud_stack,
         ),
         FeatureBuilderSpec(
-            key="gann_cycles_advanced_stack",
-            title="Gann + Cycles Advanced",
-            description="Gann angles, Square of 9 phase, lunar/planetary cycles plus LOV-inspired Hurst, Bartels stability, phase sync and cycle consensus.",
-            columns=(
-                "gann_angle_1x1",
-                "gann_angle_2x1",
-                "gann_square9_sin",
-                "gann_square9_cos",
-                "gann_lunar_cycle_sin",
-                "gann_lunar_cycle_cos",
-                "gann_planetary_resonance",
-                "gann_harmonic_resonance",
-                "gann_vibration_energy",
-                "gann_bartels_cycle_score",
-                *CYCLE_FEATURE_COLUMNS,
-            ),
-            apply=_gann_cycles_advanced_stack,
-        ),
-        FeatureBuilderSpec(
-            key="cowan_school_factor_stack",
-            title="Cowan School Factor Pack",
-            description="Cowan-inspired pentagonal phase, phi price-time geometry, harmonic resonance, platonic ratio fit and 5D residual stress proxies.",
-            columns=COWAN_FEATURE_COLUMNS,
-            apply=_cowan_school_factor_stack,
-        ),
-        FeatureBuilderSpec(
             key="statistical_edge_stack",
             title="Statistical Edge",
             description="Hurst exponent, entropy, fractal dimension, skewness, kurtosis, variance regimes and autocorrelation.",
@@ -1211,24 +1198,6 @@ def get_default_feature_builders() -> list[FeatureBuilderSpec]:
                 "stat_autocorr_20",
             ),
             apply=_statistical_edge_stack,
-        ),
-        FeatureBuilderSpec(
-            key="kalman_filter_stack",
-            title="Kalman Filter",
-            description="Adaptive denoising filter: smoothed price state, slope, residual/noise ratio, filter gain and trend confidence.",
-            columns=(
-                "kalman_price_atr",
-                "kalman_slope",
-                "kalman_slope_atr",
-                "kalman_residual",
-                "kalman_residual_atr",
-                "kalman_gain",
-                "kalman_noise_ratio",
-                "kalman_smoothness",
-                "kalman_trend_state",
-                "kalman_trend_confidence",
-            ),
-            apply=_kalman_filter_stack,
         ),
         FeatureBuilderSpec(
             key="frama_channel_stack",
@@ -1249,26 +1218,6 @@ def get_default_feature_builders() -> list[FeatureBuilderSpec]:
                 "frama_volume_signal",
             ),
             apply=_frama_channel_stack,
-        ),
-        FeatureBuilderSpec(
-            key="swing_anchored_vwap_stack",
-            title="Swing Anchored VWAP",
-            description="Dynamic swing-anchored VWAP: latest swing high/low anchor, adaptive EWVWAP, distance, slope, anchor age and pressure features.",
-            columns=(
-                "swing_vwap_distance_atr",
-                "swing_vwap_slope_atr",
-                "swing_vwap_residual_z_50",
-                "swing_vwap_dir",
-                "swing_vwap_flip",
-                "swing_vwap_anchor_age",
-                "swing_vwap_anchor_distance_atr",
-                "swing_vwap_alpha",
-                "swing_vwap_apt",
-                "swing_vwap_vol_ratio",
-                "swing_vwap_above",
-                "swing_vwap_pressure",
-            ),
-            apply=_swing_anchored_vwap_stack,
         ),
         FeatureBuilderSpec(
             key="anomaly_inefficiency_stack",
@@ -1360,7 +1309,7 @@ def get_default_feature_builders() -> list[FeatureBuilderSpec]:
             key="strategy_state",
             title="Strategy State",
             description="Strategy and regime-derived scores used by the meta-model.",
-            columns=("momentum_score", "mean_reversion_score", "primary_signal", "signal_strength", "regime_score", "regime_code"),
+            columns=("momentum_score", "mean_reversion_score", "signal_strength", "regime_score", "regime_code"),
             apply=_identity,
         ),
     ]

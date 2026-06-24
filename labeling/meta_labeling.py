@@ -22,8 +22,19 @@ class MetaLabelingDatasetBuilder:
         return 1.0 + volatility_rank + signal_weight
 
     def build(self, df: pd.DataFrame) -> MetaLabelingArtifacts:
-        signal_rows = df["primary_signal"] != 0
-        dataset = df.loc[signal_rows].copy()
+        frame = df.copy()
+        if "primary_signal" not in frame.columns:
+            if "signal_strength" in frame.columns:
+                signal = pd.to_numeric(frame["signal_strength"], errors="coerce").fillna(0.0)
+                frame["primary_signal"] = signal.apply(lambda value: 1 if value > 0 else (-1 if value < 0 else 0)).astype(int)
+            elif "close" in frame.columns:
+                close = pd.to_numeric(frame["close"], errors="coerce")
+                direction = close.pct_change().fillna(0.0)
+                frame["primary_signal"] = direction.apply(lambda value: 1 if value > 0 else (-1 if value < 0 else 0)).astype(int)
+            else:
+                frame["primary_signal"] = 1
+        signal_rows = frame["primary_signal"] != 0
+        dataset = frame.loc[signal_rows].copy()
         dataset = dataset.dropna(subset=self.feature_columns + ["meta_label"])
         if dataset.empty:
             return MetaLabelingArtifacts(

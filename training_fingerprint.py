@@ -9,7 +9,6 @@ from typing import Any
 from config import AppConfig
 from stack_aliases import canonical_stack_family
 
-
 FINGERPRINT_SCHEMA_VERSION = "training_fingerprint_v1"
 
 

@@ -1,24 +1,20 @@
 from __future__ import annotations
 
-import gc
-import json
 import sys
 import threading
-import time
-from datetime import date, datetime
-from pathlib import Path
-from tkinter import filedialog, messagebox, ttk
-from typing import Any
 import tkinter as tk
+from datetime import date
+from pathlib import Path
+from tkinter import filedialog, messagebox
+from typing import Any
 
-import pandas as pd
-
-from .training_monitor_controller import TrainingMonitorController
-from .training_recovery_controller import TrainingRecoveryController
-from .training_catalog_controller import TrainingCatalogController
-from .training_queue_controller import TrainingQueueController
-from .training_top_models_controller import TrainingTopModelsController
 from stack_aliases import canonical_stack_family, display_stack_family_name, is_advanced_stack_family
+
+from .training_catalog_controller import TrainingCatalogController
+from .training_monitor_controller import TrainingMonitorController
+from .training_queue_controller import TrainingQueueController
+from .training_recovery_controller import TrainingRecoveryController
+from .training_top_models_controller import TrainingTopModelsController
 
 
 class TrainingController:

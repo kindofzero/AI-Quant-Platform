@@ -1,0 +1,68 @@
+{
+  "schema_version": "native_model_manifest_v1",
+  "model_version": "phase2_alpha_momentum_20260616",
+  "model_kind": "alpha_momentum",
+  "created_at_utc": "2026-06-16T18:57:59Z",
+  "source": "institutional_engine/export_to_onnx.py",
+  "symbol": "XAUEUR",
+  "timeframe": "M15",
+  "candidate_path": "mt5_trading_model_candidate.onnx",
+  "current_path": "mt5_trading_model_current.onnx",
+  "previous_path": "mt5_trading_model_previous.onnx",
+  "active_sha256": "54f8df7b6ca07bb94582fae2f91da7aa4e805e6801ea647bf425967bf95e9cae",
+  "candidate_sha256": "54f8df7b6ca07bb94582fae2f91da7aa4e805e6801ea647bf425967bf95e9cae",
+  "feature_contract": {
+    "schema_version": "native_feature_contract_v1",
+    "created_at_utc": "2026-06-16T18:57:59Z",
+    "feature_count": 10,
+    "input_shape": [
+      1,
+      10
+    ],
+    "output_shape": [
+      1,
+      3
+    ],
+    "output_classes": [
+      "buy",
+      "hold",
+      "sell"
+    ],
+    "feature_order": [
+      "close_0",
+      "close_1",
+      "close_2",
+      "close_3",
+      "close_4",
+      "return_1",
+      "range_0",
+      "body_0",
+      "spread_points",
+      "atr_proxy_5"
+    ],
+    "normalization": "raw_phase1_smoke_contract",
+    "notes": "MQL5 must fill this vector exactly in the listed order.",
+    "feature_hash": "a24c88afa833"
+  },
+  "thresholds": {
+    "ml_probability_threshold": 0.68,
+    "entry_confidence_threshold": 0.35,
+    "max_trades_per_day": 3,
+    "profit_lock_trigger": 0.1,
+    "profit_lock_giveback": 0.04
+  },
+  "validation": {
+    "status": "passed",
+    "warnings": [],
+    "errors": [],
+    "onnx_checker": "passed",
+    "onnxruntime": "passed",
+    "smoke_probabilities": [
+      0.9752673506736755,
+      0.018726909533143044,
+      0.006005714647471905
+    ]
+  },
+  "smoke": false,
+  "alpha_candidate": true
+}

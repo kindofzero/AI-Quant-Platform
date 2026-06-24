@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import json
 import tkinter as tk
-from tkinter import ttk
+from pathlib import Path
+from tkinter import filedialog, messagebox, ttk
 
-from ui_table_schemas import BACKTEST_COLUMNS, BACKTEST_COLUMN_WIDTHS
+from ui_table_schemas import BACKTEST_COLUMN_WIDTHS, BACKTEST_COLUMNS
 
 
 class MainLayoutController:
@@ -297,7 +299,8 @@ class MainLayoutController:
         self.stop_button = ttk.Button(controls, text=self._with_icon("■", "Stop live"), style="Danger.TButton", command=self._stop_live)
         self.stop_button.grid(row=33, column=0, columnspan=3, sticky="ew")
         self.stop_button.state(["disabled"])
-        ttk.Button(controls, text=self._with_icon("?", "Info"), style="Quiet.TButton", command=self._show_info).grid(row=34, column=0, columnspan=3, sticky="ew", pady=(8, 0))
+        ttk.Button(controls, text=self._with_icon("📂", "Load settings preset"), style="Neutral.TButton", command=self._load_settings_preset).grid(row=34, column=0, columnspan=3, sticky="ew", pady=(6, 0))
+        ttk.Button(controls, text=self._with_icon("?", "Info"), style="Quiet.TButton", command=self._show_info).grid(row=35, column=0, columnspan=3, sticky="ew", pady=(8, 0))
 
         topbar = ttk.Frame(main, style="Root.TFrame")
         topbar.grid(row=0, column=0, sticky="ew", pady=(0, 14))
@@ -591,3 +594,242 @@ class MainLayoutController:
 
     def _build_training_panel_legacy(self, parent: ttk.Frame) -> None:
         self.training_panel.build(parent)
+
+    def _load_settings_preset(self) -> None:
+        file_path = filedialog.askopenfilename(
+            title="Load settings preset",
+            filetypes=[("JSON files", "*.json"), ("All files", "*.*")],
+            initialdir=str(Path(__file__).resolve().parent.parent),
+        )
+        if not file_path:
+            return
+        try:
+            payload = json.loads(Path(file_path).read_text(encoding="utf-8"))
+        except Exception as exc:
+            messagebox.showerror("Load preset", f"Cannot read preset file:\n{exc}")
+            return
+        applied: list[str] = []
+        settings = dict(payload.get("settings", payload) if isinstance(payload.get("settings", payload), dict) else {})
+        if not settings:
+            messagebox.showwarning("Load preset", "Preset file does not contain a settings object.")
+            return
+
+        def _first_value(*keys: str) -> object | None:
+            for key in keys:
+                if key in settings:
+                    return settings[key]
+                if key in payload:
+                    return payload[key]
+            return None
+
+        if "symbol" in payload and "symbols" not in settings:
+            settings["symbols"] = [payload["symbol"]]
+        if "timeframe" in payload and "timeframe" not in settings:
+            settings["timeframe"] = payload["timeframe"]
+        validation = payload.get("forward_validation", {})
+        if isinstance(validation, dict):
+            settings.setdefault("backtest_start_date", validation.get("period_start"))
+            settings.setdefault("backtest_end_date", validation.get("period_end"))
+
+        countertrend = settings.pop("countertrend_filter", None)
+        if isinstance(countertrend, dict):
+            countertrend_mapping = {
+                "enabled": "countertrend_buy_filter_enabled",
+                "confidence_ceiling": "countertrend_buy_confidence_ceiling",
+                "m15_drop_atr": "countertrend_buy_m15_drop_atr",
+                "h1_drop_atr": "countertrend_buy_h1_drop_atr",
+                "atr_expansion": "countertrend_buy_atr_expansion",
+            }
+            for source_key, target_key in countertrend_mapping.items():
+                if source_key in countertrend:
+                    settings[target_key] = countertrend[source_key]
+        bearish = settings.pop("bearish_reversal_filter", None)
+        if isinstance(bearish, dict):
+            bearish_mapping = {
+                "enabled": "bearish_reversal_sell_enabled",
+                "min_score": "bearish_reversal_sell_min_score",
+                "m15_drop_atr": "bearish_reversal_sell_m15_drop_atr",
+                "h1_drop_atr": "bearish_reversal_sell_h1_drop_atr",
+                "atr_expansion": "bearish_reversal_sell_atr_expansion",
+            }
+            for source_key, target_key in bearish_mapping.items():
+                if source_key in bearish:
+                    settings[target_key] = bearish[source_key]
+
+        def _set_var(name: str, value: object, converter=str) -> None:
+            variable = getattr(self, name, None)
+            if variable is None or value is None:
+                return
+            try:
+                variable.set(converter(value))
+                applied.append(f"{name}={value}")
+            except Exception:
+                pass
+
+        def _percent_text(value: object) -> str:
+            numeric = float(value)
+            if abs(numeric) <= 1.0:
+                numeric *= 100.0
+            return f"{numeric:.2f}"
+
+        def _fraction_percent_text(value: object) -> str:
+            numeric = float(value)
+            if abs(numeric) <= 1.0:
+                numeric *= 100.0
+            return f"{numeric:.2f}"
+
+        scenario_key = str(_first_value("selected_stack_scenario") or "").strip()
+        layer_preset_key = str(_first_value("selected_layer_preset") or "").strip()
+        try:
+            from layer_presets import apply_layer_preset, apply_stack_scenario, layer_preset_map, stack_scenario_map
+
+            scenarios = stack_scenario_map()
+            presets = layer_preset_map()
+            if scenario_key in scenarios:
+                apply_stack_scenario(self.config, scenario_key)
+                apply_stack_scenario(self.app.config, scenario_key)
+                self.stack_scenario_var.set(scenario_key)
+                self._sync_scenario_master_vars_from_config()
+                applied.append(f"selected_stack_scenario={scenario_key}")
+            elif layer_preset_key in presets:
+                apply_layer_preset(self.config, layer_preset_key)
+                apply_layer_preset(self.app.config, layer_preset_key)
+                self.layer_preset_var.set(layer_preset_key)
+                self._sync_scenario_master_vars_from_config()
+                applied.append(f"selected_layer_preset={layer_preset_key}")
+        except Exception as exc:
+            self._append_log(f"Preset scenario/layer apply skipped: {exc}")
+
+        if "stack_family" in settings:
+            _set_var("stack_family_var", settings["stack_family"])
+        if scenario_key:
+            _set_var("stack_scenario_var", scenario_key)
+        if layer_preset_key:
+            _set_var("layer_preset_var", layer_preset_key)
+        if "timeframe" in settings:
+            _set_var("timeframe_var", str(settings["timeframe"]).upper())
+        if "backtest_start_date" in settings:
+            _set_var("start_date_var", settings["backtest_start_date"])
+        if "backtest_end_date" in settings:
+            _set_var("end_date_var", settings["backtest_end_date"])
+        if "backtest_initial_deposit" in settings:
+            _set_var("initial_deposit_var", settings["backtest_initial_deposit"])
+        if "backtest_engine" in settings:
+            _set_var("backtest_engine_var", settings["backtest_engine"])
+        if "backtest_execution_mode" in settings:
+            _set_var("backtest_execution_mode_var", settings["backtest_execution_mode"])
+        if "backtest_execution_timeframe" in settings:
+            _set_var("backtest_execution_timeframe_var", str(settings["backtest_execution_timeframe"]).upper())
+        if "backtest_lot_mode" in settings:
+            _set_var("lot_mode_var", str(settings["backtest_lot_mode"]).capitalize())
+        if "backtest_fixed_lot" in settings:
+            _set_var("fixed_lot_var", settings["backtest_fixed_lot"])
+        if "risk_per_trade" in settings:
+            _set_var("risk_percent_var", settings["risk_per_trade"], _percent_text)
+        if "entry_confidence_threshold" in settings:
+            _set_var("entry_confidence_threshold_var", settings["entry_confidence_threshold"], lambda v: f"{float(v):.2f}")
+        if "ml_probability_threshold" in settings:
+            _set_var("ml_probability_threshold_var", settings["ml_probability_threshold"], lambda v: f"{float(v):.2f}")
+        if "max_drawdown" in settings:
+            _set_var("max_drawdown_percent_var", settings["max_drawdown"], _fraction_percent_text)
+        if "profit_lock_trigger" in settings:
+            _set_var("profit_lock_trigger_percent_var", settings["profit_lock_trigger"], _fraction_percent_text)
+        if "profit_lock_giveback" in settings:
+            _set_var("profit_lock_giveback_percent_var", settings["profit_lock_giveback"], _fraction_percent_text)
+        if "max_trades_per_day" in settings:
+            _set_var("max_trades_per_day_var", settings["max_trades_per_day"])
+        if "wsl_mamba2_blend_weight" in settings:
+            _set_var("wsl_mamba2_blend_weight_var", settings["wsl_mamba2_blend_weight"], lambda v: f"{float(v):.2f}")
+        if "countertrend_buy_filter_enabled" in settings:
+            _set_var("countertrend_buy_filter_enabled_var", bool(settings["countertrend_buy_filter_enabled"]), bool)
+        if "countertrend_buy_confidence_ceiling" in settings:
+            _set_var("countertrend_buy_confidence_ceiling_var", settings["countertrend_buy_confidence_ceiling"], lambda v: f"{float(v):.2f}")
+        if "countertrend_buy_m15_drop_atr" in settings:
+            _set_var("countertrend_buy_m15_drop_atr_var", settings["countertrend_buy_m15_drop_atr"], lambda v: f"{float(v):.2f}")
+        if "countertrend_buy_h1_drop_atr" in settings:
+            _set_var("countertrend_buy_h1_drop_atr_var", settings["countertrend_buy_h1_drop_atr"], lambda v: f"{float(v):.2f}")
+        if "countertrend_buy_atr_expansion" in settings:
+            _set_var("countertrend_buy_atr_expansion_var", settings["countertrend_buy_atr_expansion"], lambda v: f"{float(v):.2f}")
+        if "bearish_reversal_sell_enabled" in settings:
+            _set_var("bearish_reversal_sell_enabled_var", bool(settings["bearish_reversal_sell_enabled"]), bool)
+        if "bearish_reversal_sell_min_score" in settings:
+            _set_var("bearish_reversal_sell_min_score_var", settings["bearish_reversal_sell_min_score"], lambda v: str(int(v)))
+        if "bearish_reversal_sell_m15_drop_atr" in settings:
+            _set_var("bearish_reversal_sell_m15_drop_atr_var", settings["bearish_reversal_sell_m15_drop_atr"], lambda v: f"{float(v):.2f}")
+        if "bearish_reversal_sell_h1_drop_atr" in settings:
+            _set_var("bearish_reversal_sell_h1_drop_atr_var", settings["bearish_reversal_sell_h1_drop_atr"], lambda v: f"{float(v):.2f}")
+        if "bearish_reversal_sell_atr_expansion" in settings:
+            _set_var("bearish_reversal_sell_atr_expansion_var", settings["bearish_reversal_sell_atr_expansion"], lambda v: f"{float(v):.2f}")
+
+        symbols_value = settings.get("symbols")
+        if isinstance(symbols_value, str):
+            symbols = [symbols_value.strip()] if symbols_value.strip() else []
+        elif isinstance(symbols_value, list):
+            symbols = [str(symbol).strip() for symbol in symbols_value if str(symbol).strip()]
+        else:
+            symbols = []
+        if symbols:
+            self.config.symbols = list(symbols)
+            self.app.config.symbols = list(symbols)
+            self.selected_symbols_var.set(f"Selected: {', '.join(symbols[:4])}")
+            applied.append(f"symbols={','.join(symbols)}")
+
+        mapping = {
+            "entry_confidence_threshold": (self.entry_confidence_threshold_var, lambda v: f"{float(v):.2f}"),
+            "ml_probability_threshold": (self.ml_probability_threshold_var, lambda v: f"{float(v):.2f}"),
+            "risk_per_trade": (self.risk_percent_var, _percent_text),
+            "max_drawdown": (self.max_drawdown_percent_var, lambda v: str(round(v * 100, 1)) if isinstance(v, (int, float)) and v <= 1 else str(v)),
+            "profit_lock_trigger": (self.profit_lock_trigger_percent_var, lambda v: str(round(v * 100, 1)) if isinstance(v, (int, float)) and v <= 1 else str(v)),
+            "profit_lock_giveback": (self.profit_lock_giveback_percent_var, lambda v: str(round(v * 100, 1)) if isinstance(v, (int, float)) and v <= 1 else str(v)),
+            "max_trades_per_day": (self.max_trades_per_day_var, str),
+        }
+        for key, (var, converter) in mapping.items():
+            if var is None or key not in settings:
+                continue
+            try:
+                value = settings[key]
+                var.set(converter(value))
+                applied.append(f"{key}={value}")
+            except Exception:
+                pass
+        cfg = self.config
+        for key in ("atr_stop_multiple", "take_profit_multiple", "regime_ev_filter_enabled",
+                     "wsl_mamba2_blend_weight", "sequence_blend_weight", "ensemble_blend_weight", "finrl_blend_weight"):
+            if key in settings and hasattr(cfg, key):
+                setattr(cfg, key, settings[key])
+                setattr(self.app.config, key, settings[key])
+                applied.append(f"{key}={settings[key]}")
+        for key, value in settings.items():
+            if hasattr(cfg, key) and not isinstance(value, dict):
+                try:
+                    setattr(cfg, key, value)
+                    setattr(self.app.config, key, value)
+                except Exception:
+                    pass
+        from config import save_config
+        try:
+            self._sync_layer_toggles_to_config()
+            self._sync_session_settings_to_config()
+            if symbols:
+                self.config.symbols = list(symbols)
+                self.app.config.symbols = list(symbols)
+            if "backtest_wsl_mamba2_blend_weight" in settings:
+                self.config.backtest_wsl_mamba2_blend_weight = float(settings["backtest_wsl_mamba2_blend_weight"])
+                self.app.config.backtest_wsl_mamba2_blend_weight = float(settings["backtest_wsl_mamba2_blend_weight"])
+            if "backtest_freeze_wsl_mamba2_sidecar" in settings:
+                self.config.backtest_freeze_wsl_mamba2_sidecar = bool(settings["backtest_freeze_wsl_mamba2_sidecar"])
+                self.app.config.backtest_freeze_wsl_mamba2_sidecar = bool(settings["backtest_freeze_wsl_mamba2_sidecar"])
+            save_config(self.config, self.config_path)
+        except Exception:
+            pass
+        try:
+            self._refresh_preset_summary()
+            self._refresh_symbol_model_status()
+            self._refresh_mamba2_blend_applied_label()
+            self._refresh_backtest_help()
+        except Exception:
+            pass
+        desc = payload.get("purpose", payload.get("description", ""))
+        msg = f"Loaded preset: {Path(file_path).name}\n\n{desc}\n\nApplied: {', '.join(applied)}" if applied else f"Loaded preset: {Path(file_path).name}\n\nNo matching parameters found."
+        self._append_log(msg.replace("\n\n", " | "))
+        messagebox.showinfo("Settings preset", msg)

@@ -4,7 +4,8 @@ from pathlib import Path
 from typing import Any
 
 from models.sequence.mamba_style_director import MambaStyleDirectorConfig, MambaStyleDirectorStack
-from models.sequence.multi_arch_stack import MultiArchStackConfig, MultiArchitectureSequenceStack
+from models.sequence.multi_arch_stack import MultiArchitectureSequenceStack, MultiArchStackConfig
+from models.sequence.simple_sequence_stack import SimpleSequenceConfig, SimpleSequenceStack
 from models.sequence.next_gen_director import NextGenDirectorConfig, NextGenDirectorStack
 from models.sequence.xlstm_chronos_lab_director import XLSTMChronosLabDirectorConfig, XLSTMChronosLabDirectorStack
 from stack_aliases import ADVANCED_STACK_FAMILIES, MAMBA_STYLE_FAMILY, is_mamba_style_family
@@ -25,10 +26,20 @@ class DirectorStackFactory:
     def root(self) -> Path:
         return self.app.root
 
-    def build_director_stack(self, symbol: str, timeframe: str) -> MultiArchitectureSequenceStack:
+    def build_director_stack(self, symbol: str, timeframe: str) -> MultiArchitectureSequenceStack | SimpleSequenceStack:
+        model_path = self._resolved_symbol_model_artifact_paths(symbol, timeframe, self.config.stack_family)["director"]
+        if str(getattr(self.config, "training_quality_preset", "")).lower() == "production_fast" or str(getattr(self.config, "sequence_backend", "")).lower() == "light_stack":
+            return SimpleSequenceStack(
+                SimpleSequenceConfig(
+                    sequence_length=int(getattr(self.config, "sequence_length", 128) or 128),
+                    max_samples=int(getattr(self.config, "sequence_train_max_samples", 30000) or 30000),
+                    use_xgboost_stacker=bool(getattr(getattr(self.config, "layer_toggles", object()), "enable_xgboost_stacker", True)),
+                    random_seed=42,
+                )
+            )
+
         from models.foundation.next_gen_foundation_service import NextGenFoundationConfig
 
-        model_path = self._resolved_symbol_model_artifact_paths(symbol, timeframe, self.config.stack_family)["director"]
         base_stack_config = MultiArchStackConfig(
             sequence_length=self.config.sequence_length,
             prediction_horizon=self.config.sequence_horizon,

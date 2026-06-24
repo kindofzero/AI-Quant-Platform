@@ -1,0 +1,6 @@
+{
+  "auto_backtest": {
+    "take_profit_multiple": [1.5, 2.0, 2.5],
+    "atr_stop_multiple": [0.8, 1.0, 1.2]
+  }
+}

@@ -1,12 +1,12 @@
 from __future__ import annotations
 
-from copy import deepcopy
-from dataclasses import asdict
-from datetime import datetime
 import json
 import re
 import shutil
 import zipfile
+from copy import deepcopy
+from dataclasses import asdict
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -48,8 +48,9 @@ class ModelCatalogOrchestrator:
             "status": status_root / f"{symbol_key}_{timeframe}_stack_status.json",
         }
 
-
-    def _symbol_model_artifact_paths(self, symbol: str, timeframe: str, stack_family: str | None = None) -> dict[str, Path]:
+    def _symbol_model_artifact_paths(
+        self, symbol: str, timeframe: str, stack_family: str | None = None
+    ) -> dict[str, Path]:
         symbol_key = self._symbol_key(symbol)
         family = self._artifact_family(stack_family)
         storage_family = stack_family_storage_name(family)
@@ -62,7 +63,17 @@ class ModelCatalogOrchestrator:
         exit_root = family_root / "exit"
         intelligence_root = family_root / "intelligence"
         status_root = self.root / self.config.model_catalog_dir / storage_family
-        for directory in (family_root, sequence_root, onnx_root, tabular_root, rl_root, regime_root, exit_root, intelligence_root, status_root):
+        for directory in (
+            family_root,
+            sequence_root,
+            onnx_root,
+            tabular_root,
+            rl_root,
+            regime_root,
+            exit_root,
+            intelligence_root,
+            status_root,
+        ):
             directory.mkdir(parents=True, exist_ok=True)
         artifacts = {
             "catboost": family_root / f"{symbol_key}_{timeframe}.cbm",
@@ -82,7 +93,6 @@ class ModelCatalogOrchestrator:
         if is_mamba_style_family(family):
             artifacts["mamba2_core"] = sequence_root / f"{symbol_key}_{timeframe}_mamba2_core.pkl"
         return artifacts
-
 
     def _component_artifact_path_overrides(self, components: object) -> dict[str, Path]:
         component_artifact_map = {
@@ -117,7 +127,6 @@ class ModelCatalogOrchestrator:
                     overrides[artifact_key] = unsuffixed
         return overrides
 
-
     def _migrate_legacy_current_artifacts(self, symbol: str, timeframe: str) -> dict[str, Path]:
         family = self._artifact_family("current")
         target_paths = self._symbol_model_artifact_paths(symbol, timeframe, family)
@@ -132,8 +141,9 @@ class ModelCatalogOrchestrator:
             migrated[key] = target_path
         return migrated
 
-
-    def _resolved_symbol_model_artifact_paths(self, symbol: str, timeframe: str, stack_family: str | None = None) -> dict[str, Path]:
+    def _resolved_symbol_model_artifact_paths(
+        self, symbol: str, timeframe: str, stack_family: str | None = None
+    ) -> dict[str, Path]:
         family = self._artifact_family(stack_family)
         candidate_symbols = self._symbol_alias_candidates(symbol)
         if not candidate_symbols:
@@ -175,12 +185,17 @@ class ModelCatalogOrchestrator:
             has_sequence_core = (
                 selected_paths.get("director", Path()).exists()
                 if requires_director
-                else (selected_paths.get("director", Path()).exists() or selected_paths.get("sequence", Path()).exists())
+                else (
+                    selected_paths.get("director", Path()).exists() or selected_paths.get("sequence", Path()).exists()
+                )
             )
-            if selected_paths["status"].exists() and selected_paths.get("catboost", Path()).exists() and has_sequence_core:
+            if (
+                selected_paths["status"].exists()
+                and selected_paths.get("catboost", Path()).exists()
+                and has_sequence_core
+            ):
                 break
         return selected_paths or self._symbol_model_artifact_paths(symbol, timeframe, family)
-
 
     def _write_symbol_model_status(
         self,
@@ -238,9 +253,15 @@ class ModelCatalogOrchestrator:
             "training_start_date": training_start_date,
             "training_end_date": training_end_date,
             "next_gen_settings": self._advanced_stack_settings("next_gen") if family == "next_gen" else {},
-            MAMBA_STYLE_SETTINGS_KEY: self._advanced_stack_settings(MAMBA_STYLE_FAMILY) if is_mamba_style_family(family) else {},
-            "xlstm_chronos_lab_settings": self._advanced_stack_settings("xlstm_chronos_lab") if family == "xlstm_chronos_lab" else {},
-            "mamba2_ssd_lab_settings": self._advanced_stack_settings("mamba2_ssd_lab") if family == "mamba2_ssd_lab" else {},
+            MAMBA_STYLE_SETTINGS_KEY: self._advanced_stack_settings(MAMBA_STYLE_FAMILY)
+            if is_mamba_style_family(family)
+            else {},
+            "xlstm_chronos_lab_settings": self._advanced_stack_settings("xlstm_chronos_lab")
+            if family == "xlstm_chronos_lab"
+            else {},
+            "mamba2_ssd_lab_settings": self._advanced_stack_settings("mamba2_ssd_lab")
+            if family == "mamba2_ssd_lab"
+            else {},
             "mamba3_lab_settings": self._advanced_stack_settings("mamba3_lab") if family == "mamba3_lab" else {},
             "trained_at": datetime.now().isoformat(timespec="seconds"),
             "mode": "dedicated_symbol_stack",
@@ -258,9 +279,13 @@ class ModelCatalogOrchestrator:
             "clean_retrain": {
                 "enabled": bool(getattr(self.config, "clean_retrain_enabled", False)),
                 "force_new_version": bool(getattr(self.config, "clean_retrain_force_new_version", True)),
-                "ignore_existing_artifacts": bool(getattr(self.config, "clean_retrain_ignore_existing_artifacts", False)),
+                "ignore_existing_artifacts": bool(
+                    getattr(self.config, "clean_retrain_ignore_existing_artifacts", False)
+                ),
                 "rebuild_feature_contract": bool(getattr(self.config, "clean_retrain_rebuild_feature_contract", False)),
-                "block_activation_until_gates": bool(getattr(self.config, "clean_retrain_block_activation_until_gates", False)),
+                "block_activation_until_gates": bool(
+                    getattr(self.config, "clean_retrain_block_activation_until_gates", False)
+                ),
             },
             "layer_toggles": asdict(self.config.layer_toggles),
             "active_layers": list(self.config.layer_toggles.active_layers()),
@@ -278,8 +303,9 @@ class ModelCatalogOrchestrator:
         target.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
         return target
 
-
-    def get_symbol_model_status(self, symbol: str, timeframe: str, stack_family: str | None = None) -> dict[str, object]:
+    def get_symbol_model_status(
+        self, symbol: str, timeframe: str, stack_family: str | None = None
+    ) -> dict[str, object]:
         family = self._artifact_family(stack_family)
         stack_variant = self._stack_variant(family)
         paths = self._resolved_symbol_model_artifact_paths(symbol, timeframe, family)
@@ -294,9 +320,15 @@ class ModelCatalogOrchestrator:
             "training_start_date": "",
             "training_end_date": "",
             "next_gen_settings": self._advanced_stack_settings("next_gen") if family == "next_gen" else {},
-            MAMBA_STYLE_SETTINGS_KEY: self._advanced_stack_settings(MAMBA_STYLE_FAMILY) if is_mamba_style_family(family) else {},
-            "xlstm_chronos_lab_settings": self._advanced_stack_settings("xlstm_chronos_lab") if family == "xlstm_chronos_lab" else {},
-            "mamba2_ssd_lab_settings": self._advanced_stack_settings("mamba2_ssd_lab") if family == "mamba2_ssd_lab" else {},
+            MAMBA_STYLE_SETTINGS_KEY: self._advanced_stack_settings(MAMBA_STYLE_FAMILY)
+            if is_mamba_style_family(family)
+            else {},
+            "xlstm_chronos_lab_settings": self._advanced_stack_settings("xlstm_chronos_lab")
+            if family == "xlstm_chronos_lab"
+            else {},
+            "mamba2_ssd_lab_settings": self._advanced_stack_settings("mamba2_ssd_lab")
+            if family == "mamba2_ssd_lab"
+            else {},
             "mamba3_lab_settings": self._advanced_stack_settings("mamba3_lab") if family == "mamba3_lab" else {},
             "status_file": str(status_path.resolve()),
             "has_status_file": status_path.exists(),
@@ -341,10 +373,18 @@ class ModelCatalogOrchestrator:
                     payload["training_end_date"] = str(source_manifest.end_date or "")
                 except Exception:
                     pass
+        # Optional sidecars: failures in these components are NOT treated as
+        # blocking errors that downgrade the overall status to trained_with_warnings.
+        _optional_sidecars: set[str] = {"wsl_mamba2_sidecar", "linux_mamba3_sidecar"}
         components = list(payload.get("components", []))
-        component_statuses = [str(component.get("status", "")).strip().lower() for component in components if isinstance(component, dict)]
+        core_component_statuses = [
+            str(component.get("status", "")).strip().lower()
+            for component in components
+            if isinstance(component, dict)
+            and str(component.get("component", "") or "").strip().lower() not in _optional_sidecars
+        ]
         summary_status = str(payload.get("summary_status", "missing")).strip().lower()
-        if "error" in component_statuses:
+        if "error" in core_component_statuses:
             if summary_status == "trained":
                 payload["summary_status"] = "trained_with_warnings"
                 base_message = str(payload.get("summary_message", "")).strip()
@@ -355,7 +395,7 @@ class ModelCatalogOrchestrator:
                 )
             elif summary_status == "missing":
                 payload["summary_status"] = "error"
-        elif "fallback" in component_statuses and summary_status == "trained":
+        elif "fallback" in core_component_statuses and summary_status == "trained":
             payload["summary_status"] = "trained_with_fallback"
             base_message = str(payload.get("summary_message", "")).strip()
             payload["summary_message"] = (
@@ -364,9 +404,15 @@ class ModelCatalogOrchestrator:
                 else "Model stack trained with CPU fallback."
             )
         feature_contract = dict(payload.get("feature_contract", {}) or {})
-        payload["feature_profile_hash"] = str(feature_contract.get("feature_profile_hash", payload.get("feature_profile_hash", "")) or "")
-        payload["feature_set_version_id"] = str(feature_contract.get("feature_set_version_id", payload.get("feature_set_version_id", "")) or "")
-        payload["feature_set_manifest_path"] = str(feature_contract.get("feature_set_manifest_path", payload.get("feature_set_manifest_path", "")) or "")
+        payload["feature_profile_hash"] = str(
+            feature_contract.get("feature_profile_hash", payload.get("feature_profile_hash", "")) or ""
+        )
+        payload["feature_set_version_id"] = str(
+            feature_contract.get("feature_set_version_id", payload.get("feature_set_version_id", "")) or ""
+        )
+        payload["feature_set_manifest_path"] = str(
+            feature_contract.get("feature_set_manifest_path", payload.get("feature_set_manifest_path", "")) or ""
+        )
         artifact_exists = dict(payload.get("artifact_exists", {}))
         payload["has_any_model"] = any(bool(value) for value in artifact_exists.values())
         sequence_backend = str(payload.get("sequence_backend", "") or "").strip().lower()
@@ -377,7 +423,6 @@ class ModelCatalogOrchestrator:
                 bool(artifact_exists.get("director")) or bool(artifact_exists.get("sequence"))
             )
         return payload
-
 
     def list_trained_model_stacks(self) -> list[dict[str, object]]:
         catalog_root = self.root / self.config.model_catalog_dir
@@ -404,12 +449,12 @@ class ModelCatalogOrchestrator:
                         "sequence_backend": "",
                         "training_start_date": "",
                         "training_end_date": "",
-                    "active_layers": [],
-                    "feature_contract": {},
-                    "feature_profile_hash": "",
-                    "feature_set_version_id": "",
-                    "feature_set_manifest_path": "",
-                    "selected_stack_scenario": "",
+                        "active_layers": [],
+                        "feature_contract": {},
+                        "feature_profile_hash": "",
+                        "feature_set_version_id": "",
+                        "feature_set_manifest_path": "",
+                        "selected_stack_scenario": "",
                         "selected_layer_preset": "",
                         "model_number": "",
                         "model_display_id": "",
@@ -438,7 +483,9 @@ class ModelCatalogOrchestrator:
             training_start = str(status.get("training_start_date", "") or "").strip()
             training_end = str(status.get("training_end_date", "") or "").strip()
             next_gen_settings = dict(status.get("next_gen_settings", {}) or {})
-            mamba_style_settings = dict(status.get(MAMBA_STYLE_SETTINGS_KEY, {}) or status.get(LEGACY_MAMBA_STYLE_SETTINGS_KEY, {}) or {})
+            mamba_style_settings = dict(
+                status.get(MAMBA_STYLE_SETTINGS_KEY, {}) or status.get(LEGACY_MAMBA_STYLE_SETTINGS_KEY, {}) or {}
+            )
             xlstm_chronos_lab_settings = dict(status.get("xlstm_chronos_lab_settings", {}) or {})
             mamba2_ssd_lab_settings = dict(status.get("mamba2_ssd_lab_settings", {}) or {})
             feature_contract = dict(status.get("feature_contract", stored.get("feature_contract", {})) or {})
@@ -459,14 +506,25 @@ class ModelCatalogOrchestrator:
                     "training_period": f"{training_start or '-'} .. {training_end or '-'}",
                     "active_layers": active_layers,
                     "feature_contract": feature_contract,
-                    "feature_profile_hash": str(feature_contract.get("feature_profile_hash", status.get("feature_profile_hash", "")) or ""),
-                    "feature_set_version_id": str(feature_contract.get("feature_set_version_id", status.get("feature_set_version_id", "")) or ""),
-                    "feature_set_manifest_path": str(feature_contract.get("feature_set_manifest_path", status.get("feature_set_manifest_path", "")) or ""),
+                    "feature_profile_hash": str(
+                        feature_contract.get("feature_profile_hash", status.get("feature_profile_hash", "")) or ""
+                    ),
+                    "feature_set_version_id": str(
+                        feature_contract.get("feature_set_version_id", status.get("feature_set_version_id", "")) or ""
+                    ),
+                    "feature_set_manifest_path": str(
+                        feature_contract.get("feature_set_manifest_path", status.get("feature_set_manifest_path", ""))
+                        or ""
+                    ),
                     "artifacts": dict(status.get("artifacts", {}) or {}),
                     "artifact_exists": dict(status.get("artifact_exists", {}) or {}),
                     "has_core_stack": bool(status.get("has_core_stack", False)),
-                    "selected_stack_scenario": str(status.get("selected_stack_scenario", stored.get("selected_stack_scenario", "")) or ""),
-                    "selected_layer_preset": str(status.get("selected_layer_preset", stored.get("selected_layer_preset", "")) or ""),
+                    "selected_stack_scenario": str(
+                        status.get("selected_stack_scenario", stored.get("selected_stack_scenario", "")) or ""
+                    ),
+                    "selected_layer_preset": str(
+                        status.get("selected_layer_preset", stored.get("selected_layer_preset", "")) or ""
+                    ),
                     "model_number": status.get("model_number", ""),
                     "model_display_id": str(status.get("model_display_id", "") or ""),
                     "model_version_id": str(status.get("model_version_id", "") or ""),
@@ -474,7 +532,7 @@ class ModelCatalogOrchestrator:
                     "is_active_model": True,
                     "layer_toggles": dict(status.get("layer_toggles", stored.get("layer_toggles", {})) or {}),
                     "next_gen_settings": next_gen_settings,
-                            MAMBA_STYLE_SETTINGS_KEY: mamba_style_settings,
+                    MAMBA_STYLE_SETTINGS_KEY: mamba_style_settings,
                     "xlstm_chronos_lab_settings": xlstm_chronos_lab_settings,
                     "mamba2_ssd_lab_settings": mamba2_ssd_lab_settings,
                     "foundation_mode": str(
@@ -482,7 +540,9 @@ class ModelCatalogOrchestrator:
                             "foundation_mode",
                             mamba_style_settings.get(
                                 "foundation_mode",
-                                xlstm_chronos_lab_settings.get("foundation_mode", mamba2_ssd_lab_settings.get("foundation_mode", "")),
+                                xlstm_chronos_lab_settings.get(
+                                    "foundation_mode", mamba2_ssd_lab_settings.get("foundation_mode", "")
+                                ),
                             ),
                         )
                         or ""
@@ -492,7 +552,9 @@ class ModelCatalogOrchestrator:
                             "router_mode",
                             mamba_style_settings.get(
                                 "router_mode",
-                                xlstm_chronos_lab_settings.get("router_mode", mamba2_ssd_lab_settings.get("router_mode", "")),
+                                xlstm_chronos_lab_settings.get(
+                                    "router_mode", mamba2_ssd_lab_settings.get("router_mode", "")
+                                ),
                             ),
                         )
                         or ""
@@ -522,7 +584,9 @@ class ModelCatalogOrchestrator:
                         {
                             "symbol": "",
                             "timeframe": "",
-                            "stack_family": status_path.parent.parent.parent.name if len(status_path.parts) >= 4 else "",
+                            "stack_family": status_path.parent.parent.parent.name
+                            if len(status_path.parts) >= 4
+                            else "",
                             "summary_status": "corrupt",
                             "summary_message": f"Cannot read version status file: {exc}",
                             "trained_at": "",
@@ -558,12 +622,16 @@ class ModelCatalogOrchestrator:
                 if not symbol or not timeframe:
                     continue
                 artifacts = dict(status.get("artifacts", {}) or {})
-                artifact_exists = {key: Path(str(path)).exists() for key, path in artifacts.items() if str(path or "").strip()}
+                artifact_exists = {
+                    key: Path(str(path)).exists() for key, path in artifacts.items() if str(path or "").strip()
+                }
                 active_layers = list(status.get("active_layers", []))
                 training_start = str(status.get("training_start_date", "") or "").strip()
                 training_end = str(status.get("training_end_date", "") or "").strip()
                 next_gen_settings = dict(status.get("next_gen_settings", {}) or {})
-                mamba_style_settings = dict(status.get(MAMBA_STYLE_SETTINGS_KEY, {}) or status.get(LEGACY_MAMBA_STYLE_SETTINGS_KEY, {}) or {})
+                mamba_style_settings = dict(
+                    status.get(MAMBA_STYLE_SETTINGS_KEY, {}) or status.get(LEGACY_MAMBA_STYLE_SETTINGS_KEY, {}) or {}
+                )
                 xlstm_chronos_lab_settings = dict(status.get("xlstm_chronos_lab_settings", {}) or {})
                 mamba2_ssd_lab_settings = dict(status.get("mamba2_ssd_lab_settings", {}) or {})
                 feature_contract = dict(status.get("feature_contract", {}) or {})
@@ -584,12 +652,23 @@ class ModelCatalogOrchestrator:
                         "training_period": f"{training_start or '-'} .. {training_end or '-'}",
                         "active_layers": active_layers,
                         "feature_contract": feature_contract,
-                        "feature_profile_hash": str(feature_contract.get("feature_profile_hash", status.get("feature_profile_hash", "")) or ""),
-                        "feature_set_version_id": str(feature_contract.get("feature_set_version_id", status.get("feature_set_version_id", "")) or ""),
-                        "feature_set_manifest_path": str(feature_contract.get("feature_set_manifest_path", status.get("feature_set_manifest_path", "")) or ""),
+                        "feature_profile_hash": str(
+                            feature_contract.get("feature_profile_hash", status.get("feature_profile_hash", "")) or ""
+                        ),
+                        "feature_set_version_id": str(
+                            feature_contract.get("feature_set_version_id", status.get("feature_set_version_id", ""))
+                            or ""
+                        ),
+                        "feature_set_manifest_path": str(
+                            feature_contract.get(
+                                "feature_set_manifest_path", status.get("feature_set_manifest_path", "")
+                            )
+                            or ""
+                        ),
                         "artifacts": artifacts,
                         "artifact_exists": artifact_exists,
-                        "has_core_stack": bool(artifact_exists.get("catboost")) and (
+                        "has_core_stack": bool(artifact_exists.get("catboost"))
+                        and (
                             bool(artifact_exists.get("director"))
                             if str(status.get("sequence_backend", "") or "").strip().lower() == "multi_arch_stack"
                             else (bool(artifact_exists.get("director")) or bool(artifact_exists.get("sequence")))
@@ -608,7 +687,9 @@ class ModelCatalogOrchestrator:
                                 "foundation_mode",
                                 mamba_style_settings.get(
                                     "foundation_mode",
-                                    xlstm_chronos_lab_settings.get("foundation_mode", mamba2_ssd_lab_settings.get("foundation_mode", "")),
+                                    xlstm_chronos_lab_settings.get(
+                                        "foundation_mode", mamba2_ssd_lab_settings.get("foundation_mode", "")
+                                    ),
                                 ),
                             )
                             or ""
@@ -618,7 +699,9 @@ class ModelCatalogOrchestrator:
                                 "router_mode",
                                 mamba_style_settings.get(
                                     "router_mode",
-                                    xlstm_chronos_lab_settings.get("router_mode", mamba2_ssd_lab_settings.get("router_mode", "")),
+                                    xlstm_chronos_lab_settings.get(
+                                        "router_mode", mamba2_ssd_lab_settings.get("router_mode", "")
+                                    ),
                                 ),
                             )
                             or ""
@@ -644,12 +727,11 @@ class ModelCatalogOrchestrator:
         active_version_paths = {
             str(item.get("activated_from_version", "") or "").strip().lower()
             for item in records
-            if not bool(item.get("is_model_version", False)) and str(item.get("activated_from_version", "") or "").strip()
+            if not bool(item.get("is_model_version", False))
+            and str(item.get("activated_from_version", "") or "").strip()
         }
         active_signatures = {
-            self._model_snapshot_signature(item)
-            for item in records
-            if not bool(item.get("is_model_version", False))
+            self._model_snapshot_signature(item) for item in records if not bool(item.get("is_model_version", False))
         }
         deduped_records: list[dict[str, object]] = []
         seen_version_signatures: set[tuple[str, ...]] = set()
@@ -702,7 +784,9 @@ class ModelCatalogOrchestrator:
 
         bundle_root = self.root / "exports" / "model_bundles"
         bundle_root.mkdir(parents=True, exist_ok=True)
-        trained_stamp = re.sub(r"[^0-9]", "", str(status.get("trained_at", "") or "")) or datetime.now().strftime("%Y%m%d%H%M%S")
+        trained_stamp = re.sub(r"[^0-9]", "", str(status.get("trained_at", "") or "")) or datetime.now().strftime(
+            "%Y%m%d%H%M%S"
+        )
         version_suffix = str(status.get("model_version_id", "") or "").strip()
         version_suffix = f"_{re.sub(r'[^A-Za-z0-9_]+', '_', version_suffix)}" if version_suffix else ""
         default_name = f"{family}_{self._symbol_key(symbol)}_{timeframe}_{trained_stamp}{version_suffix}.zip"
@@ -763,7 +847,6 @@ class ModelCatalogOrchestrator:
             "file_count": len(files),
         }
 
-
     def import_model_stack_bundle(self, bundle_path: str | Path) -> dict[str, object]:
         source = Path(bundle_path).expanduser()
         if not source.exists():
@@ -821,13 +904,11 @@ class ModelCatalogOrchestrator:
             remapped_payload["imported_from_bundle"] = str(source.resolve())
 
             artifacts = dict(remapped_payload.get("artifacts", {}) or {})
-            artifact_exists = {
-                key: Path(path).exists()
-                for key, path in artifacts.items()
-                if str(path or "").strip()
-            }
+            artifact_exists = {key: Path(path).exists() for key, path in artifacts.items() if str(path or "").strip()}
             remapped_payload["artifact_exists"] = artifact_exists
-            extracted_status_path.write_text(json.dumps(remapped_payload, indent=2, ensure_ascii=False), encoding="utf-8")
+            extracted_status_path.write_text(
+                json.dumps(remapped_payload, indent=2, ensure_ascii=False), encoding="utf-8"
+            )
 
         symbol = str(bundle_manifest.get("model", {}).get("symbol", "") or "")
         timeframe = str(bundle_manifest.get("model", {}).get("timeframe", "") or "")
@@ -852,7 +933,6 @@ class ModelCatalogOrchestrator:
 
     def _normalize_path_key(self, value: str | Path) -> str:
         return str(Path(value).resolve()).strip().lower()
-
 
     def _collect_model_bundle_files(self, status: dict[str, object]) -> list[dict[str, object]]:
         files: list[dict[str, object]] = []
@@ -901,7 +981,6 @@ class ModelCatalogOrchestrator:
             add_file(component.get("model_path", ""), kind="component_model", label=f"{component_key}_model")
         return files
 
-
     def _remap_bundle_paths(self, payload: object, path_map: dict[str, str]) -> object:
         if isinstance(payload, str):
             normalized = self._normalize_path_key(payload)
@@ -911,4 +990,3 @@ class ModelCatalogOrchestrator:
         if isinstance(payload, dict):
             return {key: self._remap_bundle_paths(value, path_map) for key, value in payload.items()}
         return payload
-

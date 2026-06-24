@@ -27,3 +27,12 @@ extend-exclude = [
 # Advisory baseline — start small, tighten over time (Phase 4).
 select = ["E", "F", "I"]
 ignore = ["E501"]  # line length handled by formatter, not enforced yet
+
+[tool.ruff.lint.per-file-ignores]
+"main.py" = ["E402"]
+"test_apis.py" = ["E402"]
+"institutional_engine/threshold_sweep.py" = ["E402"]
+"institutional_engine/weekend_trainer.py" = ["E402"]
+"research/*.py" = ["E402"]
+"serving/*/sidecar_runner.py" = ["E402"]
+"tools/*.py" = ["E402"]

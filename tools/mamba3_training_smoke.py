@@ -12,7 +12,6 @@ from pathlib import Path
 from threading import Event
 from typing import Any
 
-
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -20,7 +19,6 @@ if str(ROOT) not in sys.path:
 from config import load_config  # noqa: E402
 from layer_presets import apply_stack_scenario, get_stack_scenarios  # noqa: E402
 from main import TradingApplication  # noqa: E402
-
 
 SMOKE_ROOT = ROOT / ".runtime" / "training_smoke"
 DEFAULT_MAMBA3_SCENARIOS = [

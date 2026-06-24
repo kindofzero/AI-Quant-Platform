@@ -7,8 +7,8 @@ from pathlib import Path
 from tkinter import ttk
 from typing import Any
 
-from ui_table_schemas import TREE_HEADING_LABELS
 from ui_leaderboard_formatting import format_compact_number
+from ui_table_schemas import TREE_HEADING_LABELS
 
 
 class WidgetHelpersController:
@@ -260,7 +260,6 @@ class WidgetHelpersController:
         if not text or text == "-":
             return float("-inf")
         cleaned = text.replace(",", "").replace("%", "")
-        import re
         match = re.search(r"[-+]?\d+(?:\.\d+)?", cleaned)
         if match is None:
             return float("-inf")

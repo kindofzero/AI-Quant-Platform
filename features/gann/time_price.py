@@ -5,7 +5,6 @@ import pandas as pd
 
 from features.gann._shared import bars_since_recent_high, bars_since_recent_low, ensure_atr, normalize_by_atr
 
-
 TIME_PRICE_FEATURE_COLUMNS = [
     "gann_time_price_balance_score",
     "gann_trend_speed_ratio",

@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import json
 import time
-from datetime import datetime
-from pathlib import Path
-from tkinter import messagebox, ttk
-from typing import Any
 import tkinter as tk
+from pathlib import Path
+from tkinter import ttk
+from typing import Any
 
 
 class TrainingMonitorController:

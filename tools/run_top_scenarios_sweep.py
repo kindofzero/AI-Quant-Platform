@@ -11,7 +11,6 @@ from config import AppConfig, load_config
 from layer_presets import apply_stack_scenario, get_stack_scenarios
 from main import TradingApplication
 
-
 SCENARIOS = [scenario.key for scenario in get_stack_scenarios()]
 
 SYMBOL = "XAUUSD"

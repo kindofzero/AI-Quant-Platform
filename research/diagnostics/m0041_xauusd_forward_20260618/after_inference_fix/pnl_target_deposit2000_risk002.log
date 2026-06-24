@@ -1,0 +1,455 @@
+2026-06-18 12:34:47,831 | INFO | TradingApplication | Active layer stack: legacy_signal_pipeline, feature_pipeline, gann_layer, triple_barrier_labeling, meta_labeling, sample_weighting, model_registry, sequence_models, xlstm_layer, tcn_layer, orderflow_tick_ai_layer, xgboost_stacker, regime_ml, unsupervised_regime_service, rl_risk_service, portfolio_optimization_layer, ensemble_layer, finrl_layer | family=mamba2_ssd_lab
+RUN deposit2000_risk002 2026-02-01..2026-03-01
+2026-06-18 12:34:51,167 | INFO | MT5Connector | Connected to MT5 account=78004317 server=FPMarketsLtd-Demo2 balance=456.13
+2026-06-18 12:34:53,216 | INFO | TradingApplication | Applied saved model feature contract for inference | symbol=XAUUSD | timeframe=M15 | disabled_groups=['sma_context', 'money_flow_stack', 'microstructure_stack', 'ai_scalper_edge_stack', 'alternative_data_context_stack'] | disabled_features=[]
+2026-06-18 12:35:03,020 | INFO | MT5Connector | Resolved broker symbol alias XAUEUR.R -> XAUEUR
+2026-06-18 12:35:03,052 | INFO | MT5Connector | Resolved broker symbol alias EURUSD.R -> EURUSD
+2026-06-18 12:35:13,129 | WARNING | MT5Connector | MT5 terminal disconnected, reconnecting automatically: (-10001, 'IPC send failed')
+2026-06-18 12:35:17,006 | INFO | MT5Connector | Connected to MT5 account=78004317 server=FPMarketsLtd-Demo2 balance=456.13
+2026-06-18 12:35:18,015 | INFO | MT5Connector | Connected to MT5 account=78004317 server=FPMarketsLtd-Demo2 balance=456.13
+2026-06-18 12:35:18,123 | INFO | DataManager | Loaded 686 cached bars for XAUUSD H1 from 2026-01-10 to 2026-03-01
+2026-06-18 12:35:18,134 | INFO | DataManager | Loaded 474 cached bars for XAUUSD H4 from 2025-11-07 to 2026-03-01
+2026-06-18 12:35:18,139 | INFO | DataManager | Loaded 381 cached bars for XAUUSD D1 from 2024-09-07 to 2026-03-01
+2026-06-18 12:35:18,158 | INFO | DataManager | Loaded 736 cached bars for XAUUSD M30 from 2026-01-21 to 2026-03-01
+2026-06-18 12:35:18,241 | INFO | LocalDataLake | Stored lake snapshot 0adcd49b019343d6b4b41bb9065d865f for XAUUSD M15 rows=1829 source=python_backtest zone=raw
+2026-06-18 12:35:18,312 | INFO | LocalDataLake | Stored lake snapshot 6e8821a0863044eeb2201dddc95162b0 for XAUUSD D1 rows=381 source=python_backtest zone=raw
+2026-06-18 12:35:18,384 | INFO | LocalDataLake | Stored lake snapshot d45a9287797b44578ff5a827b45da387 for XAUUSD H1 rows=686 source=python_backtest zone=raw
+2026-06-18 12:35:18,453 | INFO | LocalDataLake | Stored lake snapshot 1157186298ad49fdb49b173ab05bf6d6 for XAUUSD H4 rows=474 source=python_backtest zone=raw
+2026-06-18 12:35:18,517 | INFO | LocalDataLake | Stored lake snapshot 694894b6f5e447f6bce10a481dab6aeb for XAUUSD M30 rows=736 source=python_backtest zone=raw
+2026-06-18 12:35:37,367 | WARNING | TradingApplication | Backtest signal integrity warnings for XAUUSD M15: feature_contract_degraded:exact_feature_columns_hash_drift:5f786d4838a0!=7a36e9acbe7a
+2026-06-18 12:35:39,583 | INFO | TradingApplication | Saved dataset manifest D:\MT5_robot\017_CatBoost\datasets\manifests\python_backtest\XAUUSD_M15_20260618T103539_0edbfedb.json
+
+=== XAUUSD M15 ===
+
+Backtest stats:
+  trades: 73.0
+  win_rate: 0.4794520547945205
+  net_pnl: 12.537413341268696
+  max_drawdown: 0.3908701822575332
+  max_drawdown_amount: 853.7802537811394
+  profit_factor: 1.0070207196140248
+  ending_equity: 2012.53741334127
+  profit_trades: 35.0
+  loss_trades: 38.0
+  average_win: 51.38030490615584
+  average_loss: 46.994033115110156
+  expectancy: 0.17174538823655747
+  expectancy_pct: 8.587269411827873e-05
+  expectancy_status: good
+  sharpe_ratio: 1.0909277698303348
+  sharpe_status: good
+  sharpe_source: bar_equity_curve
+  sharpe_annualization_factor: 2504.5714285714284
+  sharpe_periods: 73.0
+  sharpe_reason: 
+  total_return_pct: 0.626870667063506
+  sortino_ratio: 1.3778544761183331
+  sortino_status: good
+  calmar_ratio: 0.6117680706470325
+  calmar_status: danger
+  annualized_return_pct: 23.91218972731451
+  risk_ratio_reason: 
+  quality_status: danger_drawdown
+  quality_severity: danger
+  quality_min_trades: 20.0
+  quality_reason: Max drawdown 39.09% is above the danger threshold 25.00%.
+  quality_recommendation: Lower risk, enable stricter exits, or discard this setup for live trading.
+  score: 14.17
+Sample trade:
+  symbol: XAUUSD
+  entry_time: 2026-02-05 03:00:00+00:00
+  exit_time: 2026-02-10 03:30:00+00:00
+  side: BUY
+  entry_price: 4968.12
+  exit_price: 5029.25
+  stop_loss: 0.0
+  take_profit: 0.0
+  lot_size: 0.010846155038039079
+  units: 1.0846155038039078
+  entry_spread_points: 0.0
+  commission: 0.0
+  pnl: 66.302545747533
+  equity: 2066.302545747533
+  exit_reason: backtrader_signal_exit
+  entry_atr: 20.48857142857131
+  entry_volatility_20: 0.014853825915509837
+  entry_market_regime: manipulation
+  entry_regime_code: 5.0
+  entry_primary_signal: 0.0
+  entry_signal_strength: 0.08980755933613782
+  entry_unsupervised_regime_label: manipulation
+  entry_unsupervised_regime_confidence: 1.0
+  entry_catboost_probability: 0.5131576350704077
+  entry_tree_probability: 0.563514097096636
+  entry_sequence_probability: 0.656284511089325
+  entry_sequence_aligned_probability: 0.5
+  entry_director_signal: 1.0
+  entry_strict_risk_gate: 0.9579203128814697
+  entry_strict_risk_bias: -0.042079679667949677
+  entry_regime_ml_label: manipulation
+  entry_regime_ml_confidence: 0.0
+  entry_ai_exit_buy_hold_probability: 0.5
+  entry_ai_exit_sell_hold_probability: 0.5
+  entry_ml_probability: 0.5138886665217939
+  entry_model_confidence: 0.22120996903193912
+  entry_model_agreement: 0.8568731239810827
+  entry_finrl_probability: 0.5
+  entry_ensemble_uncertainty: 0.58600681822744
+  entry_final_signal: 0.0
+  entry_ensemble_uncertainty_filter_blocked: False
+  entry_ensemble_uncertainty_filter_reason: 
+  entry_top_down_gate_enabled: False
+  entry_top_down_gate_mode: soft
+  entry_top_down_gate_available_count: 3.0
+  entry_top_down_gate_agreement_count: 0.0
+  entry_top_down_gate_blocked: False
+  entry_top_down_gate_reason: top_down_disagreement
+  entry_countertrend_buy_blocked: True
+  entry_bearish_reversal_sell_active: False
+  entry_regime_ev_estimate_atr: 0.0
+  entry_regime_ev_threshold_atr: 0.0
+  entry_regime_ev_blocked: False
+  entry_portfolio_risk_multiplier: 0.6173106240108267
+Saved trades to outputs\backtest_M0041_evoff_c10_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M15_20260201_20260301_trades.csv
+Saved equity curve to outputs\backtest_M0041_evoff_c10_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M15_20260201_20260301_equity.csv
+RUN deposit2000_risk002 2026-03-01..2026-04-01
+2026-06-18 12:35:39,616 | INFO | MT5Connector | Connected to MT5 account=78004317 server=FPMarketsLtd-Demo2 balance=456.13
+2026-06-18 12:35:41,642 | INFO | TradingApplication | Applied saved model feature contract for inference | symbol=XAUUSD | timeframe=M15 | disabled_groups=['sma_context', 'money_flow_stack', 'microstructure_stack', 'ai_scalper_edge_stack', 'alternative_data_context_stack'] | disabled_features=[]
+2026-06-18 12:35:41,931 | INFO | MT5Connector | Resolved broker symbol alias XAUEUR.R -> XAUEUR
+2026-06-18 12:35:41,971 | INFO | MT5Connector | Resolved broker symbol alias EURUSD.R -> EURUSD
+2026-06-18 12:35:51,770 | WARNING | MT5Connector | MT5 terminal disconnected, reconnecting automatically: (-10001, 'IPC send failed')
+2026-06-18 12:35:55,212 | INFO | MT5Connector | Connected to MT5 account=78004317 server=FPMarketsLtd-Demo2 balance=456.13
+2026-06-18 12:35:56,220 | INFO | MT5Connector | Connected to MT5 account=78004317 server=FPMarketsLtd-Demo2 balance=456.13
+2026-06-18 12:35:56,250 | INFO | DataManager | Loaded 872 cached bars for XAUUSD H1 from 2026-02-07 to 2026-04-01
+2026-06-18 12:35:56,259 | INFO | DataManager | Loaded 492 cached bars for XAUUSD H4 from 2025-12-05 to 2026-04-01
+2026-06-18 12:35:56,264 | INFO | DataManager | Loaded 384 cached bars for XAUUSD D1 from 2024-10-05 to 2026-04-01
+2026-06-18 12:35:56,290 | INFO | DataManager | Loaded 1426 cached bars for XAUUSD M30 from 2026-02-18 to 2026-04-01
+2026-06-18 12:35:56,372 | INFO | LocalDataLake | Stored lake snapshot d02f7eded2624fbc85fb5e20a36001b1 for XAUUSD M15 rows=2116 source=python_backtest zone=raw
+2026-06-18 12:35:56,438 | INFO | LocalDataLake | Stored lake snapshot 40f77286c0424c95a1eaa5aa8b702772 for XAUUSD D1 rows=384 source=python_backtest zone=raw
+2026-06-18 12:35:56,510 | INFO | LocalDataLake | Stored lake snapshot 5e646ffd57ad49e3a581c0c67948eb3c for XAUUSD H1 rows=872 source=python_backtest zone=raw
+2026-06-18 12:35:56,581 | INFO | LocalDataLake | Stored lake snapshot c45ae0eb1cb440adb422a83069f240ee for XAUUSD H4 rows=492 source=python_backtest zone=raw
+2026-06-18 12:35:56,640 | INFO | LocalDataLake | Stored lake snapshot cd3dd12f76134214ad55d18dd13afa8a for XAUUSD M30 rows=1426 source=python_backtest zone=raw
+2026-06-18 12:36:18,551 | WARNING | TradingApplication | Backtest signal integrity warnings for XAUUSD M15: feature_contract_degraded:exact_feature_columns_hash_drift:5f786d4838a0!=7a36e9acbe7a
+2026-06-18 12:36:20,761 | INFO | TradingApplication | Saved dataset manifest D:\MT5_robot\017_CatBoost\datasets\manifests\python_backtest\XAUUSD_M15_20260618T103620_22594c88.json
+
+=== XAUUSD M15 ===
+
+Backtest stats:
+  trades: 134.0
+  win_rate: 0.5074626865671642
+  net_pnl: 1499.3520201883482
+  max_drawdown: 0.24456309623437436
+  max_drawdown_amount: 584.4066946617431
+  profit_factor: 1.7127052472806115
+  ending_equity: 3499.3520201883457
+  profit_trades: 68.0
+  loss_trades: 66.0
+  average_win: 52.98676049699359
+  average_loss: 31.874965054654798
+  expectancy: 11.18919418051006
+  expectancy_pct: 0.005594597090255031
+  expectancy_status: good
+  sharpe_ratio: 9.41025580312824
+  sharpe_status: good
+  sharpe_source: bar_equity_curve
+  sharpe_annualization_factor: 3896.0
+  sharpe_periods: 134.0
+  sharpe_reason: 
+  total_return_pct: 74.96760100941728
+  sortino_ratio: 21.67150887665996
+  sortino_status: good
+  calmar_ratio: 47370905.34758388
+  calmar_status: good
+  annualized_return_pct: 1158517528.3230596
+  risk_ratio_reason: 
+  quality_status: healthy
+  quality_severity: good
+  quality_min_trades: 20.0
+  quality_reason: Trade count, drawdown, profit factor and expectancy passed the basic evidence gate.
+  quality_recommendation: Eligible for deeper validation: MT5 parity, forward replay and out-of-sample test.
+  score: 54.07
+Sample trade:
+  symbol: XAUUSD
+  entry_time: 2026-03-02 04:15:00+00:00
+  exit_time: 2026-03-03 04:30:00+00:00
+  side: SELL
+  entry_price: 5331.52
+  exit_price: 5361.18
+  stop_loss: 0.0
+  take_profit: 0.0
+  lot_size: 0.008062588724469709
+  units: 0.8062588724469708
+  entry_spread_points: 0.0
+  commission: 0.0
+  pnl: -23.913638156777036
+  equity: 1976.086361843223
+  exit_reason: backtrader_signal_exit
+  entry_atr: 27.56214285714272
+  entry_market_regime: neutral
+  entry_regime_code: 0.0
+  entry_primary_signal: 0.0
+  entry_signal_strength: 0.0
+  entry_unsupervised_regime_label: neutral
+  entry_unsupervised_regime_confidence: 0.0
+  entry_catboost_probability: 0.6310738146345981
+  entry_tree_probability: 0.6189615325179672
+  entry_sequence_probability: 0.3708118200302124
+  entry_sequence_aligned_probability: 0.5
+  entry_director_signal: -1.0
+  entry_strict_risk_gate: 1.0
+  entry_strict_risk_bias: 0.0
+  entry_regime_ml_label: neutral
+  entry_regime_ml_confidence: 0.0
+  entry_ai_exit_buy_hold_probability: 0.5
+  entry_ai_exit_sell_hold_probability: 0.5
+  entry_ml_probability: 0.49993711709976196
+  entry_model_confidence: 0.24143511056900024
+  entry_model_agreement: 0.7397380053956143
+  entry_finrl_probability: 0.5
+  entry_ensemble_uncertainty: 0.5860371249585089
+  entry_final_signal: -1.0
+  entry_ensemble_uncertainty_filter_blocked: False
+  entry_ensemble_uncertainty_filter_reason: 
+  entry_top_down_gate_enabled: False
+  entry_top_down_gate_mode: soft
+  entry_top_down_gate_available_count: 3.0
+  entry_top_down_gate_agreement_count: 0.0
+  entry_top_down_gate_blocked: False
+  entry_top_down_gate_reason: top_down_disagreement
+  entry_countertrend_buy_blocked: False
+  entry_bearish_reversal_sell_active: False
+  entry_regime_ev_estimate_atr: 0.0
+  entry_regime_ev_threshold_atr: 0.0
+  entry_regime_ev_blocked: False
+  entry_portfolio_risk_multiplier: 0.75
+  entry_volatility_20: nan
+Saved trades to outputs\backtest_M0041_evoff_c10_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M15_20260301_20260401_trades.csv
+Saved equity curve to outputs\backtest_M0041_evoff_c10_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M15_20260301_20260401_equity.csv
+RUN deposit2000_risk002 2026-04-01..2026-05-01
+2026-06-18 12:36:20,791 | INFO | MT5Connector | Connected to MT5 account=78004317 server=FPMarketsLtd-Demo2 balance=456.13
+2026-06-18 12:36:22,838 | INFO | TradingApplication | Applied saved model feature contract for inference | symbol=XAUUSD | timeframe=M15 | disabled_groups=['sma_context', 'money_flow_stack', 'microstructure_stack', 'ai_scalper_edge_stack', 'alternative_data_context_stack'] | disabled_features=[]
+2026-06-18 12:36:23,225 | INFO | MT5Connector | Resolved broker symbol alias XAUEUR.R -> XAUEUR
+2026-06-18 12:36:23,257 | INFO | MT5Connector | Resolved broker symbol alias EURUSD.R -> EURUSD
+2026-06-18 12:36:32,945 | WARNING | MT5Connector | MT5 terminal disconnected, reconnecting automatically: (-10001, 'IPC send failed')
+2026-06-18 12:36:36,913 | INFO | MT5Connector | Connected to MT5 account=78004317 server=FPMarketsLtd-Demo2 balance=456.13
+2026-06-18 12:36:37,920 | INFO | MT5Connector | Connected to MT5 account=78004317 server=FPMarketsLtd-Demo2 balance=456.13
+2026-06-18 12:36:37,946 | INFO | DataManager | Loaded 874 cached bars for XAUUSD H1 from 2026-03-10 to 2026-05-01
+2026-06-18 12:36:37,954 | INFO | DataManager | Loaded 504 cached bars for XAUUSD H4 from 2026-01-05 to 2026-05-01
+2026-06-18 12:36:37,959 | INFO | DataManager | Loaded 384 cached bars for XAUUSD D1 from 2024-11-05 to 2026-05-01
+2026-06-18 12:36:37,976 | INFO | DataManager | Loaded 1334 cached bars for XAUUSD M30 from 2026-03-21 to 2026-05-01
+2026-06-18 12:36:38,047 | INFO | LocalDataLake | Stored lake snapshot c8e0ffcaeb1745bfb747663b06f84398 for XAUUSD M15 rows=2024 source=python_backtest zone=raw
+2026-06-18 12:36:38,107 | INFO | LocalDataLake | Stored lake snapshot 1d2e432749e14a39bde4ee42b59073dd for XAUUSD D1 rows=384 source=python_backtest zone=raw
+2026-06-18 12:36:38,171 | INFO | LocalDataLake | Stored lake snapshot 00fd7f889d1f457d804c7b57dd6aa3a9 for XAUUSD H1 rows=874 source=python_backtest zone=raw
+2026-06-18 12:36:38,232 | INFO | LocalDataLake | Stored lake snapshot e3b345b312ee49499d264dadfee0e102 for XAUUSD H4 rows=504 source=python_backtest zone=raw
+2026-06-18 12:36:38,295 | INFO | LocalDataLake | Stored lake snapshot fd86e4a9ebe746659836d08feb59e87d for XAUUSD M30 rows=1334 source=python_backtest zone=raw
+2026-06-18 12:36:39,936 | WARNING | NewsSentimentService | Sentiment model disabled for this session; using heuristic fallback: Unable to load weights from pytorch checkpoint file for 'external_models\finbert\pytorch_model.bin' at 'external_models\finbert\pytorch_model.bin'. If you tried to load a PyTorch model from a TF 2.0 checkpoint, please set from_tf=True.
+2026-06-18 12:36:59,816 | WARNING | TradingApplication | Backtest signal integrity warnings for XAUUSD M15: feature_contract_degraded:exact_feature_columns_hash_drift:5f786d4838a0!=7a36e9acbe7a
+2026-06-18 12:37:02,027 | INFO | TradingApplication | Saved dataset manifest D:\MT5_robot\017_CatBoost\datasets\manifests\python_backtest\XAUUSD_M15_20260618T103701_c80272fe.json
+
+=== XAUUSD M15 ===
+
+Backtest stats:
+  trades: 152.0
+  win_rate: 0.46710526315789475
+  net_pnl: -779.1070295383726
+  max_drawdown: 0.5027713083337988
+  max_drawdown_amount: 1007.9498940705861
+  profit_factor: 0.7724729240100441
+  ending_equity: 1220.8929704616278
+  profit_trades: 71.0
+  loss_trades: 80.0
+  average_win: 37.255376298683146
+  average_loss: 42.80298433431095
+  expectancy: -5.12570414169982
+  expectancy_pct: -0.0025628520708499097
+  expectancy_status: danger
+  sharpe_ratio: -3.2881851256378485
+  sharpe_status: danger
+  sharpe_source: bar_equity_curve
+  sharpe_annualization_factor: 5009.142857142857
+  sharpe_periods: 152.0
+  sharpe_reason: 
+  total_return_pct: -38.95535147691861
+  sortino_ratio: -4.830365966660219
+  sortino_status: danger
+  calmar_ratio: -1.9889756975354873
+  calmar_status: danger
+  annualized_return_pct: -99.99999136940471
+  risk_ratio_reason: 
+  quality_status: danger_drawdown
+  quality_severity: danger
+  quality_min_trades: 20.0
+  quality_reason: Max drawdown 50.28% is above the danger threshold 25.00%.
+  quality_recommendation: Lower risk, enable stricter exits, or discard this setup for live trading.
+  score: 15.86
+Sample trade:
+  symbol: XAUUSD
+  entry_time: 2026-04-01 01:15:00+00:00
+  exit_time: 2026-04-02 05:30:00+00:00
+  side: BUY
+  entry_price: 4674.51
+  exit_price: 4675.98
+  stop_loss: 0.0
+  take_profit: 0.0
+  lot_size: 0.0
+  units: 0.0
+  entry_spread_points: 0.0
+  commission: 0.0
+  pnl: 0.0
+  equity: 2000.0
+  exit_reason: backtrader_signal_exit
+  entry_market_regime: neutral
+  entry_regime_code: 0.0
+  entry_primary_signal: 0.0
+  entry_signal_strength: 0.0
+  entry_unsupervised_regime_label: neutral
+  entry_unsupervised_regime_confidence: 0.0
+  entry_catboost_probability: 0.6131175331244559
+  entry_tree_probability: 0.4734852687289048
+  entry_sequence_probability: 0.7033987045288086
+  entry_sequence_aligned_probability: 0.5
+  entry_director_signal: 1.0
+  entry_strict_risk_gate: 1.0
+  entry_strict_risk_bias: 0.0
+  entry_regime_ml_label: neutral
+  entry_regime_ml_confidence: 0.0
+  entry_ai_exit_buy_hold_probability: 0.5
+  entry_ai_exit_sell_hold_probability: 0.5
+  entry_ml_probability: 0.575691282749176
+  entry_model_confidence: 0.3202764391899109
+  entry_model_agreement: 0.9097188285956473
+  entry_finrl_probability: 0.5
+  entry_ensemble_uncertainty: 0.5454081442079647
+  entry_final_signal: 1.0
+  entry_ensemble_uncertainty_filter_blocked: False
+  entry_ensemble_uncertainty_filter_reason: 
+  entry_top_down_gate_enabled: False
+  entry_top_down_gate_mode: soft
+  entry_top_down_gate_available_count: 3.0
+  entry_top_down_gate_agreement_count: 0.0
+  entry_top_down_gate_blocked: False
+  entry_top_down_gate_reason: top_down_disagreement
+  entry_countertrend_buy_blocked: False
+  entry_bearish_reversal_sell_active: False
+  entry_regime_ev_estimate_atr: 0.0
+  entry_regime_ev_threshold_atr: 0.0
+  entry_regime_ev_blocked: False
+  entry_portfolio_risk_multiplier: 1.0
+  entry_atr: nan
+  entry_volatility_20: nan
+Saved trades to outputs\backtest_M0041_evoff_c10_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M15_20260401_20260501_trades.csv
+Saved equity curve to outputs\backtest_M0041_evoff_c10_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M15_20260401_20260501_equity.csv
+RUN deposit2000_risk002 2026-05-01..2026-06-01
+2026-06-18 12:37:02,061 | INFO | MT5Connector | Connected to MT5 account=78004317 server=FPMarketsLtd-Demo2 balance=456.13
+2026-06-18 12:37:04,099 | INFO | TradingApplication | Applied saved model feature contract for inference | symbol=XAUUSD | timeframe=M15 | disabled_groups=['sma_context', 'money_flow_stack', 'microstructure_stack', 'ai_scalper_edge_stack', 'alternative_data_context_stack'] | disabled_features=[]
+2026-06-18 12:37:04,443 | INFO | MT5Connector | Resolved broker symbol alias XAUEUR.R -> XAUEUR
+2026-06-18 12:37:04,475 | INFO | MT5Connector | Resolved broker symbol alias EURUSD.R -> EURUSD
+2026-06-18 12:37:14,168 | WARNING | MT5Connector | MT5 terminal disconnected, reconnecting automatically: (-10001, 'IPC send failed')
+2026-06-18 12:37:17,619 | INFO | MT5Connector | Connected to MT5 account=78004317 server=FPMarketsLtd-Demo2 balance=456.13
+2026-06-18 12:37:18,626 | INFO | MT5Connector | Connected to MT5 account=78004317 server=FPMarketsLtd-Demo2 balance=456.13
+2026-06-18 12:37:18,656 | INFO | DataManager | Loaded 872 cached bars for XAUUSD H1 from 2026-04-09 to 2026-06-01
+2026-06-18 12:37:18,665 | INFO | DataManager | Loaded 498 cached bars for XAUUSD H4 from 2026-02-04 to 2026-06-01
+2026-06-18 12:37:18,670 | INFO | DataManager | Loaded 383 cached bars for XAUUSD D1 from 2024-12-05 to 2026-06-01
+2026-06-18 12:37:18,692 | INFO | DataManager | Loaded 1421 cached bars for XAUUSD M30 from 2026-04-20 to 2026-06-01
+2026-06-18 12:37:18,772 | INFO | LocalDataLake | Stored lake snapshot 650186ce2cd3468f91218d486dd6e8e7 for XAUUSD M15 rows=2013 source=python_backtest zone=raw
+2026-06-18 12:37:18,841 | INFO | LocalDataLake | Stored lake snapshot f1281ae0fc70484f853c32a6dd1ed23e for XAUUSD D1 rows=383 source=python_backtest zone=raw
+2026-06-18 12:37:18,908 | INFO | LocalDataLake | Stored lake snapshot c3a093f5453a4a5daa6420a257011d56 for XAUUSD H1 rows=872 source=python_backtest zone=raw
+2026-06-18 12:37:18,973 | INFO | LocalDataLake | Stored lake snapshot b3446a3a8e36489d9e4a1aa306757737 for XAUUSD H4 rows=498 source=python_backtest zone=raw
+2026-06-18 12:37:19,046 | INFO | LocalDataLake | Stored lake snapshot a5b6d986c6f547c0b134789404be2e14 for XAUUSD M30 rows=1421 source=python_backtest zone=raw
+2026-06-18 12:37:20,306 | WARNING | NewsSentimentService | Sentiment model disabled for this session; using heuristic fallback: Unable to load weights from pytorch checkpoint file for 'external_models\finbert\pytorch_model.bin' at 'external_models\finbert\pytorch_model.bin'. If you tried to load a PyTorch model from a TF 2.0 checkpoint, please set from_tf=True.
+2026-06-18 12:37:40,711 | WARNING | TradingApplication | Backtest signal integrity warnings for XAUUSD M15: feature_contract_degraded:exact_feature_columns_hash_drift:5f786d4838a0!=7a36e9acbe7a
+2026-06-18 12:37:42,924 | INFO | TradingApplication | Saved dataset manifest D:\MT5_robot\017_CatBoost\datasets\manifests\python_backtest\XAUUSD_M15_20260618T103742_1520688d.json
+
+=== XAUUSD M15 ===
+
+Backtest stats:
+  trades: 147.0
+  win_rate: 0.4489795918367347
+  net_pnl: -227.45960324595052
+  max_drawdown: 0.22978596938727974
+  max_drawdown_amount: 517.6717764359105
+  profit_factor: 0.9123336696473656
+  ending_equity: 1772.5403967540478
+  profit_trades: 66.0
+  loss_trades: 80.0
+  average_win: 35.86585735059198
+  average_loss: 32.43257735481277
+  expectancy: -1.5473442397683708
+  expectancy_pct: -0.0007736721198841854
+  expectancy_status: danger
+  sharpe_ratio: -1.1925308766269913
+  sharpe_status: danger
+  sharpe_source: bar_equity_curve
+  sharpe_annualization_factor: 4383.0
+  sharpe_periods: 147.0
+  sharpe_reason: 
+  total_return_pct: -11.372980162297608
+  sortino_ratio: -1.9286499936998158
+  sortino_status: danger
+  calmar_ratio: -4.232945758443041
+  calmar_status: danger
+  annualized_return_pct: -97.26715444676081
+  risk_ratio_reason: 
+  quality_status: unprofitable
+  quality_severity: danger
+  quality_min_trades: 20.0
+  quality_reason: Net PnL is not positive and profit factor is below 1.0.
+  quality_recommendation: Do not promote; compare against baseline and inspect regime/feature mismatch.
+  score: 16.21
+Sample trade:
+  symbol: XAUUSD
+  entry_time: 2026-05-01 03:45:00+00:00
+  exit_time: 2026-05-05 20:00:00+00:00
+  side: BUY
+  entry_price: 4619.7
+  exit_price: 4556.19
+  stop_loss: 0.0
+  take_profit: 0.0
+  lot_size: 0.0
+  units: 0.0
+  entry_spread_points: 0.0
+  commission: 0.0
+  pnl: -0.0
+  equity: 2000.0
+  exit_reason: backtrader_signal_exit
+  entry_market_regime: neutral
+  entry_regime_code: 0.0
+  entry_primary_signal: 0.0
+  entry_signal_strength: 0.0
+  entry_unsupervised_regime_label: neutral
+  entry_unsupervised_regime_confidence: 0.0
+  entry_catboost_probability: 0.5769240539293143
+  entry_tree_probability: 0.499367550546071
+  entry_sequence_probability: 0.650372326374054
+  entry_sequence_aligned_probability: 0.5
+  entry_director_signal: 1.0
+  entry_strict_risk_gate: 1.0
+  entry_strict_risk_bias: 0.0
+  entry_regime_ml_label: neutral
+  entry_regime_ml_confidence: 0.0
+  entry_ai_exit_buy_hold_probability: 0.5
+  entry_ai_exit_sell_hold_probability: 0.5
+  entry_ml_probability: 0.5043421983718872
+  entry_model_confidence: 0.21228191256523132
+  entry_model_agreement: 0.9265517275552604
+  entry_finrl_probability: 0.5
+  entry_ensemble_uncertainty: 0.5968951309931069
+  entry_final_signal: 1.0
+  entry_ensemble_uncertainty_filter_blocked: False
+  entry_ensemble_uncertainty_filter_reason: 
+  entry_top_down_gate_enabled: False
+  entry_top_down_gate_mode: soft
+  entry_top_down_gate_available_count: 3.0
+  entry_top_down_gate_agreement_count: 0.0
+  entry_top_down_gate_blocked: False
+  entry_top_down_gate_reason: top_down_disagreement
+  entry_countertrend_buy_blocked: False
+  entry_bearish_reversal_sell_active: False
+  entry_regime_ev_estimate_atr: 0.0
+  entry_regime_ev_threshold_atr: 0.0
+  entry_regime_ev_blocked: False
+  entry_portfolio_risk_multiplier: 0.75
+  entry_atr: nan
+  entry_volatility_20: nan
+Saved trades to outputs\backtest_M0041_evoff_c10_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M15_20260501_20260601_trades.csv
+Saved equity curve to outputs\backtest_M0041_evoff_c10_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M15_20260501_20260601_equity.csv

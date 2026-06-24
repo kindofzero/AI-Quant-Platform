@@ -95,7 +95,7 @@ def build_institutional_feature_contract(
         disabled.update(str(item) for item in list(getattr(feature_selection, "disabled_groups", []) or []))
     active = set(active_layers)
     columns = [str(column) for column in feature_columns]
-    column_set = set(columns)
+    _column_set = set(columns)
     blocks: list[dict[str, Any]] = []
     missing_blocks: list[str] = []
     warnings: list[str] = []
@@ -201,7 +201,7 @@ def apply_institutional_training_profile(config: object, changes: list[str] | No
     set_attr("pattern_detector_gnn_enabled", True)
     set_attr("pattern_detector_vit_enabled", False)
 
-    architectures = ["slstm", "tcn", "patchtst", "tft", "orderflow_cnn_transformer", "gru", "mamba", "timesnet"]
+    architectures = ["slstm", "tcn", "patchtst", "tft", "orderflow_cnn_transformer"]
     if list(getattr(config, "sequence_architectures", []) or []) != architectures:
         config.sequence_architectures = architectures
         changes_out.append("sequence_architectures=" + ",".join(architectures))

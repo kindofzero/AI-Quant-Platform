@@ -15,7 +15,6 @@ if str(ROOT_DIR) not in sys.path:
 from config import load_config
 from main import TradingApplication
 
-
 DEFAULT_MODES = ["all", "timesfm_chronos", "timesfm_only"]
 
 

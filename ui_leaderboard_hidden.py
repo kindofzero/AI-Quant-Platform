@@ -7,7 +7,6 @@ from ui_leaderboard_formatting import (
     leaderboard_text,
 )
 
-
 HIDDEN_LEADERBOARD_COLUMNS = [
     "reason",
     "time",

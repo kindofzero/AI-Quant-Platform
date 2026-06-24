@@ -7,13 +7,14 @@ import pandas as pd
 
 from config import FeatureSelectionConfig, GannResearchConfig, LayerToggleConfig
 from features.builders import FeatureBuilderSpec, get_default_feature_builders
-from features.cowan import COWAN_FEATURE_COLUMNS
-from features.gann import GannEngine
 from features.orderflow_tick_ai import ORDER_FLOW_FEATURE_COLUMNS, build_orderflow_bar_proxy_features
-from quantum.patterns import add_chart_pattern_proxy_features, add_hawkes_proxy_features, add_market_graph_proxy_features
+from quantum.patterns import (
+    add_chart_pattern_proxy_features,
+    add_hawkes_proxy_features,
+    add_market_graph_proxy_features,
+)
 from regime import RegimeDetector
 from strategies import compute_indicators, mean_reversion_signals, momentum_signals
-
 
 LEGACY_FEATURE_COLUMNS = [
     "return_1",
@@ -27,7 +28,6 @@ LEGACY_FEATURE_COLUMNS = [
     "range_position",
     "trend_strength",
     "fracdiff_close",
-    "primary_signal",
     "signal_strength",
     "regime_score",
     "regime_code",
@@ -89,6 +89,14 @@ def modular_feature_count() -> int:
     return len(MODULAR_FEATURE_COLUMNS)
 
 
+class _NullGannEngine:
+    def expected_feature_columns(self) -> list[str]:
+        return []
+
+    def add_features(self, frame: pd.DataFrame) -> pd.DataFrame:
+        return frame
+
+
 class FeaturePipeline:
     def __init__(
         self,
@@ -99,14 +107,12 @@ class FeaturePipeline:
         self.layer_toggles = layer_toggles or LayerToggleConfig()
         self.feature_selection = feature_selection or FeatureSelectionConfig()
         self.gann_config = gann_config or GannResearchConfig()
+        self.gann_engine = _NullGannEngine()
         self.regime_detector = RegimeDetector()
         self.builder_specs = available_feature_builders()
-        self.gann_engine = GannEngine(self.gann_config)
 
     def _builder_enabled_by_layers(self, spec: FeatureBuilderSpec) -> bool:
         key = spec.key
-        if key in {"gann_cycles_advanced_stack", "cowan_school_factor_stack"}:
-            return bool(getattr(self.layer_toggles, "enable_gann_layer", False))
         if key == "microstructure_advanced_stack":
             return bool(getattr(self.layer_toggles, "enable_orderflow_tick_ai_layer", False))
         if key == "ai_scalper_edge_stack":
@@ -226,27 +232,12 @@ class FeaturePipeline:
         # The modular builders add many columns; compact once before downstream model inference.
         frame = frame.copy()
 
-        gann_result = (
-            self.gann_engine.build_feature_frame(frame, mode_override="stacked")
-            if getattr(self.layer_toggles, "enable_gann_layer", False)
-            else None
-        )
-        if gann_result is not None and gann_result.enabled and isinstance(gann_result.frame, pd.DataFrame) and not gann_result.frame.empty:
-            new_gann_columns = [column for column in gann_result.frame.columns if column not in frame.columns]
-            if new_gann_columns:
-                frame = frame.join(gann_result.frame.loc[:, new_gann_columns], how="left").copy()
 
         metadata = {
             "pipeline_mode": "modular" if self.layer_toggles.enable_feature_pipeline else "legacy",
             "feature_count": str(len(self.active_feature_columns)),
             "enabled_groups": ",".join(spec.key for spec in self.enabled_builder_specs),
             "legacy_compatible": str(self.layer_toggles.use_legacy_signal_pipeline),
-            "gann_enabled": str(bool(gann_result and gann_result.enabled)),
-            "gann_mode": str(gann_result.mode if gann_result is not None else "off"),
-            "gann_feature_count": str(gann_result.metadata.get("feature_count", 0) if gann_result is not None else 0),
-            "gann_modules": ",".join(gann_result.modules if gann_result is not None else []),
-            "cowan_enabled": str(bool(getattr(self.layer_toggles, "enable_gann_layer", False)) and "cowan_school_factor_stack" in {spec.key for spec in self.enabled_builder_specs}),
-            "cowan_feature_count": str(len(COWAN_FEATURE_COLUMNS) if bool(getattr(self.layer_toggles, "enable_gann_layer", False)) else 0),
             "orderflow_tick_ai": str(getattr(self.layer_toggles, "enable_orderflow_tick_ai_layer", False)),
             "orderflow_feature_count": str(len(ORDER_FLOW_FEATURE_COLUMNS) if getattr(self.layer_toggles, "enable_orderflow_tick_ai_layer", False) else 0),
             "quantum_pattern_detectors": str(getattr(self.layer_toggles, "enable_ensemble_layer", False)),

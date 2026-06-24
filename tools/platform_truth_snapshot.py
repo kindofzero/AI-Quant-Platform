@@ -17,7 +17,6 @@ if str(ROOT) not in sys.path:
 
 from model_artifact_health import validate_status_file
 
-
 SCORE_TOKENS = ("score", "probability", "confidence", "ev", "multiplier")
 
 

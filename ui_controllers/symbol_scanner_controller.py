@@ -1,12 +1,19 @@
 from __future__ import annotations
-from stack_aliases import canonical_stack_family
 
 import json
+import tkinter as tk
+from datetime import datetime
 from tkinter import messagebox, ttk
 from typing import Any
-import tkinter as tk
 
-from stack_aliases import LEGACY_MAMBA_STYLE_SETTINGS_KEY, MAMBA_STYLE_SETTINGS_KEY, STACK_FAMILY_CHOICES, is_mamba_style_family
+from config import save_config
+from stack_aliases import (
+    LEGACY_MAMBA_STYLE_SETTINGS_KEY,
+    MAMBA_STYLE_SETTINGS_KEY,
+    STACK_FAMILY_CHOICES,
+    canonical_stack_family,
+    is_mamba_style_family,
+)
 
 
 class SymbolScannerController:

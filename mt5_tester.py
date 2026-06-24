@@ -17,7 +17,6 @@ from mt5_connector import MT5Connector
 from performance_metrics import calculate_annualized_sharpe, calculate_risk_ratios, evaluate_backtest_quality
 from risk_manager import RiskManager
 
-
 REGIME_CODE_MAP = {
     "neutral": 0,
     "trend": 1,
@@ -139,7 +138,9 @@ class MT5StrategyTesterBridge:
         self.project_root = project_root
         self.terminal_path = Path(terminal_path)
         self.terminal_root = self.terminal_path.parent
-        self.tester_terminal_path = Path(tester_terminal_path) if tester_terminal_path else self._default_tester_terminal_path()
+        self.tester_terminal_path = (
+            Path(tester_terminal_path) if tester_terminal_path else self._default_tester_terminal_path()
+        )
         self.tester_root = self.tester_terminal_path.parent
         self.connector = connector
         self.data_manager = data_manager
@@ -247,7 +248,12 @@ class MT5StrategyTesterBridge:
             return symbols
 
         currency_pairs: list[tuple[str, str]] = []
-        for left, right in ((base, account_currency), (account_currency, base), (profit, account_currency), (account_currency, profit)):
+        for left, right in (
+            (base, account_currency),
+            (account_currency, base),
+            (profit, account_currency),
+            (account_currency, profit),
+        ):
             if left and right and left != right:
                 currency_pairs.append((left, right))
 
@@ -272,7 +278,9 @@ class MT5StrategyTesterBridge:
                     continue
         return critical
 
-    def _fetch_history_probe(self, symbol: str, timeframe_key: str, from_date: pd.Timestamp, to_date: pd.Timestamp) -> int:
+    def _fetch_history_probe(
+        self, symbol: str, timeframe_key: str, from_date: pd.Timestamp, to_date: pd.Timestamp
+    ) -> int:
         mt5_timeframe = TIMEFRAME_MAP[timeframe_key][0]
         start = from_date.to_pydatetime()
         end = (to_date + pd.Timedelta(days=1)).to_pydatetime()
@@ -282,8 +290,16 @@ class MT5StrategyTesterBridge:
             if frame.empty or "time" not in frame.columns:
                 return 0
             times = pd.to_datetime(frame["time"], unit="s", utc=True)
-            start_ts = pd.Timestamp(from_date).tz_localize("UTC") if pd.Timestamp(from_date).tzinfo is None else pd.Timestamp(from_date).tz_convert("UTC")
-            end_ts = pd.Timestamp(to_date + pd.Timedelta(days=1)).tz_localize("UTC") if pd.Timestamp(to_date).tzinfo is None else pd.Timestamp(to_date + pd.Timedelta(days=1)).tz_convert("UTC")
+            start_ts = (
+                pd.Timestamp(from_date).tz_localize("UTC")
+                if pd.Timestamp(from_date).tzinfo is None
+                else pd.Timestamp(from_date).tz_convert("UTC")
+            )
+            end_ts = (
+                pd.Timestamp(to_date + pd.Timedelta(days=1)).tz_localize("UTC")
+                if pd.Timestamp(to_date).tzinfo is None
+                else pd.Timestamp(to_date + pd.Timedelta(days=1)).tz_convert("UTC")
+            )
             return int(((times >= start_ts) & (times <= end_ts)).sum())
         except Exception:
             return 0
@@ -500,12 +516,16 @@ class MT5StrategyTesterBridge:
                 try:
                     rows = self._fetch_history_probe(selected_symbol, tf, from_date, to_date)
                     symbol_rows += rows
-                    report.append({"symbol": selected_symbol, "timeframe": tf, "status": "ok" if rows else "empty", "rows": rows})
+                    report.append(
+                        {"symbol": selected_symbol, "timeframe": tf, "status": "ok" if rows else "empty", "rows": rows}
+                    )
                     if rows <= 0:
                         symbol_errors.append(f"{tf}=0 rows")
                 except Exception as exc:
                     symbol_errors.append(f"{tf}: {exc}")
-                    report.append({"symbol": selected_symbol, "timeframe": tf, "status": "error", "rows": 0, "error": str(exc)})
+                    report.append(
+                        {"symbol": selected_symbol, "timeframe": tf, "status": "error", "rows": 0, "error": str(exc)}
+                    )
             if symbol_errors:
                 missing.append(f"{selected_symbol}: {', '.join(symbol_errors)}")
                 if selected_symbol.strip().upper() in critical_symbols:
@@ -552,7 +572,9 @@ class MT5StrategyTesterBridge:
             blockers = retained_blockers
 
         status = "blocked" if blockers else ("ok" if not missing else "warning")
-        details = "; ".join((blockers or missing)[:4]) if (blockers or missing) else f"{len(target_symbols)} symbols warmed"
+        details = (
+            "; ".join((blockers or missing)[:4]) if (blockers or missing) else f"{len(target_symbols)} symbols warmed"
+        )
         self._emit_progress(progress_callback, 78, f"MT5 history warm-up {status}: {details}")
         return {
             "status": status,
@@ -578,7 +600,9 @@ class MT5StrategyTesterBridge:
     ) -> None:
         self.terminal_path = Path(terminal_path)
         self.terminal_root = self.terminal_path.parent
-        self.tester_terminal_path = Path(tester_terminal_path) if tester_terminal_path else self._default_tester_terminal_path()
+        self.tester_terminal_path = (
+            Path(tester_terminal_path) if tester_terminal_path else self._default_tester_terminal_path()
+        )
         self.tester_root = self.tester_terminal_path.parent
         if context_timeframes is not None:
             self.context_timeframes = self._normalize_context_timeframes(context_timeframes)
@@ -598,7 +622,9 @@ class MT5StrategyTesterBridge:
                 selected.append(timeframe)
         return selected
 
-    def _context_warmup_start_date(self, start_date: str | None, timeframe: str, signal_engine: object | None = None) -> str | None:
+    def _context_warmup_start_date(
+        self, start_date: str | None, timeframe: str, signal_engine: object | None = None
+    ) -> str | None:
         if not start_date:
             return start_date
         seconds = TIMEFRAME_SECONDS.get(str(timeframe or "").strip().upper(), 0)
@@ -648,7 +674,13 @@ class MT5StrategyTesterBridge:
         )
         if not tester_ready:
             self.tester_root.mkdir(parents=True, exist_ok=True)
-            for file_name in ("terminal64.exe", "MetaEditor64.exe", "metatester64.exe", "Terminal.ico", "uninstall.exe"):
+            for file_name in (
+                "terminal64.exe",
+                "MetaEditor64.exe",
+                "metatester64.exe",
+                "Terminal.ico",
+                "uninstall.exe",
+            ):
                 source = self.terminal_root / file_name
                 if source.exists():
                     shutil.copy2(source, self.tester_root / file_name)
@@ -707,9 +739,7 @@ class MT5StrategyTesterBridge:
         path.write_text(normalized, encoding="utf-16")
 
     def _upsert_ini_key(self, text: str, section: str, key: str, value: str) -> str:
-        pattern = re.compile(
-            rf"(?ms)(^\[{re.escape(section)}\]\r?\n)(.*?)(?=^\[|\Z)"
-        )
+        pattern = re.compile(rf"(?ms)(^\[{re.escape(section)}\]\r?\n)(.*?)(?=^\[|\Z)")
         match = pattern.search(text)
         if match:
             block = match.group(2)
@@ -757,9 +787,7 @@ class MT5StrategyTesterBridge:
                     pass
 
     def _sync_runtime_account_files_from_primary(self) -> None:
-        for relative_path in (
-            Path("Config") / "servers.dat",
-        ):
+        for relative_path in (Path("Config") / "servers.dat",):
             source = self.terminal_root / relative_path
             target = self.tester_root / relative_path
             if not source.exists():
@@ -868,7 +896,9 @@ class MT5StrategyTesterBridge:
             raise RuntimeError(f"MT5 history warm-up script compilation failed:\n{message}")
         return compile_log
 
-    def export_signal_file(self, symbol: str, timeframe: str, bars: int) -> tuple[str, pd.Timestamp, pd.Timestamp, str, dict[str, object]]:
+    def export_signal_file(
+        self, symbol: str, timeframe: str, bars: int
+    ) -> tuple[str, pd.Timestamp, pd.Timestamp, str, dict[str, object]]:
         meta_model, signal_engine = self.signal_stack_factory(symbol, timeframe)
         try:
             dataset = self.data_manager.fetch_ohlcv(symbol, timeframe, bars=bars, force_refresh=True)
@@ -895,7 +925,9 @@ class MT5StrategyTesterBridge:
             if warmup_frame is not None and not warmup_frame.empty:
                 dataset = warmup_frame
             else:
-                dataset = self.data_manager.fetch_ohlcv_range(symbol, timeframe, start_date=start_date, end_date=end_date)
+                dataset = self.data_manager.fetch_ohlcv_range(
+                    symbol, timeframe, start_date=start_date, end_date=end_date
+                )
         except ValueError as exc:
             if "Received empty OHLCV dataset" in str(exc):
                 raise ValueError(
@@ -989,21 +1021,35 @@ class MT5StrategyTesterBridge:
             else {},
             "ai_exit_entry_filter_active_counts": {
                 str(key): int(value)
-                for key, value in export["ai_exit_entry_filter_active"].value_counts(dropna=False).sort_index().to_dict().items()
+                for key, value in export["ai_exit_entry_filter_active"]
+                .value_counts(dropna=False)
+                .sort_index()
+                .to_dict()
+                .items()
             }
             if "ai_exit_entry_filter_active" in export.columns
             else {},
             "ai_exit_entry_blocked_counts": {
                 str(key): int(value)
-                for key, value in export["ai_exit_entry_blocked"].value_counts(dropna=False).sort_index().to_dict().items()
+                for key, value in export["ai_exit_entry_blocked"]
+                .value_counts(dropna=False)
+                .sort_index()
+                .to_dict()
+                .items()
             }
             if "ai_exit_entry_blocked" in export.columns
             else {},
-            "mean_ml_probability": float(pd.to_numeric(export.get("ml_probability"), errors="coerce").fillna(0.0).mean()),
-            "mean_model_confidence": float(pd.to_numeric(export.get("model_confidence"), errors="coerce").fillna(0.0).mean()),
+            "mean_ml_probability": float(
+                pd.to_numeric(export.get("ml_probability"), errors="coerce").fillna(0.0).mean()
+            ),
+            "mean_model_confidence": float(
+                pd.to_numeric(export.get("model_confidence"), errors="coerce").fillna(0.0).mean()
+            ),
             "close_on_flat_signal": bool(self.close_on_flat_signal),
         }
-        summary_file = signal_dir / f"signal_{symbol.replace('/', '_').replace('.', '_')}_{timeframe.upper()}_summary.json"
+        summary_file = (
+            signal_dir / f"signal_{symbol.replace('/', '_').replace('.', '_')}_{timeframe.upper()}_summary.json"
+        )
 
         export.loc[
             :,
@@ -1020,9 +1066,17 @@ class MT5StrategyTesterBridge:
             ],
         ].to_csv(signal_file, index=False)
         summary_file.write_text(json.dumps(signal_summary, indent=2, ensure_ascii=False), encoding="utf-8")
-        return f"CatBoostSignals\\{signal_file_name}", export.index[0], export.index[-1], str(summary_file.resolve()), signal_summary
+        return (
+            f"CatBoostSignals\\{signal_file_name}",
+            export.index[0],
+            export.index[-1],
+            str(summary_file.resolve()),
+            signal_summary,
+        )
 
-    def _write_set_file(self, signal_file_name: str, symbol: str, timeframe: str, lot_mode: str, fixed_lot: float) -> Path:
+    def _write_set_file(
+        self, signal_file_name: str, symbol: str, timeframe: str, lot_mode: str, fixed_lot: float
+    ) -> Path:
         safe_name = f"{self.expert_name}.{symbol.replace('/', '_').replace('.', '_')}.{timeframe}.set"
         set_file = self._profile_tester_dir() / safe_name
         use_fixed_lot = lot_mode.lower() == "fixed"
@@ -1186,7 +1240,12 @@ class MT5StrategyTesterBridge:
                 continue
             quiet_checks = 0
             subprocess.run(
-                ["powershell", "-NoProfile", "-Command", f"Stop-Process -Id {','.join(str(pid) for pid in pids)} -Force"],
+                [
+                    "powershell",
+                    "-NoProfile",
+                    "-Command",
+                    f"Stop-Process -Id {','.join(str(pid) for pid in pids)} -Force",
+                ],
                 capture_output=True,
                 text=True,
                 check=False,
@@ -1350,9 +1409,7 @@ class MT5StrategyTesterBridge:
         long_trades_text = self._lookup_report_metric(label_map, "long_trades") or ""
 
         ending_equity = (
-            float(initial_deposit) + float(net_pnl)
-            if initial_deposit is not None and net_pnl is not None
-            else None
+            float(initial_deposit) + float(net_pnl) if initial_deposit is not None and net_pnl is not None else None
         )
         profit_pct = (
             (float(net_pnl) / float(initial_deposit)) * 100.0
@@ -1364,7 +1421,11 @@ class MT5StrategyTesterBridge:
         balance_curve = self._extract_report_balance_curve(html_text)
         recalculated_sharpe = calculate_annualized_sharpe(balance_curve, timeframe=report_timeframe)
         risk_ratios = calculate_risk_ratios(balance_curve, timeframe=report_timeframe)
-        sharpe_ratio = recalculated_sharpe.sharpe_ratio if recalculated_sharpe.sharpe_ratio is not None else mt5_report_sharpe_ratio
+        sharpe_ratio = (
+            recalculated_sharpe.sharpe_ratio
+            if recalculated_sharpe.sharpe_ratio is not None
+            else mt5_report_sharpe_ratio
+        )
         if sharpe_ratio is None:
             sharpe_status = "danger"
         elif sharpe_ratio >= 1.0:
@@ -1387,7 +1448,9 @@ class MT5StrategyTesterBridge:
             "profit_factor": self._parse_report_float(self._lookup_report_metric(label_map, "profit_factor") or ""),
             "sharpe_ratio": sharpe_ratio,
             "sharpe_status": sharpe_status,
-            "sharpe_source": "recalculated_balance_curve" if recalculated_sharpe.sharpe_ratio is not None else "mt5_report_raw",
+            "sharpe_source": "recalculated_balance_curve"
+            if recalculated_sharpe.sharpe_ratio is not None
+            else "mt5_report_raw",
             "sharpe_periods": float(recalculated_sharpe.periods),
             "sharpe_annualization_factor": recalculated_sharpe.annualization_factor,
             "sharpe_reason": recalculated_sharpe.reason,
@@ -1396,7 +1459,9 @@ class MT5StrategyTesterBridge:
             "sortino_status": risk_ratios.sortino_status,
             "calmar_ratio": risk_ratios.calmar_ratio,
             "calmar_status": risk_ratios.calmar_status,
-            "annualized_return_pct": (risk_ratios.annualized_return * 100.0) if risk_ratios.annualized_return is not None else None,
+            "annualized_return_pct": (risk_ratios.annualized_return * 100.0)
+            if risk_ratios.annualized_return is not None
+            else None,
             "risk_ratio_reason": risk_ratios.reason,
             "expected_payoff": self._parse_report_float(self._lookup_report_metric(label_map, "expected_payoff") or ""),
             "trades": self._parse_report_int(self._lookup_report_metric(label_map, "trades") or ""),
@@ -1471,7 +1536,9 @@ class MT5StrategyTesterBridge:
             return self._annotate_tester_stats(self.parse_report_file(report_path))
         diagnosis = self._recent_tester_failure_message()
         suffix = f" | recent tester log: {diagnosis}" if diagnosis else ""
-        raise RuntimeError(f"MT5 tester report was not produced within {timeout_seconds} seconds: {report_path}{suffix}")
+        raise RuntimeError(
+            f"MT5 tester report was not produced within {timeout_seconds} seconds: {report_path}{suffix}"
+        )
 
     def _wait_for_tester_sync(self, timeout_seconds: int = 45) -> bool:
         self._ensure_tester_instance()
@@ -1543,18 +1610,24 @@ class MT5StrategyTesterBridge:
             )
         self._emit_progress(progress_callback, 28, "Building signal replay file for MT5 tester")
         if start_date and end_date:
-            signal_file_name, from_date, to_date, signal_summary_path, signal_summary = self.export_signal_file_for_period(
-                symbol,
-                timeframe,
-                start_date,
-                end_date,
-                history_warmup=history_warmup,
+            signal_file_name, from_date, to_date, signal_summary_path, signal_summary = (
+                self.export_signal_file_for_period(
+                    symbol,
+                    timeframe,
+                    start_date,
+                    end_date,
+                    history_warmup=history_warmup,
+                )
             )
         else:
-            signal_file_name, from_date, to_date, signal_summary_path, signal_summary = self.export_signal_file(symbol, timeframe, bars)
+            signal_file_name, from_date, to_date, signal_summary_path, signal_summary = self.export_signal_file(
+                symbol, timeframe, bars
+            )
         common_signal_path = str((self._common_files_dir() / signal_file_name).resolve())
         if not history_warmup:
-            self._emit_progress(progress_callback, 52, f"Preparing MT5 history for {symbol} and {account_currency} account currency")
+            self._emit_progress(
+                progress_callback, 52, f"Preparing MT5 history for {symbol} and {account_currency} account currency"
+            )
             history_warmup = self._warm_up_mt5_history(
                 symbol=symbol,
                 timeframe=timeframe,
@@ -1629,6 +1702,10 @@ class MT5StrategyTesterBridge:
             compile_log=str(compile_log.resolve()),
             process_id=process.pid,
             signal_summary_path=signal_summary_path,
-            signal_summary={**signal_summary, "mt5_history_warmup": history_warmup, "account_currency": account_currency},
+            signal_summary={
+                **signal_summary,
+                "mt5_history_warmup": history_warmup,
+                "account_currency": account_currency,
+            },
             tester_stats=tester_stats,
         )

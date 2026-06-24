@@ -11,7 +11,6 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
@@ -41,6 +40,15 @@ def _run_powershell_json(script: str, *, timeout: float = 10.0) -> Any:
         )
     except Exception:
         return None
+    if proc.returncode != 0:
+        return None
+    raw = proc.stdout.strip()
+    if not raw:
+        return None
+    try:
+        return json.loads(raw)
+    except Exception:
+        return None
 
 
 def _wsl_executable() -> str:
@@ -55,13 +63,6 @@ def _wsl_executable() -> str:
         if candidate.parent == Path(".") or candidate.exists():
             return str(candidate)
     return "wsl.exe"
-    raw = proc.stdout.strip()
-    if not raw:
-        return None
-    try:
-        return json.loads(raw)
-    except Exception:
-        return None
 
 
 def _active_training_processes() -> list[dict[str, Any]]:

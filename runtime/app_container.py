@@ -102,6 +102,7 @@ def build_app_dependencies(
         signal_stack_factory=signal_stack_factory,
         director_stack_factory=director_stack_factory,
         mamba2_trainer_factory=mamba2_trainer_factory,
+        config=config,
     )
     risk_manager = RiskManager(
         risk_per_trade=config.risk_per_trade,

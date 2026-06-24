@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import functools
+import json
 import logging
 import os
 from dataclasses import dataclass
@@ -13,12 +14,12 @@ from catboost import CatBoostClassifier
 from joblib import Parallel, delayed
 
 from config import FeatureSelectionConfig, GannResearchConfig, LayerToggleConfig
-from features.feature_pipeline import FeaturePipeline, LEGACY_FEATURE_COLUMNS
+from features.feature_pipeline import LEGACY_FEATURE_COLUMNS, FeaturePipeline
 from labeling.meta_labeling import MetaLabelingDatasetBuilder
 from labeling.triple_barrier import TripleBarrierConfig, TripleBarrierLabeler
 from resource_profiles import catboost_thread_count
 from training.model_registry import FileModelRegistry, ModelRegistryEntry
-
+from shap_feature_selector import SHAPConfig, SHAPFeatureSelector
 
 FEATURE_COLUMNS = LEGACY_FEATURE_COLUMNS
 
@@ -339,10 +340,26 @@ class CatBoostMetaModel:
         frame["regime_code"] = frame["market_regime"].map(regime_map).fillna(0)
         return frame
 
+    def _ensure_primary_signal(self, frame: pd.DataFrame) -> pd.DataFrame:
+        if "primary_signal" in frame.columns:
+            return frame
+        frame = frame.copy()
+        if "signal_strength" in frame.columns:
+            signal = pd.to_numeric(frame["signal_strength"], errors="coerce").fillna(0.0)
+            frame["primary_signal"] = signal.apply(lambda value: 1 if value > 0 else (-1 if value < 0 else 0)).astype(int)
+        elif "close" in frame.columns:
+            close = pd.to_numeric(frame["close"], errors="coerce")
+            direction = close.pct_change().fillna(0.0)
+            frame["primary_signal"] = direction.apply(lambda value: 1 if value > 0 else (-1 if value < 0 else 0)).astype(int)
+        else:
+            frame["primary_signal"] = 1
+        return frame
+
     def triple_barrier_labeling(self, df: pd.DataFrame) -> pd.DataFrame:
+        frame = self._ensure_primary_signal(df)
         if self.layer_toggles.enable_triple_barrier_labeling:
-            return self.triple_barrier_labeler.apply(df)
-        return self.triple_barrier_labeler.apply(df)
+            return self.triple_barrier_labeler.apply(frame)
+        return self.triple_barrier_labeler.apply(frame)
 
     def sample_weights(self, df: pd.DataFrame) -> pd.Series:
         if self.layer_toggles.enable_sample_weighting:
@@ -383,6 +400,16 @@ class CatBoostMetaModel:
         frame = self.add_meta_features(df)
         frame = self.triple_barrier_labeling(frame)
         self.meta_dataset_builder.feature_columns = self.feature_columns
+        if "primary_signal" not in frame.columns:
+            if "signal_strength" in frame.columns:
+                signal = pd.to_numeric(frame["signal_strength"], errors="coerce").fillna(0.0)
+                frame["primary_signal"] = signal.apply(lambda value: 1 if value > 0 else (-1 if value < 0 else 0)).astype(int)
+            elif "close" in frame.columns:
+                close = pd.to_numeric(frame["close"], errors="coerce")
+                direction = close.pct_change().fillna(0.0)
+                frame["primary_signal"] = direction.apply(lambda value: 1 if value > 0 else (-1 if value < 0 else 0)).astype(int)
+            else:
+                frame["primary_signal"] = 1
         signal_rows = frame["primary_signal"] != 0
         dataset = frame.loc[signal_rows].copy()
         dataset = dataset.dropna(subset=self.feature_columns + ["meta_label"])
@@ -622,10 +649,42 @@ class CatBoostMetaModel:
             self._is_trained = False
             return
         self.model = self._fit_final_model(x, y, weights)
-        self._model_feature_columns = list(x.columns)
+        selected_features = list(x.columns)
+        if bool(getattr(self.feature_selection, "enabled", False)) and bool(getattr(self.feature_selection, "apply_to_catboost", True)):
+            try:
+                selector = SHAPFeatureSelector(
+                    SHAPConfig(
+                        top_k_features=int(getattr(self.feature_selection, "max_features", 50) or 50),
+                        importance_threshold=float(getattr(self.feature_selection, "shap_importance_threshold", 0.0005) or 0.0005),
+                        correlation_threshold=float(getattr(self.feature_selection, "correlation_threshold", 0.95) or 0.95),
+                    )
+                )
+                selection = selector.select_features(self.model, x, y, list(x.columns))
+                min_features = int(getattr(self.feature_selection, "min_features", 20) or 20)
+                if len(selection.selected_features) >= min_features or not bool(getattr(self.feature_selection, "fallback_to_all_features_if_too_few", True)):
+                    selected_features = list(selection.selected_features)
+                    if 0 < len(selected_features) < len(x.columns):
+                        self.model = self._fit_final_model(x.loc[:, selected_features], y, weights)
+                    self.logger.info("SHAP feature selection kept %s/%s features", len(selected_features), len(x.columns))
+                else:
+                    self.logger.warning("SHAP feature selection kept only %s features; using all %s features", len(selection.selected_features), len(x.columns))
+                if bool(getattr(self.feature_selection, "save_selected_features", True)):
+                    selected_name = str(getattr(self.feature_selection, "selected_features_filename", "selected_features.json") or "selected_features.json")
+                    out_path = self.model_path.with_name(selected_name)
+                    payload = {
+                        "selected_features": selected_features,
+                        "removed_features": list(selection.removed_features),
+                        "importance_scores": dict(selection.importance_scores),
+                        "correlation_pairs": list(selection.correlation_pairs)[:200],
+                        "source_model": str(self.model_path),
+                    }
+                    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+            except Exception as exc:
+                self.logger.warning("SHAP feature selection failed; using all features: %s", exc)
+        self._model_feature_columns = selected_features
         self.save()
         self._is_trained = True
-        self.logger.info("Trained CatBoost meta-model on %s samples", len(x))
+        self.logger.info("Trained CatBoost meta-model on %s samples with %s features", len(x), len(selected_features))
         if self.layer_toggles.enable_model_registry and self.model_registry is not None:
             self.model_registry.register(
                 ModelRegistryEntry(

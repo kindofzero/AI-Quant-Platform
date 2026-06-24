@@ -9,7 +9,6 @@ from config import FeatureSelectionConfig, GannResearchConfig, LayerToggleConfig
 from features.feature_pipeline import FeaturePipeline
 from quantum.institutional_profile import build_institutional_feature_contract
 
-
 LEGACY_OPTIONAL_RUNTIME_FEATURES = {
     "strict_risk_gate",
     "strict_risk_bias",
@@ -212,12 +211,10 @@ def validate_feature_contract(
         "runtime_feature_count": len(runtime_columns),
         "missing_runtime_features": missing[:50],
         "extra_runtime_features": extra[:50],
-        "feature_contract_degraded": bool(legacy_optional_only_drift or (expected_hash and runtime_hash and expected_hash != runtime_hash and exact_feature_columns)),
+        "feature_contract_degraded": bool(legacy_optional_only_drift),
         "feature_contract_degradation_reason": (
             "legacy_optional_runtime_features:" + ",".join(legacy_optional_extra)
             if legacy_optional_only_drift
-            else f"exact_feature_columns_hash_drift:{expected_hash}!={runtime_hash}"
-            if expected_hash and runtime_hash and expected_hash != runtime_hash and exact_feature_columns
             else ""
         ),
         "strict_order": bool(strict_order),

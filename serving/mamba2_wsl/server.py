@@ -10,8 +10,42 @@ from pathlib import Path
 from typing import Any
 
 
+class _LazyWindowDataset:
+    """Map-style dataset that builds one sequence window at a time.
+
+    Eagerly stacking every ``(sequence_length, feature)`` window cost tens of GB
+    on large frames and OOM-killed this WSL process mid-training.  Holding only
+    the contiguous 2D feature matrix plus the per-window end indices keeps memory
+    at O(rows); each window is sliced on demand by the DataLoader instead of being
+    pre-materialized into a single ``(windows, sequence_length, feature)`` tensor.
+    """
+
+    def __init__(self, matrix: Any, labels: Any, end_indices: Any, sequence_length: int, torch_module: Any, *, with_labels: bool = True) -> None:
+        import numpy as np
+
+        self._torch = torch_module
+        self._matrix = np.ascontiguousarray(matrix, dtype=np.float32)
+        self._labels = labels
+        self._ends = end_indices
+        self._sequence_length = int(sequence_length)
+        self._with_labels = bool(with_labels)
+
+    def __len__(self) -> int:
+        return int(len(self._ends))
+
+    def __getitem__(self, index: int) -> Any:
+        end = int(self._ends[index])
+        start = end - self._sequence_length + 1
+        window = self._torch.from_numpy(self._matrix[start : end + 1].copy())
+        if self._with_labels:
+            return window, self._torch.tensor(int(self._labels[end]), dtype=self._torch.long)
+        return (window,)
+
+
 class Mamba2Runtime:
-    def __init__(self, d_model: int = 128, d_state: int = 64, d_conv: int = 4, expand: int = 2, headdim: int = 64) -> None:
+    def __init__(
+        self, d_model: int = 128, d_state: int = 64, d_conv: int = 4, expand: int = 2, headdim: int = 64
+    ) -> None:
         self.d_model = int(d_model)
         self.d_state = int(d_state)
         self.d_conv = int(d_conv)
@@ -61,8 +95,8 @@ class Mamba2Runtime:
             "ready": False,
         }
         try:
-            import torch
             import mamba_ssm
+            import torch
 
             payload.update(
                 {
@@ -134,16 +168,17 @@ class Mamba2Runtime:
         return "cuda" if torch.cuda.is_available() else "cpu"
 
     def _build_trading_model(self, input_size: int, d_model: int) -> Any:
-        import torch
-        from torch import nn
         from mamba_ssm import Mamba2
+        from torch import nn
 
         d_model = max(64, int(d_model or self.d_model))
         if d_model % self.headdim != 0:
             d_model = ((d_model // self.headdim) + 1) * self.headdim
 
         class TradingMamba2Classifier(nn.Module):
-            def __init__(self, feature_count: int, model_dim: int, d_state: int, d_conv: int, expand: int, headdim: int) -> None:
+            def __init__(
+                self, feature_count: int, model_dim: int, d_state: int, d_conv: int, expand: int, headdim: int
+            ) -> None:
                 super().__init__()
                 self.input_proj = nn.Linear(feature_count, model_dim)
                 self.backbone = Mamba2(
@@ -221,11 +256,15 @@ class Mamba2Runtime:
         target_column = str(payload.get("target_column", "mamba2_target") or "mamba2_target")
         if target_column not in fieldnames:
             raise ValueError(f"Target column '{target_column}' not found in training CSV")
-        feature_columns = self._feature_columns(fieldnames, list(payload.get("feature_columns", []) or []), target_column)
+        feature_columns = self._feature_columns(
+            fieldnames, list(payload.get("feature_columns", []) or []), target_column
+        )
         if not feature_columns:
             raise ValueError("No numeric feature columns are available for Mamba-2 sidecar training")
 
-        raw_matrix = np.asarray([[row.get(column, np.nan) for column in feature_columns] for row in rows], dtype=np.float32)
+        raw_matrix = np.asarray(
+            [[row.get(column, np.nan) for column in feature_columns] for row in rows], dtype=np.float32
+        )
         raw_target = np.asarray([row.get(target_column, np.nan) for row in rows], dtype=np.float32)
         finite_mask = np.isfinite(raw_target) & np.isfinite(raw_matrix).all(axis=1)
         clean_matrix = raw_matrix[finite_mask]
@@ -245,37 +284,39 @@ class Mamba2Runtime:
             if len(matrix) > max_rows_for_windows:
                 matrix = matrix[-max_rows_for_windows:]
                 labels = labels[-max_rows_for_windows:]
-        xs, ys = self._make_windows(matrix, labels, sequence_length)
-        if len(xs) < 24 or len(set(ys.tolist())) < 2:
+        sequence_length = max(8, int(sequence_length or 96))
+        feature_dim = int(matrix.shape[1])
+        # Window the frame by *index* only.  Each window is the slice
+        # ``matrix[end - sequence_length + 1 : end + 1]`` and is materialized lazily
+        # by _LazyWindowDataset, so peak memory stays O(rows x features) instead of
+        # O(windows x sequence_length x features) which previously OOM-killed WSL.
+        if len(matrix) >= sequence_length:
+            end_indices = np.arange(sequence_length - 1, len(matrix), dtype=np.int64)
+        else:
+            end_indices = np.empty((0,), dtype=np.int64)
+        ys = labels[end_indices] if len(end_indices) else np.empty((0,), dtype=np.int64)
+        if len(end_indices) < 24 or len(set(ys.tolist())) < 2:
             raise ValueError("Mamba-2 sidecar needs at least 24 windows and 2 label classes")
-        if max_windows > 0 and len(xs) > max_windows:
-            xs = xs[-max_windows:]
-            ys = ys[-max_windows:]
+        if max_windows > 0 and len(end_indices) > max_windows:
+            end_indices = end_indices[-max_windows:]
+            ys = labels[end_indices]
+        window_count = int(len(end_indices))
 
         device = self._device_name(torch)
-        if device == "cuda":
-            try:
-                free_bytes, _total_bytes = torch.cuda.mem_get_info()
-                estimated_bytes = int(len(xs)) * int(sequence_length) * int(xs.shape[-1]) * 4
-                budget_bytes = int(float(free_bytes) * 0.55)
-                if estimated_bytes > budget_bytes and len(xs) > 2048:
-                    safe_windows = int(max(2048, min(len(xs), budget_bytes // max(1, int(sequence_length) * int(xs.shape[-1]) * 4))))
-                    xs = xs[-safe_windows:]
-                    ys = ys[-safe_windows:]
-            except Exception:
-                pass
         resume_requested = bool(payload.get("resume", False))
         resumed_from_artifact = False
         previous_epochs = 0
         requested_d_model = int(payload.get("d_model", self.d_model) or self.d_model)
-        model = self._build_trading_model(input_size=xs.shape[-1], d_model=requested_d_model).to(device)
+        model = self._build_trading_model(input_size=feature_dim, d_model=requested_d_model).to(device)
         if resume_requested and artifact_path.exists():
             try:
                 previous_bundle = torch.load(artifact_path, map_location="cpu", weights_only=False)
                 previous_feature_columns = list(previous_bundle.get("feature_columns", []) or [])
-                if previous_feature_columns == list(feature_columns) and int(previous_bundle.get("input_size", 0) or 0) == int(xs.shape[-1]):
+                if previous_feature_columns == list(feature_columns) and int(
+                    previous_bundle.get("input_size", 0) or 0
+                ) == feature_dim:
                     model = self._build_trading_model(
-                        input_size=int(previous_bundle.get("input_size", xs.shape[-1]) or xs.shape[-1]),
+                        input_size=int(previous_bundle.get("input_size", feature_dim) or feature_dim),
                         d_model=int(previous_bundle.get("d_model", requested_d_model) or requested_d_model),
                     ).to(device)
                     model.load_state_dict(previous_bundle["state_dict"])
@@ -283,10 +324,7 @@ class Mamba2Runtime:
                     resumed_from_artifact = True
             except Exception:
                 resumed_from_artifact = False
-        dataset = torch.utils.data.TensorDataset(
-            torch.tensor(xs, dtype=torch.float32),
-            torch.tensor(ys, dtype=torch.long),
-        )
+        dataset = _LazyWindowDataset(matrix, labels, end_indices, sequence_length, torch, with_labels=True)
         batch_size = max(1, int(payload.get("batch_size", 64) or 64))
         if device == "cuda":
             batch_size = min(batch_size, 8)
@@ -296,7 +334,9 @@ class Mamba2Runtime:
             shuffle=True,
             drop_last=False,
         )
-        optimizer = torch.optim.AdamW(model.parameters(), lr=float(payload.get("learning_rate", 0.0007) or 0.0007), weight_decay=0.01)
+        optimizer = torch.optim.AdamW(
+            model.parameters(), lr=float(payload.get("learning_rate", 0.0007) or 0.0007), weight_decay=0.01
+        )
         loss_fn = torch.nn.CrossEntropyLoss()
         epochs = max(1, int(payload.get("epochs", 4) or 4))
         last_loss = 0.0
@@ -320,7 +360,7 @@ class Mamba2Runtime:
         model.eval()
         predictions_chunks = []
         eval_loader = torch.utils.data.DataLoader(
-            torch.utils.data.TensorDataset(torch.tensor(xs, dtype=torch.float32)),
+            _LazyWindowDataset(matrix, labels, end_indices, sequence_length, torch, with_labels=False),
             batch_size=batch_size,
             shuffle=False,
             drop_last=False,
@@ -344,12 +384,12 @@ class Mamba2Runtime:
             "stds": {column: float(stds_arr[index]) for index, column in enumerate(feature_columns)},
             "sequence_length": int(sequence_length),
             "d_model": int(getattr(model.input_proj, "out_features", self.d_model)),
-            "input_size": int(xs.shape[-1]),
+            "input_size": int(feature_dim),
             "classes": ["sell", "hold", "buy"],
             "metrics": {
                 "train_loss": float(last_loss),
                 "train_accuracy": float(accuracy),
-                "window_count": int(len(xs)),
+                "window_count": int(window_count),
                 "row_count": int(len(clean_matrix)),
                 "trained_epochs": int(previous_epochs + epochs),
                 "resumed_from_artifact": bool(resumed_from_artifact),
@@ -415,7 +455,9 @@ class Mamba2Runtime:
         extra = [column for column in fieldnames if column not in feature_columns]
         means = self._trading_bundle.get("means", {}) or {}
         stds = self._trading_bundle.get("stds", {}) or {}
-        raw_matrix = np.asarray([[row.get(column, 0.0) for column in feature_columns] for row in rows], dtype=np.float32)
+        raw_matrix = np.asarray(
+            [[row.get(column, 0.0) for column in feature_columns] for row in rows], dtype=np.float32
+        )
         raw_matrix[~np.isfinite(raw_matrix)] = 0.0
         means_arr = np.asarray([float(means.get(column, 0.0)) for column in feature_columns], dtype=np.float32)
         stds_arr = np.asarray([max(float(stds.get(column, 1.0)), 1e-8) for column in feature_columns], dtype=np.float32)
@@ -458,11 +500,20 @@ class Mamba2Runtime:
 
 def _json_response(handler: BaseHTTPRequestHandler, status: int, payload: dict[str, Any]) -> None:
     data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-    handler.send_response(status)
-    handler.send_header("Content-Type", "application/json; charset=utf-8")
-    handler.send_header("Content-Length", str(len(data)))
-    handler.end_headers()
-    handler.wfile.write(data)
+    try:
+        handler.send_response(status)
+        handler.send_header("Content-Type", "application/json; charset=utf-8")
+        handler.send_header("Content-Length", str(len(data)))
+        handler.end_headers()
+        handler.wfile.write(data)
+    except BrokenPipeError:
+        # Client closed the connection before the response was fully written.
+        # This happens when a long-running /train_trading call returns and the
+        # caller-side timeout already fired.  Swallow silently so the server
+        # process stays alive for subsequent requests.
+        pass
+    except OSError:
+        pass
 
 
 class BridgeHandler(BaseHTTPRequestHandler):
@@ -544,7 +595,10 @@ def main() -> None:
         headdim=args.headdim,
     )
     server = ThreadingHTTPServer((args.host, args.port), BridgeHandler)
-    print(json.dumps({"service": "mamba2_wsl_bridge", "host": args.host, "port": args.port, "pid": os.getpid()}), flush=True)
+    print(
+        json.dumps({"service": "mamba2_wsl_bridge", "host": args.host, "port": args.port, "pid": os.getpid()}),
+        flush=True,
+    )
     server.serve_forever()
 
 

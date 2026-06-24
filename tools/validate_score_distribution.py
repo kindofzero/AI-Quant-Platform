@@ -16,7 +16,6 @@ if str(ROOT) not in sys.path:
 
 from quality_gates import score_distribution_gate
 
-
 DEFAULT_DYNAMIC_MARKERS = (
     "school_ev_score",
     "school_ev_lcb",

@@ -1,0 +1,11 @@
+{
+  "months_run": 4,
+  "valid_months_trades_ge20": 4,
+  "total_trades": 506.0,
+  "total_net_pnl": 126.33070018632348,
+  "avg_win_rate": 0.47574989908907855,
+  "avg_profit_factor_finite": 1.1011331401380116,
+  "worst_drawdown": 0.5027713083337988,
+  "avg_score": 25.0775,
+  "profitable_months": 2
+}

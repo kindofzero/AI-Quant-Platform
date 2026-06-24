@@ -1,16 +1,13 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
 import logging
-from typing import Any, TYPE_CHECKING
+from dataclasses import dataclass, replace
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 import pandas as pd
 
-from stack_aliases import is_advanced_stack_family
-
-from config import AppConfig
-from config import FeatureSelectionConfig, GannResearchConfig, LayerToggleConfig
+from config import AppConfig, FeatureSelectionConfig, GannResearchConfig, LayerToggleConfig
 from features.feature_pipeline import FeaturePipeline
 from features.scalper import SCALPER_FEATURE_COLUMNS, apply_scalper_confidence, build_scalper_features
 from models.regime.ml_regime_classifier import REGIME_LABEL_TO_CODE
@@ -18,6 +15,7 @@ from portfolio.optimizer import apply_portfolio_optimization
 from quantum.meta_learner import BayesianMetaLearner, BayesianMetaLearnerConfig, signals_from_feature_row
 from quantum.risk import add_institutional_portfolio_risk_columns
 from regime import RegimeDetector
+from stack_aliases import is_advanced_stack_family
 from strategies import compute_indicators, mean_reversion_signals, momentum_signals
 
 if TYPE_CHECKING:
@@ -114,6 +112,13 @@ class SignalEngine:
         self.latest_sequence_runtime_info: dict[str, Any] = {}
         self.latest_meta_walk_forward_metrics: list[dict[str, float]] = []
         self._timeframe_context: dict[str, pd.DataFrame] = {}
+        self._spread_gate_zscore_threshold = float(getattr(self.config, "spread_gate_zscore_threshold", 3.0) or 3.0)
+        self._spread_gate_enabled = bool(getattr(self.config, "spread_gate_enabled", True))
+        self._session_gate_enabled = bool(getattr(self.config, "session_gate_enabled", True))
+        self._session_gate_pre_event_minutes = float(
+            getattr(self.config, "session_gate_pre_event_minutes", 15.0) or 15.0
+        )
+        self._session_gate_filter = str(getattr(self.config, "session_gate_filter", "london_ny") or "london_ny")
 
     def set_multi_timeframe_context(
         self,
@@ -122,6 +127,7 @@ class SignalEngine:
         timeframe_frames: dict[str, pd.DataFrame],
     ) -> None:
         self._timeframe_context = {}
+
         def prepare_context_frame(frame: pd.DataFrame) -> pd.DataFrame:
             prepared = self.prepare_market_data(frame)
             try:
@@ -163,7 +169,10 @@ class SignalEngine:
         if "atr" not in context_frame.columns:
             context_frame = compute_indicators(context_frame)
         atr = pd.to_numeric(context_frame.get("atr"), errors="coerce").replace(0.0, np.nan)
-        drop_atr = (pd.to_numeric(context_frame["close"], errors="coerce") - pd.to_numeric(context_frame["close"], errors="coerce").shift(max(int(lookback), 1))) / atr
+        drop_atr = (
+            pd.to_numeric(context_frame["close"], errors="coerce")
+            - pd.to_numeric(context_frame["close"], errors="coerce").shift(max(int(lookback), 1))
+        ) / atr
         return drop_atr.reindex(frame.index, method="ffill").fillna(0.0).astype(float)
 
     def _apply_countertrend_buy_filter(self, scored: pd.DataFrame, entry_confidence_threshold: float) -> None:
@@ -205,7 +214,10 @@ class SignalEngine:
             & low_confidence
             & m15_down.fillna(False)
             & (
-                (h1_down.fillna(False) & (atr_rising.fillna(False) | (m15_drop_atr <= -(m15_threshold * 1.15)).fillna(False)))
+                (
+                    h1_down.fillna(False)
+                    & (atr_rising.fillna(False) | (m15_drop_atr <= -(m15_threshold * 1.15)).fillna(False))
+                )
                 | very_strong_m15_down.fillna(False)
                 | (sharp_h1_down.fillna(False) & atr_rising.fillna(False))
             )
@@ -234,22 +246,36 @@ class SignalEngine:
 
         close = pd.to_numeric(scored["close"], errors="coerce")
         atr = pd.to_numeric(scored["atr"], errors="coerce").replace(0.0, np.nan)
-        m15_drop_atr = pd.to_numeric(
-            scored.get("countertrend_m15_drop_atr", (close - close.shift(4)) / atr),
-            errors="coerce",
-        ).replace([np.inf, -np.inf], np.nan).fillna(0.0)
-        h1_drop_atr = pd.to_numeric(
-            scored.get("countertrend_h1_drop_atr", self._aligned_context_drop_atr(scored, "H1", lookback=2)),
-            errors="coerce",
-        ).replace([np.inf, -np.inf], np.nan).fillna(0.0)
+        m15_drop_atr = (
+            pd.to_numeric(
+                scored.get("countertrend_m15_drop_atr", (close - close.shift(4)) / atr),
+                errors="coerce",
+            )
+            .replace([np.inf, -np.inf], np.nan)
+            .fillna(0.0)
+        )
+        h1_drop_atr = (
+            pd.to_numeric(
+                scored.get("countertrend_h1_drop_atr", self._aligned_context_drop_atr(scored, "H1", lookback=2)),
+                errors="coerce",
+            )
+            .replace([np.inf, -np.inf], np.nan)
+            .fillna(0.0)
+        )
         atr_baseline = atr.rolling(20, min_periods=8).median()
-        atr_expansion = pd.to_numeric(
-            scored.get("countertrend_atr_expansion", atr / atr_baseline.replace(0.0, np.nan)),
-            errors="coerce",
-        ).replace([np.inf, -np.inf], np.nan).fillna(1.0)
+        atr_expansion = (
+            pd.to_numeric(
+                scored.get("countertrend_atr_expansion", atr / atr_baseline.replace(0.0, np.nan)),
+                errors="coerce",
+            )
+            .replace([np.inf, -np.inf], np.nan)
+            .fillna(1.0)
+        )
         ema_21 = pd.to_numeric(scored.get("ema_21", close.ewm(span=21, adjust=False).mean()), errors="coerce")
         ema_55 = pd.to_numeric(scored.get("ema_55", close.ewm(span=55, adjust=False).mean()), errors="coerce")
-        rolling_low_break = close < pd.to_numeric(scored["low"], errors="coerce").rolling(12, min_periods=4).min().shift(1)
+        rolling_low_break = close < pd.to_numeric(scored["low"], errors="coerce").rolling(
+            12, min_periods=4
+        ).min().shift(1)
 
         m15_threshold = abs(float(getattr(self.config, "bearish_reversal_sell_m15_drop_atr", 0.85) or 0.85))
         h1_threshold = abs(float(getattr(self.config, "bearish_reversal_sell_h1_drop_atr", 0.50) or 0.50))
@@ -258,7 +284,8 @@ class SignalEngine:
             {
                 "m15_down": m15_drop_atr <= -m15_threshold,
                 "h1_down": h1_drop_atr <= -h1_threshold,
-                "atr_rising": (atr_expansion >= atr_threshold) | ((atr.diff(4) > 0) & (atr >= atr_baseline.fillna(atr))),
+                "atr_rising": (atr_expansion >= atr_threshold)
+                | ((atr.diff(4) > 0) & (atr >= atr_baseline.fillna(atr))),
                 "below_ema21": close < ema_21,
                 "below_ema55": close < ema_55,
                 "ema21_falling": ema_21.diff(4) < 0,
@@ -343,9 +370,13 @@ class SignalEngine:
         ev_atr = directional_probability * reward_atr - (1.0 - directional_probability) * loss_atr - cost_atr
 
         base_threshold = max(float(getattr(self.config, "regime_ev_min_atr", 0.02) or 0.02), -1.0)
-        high_risk_threshold = max(float(getattr(self.config, "regime_ev_high_risk_min_atr", 0.08) or 0.08), base_threshold)
+        high_risk_threshold = max(
+            float(getattr(self.config, "regime_ev_high_risk_min_atr", 0.08) or 0.08), base_threshold
+        )
         threshold = pd.Series(base_threshold, index=scored.index, dtype=float)
-        threshold = threshold.mask(regime.isin(["high_volatility", "volatility_expansion", "manipulation", "news_regime"]), high_risk_threshold)
+        threshold = threshold.mask(
+            regime.isin(["high_volatility", "volatility_expansion", "manipulation", "news_regime"]), high_risk_threshold
+        )
         threshold = threshold + (1.0 - strict_gate) * 0.05
 
         blocked = (final_signal != 0) & (ev_atr < threshold)
@@ -363,23 +394,24 @@ class SignalEngine:
         ml_probability = self._runtime_series(scored, "catboost_probability", 0.5)
         if self.layer_toggles.enable_ensemble_layer and self.tree_ensemble is not None:
             ml_probability = (
-                (1.0 - self.ensemble_blend_weight) * ml_probability
-                + self.ensemble_blend_weight * self._runtime_series(scored, "tree_probability", 0.5)
-            )
+                1.0 - self.ensemble_blend_weight
+            ) * ml_probability + self.ensemble_blend_weight * self._runtime_series(scored, "tree_probability", 0.5)
         if self.layer_toggles.enable_sequence_models and self.sequence_model is not None:
             sequence_probability = self._runtime_series(scored, "sequence_aligned_probability", 0.5)
             if getattr(self.sequence_model, "is_final_stack", False):
                 ml_probability = sequence_probability
             else:
                 ml_probability = (
-                    (1.0 - self.sequence_blend_weight) * ml_probability
-                    + self.sequence_blend_weight * sequence_probability
-                )
-        if self.layer_toggles.enable_finrl_layer and self.finrl_layer is not None and "finrl_probability" in scored.columns:
+                    1.0 - self.sequence_blend_weight
+                ) * ml_probability + self.sequence_blend_weight * sequence_probability
+        if (
+            self.layer_toggles.enable_finrl_layer
+            and self.finrl_layer is not None
+            and "finrl_probability" in scored.columns
+        ):
             ml_probability = (
-                (1.0 - self.finrl_blend_weight) * ml_probability
-                + self.finrl_blend_weight * self._runtime_series(scored, "finrl_probability", 0.5)
-            )
+                1.0 - self.finrl_blend_weight
+            ) * ml_probability + self.finrl_blend_weight * self._runtime_series(scored, "finrl_probability", 0.5)
         if self._is_advanced_sequence_stack():
             ml_probability = pd.Series(
                 np.select(
@@ -411,17 +443,18 @@ class SignalEngine:
             ).clip(0.0, 1.0)
             sorted_probabilities = np.sort(director_probabilities.to_numpy(dtype=float), axis=1)
             strict_gate = self._runtime_series(scored, "strict_risk_gate", 1.0).clip(0.0, 1.0)
-            scored["model_confidence"] = pd.Series(
-                sorted_probabilities[:, -1] - sorted_probabilities[:, -2],
-                index=scored.index,
-                dtype=float,
-            ).clip(0.0, 1.0) * strict_gate
-        scored["model_agreement"] = (
-            1.0
-            - (self._runtime_series(scored, "sequence_probability", 0.5) - self._runtime_series(scored, "catboost_probability", 0.5))
-            .abs()
-            .clip(0.0, 1.0)
-        )
+            scored["model_confidence"] = (
+                pd.Series(
+                    sorted_probabilities[:, -1] - sorted_probabilities[:, -2],
+                    index=scored.index,
+                    dtype=float,
+                ).clip(0.0, 1.0)
+                * strict_gate
+            )
+        scored["model_agreement"] = 1.0 - (
+            self._runtime_series(scored, "sequence_probability", 0.5)
+            - self._runtime_series(scored, "catboost_probability", 0.5)
+        ).abs().clip(0.0, 1.0)
 
     def _quantum_profile_active(self) -> bool:
         return self.config is not None and bool(getattr(self.config, "bayesian_meta_learner_enabled", True))
@@ -463,7 +496,9 @@ class SignalEngine:
                 dtype=float,
             ).clip(0.0, 1.0) * self._runtime_series(scored, "strict_risk_gate", 1.0).clip(0.0, 1.0)
         if "mamba2_uncertainty" not in scored.columns:
-            scored["mamba2_uncertainty"] = (1.0 - pd.to_numeric(scored["mamba2_confidence"], errors="coerce").fillna(0.0)).clip(0.0, 1.0)
+            scored["mamba2_uncertainty"] = (
+                1.0 - pd.to_numeric(scored["mamba2_confidence"], errors="coerce").fillna(0.0)
+            ).clip(0.0, 1.0)
         scored["mamba2_weight"] = 1.45 if self._is_advanced_sequence_stack() else 0.9
 
         foundation_direction_cols = [
@@ -472,16 +507,26 @@ class SignalEngine:
             if column.startswith("foundation_") and column.endswith("_direction_strength")
         ]
         foundation_confidence_cols = [
-            column
-            for column in scored.columns
-            if column.startswith("foundation_") and column.endswith("_confidence")
+            column for column in scored.columns if column.startswith("foundation_") and column.endswith("_confidence")
         ]
         if foundation_direction_cols:
-            scored["foundation_direction"] = scored.loc[:, foundation_direction_cols].apply(pd.to_numeric, errors="coerce").mean(axis=1).fillna(0.0).clip(-1.0, 1.0)
+            scored["foundation_direction"] = (
+                scored.loc[:, foundation_direction_cols]
+                .apply(pd.to_numeric, errors="coerce")
+                .mean(axis=1)
+                .fillna(0.0)
+                .clip(-1.0, 1.0)
+            )
         else:
             scored["foundation_direction"] = 0.0
         if foundation_confidence_cols:
-            scored["foundation_confidence"] = scored.loc[:, foundation_confidence_cols].apply(pd.to_numeric, errors="coerce").mean(axis=1).fillna(0.0).clip(0.0, 1.0)
+            scored["foundation_confidence"] = (
+                scored.loc[:, foundation_confidence_cols]
+                .apply(pd.to_numeric, errors="coerce")
+                .mean(axis=1)
+                .fillna(0.0)
+                .clip(0.0, 1.0)
+            )
         else:
             scored["foundation_confidence"] = 0.0
         scored["foundation_uncertainty"] = (1.0 - scored["foundation_confidence"]).clip(0.0, 1.0)
@@ -493,7 +538,9 @@ class SignalEngine:
                 pattern_parts.append(pd.to_numeric(scored[column], errors="coerce").fillna(0.0).clip(-1.0, 1.0))
         if pattern_parts:
             scored["pattern_direction"] = pd.concat(pattern_parts, axis=1).mean(axis=1).fillna(0.0).clip(-1.0, 1.0)
-            scored["pattern_confidence"] = pd.concat([part.abs() for part in pattern_parts], axis=1).mean(axis=1).fillna(0.0).clip(0.0, 1.0)
+            scored["pattern_confidence"] = (
+                pd.concat([part.abs() for part in pattern_parts], axis=1).mean(axis=1).fillna(0.0).clip(0.0, 1.0)
+            )
         else:
             scored["pattern_direction"] = 0.0
             scored["pattern_confidence"] = 0.0
@@ -542,9 +589,14 @@ class SignalEngine:
         scored["quantum_meta_reason"] = pd.Series(reasons, index=scored.index, dtype=object)
         scored["ensemble_uncertainty"] = scored["quantum_uncertainty"]
 
-        quantum_probability = (0.5 + 0.5 * scored["quantum_direction_mean"] * scored["quantum_position_multiplier"]).clip(0.0, 1.0)
+        quantum_probability = (
+            0.5 + 0.5 * scored["quantum_direction_mean"] * scored["quantum_position_multiplier"]
+        ).clip(0.0, 1.0)
         blend = float(np.clip(getattr(self.config, "quantum_meta_blend_weight", 0.35) or 0.35, 0.0, 0.8))
-        scored["ml_probability"] = ((1.0 - blend) * pd.to_numeric(scored["ml_probability"], errors="coerce").fillna(0.5) + blend * quantum_probability).clip(0.0, 1.0)
+        scored["ml_probability"] = (
+            (1.0 - blend) * pd.to_numeric(scored["ml_probability"], errors="coerce").fillna(0.5)
+            + blend * quantum_probability
+        ).clip(0.0, 1.0)
 
     def _apply_quantum_entry_confirmation(self, scored: pd.DataFrame) -> None:
         if not self._quantum_profile_active() or "quantum_signal" not in scored.columns:
@@ -552,8 +604,7 @@ class SignalEngine:
             scored["quantum_entry_confirmation_enabled"] = False
             return
         hard_confirmation_enabled = bool(
-            self.config is not None
-            and getattr(self.config, "quantum_institutional_profile_enabled", False)
+            self.config is not None and getattr(self.config, "quantum_institutional_profile_enabled", False)
         )
         scored["quantum_entry_confirmation_enabled"] = hard_confirmation_enabled
         if not hard_confirmation_enabled:
@@ -585,7 +636,9 @@ class SignalEngine:
             return scored
         scored = add_institutional_portfolio_risk_columns(scored, self.config)
         active_signal = pd.to_numeric(scored["final_signal"], errors="coerce").fillna(0).astype(int) != 0
-        risk_multiplier = pd.to_numeric(scored.get("quantum_risk_multiplier"), errors="coerce").fillna(0.0).clip(0.0, 1.0)
+        risk_multiplier = (
+            pd.to_numeric(scored.get("quantum_risk_multiplier"), errors="coerce").fillna(0.0).clip(0.0, 1.0)
+        )
         blocked = active_signal & (risk_multiplier <= 0.0)
         scored["quantum_risk_blocked"] = blocked.astype(bool)
         scored["final_signal"] = np.where(blocked, 0, scored["final_signal"]).astype(int)
@@ -597,7 +650,11 @@ class SignalEngine:
         return scored
 
     def _estimate_ensemble_uncertainty(self, scored: pd.DataFrame) -> pd.Series:
-        final_signal = pd.to_numeric(scored.get("final_signal", pd.Series(0, index=scored.index)), errors="coerce").fillna(0).astype(int)
+        final_signal = (
+            pd.to_numeric(scored.get("final_signal", pd.Series(0, index=scored.index)), errors="coerce")
+            .fillna(0)
+            .astype(int)
+        )
 
         def directional_probability(probability: pd.Series) -> pd.Series:
             values = pd.to_numeric(probability, errors="coerce").reindex(scored.index).clip(0.0, 1.0)
@@ -634,14 +691,13 @@ class SignalEngine:
         scored["ensemble_uncertainty_component_count"] = components.notna().sum(axis=1).astype(int)
         directional_mean = components.mean(axis=1).fillna(0.5).clip(0.0, 1.0)
         disagreement = (components.std(axis=1, ddof=0).fillna(0.0) * 2.0).clip(0.0, 1.0)
-        confidence_uncertainty = (
-            1.0
-            - pd.to_numeric(scored.get("model_confidence", pd.Series(0.0, index=scored.index)), errors="coerce")
-            .fillna(0.0)
-            .clip(0.0, 1.0)
-        )
+        confidence_uncertainty = 1.0 - pd.to_numeric(
+            scored.get("model_confidence", pd.Series(0.0, index=scored.index)), errors="coerce"
+        ).fillna(0.0).clip(0.0, 1.0)
         directional_uncertainty = (1.0 - (directional_mean - 0.5).abs() * 2.0).clip(0.0, 1.0)
-        estimated = (0.55 * confidence_uncertainty + 0.30 * disagreement + 0.15 * directional_uncertainty).clip(0.0, 1.0)
+        estimated = (0.55 * confidence_uncertainty + 0.30 * disagreement + 0.15 * directional_uncertainty).clip(
+            0.0, 1.0
+        )
         scored["ensemble_directional_probability_mean"] = directional_mean.astype(float)
         scored["ensemble_directional_disagreement"] = disagreement.astype(float)
         scored["ensemble_uncertainty_estimated"] = estimated.astype(float)
@@ -649,19 +705,40 @@ class SignalEngine:
 
     def _apply_ensemble_uncertainty_filter(self, scored: pd.DataFrame) -> None:
         estimated_uncertainty = self._estimate_ensemble_uncertainty(scored)
-        existing_uncertainty = pd.to_numeric(
-            scored.get("ensemble_uncertainty", pd.Series(0.0, index=scored.index)),
-            errors="coerce",
-        ).reindex(scored.index).fillna(0.0).clip(0.0, 1.0)
-        scored["ensemble_uncertainty"] = pd.concat([existing_uncertainty, estimated_uncertainty], axis=1).max(axis=1).clip(0.0, 1.0)
+        existing_uncertainty = (
+            pd.to_numeric(
+                scored.get("ensemble_uncertainty", pd.Series(0.0, index=scored.index)),
+                errors="coerce",
+            )
+            .reindex(scored.index)
+            .fillna(0.0)
+            .clip(0.0, 1.0)
+        )
+        scored["ensemble_uncertainty"] = (
+            pd.concat([existing_uncertainty, estimated_uncertainty], axis=1).max(axis=1).clip(0.0, 1.0)
+        )
 
-        enabled = bool(getattr(self.config, "ensemble_uncertainty_filter_enabled", False)) if self.config is not None else False
-        threshold = float(getattr(self.config, "ensemble_uncertainty_filter_max_uncertainty", 0.70) or 0.70) if self.config is not None else 0.70
-        min_components = int(getattr(self.config, "ensemble_uncertainty_filter_min_components", 2) or 2) if self.config is not None else 2
+        enabled = (
+            bool(getattr(self.config, "ensemble_uncertainty_filter_enabled", False))
+            if self.config is not None
+            else False
+        )
+        threshold = (
+            float(getattr(self.config, "ensemble_uncertainty_filter_max_uncertainty", 0.70) or 0.70)
+            if self.config is not None
+            else 0.70
+        )
+        min_components = (
+            int(getattr(self.config, "ensemble_uncertainty_filter_min_components", 2) or 2)
+            if self.config is not None
+            else 2
+        )
         threshold = float(np.clip(threshold, 0.0, 1.0))
         min_components = max(min_components, 1)
         active_signal = pd.to_numeric(scored["final_signal"], errors="coerce").fillna(0).astype(int) != 0
-        component_count = pd.to_numeric(scored.get("ensemble_uncertainty_component_count"), errors="coerce").fillna(0).astype(int)
+        component_count = (
+            pd.to_numeric(scored.get("ensemble_uncertainty_component_count"), errors="coerce").fillna(0).astype(int)
+        )
         insufficient_components = active_signal & (component_count < min_components)
         high_uncertainty = active_signal & (scored["ensemble_uncertainty"] > threshold)
         blocked = enabled & (insufficient_components | high_uncertainty)
@@ -670,7 +747,9 @@ class SignalEngine:
         reason = reason.mask(insufficient_components, "insufficient_ensemble_components")
         reason = reason.mask(
             high_uncertainty,
-            np.where(reason.astype(str) == "", "high_ensemble_uncertainty", reason.astype(str) + ";high_ensemble_uncertainty"),
+            np.where(
+                reason.astype(str) == "", "high_ensemble_uncertainty", reason.astype(str) + ";high_ensemble_uncertainty"
+            ),
         )
         scored["ensemble_uncertainty_filter_enabled"] = bool(enabled)
         scored["ensemble_uncertainty_filter_threshold"] = threshold
@@ -681,7 +760,11 @@ class SignalEngine:
             scored["final_signal"] = np.where(blocked, 0, scored["final_signal"]).astype(int)
 
     def _configured_top_down_timeframes(self) -> list[str]:
-        raw_value = getattr(self.config, "top_down_gate_timeframes", ["D1", "H4", "H1"]) if self.config is not None else ["D1", "H4", "H1"]
+        raw_value = (
+            getattr(self.config, "top_down_gate_timeframes", ["D1", "H4", "H1"])
+            if self.config is not None
+            else ["D1", "H4", "H1"]
+        )
         if isinstance(raw_value, str):
             candidates = [part.strip().upper() for part in raw_value.replace(";", ",").split(",")]
         else:
@@ -713,16 +796,26 @@ class SignalEngine:
 
     def _apply_top_down_gate(self, scored: pd.DataFrame) -> None:
         timeframes = self._configured_top_down_timeframes()
-        mode = str(getattr(self.config, "top_down_gate_mode", "soft") or "soft").strip().lower() if self.config is not None else "soft"
+        mode = (
+            str(getattr(self.config, "top_down_gate_mode", "soft") or "soft").strip().lower()
+            if self.config is not None
+            else "soft"
+        )
         if mode not in {"audit", "soft", "strict", "disabled", "off"}:
             mode = "soft"
         enabled = bool(getattr(self.config, "top_down_gate_enabled", False)) if self.config is not None else False
         if mode in {"disabled", "off"}:
             enabled = False
-        min_agreement = int(getattr(self.config, "top_down_gate_min_agreement", 2) or 2) if self.config is not None else 2
+        min_agreement = (
+            int(getattr(self.config, "top_down_gate_min_agreement", 2) or 2) if self.config is not None else 2
+        )
         min_agreement = max(1, min(min_agreement, max(len(timeframes), 1)))
 
-        final_signal = pd.to_numeric(scored.get("final_signal", pd.Series(0, index=scored.index)), errors="coerce").fillna(0).astype(int)
+        final_signal = (
+            pd.to_numeric(scored.get("final_signal", pd.Series(0, index=scored.index)), errors="coerce")
+            .fillna(0)
+            .astype(int)
+        )
         active_signal = final_signal != 0
         agreement_count = pd.Series(0, index=scored.index, dtype=int)
         available_count = pd.Series(0, index=scored.index, dtype=int)
@@ -740,7 +833,9 @@ class SignalEngine:
             aligned = (available_count >= required_count) & (agreement_count >= required_count)
         else:
             aligned = (available_count >= min_agreement) & (agreement_count >= min_agreement)
-        insufficient_context = active_signal & (available_count < (required_count if mode == "strict" else min_agreement))
+        insufficient_context = active_signal & (
+            available_count < (required_count if mode == "strict" else min_agreement)
+        )
         disagreement = active_signal & ~aligned & ~insufficient_context
         blocked = enabled & active_signal & (disagreement | (insufficient_context & (mode == "strict")))
 
@@ -771,7 +866,9 @@ class SignalEngine:
 
         trend_mask = frame["market_regime"] == "trend"
         mr_mask = frame["market_regime"] == "mean_reversion"
-        high_vol_mask = frame["market_regime"].isin(["high_volatility", "volatility_expansion", "news_regime", "manipulation"])
+        high_vol_mask = frame["market_regime"].isin(
+            ["high_volatility", "volatility_expansion", "news_regime", "manipulation"]
+        )
 
         frame["strategy_name"] = np.select(
             [trend_mask, mr_mask, high_vol_mask],
@@ -803,7 +900,9 @@ class SignalEngine:
             if isinstance(bundle, dict):
                 required.update(str(column) for column in list(bundle.get("feature_columns", []) or []) if str(column))
         for component in (self.ai_exit_model, self.finrl_layer):
-            required.update(str(column) for column in list(getattr(component, "feature_columns", []) or []) if str(column))
+            required.update(
+                str(column) for column in list(getattr(component, "feature_columns", []) or []) if str(column)
+            )
         if not required:
             return frame
         missing_before = [column for column in required if column not in frame.columns]
@@ -815,16 +914,26 @@ class SignalEngine:
                 for column in ["time", "open", "high", "low", "close", "volume", "spread", "real_volume"]
                 if column in frame.columns
             ]
-            repair_source = frame.loc[:, repair_columns].copy() if repair_columns else frame.loc[:, ~frame.columns.duplicated()].copy()
+            repair_source = (
+                frame.loc[:, repair_columns].copy()
+                if repair_columns
+                else frame.loc[:, ~frame.columns.duplicated()].copy()
+            )
             repair_toggles = self.layer_toggles
             if any(column.startswith("gann_") for column in missing_before):
                 repair_toggles = replace(repair_toggles, enable_gann_layer=True)
-            repaired = FeaturePipeline(
-                layer_toggles=repair_toggles,
-                feature_selection=FeatureSelectionConfig(disabled_groups=[], disabled_features=[]),
-                gann_config=self.gann_config,
-            ).build(repair_source).frame
-            recovered_columns = [column for column in missing_before if column in repaired.columns and column not in frame.columns]
+            repaired = (
+                FeaturePipeline(
+                    layer_toggles=repair_toggles,
+                    feature_selection=FeatureSelectionConfig(disabled_groups=[], disabled_features=[]),
+                    gann_config=self.gann_config,
+                )
+                .build(repair_source)
+                .frame
+            )
+            recovered_columns = [
+                column for column in missing_before if column in repaired.columns and column not in frame.columns
+            ]
             if recovered_columns:
                 self.logger.info(
                     "Auto-building legacy feature groups required by loaded CatBoost artifact: %s recovered.",
@@ -832,7 +941,9 @@ class SignalEngine:
                 )
                 additions = repaired.loc[:, recovered_columns]
                 frame = pd.concat([frame, additions], axis=1).copy()
-        missing_scalper = [column for column in SCALPER_FEATURE_COLUMNS if column in required and column not in frame.columns]
+        missing_scalper = [
+            column for column in SCALPER_FEATURE_COLUMNS if column in required and column not in frame.columns
+        ]
         if missing_scalper:
             self.logger.info(
                 "Auto-building AI Scalper features required by loaded CatBoost artifact: %s missing.",
@@ -840,6 +951,98 @@ class SignalEngine:
             )
             frame = build_scalper_features(frame).copy()
         return frame
+
+    def _apply_spread_volatility_gate(self, scored: pd.DataFrame) -> None:
+        scored["spread_gate_blocked"] = False
+        scored["spread_gate_reason"] = ""
+        if not self._spread_gate_enabled:
+            return
+        if scored.empty:
+            return
+        spread_zscore = pd.to_numeric(scored.get("of_spread_zscore"), errors="coerce")
+        if spread_zscore is None or spread_zscore.isna().all():
+            return
+        spread_zscore = spread_zscore.fillna(0.0)
+        block = spread_zscore.abs() > self._spread_gate_zscore_threshold
+        scored["spread_gate_blocked"] = block.astype(bool)
+        scored["spread_gate_reason"] = np.where(
+            block,
+            f"Spread z-score {spread_zscore.abs().round(2).values} > {self._spread_gate_zscore_threshold}",
+            "",
+        )
+        current_signal = scored.get("final_signal", pd.Series(0, index=scored.index))
+        scored["final_signal"] = np.where(block, 0, current_signal).astype(int)
+
+    def _apply_session_gate(self, scored: pd.DataFrame) -> None:
+        scored["session_gate_blocked"] = False
+        scored["session_gate_reason"] = ""
+        scored["market_session"] = "unknown"
+        if not self._session_gate_enabled:
+            return
+        if scored.empty:
+            return
+        try:
+            from session_gate import SessionGate
+
+            gate = SessionGate(
+                pre_event_minutes=self._session_gate_pre_event_minutes,
+                session_filter=self._session_gate_filter,
+            )
+            time_col = None
+            for candidate in ["time", "datetime", "timestamp"]:
+                if candidate in scored.columns:
+                    time_col = candidate
+                    break
+            if time_col is None and isinstance(scored.index, pd.DatetimeIndex):
+                scored = scored.copy()
+                scored["time"] = scored.index
+                time_col = "time"
+            if time_col is None:
+                return
+            times = pd.to_datetime(scored[time_col], errors="coerce", utc=True)
+            blocked = []
+            reasons = []
+            sessions = []
+            for t in times:
+                if pd.isna(t):
+                    blocked.append(False)
+                    reasons.append("")
+                    sessions.append("unknown")
+                else:
+                    result = gate.check_bar(t)
+                    blocked.append(result.blocked)
+                    reasons.append(result.reason)
+                    sessions.append(result.session)
+            scored["session_gate_blocked"] = blocked
+            scored["session_gate_reason"] = reasons
+            scored["market_session"] = sessions
+            session_block = scored["session_gate_blocked"].astype(bool)
+            current_signal = scored.get("final_signal", pd.Series(0, index=scored.index))
+            scored["final_signal"] = np.where(session_block, 0, current_signal).astype(int)
+        except ImportError:
+            pass
+
+    def _apply_signal_decay(self, scored: pd.DataFrame) -> None:
+        scored["signal_age"] = 0
+        scored["signal_decay_factor"] = 1.0
+        if scored.empty:
+            return
+        if "primary_signal" not in scored.columns:
+            return
+        signal = pd.to_numeric(scored["primary_signal"], errors="coerce").fillna(0).astype(int)
+        signal_change = signal.diff().abs()
+        signal_groups = (signal_change > 0).cumsum()
+        scored["signal_age"] = signal_groups.groupby(signal_groups).cumcount()
+        decay_rate = float(getattr(self.config, "signal_decay_rate", 0.05) or 0.05)
+        max_age = float(getattr(self.config, "signal_decay_max_age", 20) or 20)
+        scored["signal_decay_factor"] = np.exp(-decay_rate * scored["signal_age"].clip(0, max_age))
+        if "model_confidence" in scored.columns:
+            original_confidence = scored["model_confidence"].copy()
+            scored["model_confidence"] = (original_confidence * scored["signal_decay_factor"]).clip(0.0, 1.0)
+        if "ml_probability" in scored.columns:
+            ml_prob = scored["ml_probability"].copy()
+            deviation_from_neutral = (ml_prob - 0.5) * scored["signal_decay_factor"]
+            scored["ml_probability"] = np.clip(0.5 + deviation_from_neutral, 0.0, 1.0)
 
     def score_frame(
         self,
@@ -862,24 +1065,32 @@ class SignalEngine:
                 frozen_inference=bool(frozen_inference),
             )
             if self.layer_toggles.enable_unsupervised_regime_service:
-                unsupervised_threshold = max(float(getattr(self.config, "unsupervised_regime_min_confidence", 0.55) or 0.55), 0.0)
+                unsupervised_threshold = max(
+                    float(getattr(self.config, "unsupervised_regime_min_confidence", 0.55) or 0.55), 0.0
+                )
                 scored["market_regime"] = np.where(
-                    pd.to_numeric(scored.get("unsupervised_regime_confidence"), errors="coerce").fillna(0.0) >= unsupervised_threshold,
+                    pd.to_numeric(scored.get("unsupervised_regime_confidence"), errors="coerce").fillna(0.0)
+                    >= unsupervised_threshold,
                     scored.get("unsupervised_regime_label", pd.Series("neutral", index=scored.index)).astype(str),
                     scored.get("market_regime", pd.Series("neutral", index=scored.index)).astype(str),
                 )
-                scored["regime_code"] = scored["market_regime"].map(
-                    {
-                        "neutral": REGIME_LABEL_TO_CODE["neutral"],
-                        "trend": REGIME_LABEL_TO_CODE["trend"],
-                        "mean_reversion": REGIME_LABEL_TO_CODE["mean_reversion"],
-                        "high_volatility": REGIME_LABEL_TO_CODE["high_volatility"],
-                        "volatility_expansion": REGIME_LABEL_TO_CODE["volatility_expansion"],
-                        "accumulation": REGIME_LABEL_TO_CODE["accumulation"],
-                        "manipulation": REGIME_LABEL_TO_CODE["manipulation"],
-                        "news_regime": REGIME_LABEL_TO_CODE["news_regime"],
-                    }
-                ).fillna(0).astype(float)
+                scored["regime_code"] = (
+                    scored["market_regime"]
+                    .map(
+                        {
+                            "neutral": REGIME_LABEL_TO_CODE["neutral"],
+                            "trend": REGIME_LABEL_TO_CODE["trend"],
+                            "mean_reversion": REGIME_LABEL_TO_CODE["mean_reversion"],
+                            "high_volatility": REGIME_LABEL_TO_CODE["high_volatility"],
+                            "volatility_expansion": REGIME_LABEL_TO_CODE["volatility_expansion"],
+                            "accumulation": REGIME_LABEL_TO_CODE["accumulation"],
+                            "manipulation": REGIME_LABEL_TO_CODE["manipulation"],
+                            "news_regime": REGIME_LABEL_TO_CODE["news_regime"],
+                        }
+                    )
+                    .fillna(0)
+                    .astype(float)
+                )
         self.latest_hud_rows = []
         self.latest_sequence_metrics = []
         self.latest_sequence_runtime_info = {}
@@ -916,9 +1127,7 @@ class SignalEngine:
                     if train_meta_model or not self.tree_ensemble.is_trained:
                         features, labels, _weights = self.meta_model.build_dataset(scored)
                         self.tree_ensemble.fit(features, labels)
-                    scored["tree_probability"] = self.tree_ensemble.predict_probabilities(
-                        scored_with_meta
-                    )
+                    scored["tree_probability"] = self.tree_ensemble.predict_probabilities(scored_with_meta)
             except Exception as exc:
                 self.logger.warning("Ensemble layer fallback to neutral probability: %s", exc)
                 scored["tree_probability"] = 0.5
@@ -961,7 +1170,9 @@ class SignalEngine:
                 else:
                     if train_meta_model:
                         self.sequence_model.fit(scored_with_meta, feature_columns)
-                    sequence_probabilities = self.sequence_model.predict_probabilities(scored_with_meta, feature_columns)
+                    sequence_probabilities = self.sequence_model.predict_probabilities(
+                        scored_with_meta, feature_columns
+                    )
                 scored["sequence_probability"] = sequence_probabilities
                 scored["sequence_aligned_probability"] = np.where(
                     scored["primary_signal"] > 0,
@@ -973,25 +1184,45 @@ class SignalEngine:
                     if isinstance(director_classes, pd.Series) and not director_classes.empty:
                         aligned_classes = director_classes.reindex(scored.index).ffill().fillna(1).astype(int)
                         scored["director_class"] = aligned_classes
-                        scored["director_signal"] = scored["director_class"].map({0: -1, 1: 0, 2: 1}).fillna(0).astype(int)
-                    director_sell = getattr(self.sequence_model, "latest_director_sell_probabilities", pd.Series(dtype=np.float32))
+                        scored["director_signal"] = (
+                            scored["director_class"].map({0: -1, 1: 0, 2: 1}).fillna(0).astype(int)
+                        )
+                    director_sell = getattr(
+                        self.sequence_model, "latest_director_sell_probabilities", pd.Series(dtype=np.float32)
+                    )
                     if isinstance(director_sell, pd.Series) and not director_sell.empty:
-                        scored["director_sell_probability"] = director_sell.reindex(scored.index).ffill().fillna(0.25).astype(float)
-                    director_hold = getattr(self.sequence_model, "latest_director_hold_probabilities", pd.Series(dtype=np.float32))
+                        scored["director_sell_probability"] = (
+                            director_sell.reindex(scored.index).ffill().fillna(0.25).astype(float)
+                        )
+                    director_hold = getattr(
+                        self.sequence_model, "latest_director_hold_probabilities", pd.Series(dtype=np.float32)
+                    )
                     if isinstance(director_hold, pd.Series) and not director_hold.empty:
-                        scored["director_hold_probability"] = director_hold.reindex(scored.index).ffill().fillna(0.5).astype(float)
-                    director_buy = getattr(self.sequence_model, "latest_director_buy_probabilities", pd.Series(dtype=np.float32))
+                        scored["director_hold_probability"] = (
+                            director_hold.reindex(scored.index).ffill().fillna(0.5).astype(float)
+                        )
+                    director_buy = getattr(
+                        self.sequence_model, "latest_director_buy_probabilities", pd.Series(dtype=np.float32)
+                    )
                     if isinstance(director_buy, pd.Series) and not director_buy.empty:
-                        scored["director_buy_probability"] = director_buy.reindex(scored.index).ffill().fillna(0.25).astype(float)
+                        scored["director_buy_probability"] = (
+                            director_buy.reindex(scored.index).ffill().fillna(0.25).astype(float)
+                        )
                     router_codes = getattr(self.sequence_model, "latest_router_codes", pd.Series(dtype=float))
                     if isinstance(router_codes, pd.Series) and not router_codes.empty:
-                        scored["regime_router_code"] = router_codes.reindex(scored.index).ffill().fillna(0.0).astype(float)
+                        scored["regime_router_code"] = (
+                            router_codes.reindex(scored.index).ffill().fillna(0.0).astype(float)
+                        )
                     router_conf = getattr(self.sequence_model, "latest_router_confidence", pd.Series(dtype=float))
                     if isinstance(router_conf, pd.Series) and not router_conf.empty:
-                        scored["regime_router_confidence"] = router_conf.reindex(scored.index).ffill().fillna(0.0).astype(float)
+                        scored["regime_router_confidence"] = (
+                            router_conf.reindex(scored.index).ffill().fillna(0.0).astype(float)
+                        )
                     risk_gate = getattr(self.sequence_model, "latest_strict_risk_gate", pd.Series(dtype=float))
                     if isinstance(risk_gate, pd.Series) and not risk_gate.empty:
-                        scored["strict_risk_gate"] = risk_gate.reindex(scored.index).ffill().fillna(1.0).clip(0.0, 1.0).astype(float)
+                        scored["strict_risk_gate"] = (
+                            risk_gate.reindex(scored.index).ffill().fillna(1.0).clip(0.0, 1.0).astype(float)
+                        )
                     risk_bias = getattr(self.sequence_model, "latest_strict_risk_bias", pd.Series(dtype=float))
                     if isinstance(risk_bias, pd.Series) and not risk_bias.empty:
                         scored["strict_risk_bias"] = risk_bias.reindex(scored.index).ffill().fillna(0.0).astype(float)
@@ -1023,7 +1254,9 @@ class SignalEngine:
         # pre-probability snapshot from the start of score_frame().
         scored_with_meta = self.meta_model.add_meta_features(scored)
 
-        regime_feature_columns = list(dict.fromkeys(self.meta_model.feature_columns + ["signal_strength", "atr", "volatility_20", "regime_code"]))
+        regime_feature_columns = list(
+            dict.fromkeys(self.meta_model.feature_columns + ["signal_strength", "atr", "volatility_20", "regime_code"])
+        )
         if self.layer_toggles.enable_regime_ml and self.regime_ml_model is not None:
             try:
                 if not frozen_inference and (train_meta_model or not self.regime_ml_model.is_trained):
@@ -1037,18 +1270,23 @@ class SignalEngine:
                     scored["regime_ml_label"],
                     scored["market_regime"],
                 )
-                scored["regime_code"] = scored["market_regime"].map(
-                    {
-                        "neutral": REGIME_LABEL_TO_CODE["neutral"],
-                        "trend": REGIME_LABEL_TO_CODE["trend"],
-                        "mean_reversion": REGIME_LABEL_TO_CODE["mean_reversion"],
-                        "high_volatility": REGIME_LABEL_TO_CODE["high_volatility"],
-                        "volatility_expansion": REGIME_LABEL_TO_CODE["volatility_expansion"],
-                        "accumulation": REGIME_LABEL_TO_CODE["accumulation"],
-                        "manipulation": REGIME_LABEL_TO_CODE["manipulation"],
-                        "news_regime": REGIME_LABEL_TO_CODE["news_regime"],
-                    }
-                ).fillna(0).astype(float)
+                scored["regime_code"] = (
+                    scored["market_regime"]
+                    .map(
+                        {
+                            "neutral": REGIME_LABEL_TO_CODE["neutral"],
+                            "trend": REGIME_LABEL_TO_CODE["trend"],
+                            "mean_reversion": REGIME_LABEL_TO_CODE["mean_reversion"],
+                            "high_volatility": REGIME_LABEL_TO_CODE["high_volatility"],
+                            "volatility_expansion": REGIME_LABEL_TO_CODE["volatility_expansion"],
+                            "accumulation": REGIME_LABEL_TO_CODE["accumulation"],
+                            "manipulation": REGIME_LABEL_TO_CODE["manipulation"],
+                            "news_regime": REGIME_LABEL_TO_CODE["news_regime"],
+                        }
+                    )
+                    .fillna(0)
+                    .astype(float)
+                )
             except Exception as exc:
                 self.logger.warning("Regime ML layer fallback to heuristic regime: %s", exc)
                 scored["regime_ml_label"] = scored["market_regime"].astype(str)
@@ -1082,7 +1320,9 @@ class SignalEngine:
             try:
                 if not frozen_inference and (train_meta_model or not self.ai_exit_model.is_trained):
                     self.ai_exit_model.fit(scored_with_meta, exit_feature_columns)
-                buy_hold_probability, sell_hold_probability = self.ai_exit_model.predict_hold_probabilities(scored_with_meta)
+                buy_hold_probability, sell_hold_probability = self.ai_exit_model.predict_hold_probabilities(
+                    scored_with_meta
+                )
                 scored["ai_exit_buy_hold_probability"] = buy_hold_probability.astype(float).clip(0.0, 1.0)
                 scored["ai_exit_sell_hold_probability"] = sell_hold_probability.astype(float).clip(0.0, 1.0)
                 if self.ai_exit_model.is_trained:
@@ -1096,8 +1336,7 @@ class SignalEngine:
                     exit_probabilities = pd.to_numeric(exit_probabilities, errors="coerce").dropna()
                     # Neutral 0.50 means "AI Exit has no opinion"; it must not block all entries.
                     ai_exit_entry_filter_active = bool(
-                        not exit_probabilities.empty
-                        and (exit_probabilities.sub(0.5).abs() > 1e-6).any()
+                        not exit_probabilities.empty and (exit_probabilities.sub(0.5).abs() > 1e-6).any()
                     )
             except Exception as exc:
                 self.logger.warning("AI exit layer fallback to neutral hold probability: %s", exc)
@@ -1124,25 +1363,26 @@ class SignalEngine:
 
         scored["ml_probability"] = scored["catboost_probability"]
         if self.layer_toggles.enable_ensemble_layer and self.tree_ensemble is not None:
-            scored["ml_probability"] = (
-                (1.0 - self.ensemble_blend_weight) * scored["ml_probability"]
-                + self.ensemble_blend_weight * scored["tree_probability"]
-            )
+            scored["ml_probability"] = (1.0 - self.ensemble_blend_weight) * scored[
+                "ml_probability"
+            ] + self.ensemble_blend_weight * scored["tree_probability"]
         if self.layer_toggles.enable_sequence_models and self.sequence_model is not None:
             if getattr(self.sequence_model, "is_final_stack", False):
                 scored["ml_probability"] = scored["sequence_aligned_probability"]
             else:
-                scored["ml_probability"] = (
-                    (1.0 - self.sequence_blend_weight) * scored["ml_probability"]
-                    + self.sequence_blend_weight * scored["sequence_aligned_probability"]
-                )
+                scored["ml_probability"] = (1.0 - self.sequence_blend_weight) * scored[
+                    "ml_probability"
+                ] + self.sequence_blend_weight * scored["sequence_aligned_probability"]
         if self.layer_toggles.enable_finrl_layer and self.finrl_layer is not None:
-            scored["ml_probability"] = (
-                (1.0 - self.finrl_blend_weight) * scored["ml_probability"]
-                + self.finrl_blend_weight * scored["finrl_probability"]
-            )
-        scored["news_sentiment_direction"] = self._runtime_series(scored, "news_sentiment_direction", 0.0).clip(-1.0, 1.0)
-        scored["news_sentiment_confidence"] = self._runtime_series(scored, "news_sentiment_confidence", 0.0).clip(0.0, 1.0)
+            scored["ml_probability"] = (1.0 - self.finrl_blend_weight) * scored[
+                "ml_probability"
+            ] + self.finrl_blend_weight * scored["finrl_probability"]
+        scored["news_sentiment_direction"] = self._runtime_series(scored, "news_sentiment_direction", 0.0).clip(
+            -1.0, 1.0
+        )
+        scored["news_sentiment_confidence"] = self._runtime_series(scored, "news_sentiment_confidence", 0.0).clip(
+            0.0, 1.0
+        )
         scored["news_volatility_impact"] = self._runtime_series(scored, "news_volatility_impact", 0.0).clip(0.0, 1.0)
         if self.layer_toggles.enable_sentiment_service:
             sentiment_alignment = (
@@ -1150,7 +1390,9 @@ class SignalEngine:
                 * scored["news_sentiment_direction"]
                 * scored["news_sentiment_confidence"]
             ).clip(-1.0, 1.0)
-            sentiment_bias = (0.08 * sentiment_alignment * (1.0 - 0.35 * scored["news_volatility_impact"])).clip(-0.12, 0.12)
+            sentiment_bias = (0.08 * sentiment_alignment * (1.0 - 0.35 * scored["news_volatility_impact"])).clip(
+                -0.12, 0.12
+            )
             scored["ml_probability"] = np.clip(scored["ml_probability"] + sentiment_bias, 0.0, 1.0)
 
         if self.layer_toggles.enable_regime_ml:
@@ -1173,25 +1415,35 @@ class SignalEngine:
                 1.0,
             )
         self._apply_quantum_meta_learner(scored)
+        self._apply_signal_decay(scored)
 
         def record_signal_stage(stage_name: str) -> None:
             if "final_signal" not in scored.columns:
                 return
-            scored[f"signal_after_{stage_name}"] = pd.to_numeric(
-                scored["final_signal"],
-                errors="coerce",
-            ).fillna(0).astype(int)
+            scored[f"signal_after_{stage_name}"] = (
+                pd.to_numeric(
+                    scored["final_signal"],
+                    errors="coerce",
+                )
+                .fillna(0)
+                .astype(int)
+            )
 
-        if self.layer_toggles.enable_sequence_models and self.sequence_model is not None and bool(getattr(self.sequence_model, "is_final_stack", False)):
+        if (
+            self.layer_toggles.enable_sequence_models
+            and self.sequence_model is not None
+            and bool(getattr(self.sequence_model, "is_final_stack", False))
+        ):
             scored["final_signal"] = scored["director_signal"].astype(int)
         else:
             scored["final_signal"] = np.where(
-                (scored["primary_signal"] != 0)
-                & (scored["ml_probability"] >= self.meta_model.probability_threshold),
+                (scored["primary_signal"] != 0) & (scored["ml_probability"] >= self.meta_model.probability_threshold),
                 scored["primary_signal"],
                 0,
             )
         record_signal_stage("director_or_primary")
+        self._apply_spread_volatility_gate(scored)
+        self._apply_session_gate(scored)
         advanced_stack_family = str(getattr(self.sequence_model, "stack_family", "") or "")
         is_advanced_stack = is_advanced_stack_family(advanced_stack_family)
         if is_advanced_stack:
@@ -1200,18 +1452,26 @@ class SignalEngine:
                 [scored["director_buy_probability"], scored["director_sell_probability"]],
                 default=scored["director_hold_probability"],
             )
-            scored["ml_probability"] = np.clip(scored["ml_probability"] * scored["strict_risk_gate"] + 0.5 * (1.0 - scored["strict_risk_gate"]), 0.0, 1.0)
+            scored["ml_probability"] = np.clip(
+                scored["ml_probability"] * scored["strict_risk_gate"] + 0.5 * (1.0 - scored["strict_risk_gate"]),
+                0.0,
+                1.0,
+            )
             scored["final_signal"] = np.where(scored["strict_risk_gate"] < 0.35, 0, scored["final_signal"]).astype(int)
         record_signal_stage("strict_risk")
         scored["model_confidence"] = (scored["ml_probability"] - 0.5).abs() * 2.0
         if is_advanced_stack:
-            director_probabilities = scored[
-                [
-                    "director_sell_probability",
-                    "director_hold_probability",
-                    "director_buy_probability",
+            director_probabilities = (
+                scored[
+                    [
+                        "director_sell_probability",
+                        "director_hold_probability",
+                        "director_buy_probability",
+                    ]
                 ]
-            ].astype(float).clip(0.0, 1.0)
+                .astype(float)
+                .clip(0.0, 1.0)
+            )
             sorted_probabilities = np.sort(director_probabilities.to_numpy(dtype=float), axis=1)
             director_margin = pd.Series(
                 sorted_probabilities[:, -1] - sorted_probabilities[:, -2],
@@ -1224,9 +1484,7 @@ class SignalEngine:
         entry_confidence_threshold = max(float(getattr(self.config, "entry_confidence_threshold", 0.18) or 0.18), 0.0)
         confidence_gate_blocked = (
             pd.to_numeric(scored["final_signal"], errors="coerce").fillna(0).astype(int) != 0
-        ) & (
-            pd.to_numeric(scored["model_confidence"], errors="coerce").fillna(0.0) < entry_confidence_threshold
-        )
+        ) & (pd.to_numeric(scored["model_confidence"], errors="coerce").fillna(0.0) < entry_confidence_threshold)
         scored["confidence_gate_blocked"] = confidence_gate_blocked.astype(bool)
         scored["final_signal"] = np.where(
             scored["model_confidence"] < entry_confidence_threshold,
@@ -1275,7 +1533,9 @@ class SignalEngine:
                 float(getattr(self.config, "ai_exit_entry_hold_threshold", 0.52) or 0.52),
                 0.0,
             )
-            ai_exit_entry_blocked = (scored["final_signal"] != 0) & (entry_hold_probability < ai_exit_entry_hold_threshold)
+            ai_exit_entry_blocked = (scored["final_signal"] != 0) & (
+                entry_hold_probability < ai_exit_entry_hold_threshold
+            )
             gated_signal = pd.Series(
                 np.where(
                     ai_exit_entry_blocked,
@@ -1307,7 +1567,9 @@ class SignalEngine:
             record_signal_stage("portfolio")
         scored = self._apply_quantum_portfolio_risk_overlay(scored)
         record_signal_stage("quantum_portfolio_risk")
-        scored["model_agreement"] = 1.0 - (scored["sequence_probability"] - scored["catboost_probability"]).abs().clip(0.0, 1.0)
+        scored["model_agreement"] = 1.0 - (scored["sequence_probability"] - scored["catboost_probability"]).abs().clip(
+            0.0, 1.0
+        )
         if is_advanced_stack:
             scored["model_profile"] = np.where(
                 scored["strict_risk_gate"] < 0.55,
@@ -1316,7 +1578,8 @@ class SignalEngine:
             )
         else:
             scored["model_profile"] = np.where(
-                self.layer_toggles.enable_sequence_models and bool(getattr(self.sequence_model, "is_final_stack", False)),
+                self.layer_toggles.enable_sequence_models
+                and bool(getattr(self.sequence_model, "is_final_stack", False)),
                 "deep_stack_director",
                 "default",
             )

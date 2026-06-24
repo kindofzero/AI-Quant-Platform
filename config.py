@@ -8,7 +8,6 @@ from pathlib import Path
 
 from stack_aliases import canonical_stack_family
 
-
 # Resolve installation paths without hardcoding an absolute drive layout.
 # Priority: explicit environment variable -> path relative to the MT5 robot root.
 # MT5_ROBOT_ROOT defaults to the parent of this repository (e.g. ``D:\MT5_robot``),
@@ -135,6 +134,18 @@ class LayerToggleConfig:
 
 @dataclass(slots=True)
 class FeatureSelectionConfig:
+    enabled: bool = False
+    method: str = "shap_corr_topk"
+    shap_importance_threshold: float = 0.0005
+    correlation_threshold: float = 0.95
+    max_features: int = 50
+    min_features: int = 20
+    save_selected_features: bool = True
+    selected_features_filename: str = "selected_features.json"
+    apply_to_catboost: bool = True
+    apply_to_sequence_models: bool = True
+    recompute_after_each_training: bool = True
+    fallback_to_all_features_if_too_few: bool = True
     disabled_groups: list[str] = field(default_factory=list)
     disabled_features: list[str] = field(default_factory=list)
 
@@ -301,7 +312,7 @@ class AppConfig:
     sequence_blend_weight: float = 0.35
     sequence_backend: str = "torch_lstm"
     sequence_timeframes: list[str] = field(default_factory=lambda: ["M1", "M2", "M3", "M4", "M5", "M6", "M10", "M12", "M15", "M20", "M30", "H1", "H2", "H3", "H4", "H6", "H8", "H12", "D1", "W1", "MN1"])
-    sequence_architectures: list[str] = field(default_factory=lambda: ["slstm", "gru", "mamba"])
+    sequence_architectures: list[str] = field(default_factory=lambda: ["slstm"])
     orderflow_tick_window: int = 128
     orderflow_book_depth_levels: int = 10
     orderflow_sequence_blend_weight: float = 0.18
@@ -357,7 +368,7 @@ class AppConfig:
     wsl_mamba2_full_training_use_source_rows: bool = True
     wsl_mamba2_min_full_windows: int = 30000
     wsl_mamba2_min_full_epochs: int = 12
-    wsl_mamba2_full_training_timeout_seconds: float = 21600.0
+    wsl_mamba2_full_training_timeout_seconds: float = 3600.0
     wsl_mamba2_full_training_return_deadzone_vol_multiple: float = 0.12
     linux_mamba3_bridge_enabled: bool = False
     linux_mamba3_bridge_auto_start: bool = False
@@ -603,23 +614,10 @@ class AppConfig:
 
     def active_deep_sequence_architectures(self) -> list[str]:
         selected: list[str] = []
-        if self.layer_toggles.enable_xlstm_layer:
-            selected.append("slstm")
-            selected.append("vlstm")
         if self.layer_toggles.enable_tcn_layer:
             selected.append("tcn")
-        if self.layer_toggles.enable_patchtst_layer:
-            selected.append("patchtst")
         if self.layer_toggles.enable_tft_layer:
             selected.append("tft")
-        if self.layer_toggles.enable_timesnet_layer:
-            selected.append("timesnet")
-        if self.layer_toggles.enable_orderflow_tick_ai_layer:
-            selected.append("orderflow_cnn_transformer")
-        if self.layer_toggles.enable_gru_layer:
-            selected.append("gru")
-        if self.layer_toggles.enable_mamba_layer:
-            selected.append("mamba")
         return selected or list(self.sequence_architectures)
 
     @property
@@ -724,6 +722,8 @@ def load_config(path: str | Path | None = None) -> AppConfig:
     if "gann" in payload and isinstance(payload["gann"], dict):
         payload["gann"] = GannResearchConfig(**payload["gann"])
     payload.pop("mamba2_entry_confidence_threshold", None)
+    valid_fields = set(AppConfig.__dataclass_fields__.keys())
+    payload = {k: v for k, v in payload.items() if k in valid_fields}
     if str(payload.get("selected_stack_scenario", "") or "").strip().lower() in {"ssd_parallel", "mamba2_ssd_lab"}:
         payload["selected_stack_scenario"] = "microservice_alpha"
     if str(payload.get("experimental_foundation_runtime", "") or "").strip().lower() == "mamba2_ssd":

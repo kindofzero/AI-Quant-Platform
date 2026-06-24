@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from pathlib import Path
 import tkinter as tk
+from pathlib import Path
 from tkinter import ttk
 from typing import Any
 
@@ -102,7 +102,7 @@ class LazyTabController:
         return messages.get(tab_name, f"Підвантажую вкладку {tab_name}...")
 
     def _set_tab_loader(self, tab_name: str, busy: bool, detail: str = "") -> None:
-        shell = getattr(self, "tab_loader_shell", None)
+        _shell = getattr(self, "tab_loader_shell", None)
         ring = getattr(self, "tab_loader_ring", None)
         if busy:
             message = detail or f"Підвантажую вкладку {tab_name}..."

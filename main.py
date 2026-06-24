@@ -1,13 +1,12 @@
 from __future__ import annotations
 
 import argparse
-from copy import deepcopy
-from datetime import date
 import json
 import logging
-import os
 import shutil
 import sys
+from copy import deepcopy
+from datetime import date
 from pathlib import Path
 from threading import Event
 
@@ -22,6 +21,34 @@ setup_environment(ROOT_DIR)
 import numpy as np
 import pandas as pd
 
+from config import AppConfig, MT5Credentials, load_config, save_default_config
+from data_lake import MarketDataSnapshot
+from ml_model import CatBoostMetaModel
+from model_artifact_health import required_model_artifact_keys
+from models.foundation.external_runtime_registry import probe_external_runtime
+from models.sequence.multi_arch_stack import MultiArchitectureSequenceStack
+from models.version_manager import ModelVersionManager
+from mt5_connector import MT5ConnectorError
+from orchestration import (
+    BacktestOrchestrator,
+    DatasetLoader,
+    DatasetManifestOrchestrator,
+    DirectorStackFactory,
+    ExperimentReportingOrchestrator,
+    LiveOrchestrator,
+    ModelArtifactIdentityOrchestrator,
+    ModelCatalogOrchestrator,
+    ModelFeatureContractOrchestrator,
+    ModelMaintenanceOrchestrator,
+    ModelQualityOrchestrator,
+    MT5ConnectionOrchestrator,
+    MT5SessionOrchestrator,
+    ParityArtifactOrchestrator,
+    SignalStackFactory,
+    StackContextOrchestrator,
+    SymbolScannerOrchestrator,
+    TrainingOrchestrator,
+)
 from runtime.app_container import build_app_dependencies
 from runtime.mt5_terminal_config import (
     erase_legacy_password_file,
@@ -31,24 +58,13 @@ from runtime.mt5_terminal_config import (
     upsert_ini_key,
     write_mt5_unicode_file,
 )
-from orchestration import BacktestOrchestrator, DatasetLoader, DatasetManifestOrchestrator, DirectorStackFactory, ExperimentReportingOrchestrator, LiveOrchestrator, ModelArtifactIdentityOrchestrator, ModelCatalogOrchestrator, ModelFeatureContractOrchestrator, ModelMaintenanceOrchestrator, ModelQualityOrchestrator, MT5ConnectionOrchestrator, MT5SessionOrchestrator, ParityArtifactOrchestrator, SignalStackFactory, StackContextOrchestrator, SymbolScannerOrchestrator, TrainingOrchestrator
-
-from config import AppConfig, MT5Credentials, load_config, save_default_config
-from data_lake import MarketDataSnapshot
-from ml_model import CatBoostMetaModel
-from model_artifact_health import required_model_artifact_keys
-from mt5_connector import MT5ConnectorError
-from models.foundation.external_runtime_registry import probe_external_runtime
-from models.sequence.multi_arch_stack import MultiArchitectureSequenceStack
-from models.version_manager import ModelVersionManager
 from signal_engine import SignalEngine
-from training.pipelines.mamba2_trainer import Mamba2Trainer
 from stack_aliases import (
     MAMBA_STYLE_SETTINGS_KEY,
     is_mamba_style_family,
 )
+from training.pipelines.mamba2_trainer import Mamba2Trainer
 from ui import TradingCLI, TradingGUI
-
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 
@@ -563,6 +579,8 @@ class TradingApplication:
         return self._get_stack_context_orchestrator().mamba3_effective_blend_weight()
 
     def _should_train_wsl_mamba2_sidecar(self) -> bool:
+        if str(getattr(self.config, "training_quality_preset", "")).lower() == "production_fast":
+            return False
         if self._is_mamba2_ssd_context():
             return True
         return (
@@ -572,6 +590,8 @@ class TradingApplication:
         )
 
     def _should_train_linux_mamba3_sidecar(self) -> bool:
+        if str(getattr(self.config, "training_quality_preset", "")).lower() == "production_fast":
+            return False
         if self._is_mamba3_context():
             return True
         return (
@@ -853,6 +873,8 @@ class TradingApplication:
         return self._get_director_stack_factory().build_director_stack(symbol, timeframe)
 
     def _mamba2_trainer(self, symbol: str, timeframe: str) -> Mamba2Trainer | None:
+        if str(getattr(self.config, "training_quality_preset", "")).lower() == "production_fast":
+            return None
         family = self._artifact_family(self.config.stack_family)
         if not is_mamba_style_family(family):
             return None

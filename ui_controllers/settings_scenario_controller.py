@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import os
 import time
+import tkinter as tk
 from datetime import date
 from pathlib import Path
 from tkinter import messagebox, ttk
 from typing import Any
-import tkinter as tk
 
 import pandas as pd
 
@@ -14,13 +14,10 @@ from config import save_config
 from layer_presets import (
     apply_layer_preset,
     apply_stack_scenario,
-    get_stack_scenarios,
     scenario_rating,
-    stack_scenario_map,
 )
-from runtime.quality_guard import build_scenario_contract, validate_scenario_contract
+from runtime.quality_guard import build_scenario_contract, read_mamba2_evidence, validate_scenario_contract
 from stack_aliases import STACK_FAMILY_CHOICES, canonical_stack_family
-
 
 TRAINING_QUALITY_PRESETS = ("fast", "standard", "full_quality", "top_replay")
 
@@ -2394,7 +2391,7 @@ class SettingsScenarioController:
                     "train": "Поточний сценарій використовує безпечний supervised TimesNet/xLSTM контур. Справжній MuZero треба додавати окремим сервісом після побудови market simulator.",
                     "avoid": "Не використовувати як доказ SOTA live, бо MuZero-style planner ще не вбудований.",
                 },
-                "safe": {
+                "next_gen_legacy_safe": {
                     "purpose": "Старий next_gen safe baseline. Він лишається для контролю, але прихований з основного `All`, щоб не змішувати стару архітектуру з новими 2026 сценаріями.",
                     "best_with": "Контрольний backtest, перевірка старої next_gen логіки, порівняння до Chronos/Mamba-2.",
                     "train": "Тренуй окрему next_gen model version. Не змішуй з `xlstm_chronos_lab` або Mamba-2 SSD sidecar.",

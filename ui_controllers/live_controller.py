@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import threading
+import tkinter as tk
 from tkinter import messagebox
 from typing import Any
-import tkinter as tk
+
+from config import save_config
 
 
 class LiveController:

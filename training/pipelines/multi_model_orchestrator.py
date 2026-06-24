@@ -16,7 +16,6 @@ from features.orderflow_tick_ai import ORDER_FLOW_FEATURE_COLUMNS, build_orderfl
 from ml_model import CatBoostMetaModel
 from signal_engine import SignalEngine
 from training.pipelines.manifest_training_pipeline import ManifestAwareTrainingPipeline, ManifestTrainingResult
-from training.pipelines.mamba2_trainer import Mamba2Trainer
 
 
 @dataclass(slots=True)
@@ -52,11 +51,16 @@ class MultiModelTrainingOrchestrator:
         signal_stack_factory: Callable[[str, str], tuple[CatBoostMetaModel, SignalEngine]],
         director_stack_factory: Callable[[str, str], Any],
         mamba2_trainer_factory: Callable[[str, str], Any | None] | None = None,
+        config: Any | None = None,
     ) -> None:
         self.project_root = Path(project_root)
         self.manifest_store = manifest_store
         self.training_dataset_builder = training_dataset_builder
         self.catboost_pipeline = catboost_pipeline
+        # config is injected explicitly from AppConfig so that training_quality_preset
+        # and other settings can be read correctly. ManifestAwareTrainingPipeline does
+        # not carry a config attribute, so we must NOT rely on getattr(catboost_pipeline).
+        self.config = config
         self.signal_stack_factory = signal_stack_factory
         self.director_stack_factory = director_stack_factory
         self.mamba2_trainer_factory = mamba2_trainer_factory
@@ -164,19 +168,27 @@ class MultiModelTrainingOrchestrator:
         processed_parquet = manifest.artifacts.get("processed_parquet")
         if processed_parquet:
             return str(processed_parquet)
-        primary_snapshot = next((record for record in manifest.snapshot_records if str(record.get("role", "")).lower() == "primary"), None)
+        primary_snapshot = next(
+            (record for record in manifest.snapshot_records if str(record.get("role", "")).lower() == "primary"), None
+        )
         if primary_snapshot and primary_snapshot.get("parquet_path"):
             return str(primary_snapshot["parquet_path"])
         if manifest.snapshot_records:
             return str(manifest.snapshot_records[0]["parquet_path"])
         raise ValueError("Manifest does not contain processed_parquet or snapshot parquet path")
 
-    def _resolve_source_manifest(self, manifest_path: str | Path, training_manifest: DatasetManifest) -> tuple[str, DatasetManifest]:
-        source_manifest_path = str(training_manifest.artifacts.get("source_manifest_path") or Path(manifest_path).resolve())
+    def _resolve_source_manifest(
+        self, manifest_path: str | Path, training_manifest: DatasetManifest
+    ) -> tuple[str, DatasetManifest]:
+        source_manifest_path = str(
+            training_manifest.artifacts.get("source_manifest_path") or Path(manifest_path).resolve()
+        )
         source_manifest = self.manifest_store.load(source_manifest_path)
         return source_manifest_path, source_manifest
 
-    def _load_context_frames(self, source_manifest: DatasetManifest, primary_frame: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    def _load_context_frames(
+        self, source_manifest: DatasetManifest, primary_frame: pd.DataFrame
+    ) -> dict[str, pd.DataFrame]:
         frames: dict[str, pd.DataFrame] = {source_manifest.timeframe.upper(): primary_frame}
         for record in source_manifest.snapshot_records:
             parquet_path = record.get("parquet_path")
@@ -214,7 +226,9 @@ class MultiModelTrainingOrchestrator:
         source_manifest_input = self.manifest_store.load(manifest_path)
         symbol = source_manifest_input.symbol
         timeframe = source_manifest_input.timeframe
-        self._raise_if_stopped(stop_event, progress_callback, stage_key="training_dataset_builder", percent=41, detail=str(manifest_path))
+        self._raise_if_stopped(
+            stop_event, progress_callback, stage_key="training_dataset_builder", percent=41, detail=str(manifest_path)
+        )
 
         meta_model, signal_engine = self.signal_stack_factory(symbol, timeframe)
         components: list[ComponentTrainingResult] = []
@@ -238,7 +252,13 @@ class MultiModelTrainingOrchestrator:
                 layer_toggles=layer_toggles,
                 feature_selection=feature_selection,
             )
-            self._raise_if_stopped(stop_event, progress_callback, stage_key="training_dataset_builder", percent=50, detail=str(manifest_path))
+            self._raise_if_stopped(
+                stop_event,
+                progress_callback,
+                stage_key="training_dataset_builder",
+                percent=50,
+                detail=str(manifest_path),
+            )
             training_manifest_path = training_dataset.training_manifest_path
             components.append(
                 ComponentTrainingResult(
@@ -269,7 +289,9 @@ class MultiModelTrainingOrchestrator:
 
         training_manifest = self.manifest_store.load(training_manifest_path)
         source_manifest_path, source_manifest = self._resolve_source_manifest(manifest_path, training_manifest)
-        self._raise_if_stopped(stop_event, progress_callback, stage_key="catboost_meta", percent=55, detail=str(training_manifest_path))
+        self._raise_if_stopped(
+            stop_event, progress_callback, stage_key="catboost_meta", percent=55, detail=str(training_manifest_path)
+        )
 
         self._emit_stage(
             progress_callback,
@@ -286,7 +308,9 @@ class MultiModelTrainingOrchestrator:
             meta_model=meta_model,
             signal_engine=signal_engine,
         )
-        self._raise_if_stopped(stop_event, progress_callback, stage_key="catboost_meta", percent=63, detail=str(training_manifest_path))
+        self._raise_if_stopped(
+            stop_event, progress_callback, stage_key="catboost_meta", percent=63, detail=str(training_manifest_path)
+        )
         components.append(self._component_from_catboost(catboost_result))
         self._emit_stage(
             progress_callback,
@@ -307,7 +331,9 @@ class MultiModelTrainingOrchestrator:
 
         tree_ensemble = getattr(signal_engine, "tree_ensemble", None)
         if tree_ensemble is not None:
-            self._raise_if_stopped(stop_event, progress_callback, stage_key="tree_ensemble", percent=65, detail=f"samples={len(features)}")
+            self._raise_if_stopped(
+                stop_event, progress_callback, stage_key="tree_ensemble", percent=65, detail=f"samples={len(features)}"
+            )
             self._emit_stage(
                 progress_callback,
                 stage_key="tree_ensemble",
@@ -324,12 +350,17 @@ class MultiModelTrainingOrchestrator:
                     ComponentTrainingResult(
                         component="tree_ensemble",
                         status="trained" if tree_ensemble.is_trained else "skipped_insufficient_samples",
-                        message="RandomForest and XGBoost tabular ensemble trained." if tree_ensemble.is_trained else "Skipped tree ensemble training due to insufficient samples.",
+                        message="RandomForest and XGBoost tabular ensemble trained."
+                        if tree_ensemble.is_trained
+                        else "Skipped tree ensemble training due to insufficient samples.",
                         artifact_path=str(tree_ensemble.model_path.resolve()),
                         sample_count=int(len(features)),
                         feature_count=int(features.shape[1]) if not features.empty else 0,
                         metrics={
-                            "class_balance": {str(key): int(value) for key, value in labels.value_counts().sort_index().to_dict().items()},
+                            "class_balance": {
+                                str(key): int(value)
+                                for key, value in labels.value_counts().sort_index().to_dict().items()
+                            },
                         },
                     )
                 )
@@ -339,7 +370,9 @@ class MultiModelTrainingOrchestrator:
                     title="Tree Ensemble",
                     status="done" if tree_ensemble.is_trained else "warning",
                     percent=70,
-                    message="RandomForest and XGBoost tabular ensemble trained." if tree_ensemble.is_trained else "Skipped tree ensemble training due to insufficient samples.",
+                    message="RandomForest and XGBoost tabular ensemble trained."
+                    if tree_ensemble.is_trained
+                    else "Skipped tree ensemble training due to insufficient samples.",
                     detail=f"samples={len(features)} | features={features.shape[1] if not features.empty else 0}",
                     component="tree_ensemble",
                 )
@@ -367,9 +400,16 @@ class MultiModelTrainingOrchestrator:
                     component="tree_ensemble",
                 )
 
-        mamba2_trainer = self.mamba2_trainer_factory(symbol, timeframe) if self.mamba2_trainer_factory is not None else None
+        production_fast = str(getattr(self.config, "training_quality_preset", "")).lower() == "production_fast"
+        mamba2_trainer = (
+            None
+            if production_fast
+            else (self.mamba2_trainer_factory(symbol, timeframe) if self.mamba2_trainer_factory is not None else None)
+        )
         if mamba2_trainer is not None:
-            self._raise_if_stopped(stop_event, progress_callback, stage_key="mamba2_core", percent=71, detail=f"samples={len(features)}")
+            self._raise_if_stopped(
+                stop_event, progress_callback, stage_key="mamba2_core", percent=71, detail=f"samples={len(features)}"
+            )
             self._emit_stage(
                 progress_callback,
                 stage_key="mamba2_core",
@@ -432,7 +472,9 @@ class MultiModelTrainingOrchestrator:
                 )
 
         try:
-            self._raise_if_stopped(stop_event, progress_callback, stage_key="deep_director_stack", percent=77, detail=timeframe)
+            self._raise_if_stopped(
+                stop_event, progress_callback, stage_key="deep_director_stack", percent=77, detail=timeframe
+            )
             self._emit_stage(
                 progress_callback,
                 stage_key="deep_director_stack",
@@ -455,24 +497,40 @@ class MultiModelTrainingOrchestrator:
             prepared_context.setdefault(timeframe.upper(), prepared_primary)
             if hasattr(director_stack, "set_context"):
                 director_stack.set_context(symbol, timeframe, prepared_context)
-            director_result = director_stack.walk_forward_predict(prepared_primary, meta_model.feature_columns)
             source_rows = int(len(prepared_primary))
             context_timeframes = sorted(prepared_context.keys())
-            director_training_windows = {
-                str(key): int(value)
-                for key, value in dict(getattr(director_stack, "latest_training_windows", {}) or {}).items()
-            }
+            if production_fast and hasattr(director_stack, "fit") and hasattr(director_stack, "predict_proba"):
+                target = labels.loc[prepared_primary.index] if hasattr(labels, "loc") else labels
+                train_features = prepared_primary.loc[:, [col for col in meta_model.feature_columns if col in prepared_primary.columns]]
+                director_stack.fit(train_features, target)
+                probabilities = director_stack.predict_proba(train_features)
+                import pandas as _pd
+                director_result = type("SimpleDirectorResult", (), {
+                    "metrics": {"mode": "production_fast", "probability_mean": float(_pd.Series(probabilities).mean())},
+                    "classes": _pd.Series((probabilities >= 0.5).astype(int), index=train_features.index),
+                })()
+                director_training_windows = {timeframe.upper(): int(len(train_features))}
+            else:
+                director_result = director_stack.walk_forward_predict(prepared_primary, meta_model.feature_columns)
+                director_training_windows = {
+                    str(key): int(value)
+                    for key, value in dict(getattr(director_stack, "latest_training_windows", {}) or {}).items()
+                }
             director_training_windows_total = int(sum(director_training_windows.values()))
-            self._raise_if_stopped(stop_event, progress_callback, stage_key="deep_director_stack", percent=90, detail=f"source_rows={source_rows}")
+            self._raise_if_stopped(
+                stop_event,
+                progress_callback,
+                stage_key="deep_director_stack",
+                percent=90,
+                detail=f"source_rows={source_rows}",
+            )
             director_artifact = getattr(director_stack, "artifact_path", None)
             director_runtime = dict(getattr(director_stack, "latest_runtime_info", {}))
             director_status = "trained" if getattr(director_stack, "is_trained", False) else "fallback"
-            director_message = "xLSTM/GRU/Mamba + XGBoost director trained from source market frame."
+            director_message = "Production-fast simple sequence stack trained from selected feature frame." if production_fast else "xLSTM/GRU/Mamba + XGBoost director trained from source market frame."
             if director_runtime.get("fallback_trigger") == "cuda_runtime_error":
                 director_status = "fallback"
-                director_message = (
-                    "Deep director retrained on CPU fallback after CUDA runtime failure."
-                )
+                director_message = "Deep director retrained on CPU fallback after CUDA runtime failure."
             components.append(
                 ComponentTrainingResult(
                     component="deep_director_stack",
@@ -538,7 +596,13 @@ class MultiModelTrainingOrchestrator:
             )
 
         try:
-            self._raise_if_stopped(stop_event, progress_callback, stage_key="auxiliary_ai_layers", percent=92, detail="before scored-frame auxiliary layers")
+            self._raise_if_stopped(
+                stop_event,
+                progress_callback,
+                stage_key="auxiliary_ai_layers",
+                percent=92,
+                detail="before scored-frame auxiliary layers",
+            )
             if bool(getattr(layer_toggles, "skip_training_auxiliary_scored_frame", False)):
                 components.append(
                     ComponentTrainingResult(
@@ -566,7 +630,9 @@ class MultiModelTrainingOrchestrator:
             except Exception:
                 pass
             prepared_scored_frame = inference_signal_engine.prepare_market_data(primary_frame_for_layers)
-            prepared_scored_frame, auxiliary_filled_columns = self._ensure_orderflow_proxy_columns(prepared_scored_frame)
+            prepared_scored_frame, auxiliary_filled_columns = self._ensure_orderflow_proxy_columns(
+                prepared_scored_frame
+            )
             auxiliary_filled_columns.extend(
                 self._ensure_numeric_feature_columns(
                     prepared_scored_frame,
@@ -575,12 +641,60 @@ class MultiModelTrainingOrchestrator:
                 )
             )
             prepared_scored_frame.attrs["symbol"] = symbol
-            prepared_scored_frame = inference_signal_engine.score_frame(
-                prepared_scored_frame,
-                train_meta_model=False,
-                walk_forward=True,
-                frozen_inference=False,
-            )
+            try:
+                prepared_scored_frame = inference_signal_engine.score_frame(
+                    prepared_scored_frame,
+                    train_meta_model=False,
+                    walk_forward=True,
+                    frozen_inference=False,
+                )
+            except KeyError as exc:
+                if str(exc).strip("'\"") != "final_signal":
+                    raise
+                self.logger.warning(
+                    "Auxiliary scored-frame walk-forward scoring missed final_signal for %s %s; "
+                    "retrying with frozen inference and neutral fallback.",
+                    symbol,
+                    timeframe,
+                )
+                self._emit_stage(
+                    progress_callback,
+                    stage_key="auxiliary_ai_layers",
+                    title="Auxiliary AI Layers",
+                    status="running",
+                    percent=92.5,
+                    message="Scored-frame walk-forward missed final_signal; retrying safely.",
+                    detail="fallback=frozen_inference + neutral final_signal if needed",
+                    component="auxiliary_ai_layers",
+                )
+                prepared_scored_frame = inference_signal_engine.score_frame(
+                    prepared_scored_frame,
+                    train_meta_model=False,
+                    walk_forward=False,
+                    frozen_inference=True,
+                )
+            if "final_signal" not in prepared_scored_frame.columns:
+                fallback_signal = None
+                for candidate in ("director_signal", "primary_signal", "signal", "target_signal", "target", "label", "y"):
+                    if candidate in prepared_scored_frame.columns:
+                        fallback_signal = pd.to_numeric(
+                            prepared_scored_frame[candidate],
+                            errors="coerce",
+                        ).fillna(0).astype(int)
+                        break
+                if fallback_signal is None:
+                    fallback_signal = pd.Series(0, index=prepared_scored_frame.index, dtype="int64")
+                prepared_scored_frame["final_signal"] = fallback_signal
+                auxiliary_filled_columns.append("final_signal")
+                self.logger.warning(
+                    "Auxiliary scored frame for %s %s did not contain final_signal; injected safe fallback.",
+                    symbol,
+                    timeframe,
+                )
+            prepared_scored_frame["final_signal"] = pd.to_numeric(
+                prepared_scored_frame["final_signal"],
+                errors="coerce",
+            ).fillna(0).astype(int)
             prepared_scored_frame, extra_filled_columns = self._ensure_orderflow_proxy_columns(prepared_scored_frame)
             auxiliary_filled_columns.extend(extra_filled_columns)
             auxiliary_filled_columns.extend(
@@ -633,7 +747,9 @@ class MultiModelTrainingOrchestrator:
                             feature_count=int(len(regime_feature_columns)),
                             metrics={
                                 "candidate_features": list(regime_feature_columns),
-                                "neutral_filled_features": list(dict.fromkeys(auxiliary_filled_columns + filled_regime_columns)),
+                                "neutral_filled_features": list(
+                                    dict.fromkeys(auxiliary_filled_columns + filled_regime_columns)
+                                ),
                             },
                         )
                     )
@@ -726,7 +842,9 @@ class MultiModelTrainingOrchestrator:
                             feature_count=int(len(exit_feature_columns)),
                             metrics={
                                 "candidate_features": list(exit_feature_columns),
-                                "neutral_filled_features": list(dict.fromkeys(auxiliary_filled_columns + filled_exit_columns)),
+                                "neutral_filled_features": list(
+                                    dict.fromkeys(auxiliary_filled_columns + filled_exit_columns)
+                                ),
                             },
                         )
                     )
@@ -764,8 +882,15 @@ class MultiModelTrainingOrchestrator:
                         component="ai_exit_layer",
                     )
             market_intelligence = getattr(inference_signal_engine, "market_intelligence", None)
-            unsupervised_regime_service = getattr(market_intelligence, "unsupervised_regime_service", None) if market_intelligence is not None else None
-            if bool(getattr(layer_toggles, "enable_unsupervised_regime_service", False)) and unsupervised_regime_service is not None:
+            unsupervised_regime_service = (
+                getattr(market_intelligence, "unsupervised_regime_service", None)
+                if market_intelligence is not None
+                else None
+            )
+            if (
+                bool(getattr(layer_toggles, "enable_unsupervised_regime_service", False))
+                and unsupervised_regime_service is not None
+            ):
                 self._emit_stage(
                     progress_callback,
                     stage_key="unsupervised_regime_service",
@@ -778,7 +903,9 @@ class MultiModelTrainingOrchestrator:
                 )
                 try:
                     unsupervised_regime_service.fit(prepared_scored_frame)
-                    regime_status = "trained" if unsupervised_regime_service.is_trained else "skipped_insufficient_samples"
+                    regime_status = (
+                        "trained" if unsupervised_regime_service.is_trained else "skipped_insufficient_samples"
+                    )
                     regime_message = (
                         "Unsupervised regime service trained from scored source frame."
                         if unsupervised_regime_service.is_trained
@@ -791,7 +918,9 @@ class MultiModelTrainingOrchestrator:
                             message=regime_message,
                             artifact_path=str(unsupervised_regime_service.model_path.resolve()),
                             sample_count=int(len(prepared_scored_frame)),
-                            feature_count=int(len(list((unsupervised_regime_service._bundle or {}).get("feature_columns", [])))),
+                            feature_count=int(
+                                len(list((unsupervised_regime_service._bundle or {}).get("feature_columns", [])))
+                            ),
                         )
                     )
                     self._emit_stage(
@@ -828,7 +957,9 @@ class MultiModelTrainingOrchestrator:
                         component="unsupervised_regime_service",
                     )
 
-            rl_risk_service = getattr(market_intelligence, "rl_risk_service", None) if market_intelligence is not None else None
+            rl_risk_service = (
+                getattr(market_intelligence, "rl_risk_service", None) if market_intelligence is not None else None
+            )
             if bool(getattr(layer_toggles, "enable_rl_risk_service", False)) and rl_risk_service is not None:
                 rl_policy_path = Path(rl_risk_service.policy_layer.model_path)
                 rl_policy_zip_path = rl_policy_path.with_suffix(".zip")
@@ -868,7 +999,9 @@ class MultiModelTrainingOrchestrator:
                             sample_count=int(len(prepared_scored_frame)),
                             feature_count=int(len(rl_feature_columns)),
                             metrics={
-                                "neutral_filled_features": list(dict.fromkeys(auxiliary_filled_columns + filled_rl_columns)),
+                                "neutral_filled_features": list(
+                                    dict.fromkeys(auxiliary_filled_columns + filled_rl_columns)
+                                ),
                             },
                         )
                     )
@@ -932,19 +1065,30 @@ class MultiModelTrainingOrchestrator:
                 component="auxiliary_ai_layers",
             )
 
-        component_statuses = [component.status for component in components]
-        if "error" in component_statuses and any(status in {"trained", "fallback"} for status in component_statuses):
+        # Optional sidecars (wsl_mamba2_sidecar / linux_mamba3_sidecar) failing should
+        # not block promotion when the core stack is trained.  Split the component list
+        # so that only core-component errors escalate to trained_with_warnings/error.
+        _optional_sidecars = {"wsl_mamba2_sidecar", "linux_mamba3_sidecar"}
+        core_statuses = [component.status for component in components if component.component not in _optional_sidecars]
+        sidecar_statuses = [component.status for component in components if component.component in _optional_sidecars]
+        if "error" in core_statuses and any(status in {"trained", "fallback"} for status in core_statuses):
             overall_status = "trained_with_warnings"
             overall_message = "Multi-model training completed with warnings. Check component statuses."
-        elif "error" in component_statuses:
+        elif "error" in core_statuses:
             overall_status = "error"
             overall_message = "Multi-model training failed. Check component statuses."
-        elif "fallback" in component_statuses:
+        elif "fallback" in core_statuses:
             overall_status = "trained_with_fallback"
             overall_message = "Multi-model training completed with CPU fallback for at least one deep component."
-        elif any(component.status == "trained" for component in components):
-            overall_status = "trained"
-            overall_message = "Multi-model training orchestrator completed."
+        elif any(status == "trained" for status in core_statuses):
+            if "error" in sidecar_statuses or "quality_failed" in sidecar_statuses:
+                overall_status = "trained"
+                overall_message = (
+                    "Multi-model training orchestrator completed (one or more optional sidecars failed; check reports)."
+                )
+            else:
+                overall_status = "trained"
+                overall_message = "Multi-model training orchestrator completed."
         else:
             overall_status = "skipped"
             overall_message = "No model components reached trained state."

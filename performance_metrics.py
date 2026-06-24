@@ -7,7 +7,6 @@ from typing import Iterable
 import numpy as np
 import pandas as pd
 
-
 SECONDS_PER_YEAR = 365.25 * 24 * 60 * 60
 MIN_SHARPE_OBSERVATIONS = 3
 

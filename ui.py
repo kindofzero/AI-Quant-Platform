@@ -2,122 +2,69 @@ from __future__ import annotations
 
 import atexit
 import calendar
-import copy
-from datetime import date, datetime
-import gc
-import json
 import math
 import os
 import queue
-import re
-import subprocess
-import threading
-import time
-import tkinter as tk
-import traceback
 import sys
+import threading
+import tkinter as tk
+from datetime import date
 from pathlib import Path
-from tkinter import filedialog, messagebox, ttk
-from typing import Any, Iterable
+from tkinter import ttk
+from typing import Iterable
 
-import pandas as pd
-
-from performance_score import calculate_backtest_score
-from ui_table_schemas import (
-    BACKTEST_COLUMNS,
-    BACKTEST_COLUMN_WIDTHS,
-    BACKTEST_DEFAULT_DESC_COLUMNS,
-    BACKTEST_METRIC_COLUMNS,
-    BACKTEST_NUMERIC_SORT_COLUMNS,
-    LEADERBOARD_COLUMNS,
-    LEADERBOARD_COLUMN_WIDTHS,
-    LEADERBOARD_DEFAULT_DESC_COLUMNS,
-    LEADERBOARD_NUMERIC_SORT_COLUMNS,
-    LEADERBOARD_PERCENT_SORT_COLUMNS,
-    TREE_HEADING_LABELS,
-)
-from ui_leaderboard_formatting import (
-    format_compact_number,
-    format_leaderboard_best,
-    leaderboard_drawdown_amount,
-    leaderboard_drawdown_fraction,
-    leaderboard_float,
-    leaderboard_is_missing,
-    leaderboard_text,
-    leaderboard_zero_filter_reason,
-)
-from ui_leaderboard_details import format_leaderboard_run_details
-from ui_leaderboard_delete import (
-    delete_leaderboard_backtests,
-    is_deletable_leaderboard_backtest,
-    leaderboard_delete_key,
-    split_deletable_rows,
-)
-from ui_leaderboard_run_loader import build_leaderboard_run_restore_plan
-from ui_leaderboard_hidden import (
-    HIDDEN_LEADERBOARD_COLUMNS,
-    HIDDEN_LEADERBOARD_COLUMN_WIDTHS,
-    build_hidden_leaderboard_values,
-)
-from ui_leaderboard_panel import build_leaderboard_panel
-from ui_leaderboard_renderer import apply_leaderboard_payload
-from ui_leaderboard_controller import (
-    handle_leaderboard_error,
-    load_leaderboard_payload_for_ui,
-    refresh_leaderboard,
-    run_scheduled_leaderboard_refresh,
-    schedule_leaderboard_refresh,
+from ui_controllers import (
+    BacktestController,
+    ComputeDeviceController,
+    DiagnosticsController,
+    InfoController,
+    LayerHelpController,
+    LayersPanelController,
+    LazyTabController,
+    LeaderboardController,
+    LiveController,
+    MainLayoutController,
+    Mt5Controller,
+    ProcessStatusController,
+    ResearchSupervisorController,
+    ScalperController,
+    SequenceRuntimeController,
+    SessionStateController,
+    SettingsScenarioController,
+    StartupController,
+    SymbolScannerController,
+    TaskMonitorController,
+    TrainingController,
+    UiCommonController,
+    UiStyleController,
+    WidgetHelpersController,
+    WindowController,
 )
 from ui_panels import BacktestPanel, LivePanel, TrainingPanel, WinrateFiltersPanel
-from ui_controllers import BacktestController, ComputeDeviceController, DiagnosticsController, InfoController, LayerHelpController, LayersPanelController, LazyTabController, LeaderboardController, LiveController, MainLayoutController, Mt5Controller, ProcessStatusController, ResearchSupervisorController, ScalperController, SequenceRuntimeController, SessionStateController, SettingsScenarioController, StartupController, SymbolScannerController, TaskMonitorController, TrainingController, UiCommonController, UiStyleController, WidgetHelpersController, WindowController
+from ui_table_schemas import (
+    BACKTEST_METRIC_COLUMNS,
+)
 
 try:
     from PIL import Image, ImageDraw, ImageFont, ImageTk
 except Exception:  # pragma: no cover - Pillow is optional for the GUI loader.
     Image = ImageDraw = ImageFont = ImageTk = None  # type: ignore[assignment]
 
-from config import save_config
-from resource_profiles import get_resource_profile, log_max_lines
-from feature_contract import feature_contract_summary
-from features.feature_pipeline import LEGACY_FEATURE_COLUMNS, all_modular_feature_columns, available_feature_groups
-from models.foundation.external_runtime_registry import external_runtime_choices
-from model_compatibility import evaluate_model_compatibility
-from runtime.quality_guard import (
-    InlineJobRunner,
-    JobRequest,
-    LocalJobStore,
-    RefreshGate,
-    build_scenario_contract,
-    read_mamba2_evidence,
-    validate_scenario_contract,
-)
-from runtime.job_client import LocalJobClient
-from runtime.job_worker import JobWorker
-from runtime.diagnostics import DiagnosticsStore
-from runtime.startup_timing import StartupTimer
-from serving.mamba2_wsl.client import Mamba2BridgeClient, wsl_executable
+from features.feature_pipeline import available_feature_groups
 from layer_presets import (
-    apply_layer_preset,
-    apply_stack_scenario,
     get_layer_presets,
     get_stack_scenarios,
     layer_preset_map,
-    scenario_rating,
     stack_scenario_map,
 )
-from research.supervisor import TradingResearchSupervisor
-from stack_aliases import (
-    ADVANCED_STACK_FAMILIES,
-    LEGACY_MAMBA_STYLE_FAMILY,
-    LEGACY_MAMBA_STYLE_SETTINGS_KEY,
-    MAMBA_STYLE_FAMILY,
-    MAMBA_STYLE_SETTINGS_KEY,
-    STACK_FAMILY_CHOICES,
-    canonical_stack_family,
-    is_mamba_style_family,
+from models.foundation.external_runtime_registry import external_runtime_choices
+from runtime.diagnostics import DiagnosticsStore
+from runtime.quality_guard import (
+    InlineJobRunner,
+    LocalJobStore,
+    RefreshGate,
 )
-from training.experiment_leaderboard import ExperimentLeaderboard
-
+from runtime.startup_timing import StartupTimer
 
 TRAINING_QUALITY_PRESETS = ("fast", "standard", "full_quality", "top_replay")
 
@@ -501,8 +448,6 @@ class DatePickerDialog:
         def apply_style() -> None:
             try:
                 import ctypes
-                import uuid
-                from ctypes import wintypes
 
                 hwnd = _native_tk_toplevel_hwnd(self.top)
                 if not hwnd:
@@ -1778,8 +1723,8 @@ class TradingGUI:
             "enable_timesnet_layer": tk.BooleanVar(value=getattr(self.config.layer_toggles, "enable_timesnet_layer", False)),
             "enable_orderflow_tick_ai_layer": tk.BooleanVar(value=getattr(self.config.layer_toggles, "enable_orderflow_tick_ai_layer", False)),
             "enable_ai_scalper_layer": tk.BooleanVar(value=getattr(self.config.layer_toggles, "enable_ai_scalper_layer", False)),
-            "enable_gru_layer": tk.BooleanVar(value=self.config.layer_toggles.enable_gru_layer),
-            "enable_mamba_layer": tk.BooleanVar(value=self.config.layer_toggles.enable_mamba_layer),
+            "enable_gru_layer": tk.BooleanVar(value=getattr(self.config.layer_toggles, "enable_gru_layer", False)),
+            "enable_mamba_layer": tk.BooleanVar(value=getattr(self.config.layer_toggles, "enable_mamba_layer", False)),
             "enable_xgboost_stacker": tk.BooleanVar(value=self.config.layer_toggles.enable_xgboost_stacker),
             "enable_regime_ml": tk.BooleanVar(value=self.config.layer_toggles.enable_regime_ml),
             "enable_ai_exit_layer": tk.BooleanVar(value=getattr(self.config.layer_toggles, "enable_ai_exit_layer", False)),

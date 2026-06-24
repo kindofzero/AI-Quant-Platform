@@ -11,9 +11,9 @@ import pandas as pd
 from backtester import Backtester
 from layer_presets import apply_layer_preset, get_layer_presets
 from quality_gates import model_readiness_gate, source_snapshot_drift_gate
-from stack_aliases import MAMBA_STYLE_SETTINGS_KEY, is_mamba_style_family
 from research.gann.gann_backtester import GannStandaloneBacktester
 from research.gann.gann_report import write_gann_backtest_report
+from stack_aliases import MAMBA_STYLE_SETTINGS_KEY, is_mamba_style_family
 
 
 class BacktestOrchestrator:
@@ -339,7 +339,6 @@ class BacktestOrchestrator:
                     "lot_mode": lot_mode,
                     "fixed_lot": normalized_fixed_lot,
                     "active_layers": list(self.config.layer_toggles.active_layers()),
-                    "stack_family": self.config.stack_family,
                     "hud_rows": list(signal_engine.latest_hud_rows),
                     "sequence_metrics": list(signal_engine.latest_sequence_metrics),
                     "signal_summary": result.signal_summary,
@@ -527,6 +526,8 @@ class BacktestOrchestrator:
     def run_live(self, *args, **kwargs):
         return self.app.live_orchestrator.run_live(*args, **kwargs)
     def interactive(self) -> None:
+        from ui import TradingGUI
+
         TradingGUI(self, self.config).run()
 
     def run_mt5_backtest(
@@ -1146,4 +1147,3 @@ class BacktestOrchestrator:
             "sidecar_schema": sidecar_schema_name,
             "reason": "Backtest replays the Mamba-2 sidecar blend weight saved with the model artifact when available.",
         }
-

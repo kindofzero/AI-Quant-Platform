@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from typing import Any, Sequence
 from tkinter import ttk
+from typing import Any, Sequence
 
 
 class BacktestPanel:

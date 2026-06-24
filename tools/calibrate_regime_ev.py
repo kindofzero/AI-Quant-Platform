@@ -19,7 +19,6 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
-
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -255,7 +254,7 @@ def calibrate(args: argparse.Namespace) -> CalibrationResult:
         "",
         f"Rows: {len(dataset)}",
         f"Features: {len(features)}",
-        f"Target: `target_return_atr = pnl / (abs(units) * entry_atr)`",
+        "Target: `target_return_atr = pnl / (abs(units) * entry_atr)`",
         "",
         "## Leave-Month-Out",
         "",

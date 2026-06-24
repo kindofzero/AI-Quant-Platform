@@ -8,13 +8,26 @@ from typing import Any
 
 def required_model_artifact_keys(status: dict[str, Any]) -> set[str]:
     sequence_backend = str(status.get("sequence_backend", "") or "").strip().lower()
+    stack_family = str(status.get("stack_family", "") or "").strip().lower()
+    selected_stack_scenario = str(status.get("selected_stack_scenario", "") or "").strip().lower()
     components = [component for component in list(status.get("components", []) or []) if isinstance(component, dict)]
     component_by_name = {
         str(component.get("component", "") or "").strip().lower(): component
         for component in components
     }
-    required = {"catboost"}
-    if sequence_backend == "multi_arch_stack" or "deep_director_stack" in component_by_name:
+
+    has_deep_director = sequence_backend == "multi_arch_stack" or "deep_director_stack" in component_by_name
+    is_mamba3_research_stack = stack_family == "mamba3_lab" or "mamba3" in selected_stack_scenario
+
+    # Mamba-3 research stacks can be pure director/foundation stacks. Do not block
+    # activation when CatBoost meta is intentionally absent, otherwise the final
+    # status write fails with "missing required artifact(s): catboost" despite a
+    # successful deep-stack training run.
+    required = set()
+    if not (is_mamba3_research_stack and has_deep_director):
+        required.add("catboost")
+
+    if has_deep_director:
         required.add("director")
     tree_component = component_by_name.get("tree_ensemble")
     if tree_component and str(tree_component.get("status", "") or "").strip().lower() in {"trained", "fallback"}:

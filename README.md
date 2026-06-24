@@ -102,6 +102,10 @@ python main.py --mode ui
 
 ## Швидкий старт
 
+Для основного MT5/GUI середовища став `requirements.txt`. Не став `requirements-lock.txt`
+як production target: це широкий знімок workstation environment з optional research-пакетами,
+які мають взаємні dependency conflicts. Деталі: `docs/DEPENDENCY_ENVIRONMENTS.md`.
+
 ```powershell
 cd D:\MT5_robot\017_CatBoost
 python -m pip install -r requirements.txt

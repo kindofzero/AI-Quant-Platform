@@ -6,6 +6,8 @@ from collections import defaultdict
 from dataclasses import dataclass
 from datetime import date
 
+import numpy as np
+import pandas as pd
 
 logger = logging.getLogger(__name__)
 
@@ -130,7 +132,9 @@ class RiskManager:
         confidence = max(0.0, min(float(model_confidence), 1.0))
         agreement = max(0.0, min(float(model_agreement), 1.0))
         stop_multiple = self.atr_stop_multiple * (1.2 if regime == "high_volatility" else 1.0)
-        tp_multiple = self.take_profit_multiple * (1.15 if regime == "trend" else 0.9 if regime == "mean_reversion" else 1.0)
+        tp_multiple = self.take_profit_multiple * (
+            1.15 if regime == "trend" else 0.9 if regime == "mean_reversion" else 1.0
+        )
         if str(model_profile).startswith("next_gen"):
             stop_multiple *= 1.12 - min(confidence, 0.85) * 0.10
             tp_multiple *= 0.82 + confidence * 0.28
@@ -279,3 +283,132 @@ class RiskManager:
         clamped = min(max(stepped, volume_min), volume_max)
         decimals = max(0, len(str(volume_step).split(".")[-1].rstrip("0")))
         return round(clamped, decimals)
+
+    def calculate_portfolio_var(
+        self,
+        positions: list[dict[str, float]],
+        returns_history: pd.DataFrame | None = None,
+        confidence: float = 0.95,
+        lookback: int = 100,
+    ) -> dict[str, float]:
+        if not positions:
+            return {"var": 0.0, "cvar": 0.0, "total_exposure": 0.0, "var_per_position": {}}
+
+        total_exposure = sum(abs(p.get("notional", 0.0)) for p in positions)
+        if total_exposure <= 0:
+            return {"var": 0.0, "cvar": 0.0, "total_exposure": 0.0, "var_per_position": {}}
+
+        position_weights = {}
+        for pos in positions:
+            symbol = pos.get("symbol", "unknown")
+            notional = abs(pos.get("notional", 0.0))
+            position_weights[symbol] = position_weights.get(symbol, 0.0) + notional / total_exposure
+
+        if returns_history is not None and not returns_history.empty and len(returns_history) >= 20:
+            portfolio_returns = pd.Series(0.0, index=returns_history.index)
+            for symbol, weight in position_weights.items():
+                if symbol in returns_history.columns:
+                    portfolio_returns += weight * returns_history[symbol].fillna(0.0)
+
+            portfolio_returns = portfolio_returns.dropna()
+            if len(portfolio_returns) < 20:
+                var_percentile = np.percentile([0.0], 100)
+                cvar_value = 0.0
+            else:
+                historical_var = np.percentile(portfolio_returns, (1 - confidence) * 100)
+                var_percentile = abs(historical_var)
+                tail_returns = portfolio_returns[portfolio_returns <= historical_var]
+                cvar_value = abs(tail_returns.mean()) if len(tail_returns) > 0 else var_percentile
+        else:
+            individual_vars = []
+            for pos in positions:
+                volatility = pos.get("volatility", 0.02)
+                notional = abs(pos.get("notional", 0.0))
+                position_var = notional * volatility * np.sqrt(1 / 252)
+                individual_vars.append(position_var)
+
+            if len(individual_vars) > 1:
+                correlation_benefit = 0.7
+                portfolio_var = math.sqrt(
+                    sum(v**2 for v in individual_vars)
+                    + 2
+                    * correlation_benefit
+                    * sum(
+                        individual_vars[i] * individual_vars[j]
+                        for i in range(len(individual_vars))
+                        for j in range(i + 1, len(individual_vars))
+                    )
+                )
+            else:
+                portfolio_var = individual_vars[0] if individual_vars else 0.0
+            var_percentile = portfolio_var
+            cvar_value = portfolio_var * 1.3
+
+        var_per_position = {}
+        for pos in positions:
+            symbol = pos.get("symbol", "unknown")
+            notional = abs(pos.get("notional", 0.0))
+            volatility = pos.get("volatility", 0.02)
+            position_var = notional * volatility * np.sqrt(1 / 252)
+            var_per_position[symbol] = position_var
+
+        return {
+            "var": var_percentile,
+            "cvar": cvar_value,
+            "total_exposure": total_exposure,
+            "var_per_position": var_per_position,
+        }
+
+    def check_portfolio_risk_limits(
+        self,
+        positions: list[dict[str, float]],
+        equity: float,
+        max_gross_exposure: float = 3.0,
+        max_net_exposure: float = 1.5,
+        max_portfolio_var_pct: float = 0.05,
+    ) -> tuple[bool, str]:
+        if not positions:
+            return True, "OK"
+
+        total_long = sum(p.get("notional", 0.0) for p in positions if p.get("side", 0) > 0)
+        total_short = sum(abs(p.get("notional", 0.0)) for p in positions if p.get("side", 0) < 0)
+        gross_exposure = (total_long + total_short) / equity if equity > 0 else 0.0
+        net_exposure = (total_long - total_short) / equity if equity > 0 else 0.0
+
+        if gross_exposure > max_gross_exposure:
+            return False, f"Gross exposure {gross_exposure:.2f}x > max {max_gross_exposure:.2f}x"
+
+        if abs(net_exposure) > max_net_exposure:
+            return False, f"Net exposure {net_exposure:.2f}x > max {max_net_exposure:.2f}x"
+
+        var_result = self.calculate_portfolio_var(positions)
+        var_pct = var_result["var"] / equity if equity > 0 else 0.0
+        if var_pct > max_portfolio_var_pct:
+            return False, f"Portfolio VaR {var_pct:.2%} > max {max_portfolio_var_pct:.2%}"
+
+        max_corr = self._check_position_correlation(positions)
+        if max_corr > 0.85:
+            return False, f"Position correlation {max_corr:.2f} > 0.85 threshold"
+
+        return True, "OK"
+
+    def _check_position_correlation(self, positions: list[dict[str, float]]) -> float:
+        if len(positions) < 2:
+            return 0.0
+        max_corr = 0.0
+        symbols = [p.get("symbol", "") for p in positions]
+        for i in range(len(positions)):
+            for j in range(i + 1, len(positions)):
+                same_underlying = (
+                    symbols[i][:3] == symbols[j][:3] if len(symbols[i]) >= 3 and len(symbols[j]) >= 3 else False
+                )
+                if same_underlying:
+                    max_corr = max(max_corr, 0.95)
+                else:
+                    side_i = positions[i].get("side", 0)
+                    side_j = positions[j].get("side", 0)
+                    if side_i == side_j:
+                        max_corr = max(max_corr, 0.60)
+                    else:
+                        max_corr = max(max_corr, 0.30)
+        return max_corr

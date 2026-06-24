@@ -14,7 +14,6 @@ import feedparser
 import requests
 from requests import exceptions as requests_exceptions
 
-
 DEFAULT_USER_AGENT = "AdaptiveTradingWorkstation/1.0 (+https://local.desktop)"
 TAG_RE = re.compile(r"<[^>]+>")
 

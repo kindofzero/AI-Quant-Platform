@@ -1,11 +1,10 @@
 from __future__ import annotations
 
-from typing import Any
 import tkinter as tk
 from tkinter import ttk
+from typing import Any
 
 from stack_aliases import STACK_FAMILY_CHOICES
-
 
 TRAINING_QUALITY_PRESETS = ("fast", "standard", "full_quality", "top_replay")
 

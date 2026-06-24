@@ -1,0 +1,118 @@
+{
+  "created_at": "2026-06-18T13:44:57",
+  "period": {
+    "start": "2026-03-01",
+    "end": "2026-04-01"
+  },
+  "deposit": 500.0,
+  "risk_grid": [
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.07,
+    0.08,
+    0.09,
+    0.1
+  ],
+  "entry_grid": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3
+  ],
+  "wsl_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75
+  ],
+  "filter_modes": [
+    "base",
+    "ct_soft",
+    "ct_strict",
+    "bearish_score3",
+    "bearish_score4",
+    "long_only",
+    "short_only"
+  ],
+  "tested_cases": 1680,
+  "errors": 0,
+  "pnl_gt_700_cases": 412,
+  "best_objective": {
+    "symbol": "XAUUSD",
+    "timeframe": "M15",
+    "start_date": "2026-03-01",
+    "end_date": "2026-04-01",
+    "deposit": 500.0,
+    "risk_per_trade": 0.04,
+    "entry_confidence_threshold": 0.3,
+    "wsl_mamba2_blend_weight": 0.0,
+    "filter_mode": "bearish_score4",
+    "model_display_id": "M0041",
+    "contract_degraded": true,
+    "resolved_engine": "backtrader",
+    "countertrend_blocks": 31,
+    "bearish_overrides": 257,
+    "signal_counts": "{\"-1\": 404, \"0\": 1232, \"1\": 480}",
+    "score": 70.21,
+    "quality_status": "healthy",
+    "quality_reason": "Trade count, drawdown, profit factor and expectancy passed the basic evidence gate.",
+    "net_pnl": 871.2643006413391,
+    "win_rate": 0.5,
+    "profit_factor": 1.9604411575609868,
+    "max_drawdown": 0.11483970695535808,
+    "max_drawdown_amount": 92.69135426520506,
+    "trades": 130.0,
+    "ending_equity": 1371.2643006413396,
+    "total_return_pct": 174.25286012826794,
+    "expectancy": 6.702033081856455,
+    "objective": 70418.97187724515
+  },
+  "scored_cache_meta": [
+    {
+      "wsl": 0.0,
+      "rows": 2116,
+      "signals": {
+        "-1": 344,
+        "0": 1172,
+        "1": 600
+      }
+    },
+    {
+      "wsl": 0.25,
+      "rows": 2116,
+      "signals": {
+        "-1": 345,
+        "0": 1166,
+        "1": 605
+      }
+    },
+    {
+      "wsl": 0.5,
+      "rows": 2116,
+      "signals": {
+        "-1": 345,
+        "0": 1161,
+        "1": 610
+      }
+    },
+    {
+      "wsl": 0.75,
+      "rows": 2116,
+      "signals": {
+        "-1": 345,
+        "0": 1159,
+        "1": 612
+      }
+    }
+  ],
+  "results_csv": "D:\\MT5_robot\\017_CatBoost\\research\\diagnostics\\m0041_xauusd_forward_20260618\\one_month_grid_202603_pnl700_filters\\grid_results.csv",
+  "best_trades_csv": "D:\\MT5_robot\\017_CatBoost\\research\\diagnostics\\m0041_xauusd_forward_20260618\\one_month_grid_202603_pnl700_filters\\best_objective_trades.csv",
+  "best_equity_csv": "D:\\MT5_robot\\017_CatBoost\\research\\diagnostics\\m0041_xauusd_forward_20260618\\one_month_grid_202603_pnl700_filters\\best_objective_equity.csv",
+  "log_path": "D:\\MT5_robot\\017_CatBoost\\research\\diagnostics\\m0041_xauusd_forward_20260618\\one_month_grid_202603_pnl700_filters\\grid.log"
+}

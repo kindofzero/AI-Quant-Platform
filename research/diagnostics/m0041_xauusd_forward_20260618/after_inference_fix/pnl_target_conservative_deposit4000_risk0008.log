@@ -1,0 +1,2400 @@
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 37, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 139, in __init__
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Active layer stack: %s | family=%s'
+Arguments: ('legacy_signal_pipeline, feature_pipeline, gann_layer, triple_barrier_labeling, meta_labeling, sample_weighting, model_registry, sequence_models, xlstm_layer, tcn_layer, orderflow_tick_ai_layer, xgboost_stacker, regime_ml, unsupervised_regime_service, rl_risk_service, portfolio_optimization_layer, ensemble_layer, finrl_layer', 'mamba2_ssd_lab')
+RUN deposit4000_risk0008 2026-02-01..2026-03-01
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 65, in run_backtest
+    self.connector.connect()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 197, in connect
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Connected to MT5 account=%s server=%s balance=%.2f'
+Arguments: (78004317, 'FPMarketsLtd-Demo2', 456.13)
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 86, in run_backtest
+    feature_contract_check = self._apply_model_feature_contract_for_inference(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1377, in _apply_model_feature_contract_for_inference
+    return self._get_model_feature_contract_orchestrator()._apply_model_feature_contract_for_inference(
+  File "D:\MT5_robot\017_CatBoost\orchestration\model_feature_contract_orchestrator.py", line 220, in _apply_model_feature_contract_for_inference
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Applied saved model feature contract for inference | symbol=%s | timeframe=%s | disabled_groups=%s | disabled_features=%s'
+Arguments: ('XAUUSD', 'M15', ['sma_context', 'money_flow_stack', 'microstructure_stack', 'ai_scalper_edge_stack', 'alternative_data_context_stack'], [])
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 102, in run_backtest
+    history_warmup = self.app.dataset_loader.warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 52, in warm_up_python_backtest_history
+    return self._warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 217, in _warm_up_python_backtest_history
+    warmup = self.mt5_tester._warm_up_mt5_history(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 501, in _warm_up_mt5_history
+    info = self.connector.ensure_symbol(lookup)
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 261, in ensure_symbol
+    resolved_symbol = self._resolve_symbol_name(symbol)
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 67, in _resolve_symbol_name
+    self.logger.info("Resolved broker symbol alias %s -> %s", symbol, candidate)
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Resolved broker symbol alias %s -> %s'
+Arguments: ('XAUEUR.R', 'XAUEUR')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 102, in run_backtest
+    history_warmup = self.app.dataset_loader.warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 52, in warm_up_python_backtest_history
+    return self._warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 217, in _warm_up_python_backtest_history
+    warmup = self.mt5_tester._warm_up_mt5_history(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 501, in _warm_up_mt5_history
+    info = self.connector.ensure_symbol(lookup)
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 261, in ensure_symbol
+    resolved_symbol = self._resolve_symbol_name(symbol)
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 67, in _resolve_symbol_name
+    self.logger.info("Resolved broker symbol alias %s -> %s", symbol, candidate)
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Resolved broker symbol alias %s -> %s'
+Arguments: ('EURUSD.R', 'EURUSD')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 102, in run_backtest
+    history_warmup = self.app.dataset_loader.warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 52, in warm_up_python_backtest_history
+    return self._warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 217, in _warm_up_python_backtest_history
+    warmup = self.mt5_tester._warm_up_mt5_history(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 540, in _warm_up_mt5_history
+    script_report = self._run_history_warmup_script(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 423, in _run_history_warmup_script
+    rows = self._read_history_script_result(request_id)
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 358, in _read_history_script_result
+    result_file = self._common_files_dir() / f"history_warmup_result_{request_id}.csv"
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 826, in _common_files_dir
+    terminal_info = self.connector.terminal_info()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 281, in terminal_info
+    self.ensure_connection()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 221, in ensure_connection
+    self.logger.warning("MT5 terminal disconnected, reconnecting automatically: %s", last_error)
+  File "logging\__init__.py", line 1501, in warning
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'MT5 terminal disconnected, reconnecting automatically: %s'
+Arguments: ((-10001, 'IPC send failed'),)
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 102, in run_backtest
+    history_warmup = self.app.dataset_loader.warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 52, in warm_up_python_backtest_history
+    return self._warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 217, in _warm_up_python_backtest_history
+    warmup = self.mt5_tester._warm_up_mt5_history(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 540, in _warm_up_mt5_history
+    script_report = self._run_history_warmup_script(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 423, in _run_history_warmup_script
+    rows = self._read_history_script_result(request_id)
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 358, in _read_history_script_result
+    result_file = self._common_files_dir() / f"history_warmup_result_{request_id}.csv"
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 826, in _common_files_dir
+    terminal_info = self.connector.terminal_info()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 281, in terminal_info
+    self.ensure_connection()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 225, in ensure_connection
+    self.connect(ipc_recovery=True)
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 197, in connect
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Connected to MT5 account=%s server=%s balance=%.2f'
+Arguments: (78004317, 'FPMarketsLtd-Demo2', 456.13)
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 102, in run_backtest
+    history_warmup = self.app.dataset_loader.warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 52, in warm_up_python_backtest_history
+    return self._warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 226, in _warm_up_python_backtest_history
+    self.connector.ensure_connection()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 215, in ensure_connection
+    self.connect()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 197, in connect
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Connected to MT5 account=%s server=%s balance=%.2f'
+Arguments: (78004317, 'FPMarketsLtd-Demo2', 456.13)
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 124, in run_backtest
+    timeframe_context = self.app.dataset_loader.load_multi_timeframe_datasets(symbol, timeframe, bars, start_date, end_date, primary_dataset=dataset)
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 99, in load_multi_timeframe_datasets
+    return self._load_multi_timeframe_datasets(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 457, in _load_multi_timeframe_datasets
+    context_frame = self.data_manager.fetch_ohlcv_range(
+  File "D:\MT5_robot\017_CatBoost\data_manager.py", line 251, in fetch_ohlcv_range
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Loaded %s cached bars for %s %s from %s to %s'
+Arguments: (474, 'XAUUSD', 'H4', '2025-11-07', '2026-03-01')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 124, in run_backtest
+    timeframe_context = self.app.dataset_loader.load_multi_timeframe_datasets(symbol, timeframe, bars, start_date, end_date, primary_dataset=dataset)
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 99, in load_multi_timeframe_datasets
+    return self._load_multi_timeframe_datasets(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 457, in _load_multi_timeframe_datasets
+    context_frame = self.data_manager.fetch_ohlcv_range(
+  File "D:\MT5_robot\017_CatBoost\data_manager.py", line 251, in fetch_ohlcv_range
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Loaded %s cached bars for %s %s from %s to %s'
+Arguments: (736, 'XAUUSD', 'M30', '2026-01-21', '2026-03-01')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 124, in run_backtest
+    timeframe_context = self.app.dataset_loader.load_multi_timeframe_datasets(symbol, timeframe, bars, start_date, end_date, primary_dataset=dataset)
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 99, in load_multi_timeframe_datasets
+    return self._load_multi_timeframe_datasets(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 457, in _load_multi_timeframe_datasets
+    context_frame = self.data_manager.fetch_ohlcv_range(
+  File "D:\MT5_robot\017_CatBoost\data_manager.py", line 251, in fetch_ohlcv_range
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Loaded %s cached bars for %s %s from %s to %s'
+Arguments: (381, 'XAUUSD', 'D1', '2024-09-07', '2026-03-01')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 124, in run_backtest
+    timeframe_context = self.app.dataset_loader.load_multi_timeframe_datasets(symbol, timeframe, bars, start_date, end_date, primary_dataset=dataset)
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 99, in load_multi_timeframe_datasets
+    return self._load_multi_timeframe_datasets(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 457, in _load_multi_timeframe_datasets
+    context_frame = self.data_manager.fetch_ohlcv_range(
+  File "D:\MT5_robot\017_CatBoost\data_manager.py", line 251, in fetch_ohlcv_range
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Loaded %s cached bars for %s %s from %s to %s'
+Arguments: (686, 'XAUUSD', 'H1', '2026-01-10', '2026-03-01')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 125, in run_backtest
+    snapshots = self.app.dataset_loader.capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 30, in capture_backtest_snapshots
+    return self.app._capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 743, in _capture_backtest_snapshots
+    self._capture_market_snapshot(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 717, in _capture_market_snapshot
+    return self.data_lake.store_market_frame(
+  File "D:\MT5_robot\017_CatBoost\data_lake.py", line 219, in store_market_frame
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Stored lake snapshot %s for %s %s rows=%s source=%s zone=%s'
+Arguments: ('b822eda2d5714f92a3ac57b3388eafbe', 'XAUUSD', 'M15', 1829, 'python_backtest', 'raw')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 125, in run_backtest
+    snapshots = self.app.dataset_loader.capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 30, in capture_backtest_snapshots
+    return self.app._capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 756, in _capture_backtest_snapshots
+    self._capture_market_snapshot(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 717, in _capture_market_snapshot
+    return self.data_lake.store_market_frame(
+  File "D:\MT5_robot\017_CatBoost\data_lake.py", line 219, in store_market_frame
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Stored lake snapshot %s for %s %s rows=%s source=%s zone=%s'
+Arguments: ('a140f24c8854476882659c9e4352deab', 'XAUUSD', 'D1', 381, 'python_backtest', 'raw')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 125, in run_backtest
+    snapshots = self.app.dataset_loader.capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 30, in capture_backtest_snapshots
+    return self.app._capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 756, in _capture_backtest_snapshots
+    self._capture_market_snapshot(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 717, in _capture_market_snapshot
+    return self.data_lake.store_market_frame(
+  File "D:\MT5_robot\017_CatBoost\data_lake.py", line 219, in store_market_frame
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Stored lake snapshot %s for %s %s rows=%s source=%s zone=%s'
+Arguments: ('61a1eb1d43b24946b4edcb2df51fdc76', 'XAUUSD', 'H1', 686, 'python_backtest', 'raw')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 125, in run_backtest
+    snapshots = self.app.dataset_loader.capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 30, in capture_backtest_snapshots
+    return self.app._capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 756, in _capture_backtest_snapshots
+    self._capture_market_snapshot(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 717, in _capture_market_snapshot
+    return self.data_lake.store_market_frame(
+  File "D:\MT5_robot\017_CatBoost\data_lake.py", line 219, in store_market_frame
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Stored lake snapshot %s for %s %s rows=%s source=%s zone=%s'
+Arguments: ('0e69b6574a6e45389301326c3c7eb985', 'XAUUSD', 'H4', 474, 'python_backtest', 'raw')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 125, in run_backtest
+    snapshots = self.app.dataset_loader.capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 30, in capture_backtest_snapshots
+    return self.app._capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 756, in _capture_backtest_snapshots
+    self._capture_market_snapshot(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 717, in _capture_market_snapshot
+    return self.data_lake.store_market_frame(
+  File "D:\MT5_robot\017_CatBoost\data_lake.py", line 219, in store_market_frame
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Stored lake snapshot %s for %s %s rows=%s source=%s zone=%s'
+Arguments: ('2654d6a71b3245f0b307e6763815f7fb', 'XAUUSD', 'M30', 736, 'python_backtest', 'raw')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 177, in run_backtest
+    self._validate_backtest_signal_integrity(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 1045, in _validate_backtest_signal_integrity
+    self.logger.warning(
+  File "logging\__init__.py", line 1501, in warning
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Backtest signal integrity warnings for %s %s: %s'
+Arguments: ('XAUUSD', 'M15', 'feature_contract_degraded:exact_feature_columns_hash_drift:5f786d4838a0!=7a36e9acbe7a')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 225, in run_backtest
+    manifest_path = self.app.dataset_loader.persist_dataset_manifest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 41, in persist_dataset_manifest
+    return self.app._persist_dataset_manifest(**kwargs)
+  File "D:\MT5_robot\017_CatBoost\main.py", line 788, in _persist_dataset_manifest
+    return self._get_dataset_manifest_orchestrator().persist_dataset_manifest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_manifest_orchestrator.py", line 96, in persist_dataset_manifest
+    self.logger.info("Saved dataset manifest %s", manifest_path)
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Saved dataset manifest %s'
+Arguments: (WindowsPath('D:/MT5_robot/017_CatBoost/datasets/manifests/python_backtest/XAUUSD_M15_20260618T104734_40b65dfa.json'),)
+
+=== XAUUSD M15 ===
+
+Backtest stats:
+  trades: 73.0
+  win_rate: 0.4794520547945205
+  net_pnl: 10.02993067301498
+  max_drawdown: 0.16468553021071974
+  max_drawdown_amount: 683.0242030249124
+  profit_factor: 1.0070207196140248
+  ending_equity: 4010.029930673013
+  profit_trades: 35.0
+  loss_trades: 38.0
+  average_win: 41.10424392492468
+  average_loss: 37.59522649208812
+  expectancy: 0.1373963105892463
+  expectancy_pct: 3.434907764731158e-05
+  expectancy_status: good
+  sharpe_ratio: 0.48541788915780615
+  sharpe_status: danger
+  sharpe_source: bar_equity_curve
+  sharpe_annualization_factor: 2504.5714285714284
+  sharpe_periods: 73.0
+  sharpe_reason: 
+  total_return_pct: 0.25074826682531803
+  sortino_ratio: 0.5812978093651763
+  sortino_status: medium
+  calmar_ratio: 0.5448042069808089
+  calmar_status: danger
+  annualized_return_pct: 8.972136968766522
+  risk_ratio_reason: 
+  quality_status: low_profit_factor
+  quality_severity: warning
+  quality_min_trades: 20.0
+  quality_reason: Profit factor 1.01 is below the useful threshold 1.05.
+  quality_recommendation: Treat as research-only until PF improves without increasing drawdown.
+  score: 19.09
+Sample trade:
+  symbol: XAUUSD
+  entry_time: 2026-02-05 03:00:00+00:00
+  exit_time: 2026-02-10 03:30:00+00:00
+  side: BUY
+  entry_price: 4968.12
+  exit_price: 5029.25
+  stop_loss: 0.0
+  take_profit: 0.0
+  lot_size: 0.008676924030431262
+  units: 0.8676924030431262
+  entry_spread_points: 0.0
+  commission: 0.0
+  pnl: 53.0420365980264
+  equity: 4053.0420365980262
+  exit_reason: backtrader_signal_exit
+  entry_atr: 20.48857142857131
+  entry_volatility_20: 0.014853825915509837
+  entry_market_regime: manipulation
+  entry_regime_code: 5.0
+  entry_primary_signal: 0.0
+  entry_signal_strength: 0.08980755933613782
+  entry_unsupervised_regime_label: manipulation
+  entry_unsupervised_regime_confidence: 1.0
+  entry_catboost_probability: 0.5131576350704077
+  entry_tree_probability: 0.563514097096636
+  entry_sequence_probability: 0.656284511089325
+  entry_sequence_aligned_probability: 0.5
+  entry_director_signal: 1.0
+  entry_strict_risk_gate: 0.9579203128814697
+  entry_strict_risk_bias: -0.042079679667949677
+  entry_regime_ml_label: manipulation
+  entry_regime_ml_confidence: 0.0
+  entry_ai_exit_buy_hold_probability: 0.5
+  entry_ai_exit_sell_hold_probability: 0.5
+  entry_ml_probability: 0.5138886665217939
+  entry_model_confidence: 0.22120996903193912
+  entry_model_agreement: 0.8568731239810827
+  entry_finrl_probability: 0.5
+  entry_ensemble_uncertainty: 0.58600681822744
+  entry_final_signal: 0.0
+  entry_ensemble_uncertainty_filter_blocked: False
+  entry_ensemble_uncertainty_filter_reason: 
+  entry_top_down_gate_enabled: False
+  entry_top_down_gate_mode: soft
+  entry_top_down_gate_available_count: 3.0
+  entry_top_down_gate_agreement_count: 0.0
+  entry_top_down_gate_blocked: False
+  entry_top_down_gate_reason: top_down_disagreement
+  entry_countertrend_buy_blocked: True
+  entry_bearish_reversal_sell_active: False
+  entry_regime_ev_estimate_atr: 0.0
+  entry_regime_ev_threshold_atr: 0.0
+  entry_regime_ev_blocked: False
+  entry_portfolio_risk_multiplier: 0.6173106240108267
+Saved trades to outputs\backtest_M0041_evoff_c10_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M15_20260201_20260301_trades.csv
+Saved equity curve to outputs\backtest_M0041_evoff_c10_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M15_20260201_20260301_equity.csv
+RUN deposit4000_risk0008 2026-03-01..2026-04-01
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 65, in run_backtest
+    self.connector.connect()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 197, in connect
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Connected to MT5 account=%s server=%s balance=%.2f'
+Arguments: (78004317, 'FPMarketsLtd-Demo2', 456.13)
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 86, in run_backtest
+    feature_contract_check = self._apply_model_feature_contract_for_inference(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1377, in _apply_model_feature_contract_for_inference
+    return self._get_model_feature_contract_orchestrator()._apply_model_feature_contract_for_inference(
+  File "D:\MT5_robot\017_CatBoost\orchestration\model_feature_contract_orchestrator.py", line 220, in _apply_model_feature_contract_for_inference
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Applied saved model feature contract for inference | symbol=%s | timeframe=%s | disabled_groups=%s | disabled_features=%s'
+Arguments: ('XAUUSD', 'M15', ['sma_context', 'money_flow_stack', 'microstructure_stack', 'ai_scalper_edge_stack', 'alternative_data_context_stack'], [])
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 102, in run_backtest
+    history_warmup = self.app.dataset_loader.warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 52, in warm_up_python_backtest_history
+    return self._warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 217, in _warm_up_python_backtest_history
+    warmup = self.mt5_tester._warm_up_mt5_history(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 501, in _warm_up_mt5_history
+    info = self.connector.ensure_symbol(lookup)
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 261, in ensure_symbol
+    resolved_symbol = self._resolve_symbol_name(symbol)
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 67, in _resolve_symbol_name
+    self.logger.info("Resolved broker symbol alias %s -> %s", symbol, candidate)
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Resolved broker symbol alias %s -> %s'
+Arguments: ('XAUEUR.R', 'XAUEUR')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 102, in run_backtest
+    history_warmup = self.app.dataset_loader.warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 52, in warm_up_python_backtest_history
+    return self._warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 217, in _warm_up_python_backtest_history
+    warmup = self.mt5_tester._warm_up_mt5_history(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 501, in _warm_up_mt5_history
+    info = self.connector.ensure_symbol(lookup)
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 261, in ensure_symbol
+    resolved_symbol = self._resolve_symbol_name(symbol)
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 67, in _resolve_symbol_name
+    self.logger.info("Resolved broker symbol alias %s -> %s", symbol, candidate)
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Resolved broker symbol alias %s -> %s'
+Arguments: ('EURUSD.R', 'EURUSD')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 102, in run_backtest
+    history_warmup = self.app.dataset_loader.warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 52, in warm_up_python_backtest_history
+    return self._warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 217, in _warm_up_python_backtest_history
+    warmup = self.mt5_tester._warm_up_mt5_history(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 540, in _warm_up_mt5_history
+    script_report = self._run_history_warmup_script(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 423, in _run_history_warmup_script
+    rows = self._read_history_script_result(request_id)
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 358, in _read_history_script_result
+    result_file = self._common_files_dir() / f"history_warmup_result_{request_id}.csv"
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 826, in _common_files_dir
+    terminal_info = self.connector.terminal_info()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 281, in terminal_info
+    self.ensure_connection()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 221, in ensure_connection
+    self.logger.warning("MT5 terminal disconnected, reconnecting automatically: %s", last_error)
+  File "logging\__init__.py", line 1501, in warning
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'MT5 terminal disconnected, reconnecting automatically: %s'
+Arguments: ((-10001, 'IPC send failed'),)
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 102, in run_backtest
+    history_warmup = self.app.dataset_loader.warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 52, in warm_up_python_backtest_history
+    return self._warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 217, in _warm_up_python_backtest_history
+    warmup = self.mt5_tester._warm_up_mt5_history(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 540, in _warm_up_mt5_history
+    script_report = self._run_history_warmup_script(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 423, in _run_history_warmup_script
+    rows = self._read_history_script_result(request_id)
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 358, in _read_history_script_result
+    result_file = self._common_files_dir() / f"history_warmup_result_{request_id}.csv"
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 826, in _common_files_dir
+    terminal_info = self.connector.terminal_info()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 281, in terminal_info
+    self.ensure_connection()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 225, in ensure_connection
+    self.connect(ipc_recovery=True)
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 197, in connect
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Connected to MT5 account=%s server=%s balance=%.2f'
+Arguments: (78004317, 'FPMarketsLtd-Demo2', 456.13)
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 102, in run_backtest
+    history_warmup = self.app.dataset_loader.warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 52, in warm_up_python_backtest_history
+    return self._warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 226, in _warm_up_python_backtest_history
+    self.connector.ensure_connection()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 215, in ensure_connection
+    self.connect()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 197, in connect
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Connected to MT5 account=%s server=%s balance=%.2f'
+Arguments: (78004317, 'FPMarketsLtd-Demo2', 456.13)
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 124, in run_backtest
+    timeframe_context = self.app.dataset_loader.load_multi_timeframe_datasets(symbol, timeframe, bars, start_date, end_date, primary_dataset=dataset)
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 99, in load_multi_timeframe_datasets
+    return self._load_multi_timeframe_datasets(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 457, in _load_multi_timeframe_datasets
+    context_frame = self.data_manager.fetch_ohlcv_range(
+  File "D:\MT5_robot\017_CatBoost\data_manager.py", line 251, in fetch_ohlcv_range
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Loaded %s cached bars for %s %s from %s to %s'
+Arguments: (492, 'XAUUSD', 'H4', '2025-12-05', '2026-04-01')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 124, in run_backtest
+    timeframe_context = self.app.dataset_loader.load_multi_timeframe_datasets(symbol, timeframe, bars, start_date, end_date, primary_dataset=dataset)
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 99, in load_multi_timeframe_datasets
+    return self._load_multi_timeframe_datasets(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 457, in _load_multi_timeframe_datasets
+    context_frame = self.data_manager.fetch_ohlcv_range(
+  File "D:\MT5_robot\017_CatBoost\data_manager.py", line 251, in fetch_ohlcv_range
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Loaded %s cached bars for %s %s from %s to %s'
+Arguments: (1426, 'XAUUSD', 'M30', '2026-02-18', '2026-04-01')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 124, in run_backtest
+    timeframe_context = self.app.dataset_loader.load_multi_timeframe_datasets(symbol, timeframe, bars, start_date, end_date, primary_dataset=dataset)
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 99, in load_multi_timeframe_datasets
+    return self._load_multi_timeframe_datasets(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 457, in _load_multi_timeframe_datasets
+    context_frame = self.data_manager.fetch_ohlcv_range(
+  File "D:\MT5_robot\017_CatBoost\data_manager.py", line 251, in fetch_ohlcv_range
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Loaded %s cached bars for %s %s from %s to %s'
+Arguments: (384, 'XAUUSD', 'D1', '2024-10-05', '2026-04-01')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 124, in run_backtest
+    timeframe_context = self.app.dataset_loader.load_multi_timeframe_datasets(symbol, timeframe, bars, start_date, end_date, primary_dataset=dataset)
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 99, in load_multi_timeframe_datasets
+    return self._load_multi_timeframe_datasets(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 457, in _load_multi_timeframe_datasets
+    context_frame = self.data_manager.fetch_ohlcv_range(
+  File "D:\MT5_robot\017_CatBoost\data_manager.py", line 251, in fetch_ohlcv_range
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Loaded %s cached bars for %s %s from %s to %s'
+Arguments: (872, 'XAUUSD', 'H1', '2026-02-07', '2026-04-01')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 125, in run_backtest
+    snapshots = self.app.dataset_loader.capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 30, in capture_backtest_snapshots
+    return self.app._capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 743, in _capture_backtest_snapshots
+    self._capture_market_snapshot(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 717, in _capture_market_snapshot
+    return self.data_lake.store_market_frame(
+  File "D:\MT5_robot\017_CatBoost\data_lake.py", line 219, in store_market_frame
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Stored lake snapshot %s for %s %s rows=%s source=%s zone=%s'
+Arguments: ('36e1a32db5c74d63a5990f6315704a8b', 'XAUUSD', 'M15', 2116, 'python_backtest', 'raw')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 125, in run_backtest
+    snapshots = self.app.dataset_loader.capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 30, in capture_backtest_snapshots
+    return self.app._capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 756, in _capture_backtest_snapshots
+    self._capture_market_snapshot(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 717, in _capture_market_snapshot
+    return self.data_lake.store_market_frame(
+  File "D:\MT5_robot\017_CatBoost\data_lake.py", line 219, in store_market_frame
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Stored lake snapshot %s for %s %s rows=%s source=%s zone=%s'
+Arguments: ('774458cc4bcf4a91b29c489e6f3432d1', 'XAUUSD', 'D1', 384, 'python_backtest', 'raw')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 125, in run_backtest
+    snapshots = self.app.dataset_loader.capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 30, in capture_backtest_snapshots
+    return self.app._capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 756, in _capture_backtest_snapshots
+    self._capture_market_snapshot(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 717, in _capture_market_snapshot
+    return self.data_lake.store_market_frame(
+  File "D:\MT5_robot\017_CatBoost\data_lake.py", line 219, in store_market_frame
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Stored lake snapshot %s for %s %s rows=%s source=%s zone=%s'
+Arguments: ('11ecca92afc348b8962e316673484245', 'XAUUSD', 'H1', 872, 'python_backtest', 'raw')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 125, in run_backtest
+    snapshots = self.app.dataset_loader.capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 30, in capture_backtest_snapshots
+    return self.app._capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 756, in _capture_backtest_snapshots
+    self._capture_market_snapshot(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 717, in _capture_market_snapshot
+    return self.data_lake.store_market_frame(
+  File "D:\MT5_robot\017_CatBoost\data_lake.py", line 219, in store_market_frame
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Stored lake snapshot %s for %s %s rows=%s source=%s zone=%s'
+Arguments: ('b37fdbc6a77e484aad9acc04356ce8a6', 'XAUUSD', 'H4', 492, 'python_backtest', 'raw')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 125, in run_backtest
+    snapshots = self.app.dataset_loader.capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 30, in capture_backtest_snapshots
+    return self.app._capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 756, in _capture_backtest_snapshots
+    self._capture_market_snapshot(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 717, in _capture_market_snapshot
+    return self.data_lake.store_market_frame(
+  File "D:\MT5_robot\017_CatBoost\data_lake.py", line 219, in store_market_frame
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Stored lake snapshot %s for %s %s rows=%s source=%s zone=%s'
+Arguments: ('87617d8b636442299c229837c9199516', 'XAUUSD', 'M30', 1426, 'python_backtest', 'raw')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 177, in run_backtest
+    self._validate_backtest_signal_integrity(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 1045, in _validate_backtest_signal_integrity
+    self.logger.warning(
+  File "logging\__init__.py", line 1501, in warning
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Backtest signal integrity warnings for %s %s: %s'
+Arguments: ('XAUUSD', 'M15', 'feature_contract_degraded:exact_feature_columns_hash_drift:5f786d4838a0!=7a36e9acbe7a')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 225, in run_backtest
+    manifest_path = self.app.dataset_loader.persist_dataset_manifest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 41, in persist_dataset_manifest
+    return self.app._persist_dataset_manifest(**kwargs)
+  File "D:\MT5_robot\017_CatBoost\main.py", line 788, in _persist_dataset_manifest
+    return self._get_dataset_manifest_orchestrator().persist_dataset_manifest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_manifest_orchestrator.py", line 96, in persist_dataset_manifest
+    self.logger.info("Saved dataset manifest %s", manifest_path)
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Saved dataset manifest %s'
+Arguments: (WindowsPath('D:/MT5_robot/017_CatBoost/datasets/manifests/python_backtest/XAUUSD_M15_20260618T104814_757f8cd2.json'),)
+
+=== XAUUSD M15 ===
+
+Backtest stats:
+  trades: 134.0
+  win_rate: 0.5074626865671642
+  net_pnl: 1199.4816161506787
+  max_drawdown: 0.1084323998482352
+  max_drawdown_amount: 467.5253557293927
+  profit_factor: 1.7127052472806124
+  ending_equity: 5199.481616150677
+  profit_trades: 68.0
+  loss_trades: 66.0
+  average_win: 42.389408397594885
+  average_loss: 25.499972043723837
+  expectancy: 8.95135534440805
+  expectancy_pct: 0.0022378388361020125
+  expectancy_status: good
+  sharpe_ratio: 9.660945005007294
+  sharpe_status: good
+  sharpe_source: bar_equity_curve
+  sharpe_annualization_factor: 3896.0
+  sharpe_periods: 134.0
+  sharpe_reason: 
+  total_return_pct: 29.98704040376692
+  sortino_ratio: 22.13657909459644
+  sortino_status: good
+  calmar_ratio: 18889.939722059316
+  calmar_status: good
+  annualized_return_pct: 204828.1497051397
+  risk_ratio_reason: 
+  quality_status: healthy
+  quality_severity: good
+  quality_min_trades: 20.0
+  quality_reason: Trade count, drawdown, profit factor and expectancy passed the basic evidence gate.
+  quality_recommendation: Eligible for deeper validation: MT5 parity, forward replay and out-of-sample test.
+  score: 45.47
+Sample trade:
+  symbol: XAUUSD
+  entry_time: 2026-03-02 04:15:00+00:00
+  exit_time: 2026-03-03 04:30:00+00:00
+  side: SELL
+  entry_price: 5331.52
+  exit_price: 5361.18
+  stop_loss: 0.0
+  take_profit: 0.0
+  lot_size: 0.006450070979575767
+  units: 0.6450070979575767
+  entry_spread_points: 0.0
+  commission: 0.0
+  pnl: -19.13091052542163
+  equity: 3980.8690894745782
+  exit_reason: backtrader_signal_exit
+  entry_atr: 27.56214285714272
+  entry_market_regime: neutral
+  entry_regime_code: 0.0
+  entry_primary_signal: 0.0
+  entry_signal_strength: 0.0
+  entry_unsupervised_regime_label: neutral
+  entry_unsupervised_regime_confidence: 0.0
+  entry_catboost_probability: 0.6310738146345981
+  entry_tree_probability: 0.6189615325179672
+  entry_sequence_probability: 0.3708118200302124
+  entry_sequence_aligned_probability: 0.5
+  entry_director_signal: -1.0
+  entry_strict_risk_gate: 1.0
+  entry_strict_risk_bias: 0.0
+  entry_regime_ml_label: neutral
+  entry_regime_ml_confidence: 0.0
+  entry_ai_exit_buy_hold_probability: 0.5
+  entry_ai_exit_sell_hold_probability: 0.5
+  entry_ml_probability: 0.49993711709976196
+  entry_model_confidence: 0.24143511056900024
+  entry_model_agreement: 0.7397380053956143
+  entry_finrl_probability: 0.5
+  entry_ensemble_uncertainty: 0.5860371249585089
+  entry_final_signal: -1.0
+  entry_ensemble_uncertainty_filter_blocked: False
+  entry_ensemble_uncertainty_filter_reason: 
+  entry_top_down_gate_enabled: False
+  entry_top_down_gate_mode: soft
+  entry_top_down_gate_available_count: 3.0
+  entry_top_down_gate_agreement_count: 0.0
+  entry_top_down_gate_blocked: False
+  entry_top_down_gate_reason: top_down_disagreement
+  entry_countertrend_buy_blocked: False
+  entry_bearish_reversal_sell_active: False
+  entry_regime_ev_estimate_atr: 0.0
+  entry_regime_ev_threshold_atr: 0.0
+  entry_regime_ev_blocked: False
+  entry_portfolio_risk_multiplier: 0.75
+  entry_volatility_20: nan
+Saved trades to outputs\backtest_M0041_evoff_c10_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M15_20260301_20260401_trades.csv
+Saved equity curve to outputs\backtest_M0041_evoff_c10_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M15_20260301_20260401_equity.csv
+RUN deposit4000_risk0008 2026-04-01..2026-05-01
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 65, in run_backtest
+    self.connector.connect()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 197, in connect
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Connected to MT5 account=%s server=%s balance=%.2f'
+Arguments: (78004317, 'FPMarketsLtd-Demo2', 456.13)
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 86, in run_backtest
+    feature_contract_check = self._apply_model_feature_contract_for_inference(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1377, in _apply_model_feature_contract_for_inference
+    return self._get_model_feature_contract_orchestrator()._apply_model_feature_contract_for_inference(
+  File "D:\MT5_robot\017_CatBoost\orchestration\model_feature_contract_orchestrator.py", line 220, in _apply_model_feature_contract_for_inference
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Applied saved model feature contract for inference | symbol=%s | timeframe=%s | disabled_groups=%s | disabled_features=%s'
+Arguments: ('XAUUSD', 'M15', ['sma_context', 'money_flow_stack', 'microstructure_stack', 'ai_scalper_edge_stack', 'alternative_data_context_stack'], [])
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 102, in run_backtest
+    history_warmup = self.app.dataset_loader.warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 52, in warm_up_python_backtest_history
+    return self._warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 217, in _warm_up_python_backtest_history
+    warmup = self.mt5_tester._warm_up_mt5_history(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 501, in _warm_up_mt5_history
+    info = self.connector.ensure_symbol(lookup)
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 261, in ensure_symbol
+    resolved_symbol = self._resolve_symbol_name(symbol)
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 67, in _resolve_symbol_name
+    self.logger.info("Resolved broker symbol alias %s -> %s", symbol, candidate)
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Resolved broker symbol alias %s -> %s'
+Arguments: ('XAUEUR.R', 'XAUEUR')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 102, in run_backtest
+    history_warmup = self.app.dataset_loader.warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 52, in warm_up_python_backtest_history
+    return self._warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 217, in _warm_up_python_backtest_history
+    warmup = self.mt5_tester._warm_up_mt5_history(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 501, in _warm_up_mt5_history
+    info = self.connector.ensure_symbol(lookup)
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 261, in ensure_symbol
+    resolved_symbol = self._resolve_symbol_name(symbol)
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 67, in _resolve_symbol_name
+    self.logger.info("Resolved broker symbol alias %s -> %s", symbol, candidate)
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Resolved broker symbol alias %s -> %s'
+Arguments: ('EURUSD.R', 'EURUSD')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 102, in run_backtest
+    history_warmup = self.app.dataset_loader.warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 52, in warm_up_python_backtest_history
+    return self._warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 217, in _warm_up_python_backtest_history
+    warmup = self.mt5_tester._warm_up_mt5_history(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 540, in _warm_up_mt5_history
+    script_report = self._run_history_warmup_script(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 423, in _run_history_warmup_script
+    rows = self._read_history_script_result(request_id)
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 358, in _read_history_script_result
+    result_file = self._common_files_dir() / f"history_warmup_result_{request_id}.csv"
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 826, in _common_files_dir
+    terminal_info = self.connector.terminal_info()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 281, in terminal_info
+    self.ensure_connection()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 221, in ensure_connection
+    self.logger.warning("MT5 terminal disconnected, reconnecting automatically: %s", last_error)
+  File "logging\__init__.py", line 1501, in warning
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'MT5 terminal disconnected, reconnecting automatically: %s'
+Arguments: ((-10001, 'IPC send failed'),)
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 102, in run_backtest
+    history_warmup = self.app.dataset_loader.warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 52, in warm_up_python_backtest_history
+    return self._warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 217, in _warm_up_python_backtest_history
+    warmup = self.mt5_tester._warm_up_mt5_history(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 540, in _warm_up_mt5_history
+    script_report = self._run_history_warmup_script(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 423, in _run_history_warmup_script
+    rows = self._read_history_script_result(request_id)
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 358, in _read_history_script_result
+    result_file = self._common_files_dir() / f"history_warmup_result_{request_id}.csv"
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 826, in _common_files_dir
+    terminal_info = self.connector.terminal_info()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 281, in terminal_info
+    self.ensure_connection()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 225, in ensure_connection
+    self.connect(ipc_recovery=True)
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 197, in connect
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Connected to MT5 account=%s server=%s balance=%.2f'
+Arguments: (78004317, 'FPMarketsLtd-Demo2', 456.13)
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 102, in run_backtest
+    history_warmup = self.app.dataset_loader.warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 52, in warm_up_python_backtest_history
+    return self._warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 226, in _warm_up_python_backtest_history
+    self.connector.ensure_connection()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 215, in ensure_connection
+    self.connect()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 197, in connect
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Connected to MT5 account=%s server=%s balance=%.2f'
+Arguments: (78004317, 'FPMarketsLtd-Demo2', 456.13)
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 124, in run_backtest
+    timeframe_context = self.app.dataset_loader.load_multi_timeframe_datasets(symbol, timeframe, bars, start_date, end_date, primary_dataset=dataset)
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 99, in load_multi_timeframe_datasets
+    return self._load_multi_timeframe_datasets(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 457, in _load_multi_timeframe_datasets
+    context_frame = self.data_manager.fetch_ohlcv_range(
+  File "D:\MT5_robot\017_CatBoost\data_manager.py", line 251, in fetch_ohlcv_range
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Loaded %s cached bars for %s %s from %s to %s'
+Arguments: (504, 'XAUUSD', 'H4', '2026-01-05', '2026-05-01')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 124, in run_backtest
+    timeframe_context = self.app.dataset_loader.load_multi_timeframe_datasets(symbol, timeframe, bars, start_date, end_date, primary_dataset=dataset)
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 99, in load_multi_timeframe_datasets
+    return self._load_multi_timeframe_datasets(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 457, in _load_multi_timeframe_datasets
+    context_frame = self.data_manager.fetch_ohlcv_range(
+  File "D:\MT5_robot\017_CatBoost\data_manager.py", line 251, in fetch_ohlcv_range
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Loaded %s cached bars for %s %s from %s to %s'
+Arguments: (1334, 'XAUUSD', 'M30', '2026-03-21', '2026-05-01')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 124, in run_backtest
+    timeframe_context = self.app.dataset_loader.load_multi_timeframe_datasets(symbol, timeframe, bars, start_date, end_date, primary_dataset=dataset)
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 99, in load_multi_timeframe_datasets
+    return self._load_multi_timeframe_datasets(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 457, in _load_multi_timeframe_datasets
+    context_frame = self.data_manager.fetch_ohlcv_range(
+  File "D:\MT5_robot\017_CatBoost\data_manager.py", line 251, in fetch_ohlcv_range
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Loaded %s cached bars for %s %s from %s to %s'
+Arguments: (384, 'XAUUSD', 'D1', '2024-11-05', '2026-05-01')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 124, in run_backtest
+    timeframe_context = self.app.dataset_loader.load_multi_timeframe_datasets(symbol, timeframe, bars, start_date, end_date, primary_dataset=dataset)
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 99, in load_multi_timeframe_datasets
+    return self._load_multi_timeframe_datasets(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 457, in _load_multi_timeframe_datasets
+    context_frame = self.data_manager.fetch_ohlcv_range(
+  File "D:\MT5_robot\017_CatBoost\data_manager.py", line 251, in fetch_ohlcv_range
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Loaded %s cached bars for %s %s from %s to %s'
+Arguments: (874, 'XAUUSD', 'H1', '2026-03-10', '2026-05-01')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 125, in run_backtest
+    snapshots = self.app.dataset_loader.capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 30, in capture_backtest_snapshots
+    return self.app._capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 743, in _capture_backtest_snapshots
+    self._capture_market_snapshot(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 717, in _capture_market_snapshot
+    return self.data_lake.store_market_frame(
+  File "D:\MT5_robot\017_CatBoost\data_lake.py", line 219, in store_market_frame
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Stored lake snapshot %s for %s %s rows=%s source=%s zone=%s'
+Arguments: ('d787dc5a290141e6ba36ed5afe620276', 'XAUUSD', 'M15', 2024, 'python_backtest', 'raw')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 125, in run_backtest
+    snapshots = self.app.dataset_loader.capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 30, in capture_backtest_snapshots
+    return self.app._capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 756, in _capture_backtest_snapshots
+    self._capture_market_snapshot(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 717, in _capture_market_snapshot
+    return self.data_lake.store_market_frame(
+  File "D:\MT5_robot\017_CatBoost\data_lake.py", line 219, in store_market_frame
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Stored lake snapshot %s for %s %s rows=%s source=%s zone=%s'
+Arguments: ('293b4e3be1904ca5af7deb9a344d0f72', 'XAUUSD', 'D1', 384, 'python_backtest', 'raw')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 125, in run_backtest
+    snapshots = self.app.dataset_loader.capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 30, in capture_backtest_snapshots
+    return self.app._capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 756, in _capture_backtest_snapshots
+    self._capture_market_snapshot(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 717, in _capture_market_snapshot
+    return self.data_lake.store_market_frame(
+  File "D:\MT5_robot\017_CatBoost\data_lake.py", line 219, in store_market_frame
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Stored lake snapshot %s for %s %s rows=%s source=%s zone=%s'
+Arguments: ('d3e87712c03147e6a52921db06bbc4c5', 'XAUUSD', 'H1', 874, 'python_backtest', 'raw')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 125, in run_backtest
+    snapshots = self.app.dataset_loader.capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 30, in capture_backtest_snapshots
+    return self.app._capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 756, in _capture_backtest_snapshots
+    self._capture_market_snapshot(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 717, in _capture_market_snapshot
+    return self.data_lake.store_market_frame(
+  File "D:\MT5_robot\017_CatBoost\data_lake.py", line 219, in store_market_frame
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Stored lake snapshot %s for %s %s rows=%s source=%s zone=%s'
+Arguments: ('3c1901d9be164406851a8d643963a7df', 'XAUUSD', 'H4', 504, 'python_backtest', 'raw')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 125, in run_backtest
+    snapshots = self.app.dataset_loader.capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 30, in capture_backtest_snapshots
+    return self.app._capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 756, in _capture_backtest_snapshots
+    self._capture_market_snapshot(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 717, in _capture_market_snapshot
+    return self.data_lake.store_market_frame(
+  File "D:\MT5_robot\017_CatBoost\data_lake.py", line 219, in store_market_frame
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Stored lake snapshot %s for %s %s rows=%s source=%s zone=%s'
+Arguments: ('8a46676b1e064538a1c8fee4f5c561d3', 'XAUUSD', 'M30', 1334, 'python_backtest', 'raw')
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\modeling_utils.py", line 526, in load_state_dict
+    return torch.load(
+           ^^^^^^^^^^^
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 1595, in load
+    return _legacy_load(
+           ^^^^^^^^^^^^^
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 1877, in _legacy_load
+    typed_storage._untyped_storage._set_from_file(
+RuntimeError: storage has wrong byte size: expected %ld got %ld012288
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\modeling_utils.py", line 535, in load_state_dict
+    if f.read(7) == "version":
+       ^^^^^^^^^
+  File "encodings\cp1251.py", line 23, in decode
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x98 in position 2431: character maps to <undefined>
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\MT5_robot\017_CatBoost\serving\market_intelligence\sentiment_service.py", line 209, in _load_classifier
+    model = AutoModelForSequenceClassification.from_pretrained(model_source)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\models\auto\auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\modeling_utils.py", line 5316, in _load_pretrained_model
+    load_state_dict(checkpoint_files[0], map_location="meta", weights_only=weights_only).keys()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\modeling_utils.py", line 547, in load_state_dict
+    raise OSError(
+OSError: Unable to load weights from pytorch checkpoint file for 'external_models\finbert\pytorch_model.bin' at 'external_models\finbert\pytorch_model.bin'. If you tried to load a PyTorch model from a TF 2.0 checkpoint, please set from_tf=True.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 172, in run_backtest
+    result = backtester.run(symbol, dataset, execution_df=execution_dataset)
+  File "D:\MT5_robot\017_CatBoost\backtester.py", line 170, in run
+    frame = self.signal_engine.score_frame(
+  File "D:\MT5_robot\017_CatBoost\signal_engine.py", line 1059, in score_frame
+    scored = self.market_intelligence.enrich_market_context(
+  File "D:\MT5_robot\017_CatBoost\serving\market_intelligence\orchestrator.py", line 32, in enrich_market_context
+    enriched = self.sentiment_service.annotate_frame(symbol, enriched)
+  File "D:\MT5_robot\017_CatBoost\serving\market_intelligence\sentiment_service.py", line 444, in annotate_frame
+    vector = self.build_vector(symbol, pd.Timestamp(timestamp))
+  File "D:\MT5_robot\017_CatBoost\serving\market_intelligence\sentiment_service.py", line 381, in build_vector
+    classifier = self._load_classifier()
+  File "D:\MT5_robot\017_CatBoost\serving\market_intelligence\sentiment_service.py", line 236, in _load_classifier
+    self.logger.warning("Sentiment model disabled for this session; using heuristic fallback: %s", exc)
+  File "logging\__init__.py", line 1501, in warning
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Sentiment model disabled for this session; using heuristic fallback: %s'
+Arguments: (OSError("Unable to load weights from pytorch checkpoint file for 'external_models\\finbert\\pytorch_model.bin' at 'external_models\\finbert\\pytorch_model.bin'. If you tried to load a PyTorch model from a TF 2.0 checkpoint, please set from_tf=True."),)
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 177, in run_backtest
+    self._validate_backtest_signal_integrity(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 1045, in _validate_backtest_signal_integrity
+    self.logger.warning(
+  File "logging\__init__.py", line 1501, in warning
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Backtest signal integrity warnings for %s %s: %s'
+Arguments: ('XAUUSD', 'M15', 'feature_contract_degraded:exact_feature_columns_hash_drift:5f786d4838a0!=7a36e9acbe7a')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 225, in run_backtest
+    manifest_path = self.app.dataset_loader.persist_dataset_manifest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 41, in persist_dataset_manifest
+    return self.app._persist_dataset_manifest(**kwargs)
+  File "D:\MT5_robot\017_CatBoost\main.py", line 788, in _persist_dataset_manifest
+    return self._get_dataset_manifest_orchestrator().persist_dataset_manifest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_manifest_orchestrator.py", line 96, in persist_dataset_manifest
+    self.logger.info("Saved dataset manifest %s", manifest_path)
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Saved dataset manifest %s'
+Arguments: (WindowsPath('D:/MT5_robot/017_CatBoost/datasets/manifests/python_backtest/XAUUSD_M15_20260618T104857_a45d50fe.json'),)
+
+=== XAUUSD M15 ===
+
+Backtest stats:
+  trades: 152.0
+  win_rate: 0.46710526315789475
+  net_pnl: -623.285623630698
+  max_drawdown: 0.20139712026049952
+  max_drawdown_amount: 806.3599152564711
+  profit_factor: 0.772472924010044
+  ending_equity: 3376.7143763693007
+  profit_trades: 71.0
+  loss_trades: 80.0
+  average_win: 29.804301038946512
+  average_loss: 34.24238746744876
+  expectancy: -4.100563313359855
+  expectancy_pct: -0.0010251408283399636
+  expectancy_status: danger
+  sharpe_ratio: -5.0591106959397365
+  sharpe_status: danger
+  sharpe_source: bar_equity_curve
+  sharpe_annualization_factor: 5009.142857142857
+  sharpe_periods: 152.0
+  sharpe_reason: 
+  total_return_pct: -15.58214059076748
+  sortino_ratio: -6.664931749883733
+  sortino_status: danger
+  calmar_ratio: -4.946624755932772
+  calmar_status: danger
+  annualized_return_pct: -99.62359808541567
+  risk_ratio_reason: 
+  quality_status: unprofitable
+  quality_severity: danger
+  quality_min_trades: 20.0
+  quality_reason: Net PnL is not positive and profit factor is below 1.0.
+  quality_recommendation: Do not promote; compare against baseline and inspect regime/feature mismatch.
+  score: 18.77
+Sample trade:
+  symbol: XAUUSD
+  entry_time: 2026-04-01 01:15:00+00:00
+  exit_time: 2026-04-02 05:30:00+00:00
+  side: BUY
+  entry_price: 4674.51
+  exit_price: 4675.98
+  stop_loss: 0.0
+  take_profit: 0.0
+  lot_size: 0.0
+  units: 0.0
+  entry_spread_points: 0.0
+  commission: 0.0
+  pnl: 0.0
+  equity: 4000.0
+  exit_reason: backtrader_signal_exit
+  entry_market_regime: neutral
+  entry_regime_code: 0.0
+  entry_primary_signal: 0.0
+  entry_signal_strength: 0.0
+  entry_unsupervised_regime_label: neutral
+  entry_unsupervised_regime_confidence: 0.0
+  entry_catboost_probability: 0.6131175331244559
+  entry_tree_probability: 0.4734852687289048
+  entry_sequence_probability: 0.7033987045288086
+  entry_sequence_aligned_probability: 0.5
+  entry_director_signal: 1.0
+  entry_strict_risk_gate: 1.0
+  entry_strict_risk_bias: 0.0
+  entry_regime_ml_label: neutral
+  entry_regime_ml_confidence: 0.0
+  entry_ai_exit_buy_hold_probability: 0.5
+  entry_ai_exit_sell_hold_probability: 0.5
+  entry_ml_probability: 0.575691282749176
+  entry_model_confidence: 0.3202764391899109
+  entry_model_agreement: 0.9097188285956473
+  entry_finrl_probability: 0.5
+  entry_ensemble_uncertainty: 0.5454081442079647
+  entry_final_signal: 1.0
+  entry_ensemble_uncertainty_filter_blocked: False
+  entry_ensemble_uncertainty_filter_reason: 
+  entry_top_down_gate_enabled: False
+  entry_top_down_gate_mode: soft
+  entry_top_down_gate_available_count: 3.0
+  entry_top_down_gate_agreement_count: 0.0
+  entry_top_down_gate_blocked: False
+  entry_top_down_gate_reason: top_down_disagreement
+  entry_countertrend_buy_blocked: False
+  entry_bearish_reversal_sell_active: False
+  entry_regime_ev_estimate_atr: 0.0
+  entry_regime_ev_threshold_atr: 0.0
+  entry_regime_ev_blocked: False
+  entry_portfolio_risk_multiplier: 1.0
+  entry_atr: nan
+  entry_volatility_20: nan
+Saved trades to outputs\backtest_M0041_evoff_c10_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M15_20260401_20260501_trades.csv
+Saved equity curve to outputs\backtest_M0041_evoff_c10_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M15_20260401_20260501_equity.csv
+RUN deposit4000_risk0008 2026-05-01..2026-06-01
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 65, in run_backtest
+    self.connector.connect()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 197, in connect
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Connected to MT5 account=%s server=%s balance=%.2f'
+Arguments: (78004317, 'FPMarketsLtd-Demo2', 456.13)
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 86, in run_backtest
+    feature_contract_check = self._apply_model_feature_contract_for_inference(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1377, in _apply_model_feature_contract_for_inference
+    return self._get_model_feature_contract_orchestrator()._apply_model_feature_contract_for_inference(
+  File "D:\MT5_robot\017_CatBoost\orchestration\model_feature_contract_orchestrator.py", line 220, in _apply_model_feature_contract_for_inference
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Applied saved model feature contract for inference | symbol=%s | timeframe=%s | disabled_groups=%s | disabled_features=%s'
+Arguments: ('XAUUSD', 'M15', ['sma_context', 'money_flow_stack', 'microstructure_stack', 'ai_scalper_edge_stack', 'alternative_data_context_stack'], [])
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 102, in run_backtest
+    history_warmup = self.app.dataset_loader.warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 52, in warm_up_python_backtest_history
+    return self._warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 217, in _warm_up_python_backtest_history
+    warmup = self.mt5_tester._warm_up_mt5_history(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 501, in _warm_up_mt5_history
+    info = self.connector.ensure_symbol(lookup)
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 261, in ensure_symbol
+    resolved_symbol = self._resolve_symbol_name(symbol)
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 67, in _resolve_symbol_name
+    self.logger.info("Resolved broker symbol alias %s -> %s", symbol, candidate)
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Resolved broker symbol alias %s -> %s'
+Arguments: ('XAUEUR.R', 'XAUEUR')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 102, in run_backtest
+    history_warmup = self.app.dataset_loader.warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 52, in warm_up_python_backtest_history
+    return self._warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 217, in _warm_up_python_backtest_history
+    warmup = self.mt5_tester._warm_up_mt5_history(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 501, in _warm_up_mt5_history
+    info = self.connector.ensure_symbol(lookup)
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 261, in ensure_symbol
+    resolved_symbol = self._resolve_symbol_name(symbol)
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 67, in _resolve_symbol_name
+    self.logger.info("Resolved broker symbol alias %s -> %s", symbol, candidate)
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Resolved broker symbol alias %s -> %s'
+Arguments: ('EURUSD.R', 'EURUSD')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 102, in run_backtest
+    history_warmup = self.app.dataset_loader.warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 52, in warm_up_python_backtest_history
+    return self._warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 217, in _warm_up_python_backtest_history
+    warmup = self.mt5_tester._warm_up_mt5_history(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 540, in _warm_up_mt5_history
+    script_report = self._run_history_warmup_script(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 423, in _run_history_warmup_script
+    rows = self._read_history_script_result(request_id)
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 358, in _read_history_script_result
+    result_file = self._common_files_dir() / f"history_warmup_result_{request_id}.csv"
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 826, in _common_files_dir
+    terminal_info = self.connector.terminal_info()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 281, in terminal_info
+    self.ensure_connection()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 221, in ensure_connection
+    self.logger.warning("MT5 terminal disconnected, reconnecting automatically: %s", last_error)
+  File "logging\__init__.py", line 1501, in warning
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'MT5 terminal disconnected, reconnecting automatically: %s'
+Arguments: ((-10001, 'IPC send failed'),)
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 102, in run_backtest
+    history_warmup = self.app.dataset_loader.warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 52, in warm_up_python_backtest_history
+    return self._warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 217, in _warm_up_python_backtest_history
+    warmup = self.mt5_tester._warm_up_mt5_history(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 540, in _warm_up_mt5_history
+    script_report = self._run_history_warmup_script(
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 423, in _run_history_warmup_script
+    rows = self._read_history_script_result(request_id)
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 358, in _read_history_script_result
+    result_file = self._common_files_dir() / f"history_warmup_result_{request_id}.csv"
+  File "D:\MT5_robot\017_CatBoost\mt5_tester.py", line 826, in _common_files_dir
+    terminal_info = self.connector.terminal_info()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 281, in terminal_info
+    self.ensure_connection()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 225, in ensure_connection
+    self.connect(ipc_recovery=True)
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 197, in connect
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Connected to MT5 account=%s server=%s balance=%.2f'
+Arguments: (78004317, 'FPMarketsLtd-Demo2', 456.13)
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 102, in run_backtest
+    history_warmup = self.app.dataset_loader.warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 52, in warm_up_python_backtest_history
+    return self._warm_up_python_backtest_history(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 226, in _warm_up_python_backtest_history
+    self.connector.ensure_connection()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 215, in ensure_connection
+    self.connect()
+  File "D:\MT5_robot\017_CatBoost\mt5_connector.py", line 197, in connect
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Connected to MT5 account=%s server=%s balance=%.2f'
+Arguments: (78004317, 'FPMarketsLtd-Demo2', 456.13)
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 124, in run_backtest
+    timeframe_context = self.app.dataset_loader.load_multi_timeframe_datasets(symbol, timeframe, bars, start_date, end_date, primary_dataset=dataset)
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 99, in load_multi_timeframe_datasets
+    return self._load_multi_timeframe_datasets(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 457, in _load_multi_timeframe_datasets
+    context_frame = self.data_manager.fetch_ohlcv_range(
+  File "D:\MT5_robot\017_CatBoost\data_manager.py", line 251, in fetch_ohlcv_range
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Loaded %s cached bars for %s %s from %s to %s'
+Arguments: (498, 'XAUUSD', 'H4', '2026-02-04', '2026-06-01')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 124, in run_backtest
+    timeframe_context = self.app.dataset_loader.load_multi_timeframe_datasets(symbol, timeframe, bars, start_date, end_date, primary_dataset=dataset)
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 99, in load_multi_timeframe_datasets
+    return self._load_multi_timeframe_datasets(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 457, in _load_multi_timeframe_datasets
+    context_frame = self.data_manager.fetch_ohlcv_range(
+  File "D:\MT5_robot\017_CatBoost\data_manager.py", line 251, in fetch_ohlcv_range
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Loaded %s cached bars for %s %s from %s to %s'
+Arguments: (1421, 'XAUUSD', 'M30', '2026-04-20', '2026-06-01')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 124, in run_backtest
+    timeframe_context = self.app.dataset_loader.load_multi_timeframe_datasets(symbol, timeframe, bars, start_date, end_date, primary_dataset=dataset)
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 99, in load_multi_timeframe_datasets
+    return self._load_multi_timeframe_datasets(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 457, in _load_multi_timeframe_datasets
+    context_frame = self.data_manager.fetch_ohlcv_range(
+  File "D:\MT5_robot\017_CatBoost\data_manager.py", line 251, in fetch_ohlcv_range
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Loaded %s cached bars for %s %s from %s to %s'
+Arguments: (383, 'XAUUSD', 'D1', '2024-12-05', '2026-06-01')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 124, in run_backtest
+    timeframe_context = self.app.dataset_loader.load_multi_timeframe_datasets(symbol, timeframe, bars, start_date, end_date, primary_dataset=dataset)
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 99, in load_multi_timeframe_datasets
+    return self._load_multi_timeframe_datasets(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 457, in _load_multi_timeframe_datasets
+    context_frame = self.data_manager.fetch_ohlcv_range(
+  File "D:\MT5_robot\017_CatBoost\data_manager.py", line 251, in fetch_ohlcv_range
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Loaded %s cached bars for %s %s from %s to %s'
+Arguments: (872, 'XAUUSD', 'H1', '2026-04-09', '2026-06-01')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 125, in run_backtest
+    snapshots = self.app.dataset_loader.capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 30, in capture_backtest_snapshots
+    return self.app._capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 743, in _capture_backtest_snapshots
+    self._capture_market_snapshot(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 717, in _capture_market_snapshot
+    return self.data_lake.store_market_frame(
+  File "D:\MT5_robot\017_CatBoost\data_lake.py", line 219, in store_market_frame
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Stored lake snapshot %s for %s %s rows=%s source=%s zone=%s'
+Arguments: ('4ee6de64f5574d0eb3c679e7a60b0733', 'XAUUSD', 'M15', 2013, 'python_backtest', 'raw')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 125, in run_backtest
+    snapshots = self.app.dataset_loader.capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 30, in capture_backtest_snapshots
+    return self.app._capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 756, in _capture_backtest_snapshots
+    self._capture_market_snapshot(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 717, in _capture_market_snapshot
+    return self.data_lake.store_market_frame(
+  File "D:\MT5_robot\017_CatBoost\data_lake.py", line 219, in store_market_frame
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Stored lake snapshot %s for %s %s rows=%s source=%s zone=%s'
+Arguments: ('39522cf7225041949065c9663ffee1a9', 'XAUUSD', 'D1', 383, 'python_backtest', 'raw')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 125, in run_backtest
+    snapshots = self.app.dataset_loader.capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 30, in capture_backtest_snapshots
+    return self.app._capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 756, in _capture_backtest_snapshots
+    self._capture_market_snapshot(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 717, in _capture_market_snapshot
+    return self.data_lake.store_market_frame(
+  File "D:\MT5_robot\017_CatBoost\data_lake.py", line 219, in store_market_frame
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Stored lake snapshot %s for %s %s rows=%s source=%s zone=%s'
+Arguments: ('e201d03708584acf8af6a580cd63fdf4', 'XAUUSD', 'H1', 872, 'python_backtest', 'raw')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 125, in run_backtest
+    snapshots = self.app.dataset_loader.capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 30, in capture_backtest_snapshots
+    return self.app._capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 756, in _capture_backtest_snapshots
+    self._capture_market_snapshot(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 717, in _capture_market_snapshot
+    return self.data_lake.store_market_frame(
+  File "D:\MT5_robot\017_CatBoost\data_lake.py", line 219, in store_market_frame
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Stored lake snapshot %s for %s %s rows=%s source=%s zone=%s'
+Arguments: ('e560d63235b54954bf282dfb7aa327b4', 'XAUUSD', 'H4', 498, 'python_backtest', 'raw')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 125, in run_backtest
+    snapshots = self.app.dataset_loader.capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 30, in capture_backtest_snapshots
+    return self.app._capture_backtest_snapshots(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 756, in _capture_backtest_snapshots
+    self._capture_market_snapshot(
+  File "D:\MT5_robot\017_CatBoost\main.py", line 717, in _capture_market_snapshot
+    return self.data_lake.store_market_frame(
+  File "D:\MT5_robot\017_CatBoost\data_lake.py", line 219, in store_market_frame
+    self.logger.info(
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Stored lake snapshot %s for %s %s rows=%s source=%s zone=%s'
+Arguments: ('3a69e06332f34605b507e3217e2cc2ce', 'XAUUSD', 'M30', 1421, 'python_backtest', 'raw')
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\modeling_utils.py", line 526, in load_state_dict
+    return torch.load(
+           ^^^^^^^^^^^
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 1595, in load
+    return _legacy_load(
+           ^^^^^^^^^^^^^
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 1877, in _legacy_load
+    typed_storage._untyped_storage._set_from_file(
+RuntimeError: storage has wrong byte size: expected %ld got %ld012288
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\modeling_utils.py", line 535, in load_state_dict
+    if f.read(7) == "version":
+       ^^^^^^^^^
+  File "encodings\cp1251.py", line 23, in decode
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x98 in position 2431: character maps to <undefined>
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\MT5_robot\017_CatBoost\serving\market_intelligence\sentiment_service.py", line 209, in _load_classifier
+    model = AutoModelForSequenceClassification.from_pretrained(model_source)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\models\auto\auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\modeling_utils.py", line 5316, in _load_pretrained_model
+    load_state_dict(checkpoint_files[0], map_location="meta", weights_only=weights_only).keys()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kindo\AppData\Local\Programs\Python\Python311\Lib\site-packages\transformers\modeling_utils.py", line 547, in load_state_dict
+    raise OSError(
+OSError: Unable to load weights from pytorch checkpoint file for 'external_models\finbert\pytorch_model.bin' at 'external_models\finbert\pytorch_model.bin'. If you tried to load a PyTorch model from a TF 2.0 checkpoint, please set from_tf=True.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 172, in run_backtest
+    result = backtester.run(symbol, dataset, execution_df=execution_dataset)
+  File "D:\MT5_robot\017_CatBoost\backtester.py", line 170, in run
+    frame = self.signal_engine.score_frame(
+  File "D:\MT5_robot\017_CatBoost\signal_engine.py", line 1059, in score_frame
+    scored = self.market_intelligence.enrich_market_context(
+  File "D:\MT5_robot\017_CatBoost\serving\market_intelligence\orchestrator.py", line 32, in enrich_market_context
+    enriched = self.sentiment_service.annotate_frame(symbol, enriched)
+  File "D:\MT5_robot\017_CatBoost\serving\market_intelligence\sentiment_service.py", line 444, in annotate_frame
+    vector = self.build_vector(symbol, pd.Timestamp(timestamp))
+  File "D:\MT5_robot\017_CatBoost\serving\market_intelligence\sentiment_service.py", line 381, in build_vector
+    classifier = self._load_classifier()
+  File "D:\MT5_robot\017_CatBoost\serving\market_intelligence\sentiment_service.py", line 236, in _load_classifier
+    self.logger.warning("Sentiment model disabled for this session; using heuristic fallback: %s", exc)
+  File "logging\__init__.py", line 1501, in warning
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Sentiment model disabled for this session; using heuristic fallback: %s'
+Arguments: (OSError("Unable to load weights from pytorch checkpoint file for 'external_models\\finbert\\pytorch_model.bin' at 'external_models\\finbert\\pytorch_model.bin'. If you tried to load a PyTorch model from a TF 2.0 checkpoint, please set from_tf=True."),)
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 177, in run_backtest
+    self._validate_backtest_signal_integrity(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 1045, in _validate_backtest_signal_integrity
+    self.logger.warning(
+  File "logging\__init__.py", line 1501, in warning
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Backtest signal integrity warnings for %s %s: %s'
+Arguments: ('XAUUSD', 'M15', 'feature_contract_degraded:exact_feature_columns_hash_drift:5f786d4838a0!=7a36e9acbe7a')
+--- Logging error ---
+Traceback (most recent call last):
+  File "logging\__init__.py", line 1113, in emit
+ValueError: I/O operation on closed file.
+Call stack:
+  File "<stdin>", line 41, in <module>
+  File "D:\MT5_robot\017_CatBoost\main.py", line 1438, in run_backtest
+    return self.backtest_orchestrator.run_backtest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\backtest_orchestrator.py", line 225, in run_backtest
+    manifest_path = self.app.dataset_loader.persist_dataset_manifest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_loader.py", line 41, in persist_dataset_manifest
+    return self.app._persist_dataset_manifest(**kwargs)
+  File "D:\MT5_robot\017_CatBoost\main.py", line 788, in _persist_dataset_manifest
+    return self._get_dataset_manifest_orchestrator().persist_dataset_manifest(
+  File "D:\MT5_robot\017_CatBoost\orchestration\dataset_manifest_orchestrator.py", line 96, in persist_dataset_manifest
+    self.logger.info("Saved dataset manifest %s", manifest_path)
+  File "logging\__init__.py", line 1489, in info
+  File "logging\__init__.py", line 1634, in _log
+  File "logging\__init__.py", line 1644, in handle
+  File "logging\__init__.py", line 1706, in callHandlers
+  File "logging\__init__.py", line 978, in handle
+  File "logging\__init__.py", line 1118, in emit
+Message: 'Saved dataset manifest %s'
+Arguments: (WindowsPath('D:/MT5_robot/017_CatBoost/datasets/manifests/python_backtest/XAUUSD_M15_20260618T104940_906a8c74.json'),)
+
+=== XAUUSD M15 ===
+
+Backtest stats:
+  trades: 147.0
+  win_rate: 0.4489795918367347
+  net_pnl: -181.96768259676023
+  max_drawdown: 0.0985507750891835
+  max_drawdown_amount: 414.13742114872866
+  profit_factor: 0.9123336696473658
+  ending_equity: 3818.032317403238
+  profit_trades: 66.0
+  loss_trades: 80.0
+  average_win: 28.692685880473586
+  average_loss: 25.946061883850213
+  expectancy: -1.2378753918146954
+  expectancy_pct: -0.00030946884795367383
+  expectancy_status: danger
+  sharpe_ratio: -1.64069991841458
+  sharpe_status: danger
+  sharpe_source: bar_equity_curve
+  sharpe_annualization_factor: 4383.0
+  sharpe_periods: 147.0
+  sharpe_reason: 
+  total_return_pct: -4.549192064919049
+  sortino_ratio: -2.598493666431665
+  sortino_status: danger
+  calmar_ratio: -7.615179163067819
+  calmar_status: danger
+  annualized_return_pct: -75.04818089633332
+  risk_ratio_reason: 
+  quality_status: unprofitable
+  quality_severity: danger
+  quality_min_trades: 20.0
+  quality_reason: Net PnL is not positive and profit factor is below 1.0.
+  quality_recommendation: Do not promote; compare against baseline and inspect regime/feature mismatch.
+  score: 24.09
+Sample trade:
+  symbol: XAUUSD
+  entry_time: 2026-05-01 03:45:00+00:00
+  exit_time: 2026-05-05 20:00:00+00:00
+  side: BUY
+  entry_price: 4619.7
+  exit_price: 4556.19
+  stop_loss: 0.0
+  take_profit: 0.0
+  lot_size: 0.0
+  units: 0.0
+  entry_spread_points: 0.0
+  commission: 0.0
+  pnl: -0.0
+  equity: 4000.0
+  exit_reason: backtrader_signal_exit
+  entry_market_regime: neutral
+  entry_regime_code: 0.0
+  entry_primary_signal: 0.0
+  entry_signal_strength: 0.0
+  entry_unsupervised_regime_label: neutral
+  entry_unsupervised_regime_confidence: 0.0
+  entry_catboost_probability: 0.5769240539293143
+  entry_tree_probability: 0.499367550546071
+  entry_sequence_probability: 0.650372326374054
+  entry_sequence_aligned_probability: 0.5
+  entry_director_signal: 1.0
+  entry_strict_risk_gate: 1.0
+  entry_strict_risk_bias: 0.0
+  entry_regime_ml_label: neutral
+  entry_regime_ml_confidence: 0.0
+  entry_ai_exit_buy_hold_probability: 0.5
+  entry_ai_exit_sell_hold_probability: 0.5
+  entry_ml_probability: 0.5043421983718872
+  entry_model_confidence: 0.21228191256523132
+  entry_model_agreement: 0.9265517275552604
+  entry_finrl_probability: 0.5
+  entry_ensemble_uncertainty: 0.5968951309931069
+  entry_final_signal: 1.0
+  entry_ensemble_uncertainty_filter_blocked: False
+  entry_ensemble_uncertainty_filter_reason: 
+  entry_top_down_gate_enabled: False
+  entry_top_down_gate_mode: soft
+  entry_top_down_gate_available_count: 3.0
+  entry_top_down_gate_agreement_count: 0.0
+  entry_top_down_gate_blocked: False
+  entry_top_down_gate_reason: top_down_disagreement
+  entry_countertrend_buy_blocked: False
+  entry_bearish_reversal_sell_active: False
+  entry_regime_ev_estimate_atr: 0.0
+  entry_regime_ev_threshold_atr: 0.0
+  entry_regime_ev_blocked: False
+  entry_portfolio_risk_multiplier: 0.75
+  entry_atr: nan
+  entry_volatility_20: nan
+Saved trades to outputs\backtest_M0041_evoff_c10_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M15_20260501_20260601_trades.csv
+Saved equity curve to outputs\backtest_M0041_evoff_c10_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M15_20260501_20260601_equity.csv

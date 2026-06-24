@@ -3,7 +3,6 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-
 CYCLE_FEATURE_COLUMNS: list[str] = [
     "gann_lov_hurst",
     "gann_lov_cycle_mode",

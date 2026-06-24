@@ -3,7 +3,6 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-
 ORDER_FLOW_FEATURE_COLUMNS: tuple[str, ...] = (
     "of_spread_points_proxy",
     "of_spread_zscore",

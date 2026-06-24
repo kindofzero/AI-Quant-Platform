@@ -13,7 +13,6 @@ from pathlib import Path
 from threading import Event
 from typing import Any
 
-
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -25,7 +24,6 @@ from config import AppConfig, load_config  # noqa: E402
 from layer_presets import apply_stack_scenario  # noqa: E402
 from main import TradingApplication  # noqa: E402
 from serving.mamba2_wsl.client import Mamba2BridgeClient  # noqa: E402
-
 
 RUN_ID = datetime.now().strftime("%Y%m%d_%H%M%S")
 LOG_DIR = ROOT / "research" / "auto_training"

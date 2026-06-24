@@ -1,8 +1,8 @@
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
 from datetime import date
-import logging
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -1377,7 +1377,7 @@ class Backtester:
         if frame.empty:
             return pd.DataFrame(), pd.DataFrame(columns=["equity", "drawdown"])
         signal = pd.to_numeric(frame.get("final_signal"), errors="coerce").fillna(0).astype(int).shift(1).fillna(0).astype(int)
-        close = pd.to_numeric(frame["close"], errors="coerce").astype(float).ffill().bfill()
+        close = pd.to_numeric(frame["close"], errors="coerce").astype(float).ffill()  # causal: ffill only (no look-ahead bfill)
         entries = (signal > 0) & (signal.shift(1).fillna(0) <= 0)
         exits = ((signal <= 0) if self.close_on_flat_signal else (signal < 0)) & (signal.shift(1).fillna(0) > 0)
         short_entries = (signal < 0) & (signal.shift(1).fillna(0) >= 0)
@@ -1431,7 +1431,7 @@ class Backtester:
 
     def _signal_replay_trades(self, symbol: str, frame: pd.DataFrame, prefix: str) -> pd.DataFrame:
         signal = pd.to_numeric(frame.get("final_signal"), errors="coerce").fillna(0).astype(int).shift(1).fillna(0).astype(int)
-        close = pd.to_numeric(frame["close"], errors="coerce").astype(float).ffill().bfill()
+        close = pd.to_numeric(frame["close"], errors="coerce").astype(float).ffill()  # causal: ffill only (no look-ahead bfill)
         size = self._vectorbt_size_series(frame).replace([np.inf, -np.inf], np.nan).fillna(0.0)
         trades: list[dict[str, float | str]] = []
         open_trade: dict[str, float | int | pd.Timestamp] | None = None

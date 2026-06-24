@@ -5,7 +5,6 @@ import pandas as pd
 
 from features.gann._shared import bars_since_recent_high, bars_since_recent_low, ensure_atr, normalize_by_atr
 
-
 COWAN_FEATURE_COLUMNS: tuple[str, ...] = (
     "cowan_pentagonal_phase_sin",
     "cowan_pentagonal_phase_cos",

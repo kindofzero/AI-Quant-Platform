@@ -1,25 +1,53 @@
+# Python cache / tooling
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# IDE / local assistants
 .vscode/
 .claude/
+.arbor/_intake/.arbor/tool_results/
+
+# Runtime / local state
 .runtime/
+runtime/
 _restore_points/
 logs/
 tmp/
 cache/
 outputs/
+ui_session_state.json
+
+# Data, datasets, models, exports
 models/
 exports/
+data/
+datasets/
 catboost_info/
 external_models/
 external_model_envs/
-data/
-datasets/
-ui_session_state.json
+features/store/versions/*.json
+research/reports/*.json
+research/reports/top_scenarios_smoke/
+research/reports/*.log
+research/leaderboards/*.csv
+research/leaderboards/*.json
+
+# Local environments
 .wsl_mamba2_env/
-tools/Arbor/
 .venv/
 venv/
 env/
+
+# Temporary third-party drops / archives
+mql_zmq_tmp*/
+mql4_lib_tmp*/
+*.zip
+
+# Local tools
+tools/Arbor/

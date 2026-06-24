@@ -29,7 +29,6 @@ except Exception:
 
 from serving.market_intelligence.news_ingest_service import NewsIngestService
 
-
 POSITIVE_KEYWORDS = {
     "beat",
     "bullish",

@@ -31,7 +31,6 @@ from pathlib import Path
 from threading import Event
 from typing import Any
 
-
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -46,7 +45,6 @@ from tools.top_scenarios_training_smoke import (  # noqa: E402
     _configure_smoke_run,
     _safe_config_payload,
 )
-
 
 SCENARIO_KEY = "frontier_2026_apex"
 SMOKE_ROOT = ROOT / ".runtime" / "training_smoke"

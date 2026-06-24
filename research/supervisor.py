@@ -307,7 +307,7 @@ class TradingResearchSupervisor:
         self._update_memory(cycle)
         self._append_learning_journal(cycle, autoscientist_payload, improvement_proposals)
         if bool(getattr(self.config, "research_supervisor_dialogue_enabled", True)) and bool(getattr(self.config, "research_supervisor_auto_codex_request", True)):
-            request = self.create_codex_request(cycle=cycle, snapshot=snapshot)
+            _request = self.create_codex_request(cycle=cycle, snapshot=snapshot)
             cycle.codex_request_path = str(self.latest_codex_request_path.resolve())
 
         cycle.report_path = str(self.latest_report_path.resolve())

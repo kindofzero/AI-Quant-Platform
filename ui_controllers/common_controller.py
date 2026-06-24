@@ -4,13 +4,12 @@ import os
 import queue
 import threading
 import time
+import tkinter as tk
 from datetime import datetime
 from pathlib import Path
 from tkinter import messagebox, ttk
 from typing import Any
-import tkinter as tk
 
-from config import save_config
 from resource_profiles import get_resource_profile, log_max_lines
 from runtime.quality_guard import JobRequest
 

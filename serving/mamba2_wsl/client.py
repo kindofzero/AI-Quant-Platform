@@ -2,15 +2,14 @@ from __future__ import annotations
 
 import json
 import os
-from pathlib import Path
 import shlex
 import socket
 import subprocess
 import time
+from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
-
 
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 

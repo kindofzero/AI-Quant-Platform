@@ -1,16 +1,15 @@
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta, timezone
 import logging
-from pathlib import Path
 import re
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 
 import MetaTrader5 as mt5
 import pandas as pd
 
-from mt5_connector import MT5Connector
 from features.orderflow_tick_ai import build_market_book_features, build_tick_microstructure_features
-
+from mt5_connector import MT5Connector
 
 TIMEFRAME_MAP: dict[str, tuple[int, int]] = {
     "M1": (mt5.TIMEFRAME_M1, 60),

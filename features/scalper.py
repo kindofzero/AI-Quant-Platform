@@ -5,7 +5,6 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-
 SCALPER_FEATURE_COLUMNS: tuple[str, ...] = (
     "scalper_tick_speed",
     "scalper_delta",

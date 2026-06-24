@@ -4,7 +4,7 @@ from tkinter import ttk
 from typing import Any
 
 from stack_aliases import STACK_FAMILY_CHOICES
-from ui_table_schemas import LEADERBOARD_COLUMNS, LEADERBOARD_COLUMN_WIDTHS
+from ui_table_schemas import LEADERBOARD_COLUMN_WIDTHS, LEADERBOARD_COLUMNS
 
 
 def build_leaderboard_panel(ui: Any, parent: ttk.Frame) -> None:

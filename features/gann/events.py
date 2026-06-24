@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import pandas as pd
 
-
 EVENT_FEATURE_COLUMNS: list[str] = []
 
 
