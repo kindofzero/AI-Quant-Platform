@@ -368,6 +368,104 @@ def _microstructure_stack(frame: pd.DataFrame) -> pd.DataFrame:
     return pd.concat([frame, micro_features], axis=1)
 
 
+def _advanced_microstructure_vol_stack(frame: pd.DataFrame) -> pd.DataFrame:
+    """Advanced OHLC realized-volatility estimators and liquidity/toxicity
+    microstructure features (Parkinson, Garman-Klass, Rogers-Satchell,
+    Yang-Zhang, Kyle lambda, Amihud illiquidity, VPIN via bulk volume
+    classification). All measures are causal (rolling, no look-ahead)."""
+    open_ = pd.to_numeric(frame["open"], errors="coerce").astype(float)
+    high = pd.to_numeric(frame["high"], errors="coerce").astype(float)
+    low = pd.to_numeric(frame["low"], errors="coerce").astype(float)
+    close = pd.to_numeric(frame["close"], errors="coerce").astype(float)
+    volume = pd.to_numeric(frame["volume"], errors="coerce").astype(float)
+    atr = pd.to_numeric(frame.get("atr"), errors="coerce").astype(float)
+    prev_close = close.shift(1)
+
+    log_hl = np.log(_safe_ratio(high, low))
+    log_co = np.log(_safe_ratio(close, open_))
+    log_ho = np.log(_safe_ratio(high, open_))
+    log_lo = np.log(_safe_ratio(low, open_))
+    log_hc = np.log(_safe_ratio(high, close))
+    log_lc = np.log(_safe_ratio(low, close))
+    log_oc_prev = np.log(_safe_ratio(open_, prev_close))
+    log_ret = np.log(_safe_ratio(close, prev_close))
+
+    # Parkinson realized volatility (high-low range based)
+    park_term = (1.0 / (4.0 * np.log(2.0))) * (log_hl ** 2)
+    rv_parkinson_14 = np.sqrt(park_term.rolling(14, min_periods=7).mean().clip(lower=0.0))
+    rv_parkinson_50 = np.sqrt(park_term.rolling(50, min_periods=20).mean().clip(lower=0.0))
+
+    # Garman-Klass realized volatility
+    gk_term = 0.5 * (log_hl ** 2) - (2.0 * np.log(2.0) - 1.0) * (log_co ** 2)
+    rv_garman_klass_14 = np.sqrt(gk_term.rolling(14, min_periods=7).mean().clip(lower=0.0))
+    rv_garman_klass_50 = np.sqrt(gk_term.rolling(50, min_periods=20).mean().clip(lower=0.0))
+
+    # Rogers-Satchell (drift-independent)
+    rs_term = log_ho * log_hc + log_lo * log_lc
+    rv_rogers_satchell_14 = np.sqrt(rs_term.rolling(14, min_periods=7).mean().clip(lower=0.0))
+
+    # Yang-Zhang (overnight + open-close + Rogers-Satchell)
+    n_yz = 30
+    mp_yz = 12
+    overnight_var = log_oc_prev.rolling(n_yz, min_periods=mp_yz).var()
+    openclose_var = log_co.rolling(n_yz, min_periods=mp_yz).var()
+    rs_var = rs_term.rolling(n_yz, min_periods=mp_yz).mean()
+    k_yz = 0.34 / (1.34 + (n_yz + 1) / (n_yz - 1))
+    yz_var = overnight_var + k_yz * openclose_var + (1.0 - k_yz) * rs_var
+    rv_yang_zhang_30 = np.sqrt(yz_var.clip(lower=0.0))
+
+    # GK volatility relative to ATR (volatility regime context)
+    gk_atr_ratio = _safe_ratio(rv_garman_klass_14 * close, atr)
+
+    # Kyle lambda: rolling price-impact slope cov(dP, signed_vol)/var(signed_vol)
+    dprice = close.diff()
+    signed_vol = np.sign(log_ret).fillna(0.0) * volume
+    cov20 = dprice.rolling(20, min_periods=10).cov(signed_vol)
+    var20 = signed_vol.rolling(20, min_periods=10).var()
+    kyle_lambda_20 = _safe_ratio(cov20, var20)
+    cov50 = dprice.rolling(50, min_periods=20).cov(signed_vol)
+    var50 = signed_vol.rolling(50, min_periods=20).var()
+    kyle_lambda_50 = _safe_ratio(cov50, var50)
+
+    # Amihud illiquidity: |return| / dollar-volume (scaled), rolling mean
+    dollar_vol = (volume * close).replace(0.0, np.nan)
+    amihud_raw = _safe_ratio(log_ret.abs(), dollar_vol) * 1e6
+    amihud_illiq_20 = amihud_raw.rolling(20, min_periods=10).mean()
+    amihud_illiq_50 = amihud_raw.rolling(50, min_periods=20).mean()
+
+    # VPIN via Bulk Volume Classification (logistic approx of normal CDF)
+    ret_std = log_ret.rolling(50, min_periods=20).std().replace(0.0, np.nan)
+    z = _safe_ratio(log_ret, ret_std)
+    buy_frac = 1.0 / (1.0 + np.exp(-1.702 * z))
+    buy_vol = volume * buy_frac
+    sell_vol = volume * (1.0 - buy_frac)
+    order_imbalance_bvc = _safe_ratio(buy_vol - sell_vol, volume.replace(0.0, np.nan))
+    vpin_50 = _safe_ratio(
+        (buy_vol - sell_vol).abs().rolling(50, min_periods=20).sum(),
+        volume.rolling(50, min_periods=20).sum(),
+    )
+
+    features = pd.DataFrame(
+        {
+            "rv_parkinson_14": rv_parkinson_14,
+            "rv_parkinson_50": rv_parkinson_50,
+            "rv_garman_klass_14": rv_garman_klass_14,
+            "rv_garman_klass_50": rv_garman_klass_50,
+            "rv_rogers_satchell_14": rv_rogers_satchell_14,
+            "rv_yang_zhang_30": rv_yang_zhang_30,
+            "gk_atr_ratio": gk_atr_ratio,
+            "kyle_lambda_20": kyle_lambda_20,
+            "kyle_lambda_50": kyle_lambda_50,
+            "amihud_illiq_20": amihud_illiq_20,
+            "amihud_illiq_50": amihud_illiq_50,
+            "order_imbalance_bvc": order_imbalance_bvc,
+            "vpin_50": vpin_50,
+        },
+        index=frame.index,
+    ).replace([np.inf, -np.inf], np.nan).fillna(0.0)
+    return pd.concat([frame, features], axis=1)
+
+
 def _smart_money_concepts_stack(frame: pd.DataFrame) -> pd.DataFrame:
     high = frame["high"].astype(float)
     low = frame["low"].astype(float)
@@ -1136,6 +1234,27 @@ def get_default_feature_builders() -> list[FeatureBuilderSpec]:
             description="Gap, spread and VWAP-style bar structure features.",
             columns=("gap_open_close", "hl_spread_norm", "co_spread_norm", "close_to_vwap_bar"),
             apply=_microstructure_stack,
+        ),
+        FeatureBuilderSpec(
+            key="advanced_microstructure_vol_stack",
+            title="Advanced Microstructure & Volatility",
+            description="OHLC realized-volatility estimators (Parkinson, Garman-Klass, Rogers-Satchell, Yang-Zhang) plus Kyle lambda, Amihud illiquidity and VPIN toxicity.",
+            columns=(
+                "rv_parkinson_14",
+                "rv_parkinson_50",
+                "rv_garman_klass_14",
+                "rv_garman_klass_50",
+                "rv_rogers_satchell_14",
+                "rv_yang_zhang_30",
+                "gk_atr_ratio",
+                "kyle_lambda_20",
+                "kyle_lambda_50",
+                "amihud_illiq_20",
+                "amihud_illiq_50",
+                "order_imbalance_bvc",
+                "vpin_50",
+            ),
+            apply=_advanced_microstructure_vol_stack,
         ),
         FeatureBuilderSpec(
             key="smart_money_concepts_stack",
