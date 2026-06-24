@@ -21,6 +21,8 @@ Usage:
 
 from __future__ import annotations
 
+from utils.timeutils import _utc_now
+
 import argparse
 import json
 import sys
@@ -51,8 +53,6 @@ SMOKE_ROOT = ROOT / ".runtime" / "training_smoke"
 DEFAULT_FOUNDATION_MODE = "timesfm_chronos2_moirai"
 
 
-def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
 def _intended_foundation_mode() -> str:

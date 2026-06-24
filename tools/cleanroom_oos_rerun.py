@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from utils.jsonio import _read_json, _write_json
+
 import argparse
 import json
 import sys
@@ -16,18 +18,8 @@ from runtime.job_client import LocalJobClient
 from runtime.job_worker import JobWorker
 
 
-def _read_json(path: Path, default: Any) -> Any:
-    try:
-        if path.exists():
-            return json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
-        pass
-    return default
 
 
-def _write_json(path: Path, payload: Any) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
 
 
 def _mt5_processes(root: Path) -> list[dict[str, Any]]:

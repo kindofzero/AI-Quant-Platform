@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from utils.jsonio import _write_json
+
 import argparse
 import csv
 import json
@@ -36,9 +38,6 @@ def _safe_int(value: Any, default: int = 0) -> int:
         return default
 
 
-def _write_json(path: Path, payload: Any) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
 
 
 def _safe_job_id(text: str) -> str:

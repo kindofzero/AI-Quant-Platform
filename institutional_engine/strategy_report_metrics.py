@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from utils.timeutils import utc_now
+
 import argparse
 import json
 import re
@@ -44,8 +46,6 @@ class TableParser(HTMLParser):
             self.rows.append(self.row)
 
 
-def utc_now() -> str:
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
 def read_report(path: Path) -> str:

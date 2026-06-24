@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from utils.timeutils import utc_now
+
 import argparse
 import json
 import shutil
@@ -20,8 +22,6 @@ REPORT_DIR = PROJECT_DIR / "research" / "reports"
 TERMINAL_FILES = Path(r"D:\MT5_robot\FPMarketsPortable\MQL5\Files")
 
 
-def utc_now() -> str:
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
 def load_config() -> dict[str, Any]:

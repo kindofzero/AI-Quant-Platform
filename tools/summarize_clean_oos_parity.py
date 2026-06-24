@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from utils.jsonio import _read_json
+
 import argparse
 import csv
 import json
@@ -18,13 +20,6 @@ except Exception:  # pragma: no cover - audit still works without process scan.
     JobWorker = None  # type: ignore[assignment]
 
 
-def _read_json(path: Path, default: Any) -> Any:
-    try:
-        if path.exists():
-            return json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
-        pass
-    return default
 
 
 def _safe_float(value: Any) -> float:

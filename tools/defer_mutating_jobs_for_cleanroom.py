@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from utils.jsonio import _read_json
+
 import argparse
 import json
 from datetime import datetime, timezone
@@ -9,13 +11,6 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def _read_json(path: Path, default: Any) -> Any:
-    try:
-        if path.exists():
-            return json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
-        pass
-    return default
 
 
 def _write_json(path: Path, payload: Any) -> None:

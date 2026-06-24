@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from utils.timeutils import _utc_now
+
 import argparse
 import json
 import re
@@ -41,8 +43,6 @@ class CalibrationResult:
     fold_count: int
 
 
-def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
 def _parse_trade_file(path: Path) -> dict[str, str] | None:

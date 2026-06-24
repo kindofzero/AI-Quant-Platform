@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from utils.timeutils import _utc_now
+
 import argparse
 import json
 import re
@@ -33,8 +35,6 @@ class SchoolFactorAuditResult:
     cowan_feature_count: int
 
 
-def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
 def _parse_trade_file(path: Path) -> dict[str, str]:

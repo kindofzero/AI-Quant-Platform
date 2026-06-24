@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from utils.timeutils import _utc_now
+
 import argparse
 import json
 import re
@@ -43,8 +45,6 @@ class SchoolEVResult:
     fold_count: int
 
 
-def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
 def _residual_quantiles(

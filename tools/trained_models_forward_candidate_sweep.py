@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from utils.jsonio import _write_json
+
 import argparse
 import json
 import math
@@ -51,9 +53,6 @@ def _read_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def _write_json(path: Path, payload: Any) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
 
 
 def _status_files(include_m0041: bool) -> list[Path]:

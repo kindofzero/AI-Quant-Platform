@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from utils.jsonio import _read_json
+
 import argparse
 import json
 import sys
@@ -15,13 +17,6 @@ from config import load_config
 from main import TradingApplication
 
 
-def _read_json(path: Path, default: Any) -> Any:
-    try:
-        if path.exists():
-            return json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
-        pass
-    return default
 
 
 def run(args: argparse.Namespace) -> dict[str, Any]:

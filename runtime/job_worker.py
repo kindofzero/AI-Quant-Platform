@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from utils.jsonio import _write_json
+
 import argparse
 import json
 import os
@@ -35,9 +37,6 @@ def _read_json(path: Path, default: Any) -> Any:
         return default
 
 
-def _write_json(path: Path, payload: Any) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
 
 
 def _output_file_snapshot(root: Path) -> dict[str, dict[str, Any]]:

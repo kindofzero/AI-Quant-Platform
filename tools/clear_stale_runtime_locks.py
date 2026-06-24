@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from utils.timeutils import _utc_now
+
 import argparse
 import json
 import shutil
@@ -14,8 +16,6 @@ INACTIVE_STATUSES = {"completed", "registered", "cleared", "done", "finished"}
 ACTIVE_JOB_STATUSES = {"running", "started", "queued", "pending", "in_progress", "progress"}
 
 
-def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
 def _load_json(path: Path) -> dict[str, Any] | None:

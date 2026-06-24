@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from utils.timeutils import _utc_now
+
 import csv
 import json
 import math
@@ -17,8 +19,6 @@ from config import AppConfig, load_config
 from layer_presets import get_stack_scenarios, scenario_rating
 
 
-def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
 def _safe_float(value: Any, default: float = 0.0) -> float:

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from utils.timeutils import utc_now
+
 import argparse
 import json
 import re
@@ -15,8 +17,6 @@ DEFAULT_REPORT = TERMINAL_ROOT / "reports" / "NativeOnnxBot.XAUEUR.M15.dryrun.ht
 REPORT_DIR = PROJECT_DIR / "research" / "reports"
 
 
-def utc_now() -> str:
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
 def read_text(path: Path) -> str:

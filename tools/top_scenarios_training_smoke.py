@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from utils.timeutils import _utc_now
+
 import argparse
 import ast
 import copy
@@ -29,8 +31,6 @@ LEADERBOARD_PATH = ROOT / "research" / "leaderboards" / "experiment_leaderboard.
 DELETED_MODEL_IDS = {"M0042", "M0045", "M0046"}
 
 
-def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
 def _float_value(value: Any, default: float = 0.0) -> float:

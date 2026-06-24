@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from utils.timeutils import _utc_now
+
 import argparse
 import copy
 import json
@@ -31,8 +33,6 @@ DEFAULT_MAMBA3_SCENARIOS = [
 ]
 
 
-def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
 def _safe_config_payload(config: Any) -> dict[str, Any]:

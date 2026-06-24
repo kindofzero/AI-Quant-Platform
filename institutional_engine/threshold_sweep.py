@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from utils.timeutils import utc_now
+
 import argparse
 import json
 import subprocess
@@ -53,8 +55,6 @@ BASE_INPUTS = {
 }
 
 
-def utc_now() -> str:
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
 def write_unicode(path: Path, text: str) -> None:
