@@ -58,6 +58,7 @@ env/
 mql_zmq_tmp*/
 mql4_lib_tmp*/
 *.zip
+*.parquet
 
 # Local tools
 tools/Arbor/
