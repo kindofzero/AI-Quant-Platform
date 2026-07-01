@@ -1,5 +1,11 @@
 # AI Quant Platform
 
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![MetaTrader 5](https://img.shields.io/badge/MetaTrader-5-orange.svg)](https://www.metatrader5.com/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.x-red.svg)](https://pytorch.org/)
+[![CatBoost](https://img.shields.io/badge/CatBoost-1.2-00BFFF.svg)](https://catboost.ai/)
+
 A production-grade algorithmic trading platform for MetaTrader 5, built in Python. It combines classical quantitative strategies with modern deep learning ensemble models, regime-aware risk management, and a full-stack desktop/web GUI.
 
 ---
