@@ -1,0 +1,116 @@
+{
+ "loc": 355,
+ "defs": [
+  [
+   13,
+   "class NextGenFoundationConfig:"
+  ],
+  [
+   29,
+   "def normalized_sources(self) -> list[str]:"
+  ],
+  [
+   39,
+   "class NextGenFoundationFeatureService:"
+  ],
+  [
+   40,
+   "def __init__(self, config: NextGenFoundationConfig | None = None) -> None:"
+  ],
+  [
+   50,
+   "def provider_status(self) -> dict[str, str]:"
+  ],
+  [
+   53,
+   "def _resolve_device(self, raw: str) -> str:"
+  ],
+  [
+   61,
+   "def _freq_code(self, timeframe: str) -> int:"
+  ],
+  [
+   69,
+   "def _pandas_freq(self, timeframe: str) -> str:"
+  ],
+  [
+   95,
+   "def _anchor_positions(self, length: int) -> list[int]:"
+  ],
+  [
+   106,
+   "def _load_with_dtype(self, factory, model_path: str, dtype, **kwargs):"
+  ],
+  [
+   112,
+   "def _load_timesfm(self):"
+  ],
+  [
+   129,
+   "def _load_chronos(self):"
+  ],
+  [
+   144,
+   "def _load_chronos2(self):"
+  ],
+  [
+   159,
+   "def _load_moirai(self, timeframe: str):"
+  ],
+  [
+   182,
+   "def _normalize_signal(self, prediction: float, last_value: float, scale: float) -> float:"
+  ],
+  [
+   185,
+   "def _timesfm_features(self, context: np.ndarray, timeframe: str) -> tuple[float, float]:"
+  ],
+  [
+   201,
+   "def _chronos_features(self, context: np.ndarray) -> tuple[float, float]:"
+  ],
+  [
+   214,
+   "def _chronos2_features(self, context: np.ndarray, timeframe: str) -> tuple[float, float]:"
+  ],
+  [
+   255,
+   "def _moirai_features(self, context: np.ndarray, timeframe: str) -> tuple[float, float]:"
+  ],
+  [
+   266,
+   "def _neutral_external_features(self, source: str, context: np.ndarray, reason: str) -> tuple[float, float]:"
+  ],
+  [
+   271,
+   "def _timegpt_features(self, context: np.ndarray) -> tuple[float, float]:"
+  ],
+  [
+   278,
+   "def _ttm_features(self, context: np.ndarray) -> tuple[float, float]:"
+  ],
+  [
+   285,
+   "def build_feature_frame(self, frame: pd.DataFrame, timeframe: str | None = None) -> pd.DataFrame:"
+  ]
+ ],
+ "mentions_embed": 0,
+ "mentions_extract": 0,
+ "mentions_feature": 28,
+ "mentions_forecast": 24,
+ "mentions_predict": 38,
+ "mentions_encode": 0,
+ "mentions_batch": 1,
+ "model_ids": [
+  "chronos",
+  "chronos2",
+  "external_models/chronos-2",
+  "external_models/chronos-bolt-tiny",
+  "moirai",
+  "timesfm"
+ ],
+ "hf_cache_dir": "C:\\Users\\kindo\\.cache\\huggingface\\hub",
+ "hf_cached_models": [
+  "models--amazon--chronos-2"
+ ]
+}

@@ -10,7 +10,10 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from catboost import CatBoostClassifier
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:  # type-only; real import is lazy for faster cold start
+    from catboost import CatBoostClassifier
 from joblib import Parallel, delayed
 
 from config import FeatureSelectionConfig, GannResearchConfig, LayerToggleConfig
@@ -146,8 +149,9 @@ class CatBoostMetaModel:
         if resolved_task_type == "GPU":
             params["task_type"] = "GPU"
             params["devices"] = "0"
-        return CatBoostClassifier(**params)
+        from catboost import CatBoostClassifier  # lazy: avoids ~2.9s import at startup
 
+        return CatBoostClassifier(**params)
     @staticmethod
     def _chronological_holdout(
         x: pd.DataFrame,
@@ -368,20 +372,45 @@ class CatBoostMetaModel:
         signal_weight = df["signal_strength"].abs().fillna(0.0)
         return 1.0 + volatility_rank + signal_weight
 
+    def _reconcile_feature_columns(self, frame):
+        """Return the feature contract restricted to columns present in ``frame``.
+
+        ``self.feature_columns`` is a contract (``feature_pipeline.active_feature_columns``)
+        that may list columns whose builder group is disabled in the current run
+        (e.g. ``money_flow_stack`` -> ``mfi_14``/``obv``/``obv_roc_10``/``cci_20``).
+        Selecting them via ``df[cols]`` / ``dropna(subset=cols)`` raises a bare
+        ``KeyError`` that aborts the entire model-stack training. Drop such stale
+        columns so training proceeds on the columns that actually exist; the active
+        feature frame is the single source of truth.
+        """
+        columns = list(self.feature_columns or [])
+        if not columns:
+            return columns
+        present = [c for c in columns if c in frame.columns]
+        if len(present) != len(columns):
+            missing = [c for c in columns if c not in frame.columns]
+            self.logger.warning(
+                "Feature-contract drift: dropping %d stale column(s) absent from the "
+                "active feature frame so training can proceed: %s",
+                len(missing), missing,
+            )
+        return present
+
     def build_dataset(self, df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series, pd.Series]:
         frame = self.add_meta_features(df)
         frame = self.triple_barrier_labeling(frame)
-        self.meta_dataset_builder.feature_columns = self.feature_columns
+        _feature_columns = self._reconcile_feature_columns(frame)
+        self.meta_dataset_builder.feature_columns = _feature_columns
         if self.layer_toggles.enable_meta_labeling:
             artifacts = self.meta_dataset_builder.build(frame)
             return artifacts.features, artifacts.labels, artifacts.weights
         signal_rows = frame["primary_signal"] != 0
         dataset = frame.loc[signal_rows].copy()
-        dataset = dataset.dropna(subset=self.feature_columns + ["meta_label"])
+        dataset = dataset.dropna(subset=_feature_columns + ["meta_label"])
         if dataset.empty:
             return dataset, pd.Series(dtype=float), pd.Series(dtype=float)
         weights = self.sample_weights(dataset)
-        return dataset[self.feature_columns], dataset["meta_label"].astype(int), weights
+        return dataset[_feature_columns], dataset["meta_label"].astype(int), weights
 
     def _prepare_labeled_dataset(
         self, df: pd.DataFrame
@@ -399,7 +428,8 @@ class CatBoostMetaModel:
         """
         frame = self.add_meta_features(df)
         frame = self.triple_barrier_labeling(frame)
-        self.meta_dataset_builder.feature_columns = self.feature_columns
+        _feature_columns = self._reconcile_feature_columns(frame)
+        self.meta_dataset_builder.feature_columns = _feature_columns
         if "primary_signal" not in frame.columns:
             if "signal_strength" in frame.columns:
                 signal = pd.to_numeric(frame["signal_strength"], errors="coerce").fillna(0.0)
@@ -412,14 +442,14 @@ class CatBoostMetaModel:
                 frame["primary_signal"] = 1
         signal_rows = frame["primary_signal"] != 0
         dataset = frame.loc[signal_rows].copy()
-        dataset = dataset.dropna(subset=self.feature_columns + ["meta_label"])
+        dataset = dataset.dropna(subset=_feature_columns + ["meta_label"])
         if dataset.empty:
             return (
-                pd.DataFrame(columns=self.feature_columns),
+                pd.DataFrame(columns=_feature_columns),
                 pd.Series(dtype=int),
                 dataset,
             )
-        return dataset[self.feature_columns], dataset["meta_label"].astype(int), dataset
+        return dataset[_feature_columns], dataset["meta_label"].astype(int), dataset
 
     def purged_walk_forward_splits(self, sample_count: int) -> list[tuple[np.ndarray, np.ndarray]]:
         min_train = max(80, sample_count // 3)

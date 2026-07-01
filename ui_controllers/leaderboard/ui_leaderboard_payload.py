@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Callable
 
 import pandas as pd
+from ui_controllers.leaderboard.leaderboard_csv_cache import read_leaderboard_csv
 
 from stack_aliases import LEGACY_MAMBA_STYLE_FAMILY, MAMBA_STYLE_FAMILY, canonical_stack_family
 from ui_controllers.leaderboard.ui_leaderboard_formatting import (
@@ -38,7 +39,7 @@ def load_leaderboard_payload(
             "status": "Leaderboard files do not exist yet. Run training or backtests first.",
         }
 
-    frame = pd.read_csv(table_path)
+    frame = read_leaderboard_csv(table_path)
     filtered = frame.copy()
     if family_filter != "all" and "stack_family" in filtered.columns:
         filtered = filtered.loc[filtered["stack_family"].astype(str).map(canonical_stack_family) == family_filter]

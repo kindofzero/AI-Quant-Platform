@@ -11,24 +11,31 @@ htmlcov/
 # IDE / local assistants
 .vscode/
 .claude/
-.arbor/_intake/.arbor/tool_results/
+.arbor/
+.runtime/
 
 # Runtime / local state
-.runtime/
 runtime/
 _restore_points/
 logs/
 tmp/
+tmp5/
+tmp_cfg/
 cache/
 outputs/
+catboost_info/
+artifacts/
+reports/
+
+# Session / UI state (contains MT5 credentials)
 ui_session_state.json
+ui_session_state.json.bak*
 
 # Data, datasets, models, exports
 models/
 exports/
 data/
 datasets/
-catboost_info/
 external_models/
 external_model_envs/
 features/store/versions/*.json
@@ -37,6 +44,9 @@ research/reports/top_scenarios_smoke/
 research/reports/*.log
 research/leaderboards/*.csv
 research/leaderboards/*.json
+research/validation/*.json
+research/supervisor/latest_report.json
+research/diagnostics/
 
 # Local environments
 .wsl_mamba2_env/
@@ -51,3 +61,56 @@ mql4_lib_tmp*/
 
 # Local tools
 tools/Arbor/
+
+# Frontend dependencies
+web_ui/frontend/node_modules/
+
+# Environment files with local paths (keep .example versions)
+web_ui/.env
+web_ui/backend/.env
+
+# Config files with personal data (keep .example versions)
+config.json
+config.json.*
+config.backup_*.json
+config_m*_test.json
+config_xau_diag.json
+auto_backtest_config.json
+auto_backtest_config.json*
+
+# Settings presets with personal MT5 data
+settings_preset_*.json
+
+# Temporary config files
+tmpmgdo0i6i.json
+tmphd6c2g7y.json
+
+# Backtest sweep results (contains personal config references)
+backtest_sweep_results.csv
+m*_grid_results.csv
+mt5_*_sweep.csv
+monthly_backtest_results_*.csv
+
+# Backup and temp files
+*.bak
+*.bak_*
+*.backup_*
+*.with_*
+
+# Desktop-specific reports / diagnosis
+M0062_DIAGNOSIS.md
+SETUP_ON_NEW_PC.bat
+START_HERE.txt
+SCENARIOS_ANALYSIS.xlsx
+AI_Quant_Top_10_Model_Training_Roadmap.docx
+REPORT_TOP10_scenarios.md
+arbor_research_brief.md
+arbor_start.bat
+
+# Selected features (personal to training run)
+selected_features.json
+
+# MQL5 compiled artifacts
+institutional_engine/*.onnx
+institutional_engine/*.log
+institutional_engine/risk_state.json

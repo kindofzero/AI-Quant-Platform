@@ -1,0 +1,29 @@
+{
+ "ALL_IN_no_ML": {
+  "n": 7295,
+  "win_rate": 0.3652,
+  "EV_gross": 6.296e-05,
+  "ann_sharpe": 0.934,
+  "total_gross": 0.45932,
+  "EV_1bp": -3.704e-05,
+  "tot_1bp": -0.27018,
+  "EV_2bp": -0.00013704,
+  "tot_2bp": -0.99968,
+  "EV_3bp": -0.00023704,
+  "tot_3bp": -1.72918
+ },
+ "ALL_IN_pos_rate": 0.36518163125428377,
+ "ORACLE_winners_only": {
+  "n": 2664,
+  "win_rate": 1.0,
+  "EV_gross": 0.00302705,
+  "ann_sharpe": 33.843,
+  "total_gross": 8.06407,
+  "EV_1bp": 0.00292705,
+  "tot_1bp": 7.79767,
+  "EV_2bp": 0.00282705,
+  "tot_2bp": 7.53127,
+  "EV_3bp": 0.00272705,
+  "tot_3bp": 7.26487
+ }
+}

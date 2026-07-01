@@ -1,0 +1,21 @@
+### Bash_35f8b5239978.txt (100057 chars)
+  HEAD: D:\MT5_robot\017_CatBoost\backtester.py |  | D:\MT5_robot\017_CatBoost\config.py |  | D:\MT5_robot\017_CatBoost\data_lake.py |  | D:\MT5_robot\017_CatBoost\data_manager.py |  | D:\MT5_robot\017_CatBoost\feature_contract.py |  | D:\MT5_robot\017_CatBoost\fix_training_panel.py |  | D:\MT5_robot\017_CatBoost\fix_training_panel_v2.py |  | D:\MT5_robot\017_CatBoost\foundation_validation.py |  | D:\MT5_robot\017_CatBoost\layer_presets
+### Bash_a3ed7ba23f2e.txt (100059 chars)
+  HEAD: .runtime\backtest_parity_audit.py:54:        validation_mode = _text(row.get("backtest_validation_mode")) or "unknown" | .runtime\backtest_parity_audit.py:55:        if "backtest" in run_type and trades <= 0: | .runtime\backtest_parity_audit.py:77:        if run_type == "python_backtest" and validation_mode == "research_refit": | .runtime\backtest_parity_audit.py:90:        if "backtest" in run_type and
+### Read_0a84ec71c3f5.txt (37804 chars)
+  READ-HEAD: 1	from __future__ import annotations | 2	 | 3	import json | 4	import os | 5	import re | 6	from dataclasses import asdict, dataclass, field | 7	from pathlib import Path | 8	 | 9	from stack_aliases import canonical_stack_family | 10	 | 11	 | 12	# Resolve installation paths without hardcoding an absolute drive layout. | 13	# 
+    contains: MT5Credentials
+    contains: class 
+    contains: config
+    contains: director
+    contains: mamba
+### Read_74c930e6aaa7.txt (91353 chars)
+  READ-HEAD: 1	from __future__ import annotations | 2	 | 3	import argparse | 4	from copy import deepcopy | 5	from datetime import date | 6	import json | 7	import logging | 8	import os | 9	import shutil | 10	import sys | 11	from pathlib import Path | 12	from threading import Event | 13	 | 14	ROOT_DIR = Path(__file__).resolve().parent | 15	i
+    contains: MT5Credentials
+    contains: class 
+    contains: ROOT_DIR
+    contains: SignalEngine
+    contains: def main
+    contains: config
+    contains: director
+    contains: mamba

@@ -1,8 +1,0 @@
-{
-  "schema_version": "defer_mutating_jobs_for_cleanroom_v1",
-  "action": "defer",
-  "dry_run": true,
-  "scanned": 167,
-  "changed_count": 0,
-  "changed": []
-}

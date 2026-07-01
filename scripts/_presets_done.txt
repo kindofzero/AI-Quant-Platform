@@ -1,0 +1,4 @@
+WROTE settings_preset_m0063_xauusd_m12_c55.json  (from decision_M0063_evoff_c55_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M12_20251101_20260201_20260626T195034.json)
+   M0063 XAUUSD M12 (mamba2_ssd_lab) — optimized. Backtest 2025-11-01..2026-02-01, deposit $500: 47 trades, win 61.7%, net $970.82, profit factor 4.28, max DD 9.2%, expectancy 20.66, score 82.55, quality=healthy. Settings: confidence 0.55 + auto lot.
+WROTE settings_preset_m0063_xauusd_m12_c50.json  (from decision_M0063_evoff_c50_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M12_20251101_20260201_20260626T194923.json)
+   M0063 XAUUSD M12 (mamba2_ssd_lab) — optimized. Backtest 2025-11-01..2026-02-01, deposit $500: 89 trades, win 57.3%, net $698.54, profit factor 2.06, max DD 18.3%, expectancy 7.85, score 69.65, quality=healthy. Settings: confidence 0.50 + auto lot.

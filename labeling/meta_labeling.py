@@ -35,7 +35,8 @@ class MetaLabelingDatasetBuilder:
                 frame["primary_signal"] = 1
         signal_rows = frame["primary_signal"] != 0
         dataset = frame.loc[signal_rows].copy()
-        dataset = dataset.dropna(subset=self.feature_columns + ["meta_label"])
+        present_features = [c for c in self.feature_columns if c in dataset.columns]
+        dataset = dataset.dropna(subset=present_features + ["meta_label"])
         if dataset.empty:
             return MetaLabelingArtifacts(
                 features=pd.DataFrame(columns=self.feature_columns),
@@ -43,7 +44,7 @@ class MetaLabelingDatasetBuilder:
                 weights=pd.Series(dtype=float),
             )
         return MetaLabelingArtifacts(
-            features=dataset[self.feature_columns],
+            features=dataset.reindex(columns=self.feature_columns, fill_value=0.0),
             labels=dataset["meta_label"].astype(int),
             weights=self.sample_weights(dataset),
         )

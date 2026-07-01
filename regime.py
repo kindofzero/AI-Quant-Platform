@@ -7,7 +7,10 @@ import pandas as pd
 class RegimeDetector:
     def detect(self, df: pd.DataFrame) -> pd.DataFrame:
         frame = df.copy()
-        volatility = frame["volatility_20"].bfill()
+        # Do not use bfill here: backward filling can leak future volatility
+        # values into earlier bars. Keep the regime detector causal for
+        # backtests, walk-forward validation and live inference.
+        volatility = frame["volatility_20"].ffill()
         vol_high = volatility.rolling(200, min_periods=20).quantile(0.75)
         trend = frame["trend_strength"].abs()
 

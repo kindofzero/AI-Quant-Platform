@@ -759,6 +759,9 @@ class Backtester:
             trade_record.update(entry_context)
         trades.append(trade_record)
         curve.append({"time": exit_time, "equity": equity, "drawdown": drawdown})
+        trade_day = exit_time.date() if hasattr(exit_time, "date") else None
+        if trade_day is not None:
+            self.risk_manager.record_trade_result(trade_day, pnl)
         return equity, peak
 
     def _simulate(self, symbol: str, frame: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -948,6 +951,17 @@ class Backtester:
                                 units = risk_amount / stop_distance
                                 lot_size = units / self.contract_size if self.contract_size > 0 else 0.0
                         commission = lot_size * self.commission_per_lot
+                        if (
+                            not np.isfinite(lot_size)
+                            or not np.isfinite(units)
+                            or float(lot_size) <= 0.0
+                            or float(units) <= 0.0
+                            or not np.isfinite(float(protection.stop_loss))
+                            or not np.isfinite(float(protection.take_profit))
+                            or float(protection.stop_loss) == 0.0
+                            or float(protection.take_profit) == 0.0
+                        ):
+                            continue
                         open_trade = {
                             "entry_time": bar_time,
                             "entry_price": entry_price,
@@ -1136,6 +1150,18 @@ class Backtester:
                 risk_amount = equity * self.risk_manager.risk_per_trade * max(0.10, float(risk_multiplier))
                 units = risk_amount / stop_distance
                 lot_size = units / self.contract_size if self.contract_size > 0 else 0.0
+
+        if (
+            not np.isfinite(lot_size)
+            or not np.isfinite(units)
+            or float(lot_size) <= 0.0
+            or float(units) <= 0.0
+            or not np.isfinite(float(protection.stop_loss))
+            or not np.isfinite(float(protection.take_profit))
+            or float(protection.stop_loss) == 0.0
+            or float(protection.take_profit) == 0.0
+        ):
+            return None
 
         self.risk_manager.register_trade(trade_day)
         return {
@@ -1431,7 +1457,14 @@ class Backtester:
 
     def _signal_replay_trades(self, symbol: str, frame: pd.DataFrame, prefix: str) -> pd.DataFrame:
         signal = pd.to_numeric(frame.get("final_signal"), errors="coerce").fillna(0).astype(int).shift(1).fillna(0).astype(int)
-        close = pd.to_numeric(frame["close"], errors="coerce").astype(float).ffill()  # causal: ffill only (no look-ahead bfill)
+        close = pd.to_numeric(frame["close"], errors="coerce").astype(float).ffill()
+        high = pd.to_numeric(frame.get("high", frame.get("close")), errors="coerce").astype(float).ffill()
+        low = pd.to_numeric(frame.get("low", frame.get("close")), errors="coerce").astype(float).ffill()
+        atr = pd.to_numeric(frame.get("atr"), errors="coerce").astype(float).ffill().fillna(0.0)
+        market_regime = frame.get("market_regime", pd.Series("neutral", index=frame.index)).fillna("neutral")
+        model_confidence_s = pd.to_numeric(frame.get("model_confidence", 0.5), errors="coerce").fillna(0.5)
+        model_agreement_s = pd.to_numeric(frame.get("model_agreement", 0.5), errors="coerce").fillna(0.5)
+        model_profile_s = frame.get("model_profile", pd.Series("default", index=frame.index)).fillna("default")
         size = self._vectorbt_size_series(frame).replace([np.inf, -np.inf], np.nan).fillna(0.0)
         trades: list[dict[str, float | str]] = []
         open_trade: dict[str, float | int | pd.Timestamp] | None = None
@@ -1439,9 +1472,114 @@ class Backtester:
         for timestamp, signal_value in signal.items():
             side = int(signal_value)
             price = float(close.loc[timestamp])
-            should_close_flat = self.close_on_flat_signal and side == 0
-            should_close_flip = side != 0 and side != int(open_trade["side"]) if open_trade is not None else False
-            if open_trade is not None and (should_close_flat or should_close_flip):
+            bar_high = float(high.loc[timestamp]) if timestamp in high.index else price
+            bar_low = float(low.loc[timestamp]) if timestamp in low.index else price
+            if open_trade is not None:
+                trade_side = int(open_trade["side"])
+                sl = float(open_trade.get("sl", 0.0))
+                tp = float(open_trade.get("tp", 0.0))
+                exit_price = None
+                exit_reason = None
+                if trade_side > 0:
+                    if sl > 0 and bar_low <= sl:
+                        exit_price = sl
+                        exit_reason = "stop_loss"
+                    elif tp > 0 and bar_high >= tp:
+                        exit_price = tp
+                        exit_reason = "take_profit"
+                else:
+                    if sl > 0 and bar_high >= sl:
+                        exit_price = sl
+                        exit_reason = "stop_loss"
+                    elif tp > 0 and bar_low <= tp:
+                        exit_price = tp
+                        exit_reason = "take_profit"
+                if exit_price is not None:
+                    pnl = trade_side * (exit_price - float(open_trade["entry_price"])) * float(open_trade["units"])
+                    equity += pnl
+                    trade_record = {
+                        "symbol": symbol,
+                        "entry_time": open_trade["entry_time"],
+                        "exit_time": timestamp,
+                        "side": "BUY" if trade_side > 0 else "SELL",
+                        "entry_price": float(open_trade["entry_price"]),
+                        "exit_price": exit_price,
+                        "stop_loss": float(open_trade.get("sl", 0.0)),
+                        "take_profit": float(open_trade.get("tp", 0.0)),
+                        "lot_size": float(open_trade["units"]) / float(self.contract_size) if self.contract_size > 0 else 0.0,
+                        "units": float(open_trade["units"]),
+                        "entry_spread_points": 0.0,
+                        "commission": 0.0,
+                        "pnl": pnl,
+                        "equity": equity,
+                        "exit_reason": f"{prefix}_{exit_reason}",
+                    }
+                    entry_context = open_trade.get("entry_context", {})
+                    if isinstance(entry_context, dict):
+                        trade_record.update(entry_context)
+                    trades.append(trade_record)
+                    open_trade = None
+            if open_trade is not None:
+                should_close_flat = self.close_on_flat_signal and side == 0
+                should_close_flip = side != 0 and side != int(open_trade["side"])
+                if should_close_flat or should_close_flip:
+                    trade_side = int(open_trade["side"])
+                    pnl = trade_side * (price - float(open_trade["entry_price"])) * float(open_trade["units"])
+                    equity += pnl
+                    trade_record = {
+                        "symbol": symbol,
+                        "entry_time": open_trade["entry_time"],
+                        "exit_time": timestamp,
+                        "side": "BUY" if trade_side > 0 else "SELL",
+                        "entry_price": float(open_trade["entry_price"]),
+                        "exit_price": price,
+                        "stop_loss": float(open_trade.get("sl", 0.0)),
+                        "take_profit": float(open_trade.get("tp", 0.0)),
+                        "lot_size": float(open_trade["units"]) / float(self.contract_size) if self.contract_size > 0 else 0.0,
+                        "units": float(open_trade["units"]),
+                        "entry_spread_points": 0.0,
+                        "commission": 0.0,
+                        "pnl": pnl,
+                        "equity": equity,
+                        "exit_reason": f"{prefix}_signal_exit",
+                    }
+                    entry_context = open_trade.get("entry_context", {})
+                    if isinstance(entry_context, dict):
+                        trade_record.update(entry_context)
+                    trades.append(trade_record)
+                    open_trade = None
+            if open_trade is None and side != 0:
+                bar_atr = float(atr.loc[timestamp]) if timestamp in atr.index else 0.0
+                entry_price = price
+                sl_val = 0.0
+                tp_val = 0.0
+                if bar_atr > 0:
+                    try:
+                        protection = self.risk_manager.initial_protection(
+                            side,
+                            entry_price,
+                            bar_atr,
+                            str(market_regime.loc[timestamp]) if timestamp in market_regime.index else "neutral",
+                            model_profile=str(model_profile_s.loc[timestamp]) if timestamp in model_profile_s.index else "default",
+                            model_confidence=float(model_confidence_s.loc[timestamp]) if timestamp in model_confidence_s.index else 0.5,
+                            model_agreement=float(model_agreement_s.loc[timestamp]) if timestamp in model_agreement_s.index else 0.5,
+                        )
+                        sl_val = float(protection.stop_loss)
+                        tp_val = float(protection.take_profit)
+                    except Exception:
+                        pass
+                open_trade = {
+                    "entry_time": timestamp,
+                    "entry_price": entry_price,
+                    "side": side,
+                    "units": float(size.loc[timestamp]),
+                    "sl": sl_val,
+                    "tp": tp_val,
+                    "entry_context": self._entry_context(frame.loc[timestamp] if timestamp in frame.index else None),
+                }
+            if open_trade is not None and self.close_open_positions_at_end and signal.index[-1] == timestamp:
+                timestamp = frame.index[-1]
+                price = float(close.iloc[-1])
                 trade_side = int(open_trade["side"])
                 pnl = trade_side * (price - float(open_trade["entry_price"])) * float(open_trade["units"])
                 equity += pnl
@@ -1452,57 +1590,22 @@ class Backtester:
                     "side": "BUY" if trade_side > 0 else "SELL",
                     "entry_price": float(open_trade["entry_price"]),
                     "exit_price": price,
-                    "stop_loss": 0.0,
-                    "take_profit": 0.0,
+                    "stop_loss": float(open_trade.get("sl", 0.0)),
+                    "take_profit": float(open_trade.get("tp", 0.0)),
                     "lot_size": float(open_trade["units"]) / float(self.contract_size) if self.contract_size > 0 else 0.0,
                     "units": float(open_trade["units"]),
                     "entry_spread_points": 0.0,
                     "commission": 0.0,
                     "pnl": pnl,
                     "equity": equity,
-                    "exit_reason": f"{prefix}_signal_exit",
+                    "exit_reason": f"{prefix}_end_of_test",
                 }
                 entry_context = open_trade.get("entry_context", {})
                 if isinstance(entry_context, dict):
                     trade_record.update(entry_context)
                 trades.append(trade_record)
                 open_trade = None
-            if open_trade is None and side != 0:
-                open_trade = {
-                    "entry_time": timestamp,
-                    "entry_price": price,
-                    "side": side,
-                    "units": float(size.loc[timestamp]),
-                    "entry_context": self._entry_context(frame.loc[timestamp] if timestamp in frame.index else None),
-                }
-        if open_trade is not None and self.close_open_positions_at_end:
-            timestamp = frame.index[-1]
-            price = float(close.iloc[-1])
-            trade_side = int(open_trade["side"])
-            pnl = trade_side * (price - float(open_trade["entry_price"])) * float(open_trade["units"])
-            equity += pnl
-            trade_record = {
-                "symbol": symbol,
-                "entry_time": open_trade["entry_time"],
-                "exit_time": timestamp,
-                "side": "BUY" if trade_side > 0 else "SELL",
-                "entry_price": float(open_trade["entry_price"]),
-                "exit_price": price,
-                "stop_loss": 0.0,
-                "take_profit": 0.0,
-                "lot_size": float(open_trade["units"]) / float(self.contract_size) if self.contract_size > 0 else 0.0,
-                "units": float(open_trade["units"]),
-                "entry_spread_points": 0.0,
-                "commission": 0.0,
-                "pnl": pnl,
-                "equity": equity,
-                "exit_reason": f"{prefix}_end_of_test",
-            }
-            entry_context = open_trade.get("entry_context", {})
-            if isinstance(entry_context, dict):
-                trade_record.update(entry_context)
-            trades.append(trade_record)
-        return pd.DataFrame(trades)
+        return pd.DataFrame(trades) if trades else pd.DataFrame()
 
     def _equity_curve_timestamp(self, value: object) -> pd.Timestamp:
         timestamp = pd.Timestamp(value)

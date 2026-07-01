@@ -1,0 +1,110 @@
+############################################################
+# coordinator\tools\git_ops.py  (562 lines)
+############################################################
+  46| def _parse_eval_json(eval_output: str) -> dict[str, Any] | None:
+ 244| def _kill_process_tree(proc: asyncio.subprocess.Process, sig: int) -> None:
+ 259| def _is_transient_eval_failure(output: str) -> bool:
+ 277| def _eval_retry_delay(attempt: int, base_delay: float, max_delay: float) -> float:
+ 282| class GitMergeBranchTool(Tool):
+ 342| def __init__(self, *, cwd: str, config: "CoordinatorConfig", tree: "IdeaTree", provider: "LLMProvide
+############################################################
+# coordinator\convergence.py  (363 lines)
+############################################################
+  24| class ConvergenceConfig(BaseModel):
+  44| def from_dict(cls, data: dict[str, Any]) -> ConvergenceConfig:
+  50| class ConvergenceSignal:
+  62| class ConvergenceState:
+  72| class ConvergenceDetector:
+  82| def __init__(self, tree: IdeaTree, config: ConvergenceConfig):
+  88| def on_experiment_complete(self, node_id: str) -> ConvergenceSignal | None:
+ 145| def _rebuild_state(self) -> None:
+ 182| def _is_meaningful_improvement(self, score: float, trunk_score: float) -> bool:
+ 200| def _compute_velocity(self) -> float:
+ 240| def _find_exhausted_parents(self) -> list[str]:
+ 275| def _build_reason(self, consecutive: int, trunk_score: float, velocity: float) -> str:
+ 284| def _get_suggestions(self, level: str, exhausted: list[str]) -> list[str]:
+ 306| def format_intervention(self, signal: ConvergenceSignal) -> str:
+ 344| def write_stop_signal(self, workspace_dir: str | None = None) -> None:
+############################################################
+# core\experiment.py  (283 lines)
+############################################################
+  41| def _slugify(text: str, max_len: int = 50) -> str:
+  68| class GitManager:
+  75| def __init__(
+ 208| class ExperimentTracker:
+ 214| def __init__(self, log_dir: Path):
+ 221| def _load_existing(self) -> None:
+ 233| def log_iteration(
+ 262| def get_summary(self) -> str:
+
+
+===== git_ops.py: lines mentioning merge/trunk/main/worktree =====
+  27| _PROTECTED_BRANCHES = frozenset({"main", "master"})
+  80| "The score should be the main accuracy/performance metric as a percentage "
+ 109| async def _run_eval_in_worktree(
+ 122| """Run eval_cmd_test on source_branch in a temporary worktree.
+ 130| worktree_base = Path(tempfile.gettempdir()) / f"merge-eval-worktrees-{os.getuid()}"
+ 133| dir_name = source_branch.replace("/", "__").replace(".", "_")
+ 139| await _run_git(f"git worktree remove --force {shlex.quote(str(worktree_path))}", cwd)
+ 145| f"git worktree add --detach {shlex.quote(str(worktree_path))} {shlex.quote(source_branch)}",
+ 149| return None, f"Failed to create eval worktree: {out}", None
+ 152| cmd = eval_cmd_test.replace("{cwd}", str(worktree_path)).replace("{node_id}", node_id)
+ 154| log.info("Running B_test in worktree %s: %s", worktree_path, cmd)
+ 212| await _run_git(f"git worktree remove --force {shlex.quote(str(worktree_path))}", cwd)
+ 283| """Merge a verified experiment branch into the trunk branch.
+ 292| name = "GitMergeBranch"
+ 294| "Merge a verified experiment branch into the trunk branch.\n\n"
+ 295| "This tool AUTOMATICALLY runs eval_cmd_test on the source branch in "
+ 296| "an isolated worktree to independently verify the experiment score "
+ 299| "1. Create a temporary worktree for the source branch\n"
+ 301| "3. Verify the score meets the merge threshold\n"
+ 302| "4. Merge with --no-ff if the score passes\n\n"
+ 303| "Merging into main/master is not allowed — "
+ 304| "always merge into the working trunk branch."
+ 309| "source_branch": {
+ 311| "description": "The experiment branch to merge from.",
+ 313| "target_branch": {
+ 316| "The target branch to merge into. "
+ 317| "Defaults to the configured trunk branch. "
+ 318| "Cannot be 'main' or 'master'."
+ 323| "description": "The idea node ID being merged (for commit message).",
+ 335| "description": "Custom merge commit message. Auto-generated if not provided.",
+ 338| "required": ["source_branch", "node_id"],
+ 349| source_branch: str = kwargs["source_branch"]
+ 354| f"coordinator: merge {node_id} from {source_branch}",
+ 359| kwargs.get("target_branch") or self._config.trunk_branch
+ 363| "Error: No target branch specified and no trunk_branch is configured. "
+ 364| "Set --trunk-branch when launching the coordinator, or pass target_branch explicitly."
+ 368| f"Error: Refusing to merge into protected branch '{target_branch}'. "
+ 369| f"Merges must go into the working trunk branch, not main/master. "
+ 370| f"The configured trunk branch is: {self._config.trunk_branch or '(not set)'}."
+ 377| log.info("Auto-running B_test for node %s on branch %s", node_id, source_branch)
+ 404| f"Error: B_test evaluation failed on branch {source_branch}. "
+ 405| f"Merge rejected.\n\nDetails:\n{eval_detail}"
+ 431| self._tree.meta.get("test_trunk_score")
+ 441| f"current test trunk score ({test_trunk_score:.1f}%) with direction={direction}. "
+ 442| f"Merge rejected — the experiment must improve over the current trunk "
+ 451| "Test improvement (%.1f%%) is below merge_threshold (%.1f%%) for node %s, "
+ 452| "but proceeding as test_score (%.1f%%) >= test_trunk_score (%.1f%%).",
+ 467| f"git diff --name-only {shlex.quote(target_branch)}...{shlex.quote(source_branch)}",
+ 476| f"Merge rejected: branch modifies protected path '{f}' "
+ 484| check_cmd = f"git show {shlex.quote(source_branch)}:{shlex.quote(output)}"
+ 488| f"Merge rejected: required output '{output}' not found on "
+ 489| f"branch {source_branch}. The branch must produce all "
+ 494| current, _ = await _run_git("git branch --show-current", self.cwd)
+ 497| out, rc = await _run_git(f"git rev-parse --verify {shlex.quote(source_branch)}", self.cwd)
+ 499| return f"Error: Source branch {source_branch!r} does not exist."
+ 502| out, rc = await _run_git(f"git checkout {shlex.quote(target_branch)}", self.cwd)
+ 504| return f"Error: Could not checkout target branch {target_branch!r}: {out}"
+ 508| f"git merge --no-ff -m {shlex.quote(commit_message)} {shlex.quote(source_branch)}",
+ 515| await _run_git("git merge --abort", self.cwd)
+ 519| f"Error: Merge conflict when merging {source_branch} into {target_branch}.\n"
+ 520| f"Merge aborted. Details:\n{out}\n\n"
+ 525| merge_hash, _ = await _run_git("git rev-parse --short HEAD", self.cwd)
+ 528| trunk_log, _ = await _run_git("git log --oneline -3", self.cwd)
+ 536| f"Successfully merged {source_branch} into {target_branch}.\n"
+ 537| f"  Merge commit: {merge_hash}\n"
+ 540| f"  Recent trunk commits:\n{trunk_log}\n\n"
+ 541| f"IMPORTANT: Update test_trunk_score via TreeSetMeta to {test_score} "
+ 542| f"(the verified test score) and set the node status to 'merged'."
+ 560| log.info("Merge complete: %s -> %s (%s)", source_branch, target_branch, merge_hash)

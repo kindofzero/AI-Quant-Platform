@@ -15,7 +15,7 @@ from strategies import _rsi, _true_range, _zscore
 
 
 def _safe_ratio(numerator: pd.Series, denominator: pd.Series) -> pd.Series:
-    return numerator / denominator.replace(0, np.nan)
+    return (numerator / denominator.replace(0, np.nan)).replace([np.inf, -np.inf], np.nan)
 
 
 def _numeric(frame: pd.DataFrame, column: str, default: float = 0.0) -> pd.Series:
@@ -336,7 +336,14 @@ def _calendar_session_stack(frame: pd.DataFrame) -> pd.DataFrame:
     index = pd.DatetimeIndex(frame.index)
     day_of_week = pd.Series(index.dayofweek, index=frame.index, dtype=float)
     hour = pd.Series(index.hour, index=frame.index, dtype=float)
+    minute = pd.Series(index.minute, index=frame.index, dtype=float)
+    month = pd.Series(index.month, index=frame.index, dtype=float)
     week_of_year = pd.Series(index.isocalendar().week.astype(int), index=frame.index, dtype=float)
+    # Trading session windows (UTC hours)
+    session_asia = ((hour >= 0) & (hour < 9)).astype(float)
+    session_europe = ((hour >= 7) & (hour < 16)).astype(float)
+    session_us = ((hour >= 13) & (hour < 22)).astype(float)
+    session_overlap = (session_europe * session_us).clip(0.0, 1.0)
     calendar_features = pd.DataFrame(
         {
             "day_of_week": day_of_week,
@@ -345,8 +352,16 @@ def _calendar_session_stack(frame: pd.DataFrame) -> pd.DataFrame:
             "hour": hour,
             "hour_sin": np.sin(2 * np.pi * hour / 24.0),
             "hour_cos": np.cos(2 * np.pi * hour / 24.0),
+            "minute_sin": np.sin(2 * np.pi * minute / 60.0),
+            "minute_cos": np.cos(2 * np.pi * minute / 60.0),
+            "month_sin": np.sin(2 * np.pi * (month - 1) / 12.0),
+            "month_cos": np.cos(2 * np.pi * (month - 1) / 12.0),
             "week_of_year_sin": np.sin(2 * np.pi * week_of_year / 52.0),
             "week_of_year_cos": np.cos(2 * np.pi * week_of_year / 52.0),
+            "session_asia": session_asia,
+            "session_europe": session_europe,
+            "session_us": session_us,
+            "session_overlap": session_overlap,
         },
         index=frame.index,
     )
@@ -364,7 +379,7 @@ def _microstructure_stack(frame: pd.DataFrame) -> pd.DataFrame:
             "close_to_vwap_bar": _safe_ratio(frame["close"] - vwap_bar, frame["atr"]),
         },
         index=frame.index,
-    )
+    ).replace([np.inf, -np.inf], np.nan).fillna(0.0)
     return pd.concat([frame, micro_features], axis=1)
 
 
@@ -1215,7 +1230,7 @@ def get_default_feature_builders() -> list[FeatureBuilderSpec]:
         FeatureBuilderSpec(
             key="calendar_session_stack",
             title="Calendar and Sessions",
-            description="Day-of-week, hour cyclic encoding.",
+            description="Day-of-week, hour, minute and month cyclic encoding plus Asia/Europe/US session flags.",
             columns=(
                 "day_of_week",
                 "day_of_week_sin",
@@ -1223,10 +1238,63 @@ def get_default_feature_builders() -> list[FeatureBuilderSpec]:
                 "hour",
                 "hour_sin",
                 "hour_cos",
+                "minute_sin",
+                "minute_cos",
+                "month_sin",
+                "month_cos",
                 "week_of_year_sin",
                 "week_of_year_cos",
+                "session_asia",
+                "session_europe",
+                "session_us",
+                "session_overlap",
             ),
             apply=_calendar_session_stack,
+        ),
+        FeatureBuilderSpec(
+            key="distribution_stack",
+            title="Return Distribution",
+            description="Rolling skewness and kurtosis of 1-bar return.",
+            columns=("rolling_skew_20", "rolling_kurt_20"),
+            apply=_distribution_stack,
+        ),
+        FeatureBuilderSpec(
+            key="swing_anchored_vwap_stack",
+            title="Swing Anchored VWAP",
+            description="Dynamic swing-anchored VWAP distance, slope, residual z-score, direction, flip, anchor age and adaptive parameters.",
+            columns=(
+                "swing_vwap_distance_atr",
+                "swing_vwap_slope_atr",
+                "swing_vwap_residual_z_50",
+                "swing_vwap_dir",
+                "swing_vwap_flip",
+                "swing_vwap_anchor_age",
+                "swing_vwap_anchor_distance_atr",
+                "swing_vwap_alpha",
+                "swing_vwap_apt",
+                "swing_vwap_vol_ratio",
+                "swing_vwap_above",
+                "swing_vwap_pressure",
+            ),
+            apply=_swing_anchored_vwap_stack,
+        ),
+        FeatureBuilderSpec(
+            key="kalman_filter_stack",
+            title="Kalman Filter",
+            description="Adaptive 1-D Kalman filter denoised price features: filtered price, slope, residual, gain, noise ratio, smoothness, trend state and confidence.",
+            columns=(
+                "kalman_price_atr",
+                "kalman_slope",
+                "kalman_slope_atr",
+                "kalman_residual",
+                "kalman_residual_atr",
+                "kalman_gain",
+                "kalman_noise_ratio",
+                "kalman_smoothness",
+                "kalman_trend_state",
+                "kalman_trend_confidence",
+            ),
+            apply=_kalman_filter_stack,
         ),
         FeatureBuilderSpec(
             key="microstructure_stack",

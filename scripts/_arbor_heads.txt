@@ -1,0 +1,174 @@
+
+======================================================================
+FILE: Bash_35f8b5239978.txt  (100057 chars)
+======================================================================
+---- HEAD (1400 chars) ----
+D:\MT5_robot\017_CatBoost\backtester.py
+
+D:\MT5_robot\017_CatBoost\config.py
+
+D:\MT5_robot\017_CatBoost\data_lake.py
+
+D:\MT5_robot\017_CatBoost\data_manager.py
+
+D:\MT5_robot\017_CatBoost\feature_contract.py
+
+D:\MT5_robot\017_CatBoost\fix_training_panel.py
+
+D:\MT5_robot\017_CatBoost\fix_training_panel_v2.py
+
+D:\MT5_robot\017_CatBoost\foundation_validation.py
+
+D:\MT5_robot\017_CatBoost\layer_presets.py
+
+D:\MT5_robot\017_CatBoost\main.py
+
+D:\MT5_robot\017_CatBoost\ml_model.py
+
+D:\MT5_robot\017_CatBoost\model_artifact_health.py
+
+D:\MT5_robot\017_CatBoost\model_compatibility.py
+
+D:\MT5_robot\017_CatBoost\mt5_connector.py
+
+D:\MT5_robot\017_CatBoost\mt5_tester.py
+
+D:\MT5_robot\017_CatBoost\performance_metrics.py
+
+D:\MT5_robot\017_CatBoost\performance_score.py
+
+D:\MT5_robot\017_CatBoost\quality_gates.py
+
+D:\MT5_robot\017_CatBoost\regime.py
+
+D:\MT5_robot\017_CatBoost\resource_profiles.py
+
+D:\MT5_robot\017_CatBoost\risk_manager.py
+
+D:\MT5_robot\017_CatBoost\signal_engine.py
+
+D:\MT5_robot\017_CatBoost\stack_aliases.py
+
+D:\MT5_robot\017_CatBoost\strategies.py
+
+D:\MT5_robot\017_CatBoost\test_apis.py
+
+D:\MT5_robot\017_CatBoost\test_litellm.py
+
+D:\MT5_robot\017_CatBoost\trade_manager.py
+
+D:\MT5_robot\017_CatBoost\training_fingerprint.py
+
+D:\MT5_robot\017_CatBoost\ui.py
+
+D:\MT5_robot\017_CatBoost\ui_leaderboard_controller.py
+
+D:\MT5_robot\017_CatBoost\ui_leaderboard_delete.py
+
+D:\MT5_robot\017
+
+======================================================================
+FILE: Bash_a3ed7ba23f2e.txt  (100059 chars)
+======================================================================
+---- HEAD (1400 chars) ----
+.runtime\backtest_parity_audit.py:54:        validation_mode = _text(row.get("backtest_validation_mode")) or "unknown"
+.runtime\backtest_parity_audit.py:55:        if "backtest" in run_type and trades <= 0:
+.runtime\backtest_parity_audit.py:77:        if run_type == "python_backtest" and validation_mode == "research_refit":
+.runtime\backtest_parity_audit.py:90:        if "backtest" in run_type and trades > 0 and score <= 0 and abs(net_pnl) < 1e-9:
+.runtime\backtest_parity_audit.py:116:    out = ROOT / ".runtime" / "audits" / "backtest_parity_audit_latest.json"
+.runtime\locked_protocol_validate_candidates.py:118:    config.backtest_engine = "custom_event"
+.runtime\locked_protocol_validate_candidates.py:119:    config.backtest_execution_mode = "m1_replay"
+.runtime\locked_protocol_validate_candidates.py:120:    config.backtest_execution_timeframe = "M1"
+.runtime\locked_protocol_validate_candidates.py:121:    config.backtest_allow_walk_forward_refit = False
+.runtime\locked_protocol_validate_candidates.py:122:    config.backtest_forward_mode = False
+.runtime\locked_protocol_validate_candidates.py:123:    config.backtest_mt5_parity_mode = True
+.runtime\locked_protocol_validate_candidates.py:124:    config.backtest_close_on_flat_signal = False
+.runtime\locked_protocol_validate_candidates.py:234:            config.backtest_start_date = str(candidate.get("test_start_date") or "")
+.runti
+
+======================================================================
+FILE: Read_0a84ec71c3f5.txt  (37804 chars)
+======================================================================
+---- HEAD (1400 chars) ----
+1	from __future__ import annotations
+2	
+3	import json
+4	import os
+5	import re
+6	from dataclasses import asdict, dataclass, field
+7	from pathlib import Path
+8	
+9	from stack_aliases import canonical_stack_family
+10	
+11	
+12	# Resolve installation paths without hardcoding an absolute drive layout.
+13	# Priority: explicit environment variable -> path relative to the MT5 robot root.
+14	# MT5_ROBOT_ROOT defaults to the parent of this repository (e.g. ``D:\MT5_robot``),
+15	# which keeps existing single-machine setups working while remaining portable.
+16	_REPO_ROOT = Path(__file__).resolve().parent
+17	_MT5_ROOT = Path(os.getenv("MT5_ROBOT_ROOT", str(_REPO_ROOT.parent)))
+18	
+19	
+20	def _default_terminal_path() -> str:
+21	    return os.getenv("MT5_TERMINAL_PATH") or str(_MT5_ROOT / "FPMarketsPortable" / "terminal64.exe")
+22	
+23	
+24	def _default_password_file() -> str:
+25	    return os.getenv("MT5_PASSWORD_FILE") or str(_MT5_ROOT / "FPMarketsPortable" / "password.txt")
+26	
+27	
+28	def _default_external_model_env_root() -> str:
+29	    return os.getenv("MT5_EXTERNAL_MODEL_ENV_ROOT") or str(_MT5_ROOT / "00__Forecasting Plus" / ".model_envs")
+30	
+31	
+32	PASSWORD_PATTERNS = {
+33	    "login": r"(?:логін|login)\s+(\d+)",
+34	    "password": r"(?:пасворд|password)\s+([^\r\n]+)",
+35	    "server": r"(?:сервер|server)\s+([^\r\n]+)",
+36	}
+37	
+38	
+39	@dataclass(slots=True)
+40	class MT5Credentials:
+41	   
+
+======================================================================
+FILE: Read_74c930e6aaa7.txt  (91353 chars)
+======================================================================
+---- HEAD (1400 chars) ----
+1	from __future__ import annotations
+2	
+3	import argparse
+4	from copy import deepcopy
+5	from datetime import date
+6	import json
+7	import logging
+8	import os
+9	import shutil
+10	import sys
+11	from pathlib import Path
+12	from threading import Event
+13	
+14	ROOT_DIR = Path(__file__).resolve().parent
+15	if str(ROOT_DIR) not in sys.path:
+16	    sys.path.insert(0, str(ROOT_DIR))
+17	
+18	from runtime.bootstrap import acquire_ui_single_instance_mutex, setup_environment
+19	
+20	setup_environment(ROOT_DIR)
+21	
+22	import numpy as np
+23	import pandas as pd
+24	
+25	from runtime.app_container import build_app_dependencies
+26	from runtime.mt5_terminal_config import (
+27	    erase_legacy_password_file,
+28	    file_sha256,
+29	    read_text_with_detected_encoding,
+30	    sync_terminal_runtime_credentials,
+31	    upsert_ini_key,
+32	    write_mt5_unicode_file,
+33	)
+34	from orchestration import BacktestOrchestrator, DatasetLoader, DatasetManifestOrchestrator, DirectorStackFactory, ExperimentReportingOrchestrator, LiveOrchestrator, ModelArtifactIdentityOrchestrator, ModelCatalogOrchestrator, ModelFeatureContractOrchestrator, ModelMaintenanceOrchestrator, ModelQualityOrchestrator, MT5ConnectionOrchestrator, MT5SessionOrchestrator, ParityArtifactOrchestrator, SignalStackFactory, StackContextOrchestrator, SymbolScannerOrchestrator, TrainingOrchestrator
+35	
+36	from config import AppConfig, MT5Credentials, lo

@@ -6,6 +6,7 @@ import subprocess
 import time
 from dataclasses import dataclass
 from datetime import datetime
+from pathlib import Path
 from typing import Any
 
 import MetaTrader5 as mt5
@@ -39,6 +40,33 @@ class MT5Connector:
         self.magic_number = magic_number
         self.logger = logger or logging.getLogger(self.__class__.__name__)
         self.connected = False
+
+    def _prelaunch_terminal(self) -> None:
+        terminal = Path(self.terminal_path)
+        args = [str(terminal), "/portable"]
+        try:
+            subprocess.Popen(args, cwd=str(terminal.parent), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception as exc:
+            self.logger.debug("Could not prelaunch MT5 terminal before retry: %s", exc)
+
+    def _cleanup_duplicate_terminals(self) -> None:
+        terminal_name = Path(self.terminal_path).name.lower()
+        terminal_root = str(Path(self.terminal_path).resolve().parent).lower()
+        ps_script = rf"""
+$procs = Get-CimInstance Win32_Process -Filter "name='{terminal_name}'" | Where-Object {{
+    ($_.ExecutablePath -replace '/', '\\').ToLower().StartsWith('{terminal_root.replace("'", "''")}\')
+}}
+$keep = $procs | Where-Object {{ $_.CommandLine -match '/portable' }} | Sort-Object ProcessId | Select-Object -First 1
+if(-not $keep) {{ $keep = $procs | Sort-Object ProcessId | Select-Object -First 1 }}
+foreach($p in $procs) {{
+    if($keep -and $p.ProcessId -eq $keep.ProcessId) {{ continue }}
+    Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue
+}}
+"""
+        try:
+            subprocess.run(["powershell", "-NoProfile", "-Command", ps_script], capture_output=True, text=True, timeout=15)
+        except Exception as exc:
+            self.logger.debug("Could not cleanup duplicate MT5 terminals: %s", exc)
 
     def _symbol_alias_candidates(self, symbol: str) -> list[str]:
         raw = str(symbol or "").strip()
@@ -145,48 +173,31 @@ class MT5Connector:
             mt5.shutdown()
             self.connected = False
 
-        if not ipc_recovery:
+        last_initialize_error: Any = None
+        retry_delays = (0.8, 2.0, 5.0, 8.0) if ipc_recovery else (0.8, 2.0)
+        for attempt in range(1, len(retry_delays) + 2):
             try:
                 mt5.shutdown()
             except Exception:
                 pass
             self.connected = False
+            self._cleanup_duplicate_terminals()
+            if attempt >= 2:
+                self._prelaunch_terminal()
             if mt5.initialize(path=self.terminal_path):
-                pass
-            else:
-                raise MT5ConnectorError(f"MT5 initialize failed: {mt5.last_error()}")
-        else:
-            last_initialize_error: Any = None
-            retry_delays = (0.8, 2.0, 5.0, 8.0)
-            for attempt in range(1, len(retry_delays) + 2):
-                try:
-                    mt5.shutdown()
-                except Exception:
-                    pass
-                self.connected = False
-                if attempt >= 2:
-                    # Starting the portable terminal explicitly helps when the Python IPC
-                    # pipe is stale after a Strategy Tester launch/close cycle. Keep this
-                    # out of normal GUI startup so the app never waits through several
-                    # slow MT5 initialize attempts just to draw the window.
-                    try:
-                        subprocess.Popen([self.terminal_path, "/portable"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                    except Exception as exc:
-                        self.logger.debug("Could not prelaunch MT5 terminal before retry: %s", exc)
-                if mt5.initialize(path=self.terminal_path):
-                    break
-                last_initialize_error = mt5.last_error()
-                if not self._is_ipc_error(last_initialize_error) or attempt > len(retry_delays):
-                    raise MT5ConnectorError(f"MT5 initialize failed: {last_initialize_error}")
-                delay = retry_delays[attempt - 1]
-                self.logger.warning(
-                    "MT5 initialize IPC retry %s/%s after %s seconds: %s",
-                    attempt,
-                    len(retry_delays) + 1,
-                    delay,
-                    last_initialize_error,
-                )
-                time.sleep(delay)
+                break
+            last_initialize_error = mt5.last_error()
+            if not self._is_ipc_error(last_initialize_error) or attempt > len(retry_delays):
+                raise MT5ConnectorError(f"MT5 initialize failed: {last_initialize_error}")
+            delay = retry_delays[attempt - 1]
+            self.logger.warning(
+                "MT5 initialize IPC retry %s/%s after %s seconds: %s",
+                attempt,
+                len(retry_delays) + 1,
+                delay,
+                last_initialize_error,
+            )
+            time.sleep(delay)
 
         if not mt5.login(login=login, password=password, server=server):
             last_error = mt5.last_error()
@@ -232,12 +243,12 @@ class MT5Connector:
     def _is_ipc_error(error: Any) -> bool:
         if isinstance(error, tuple) and error:
             try:
-                if int(error[0]) in {-10001, -10002, -10003, -10004, -10005}:
+                if int(error[0]) in {-10001, -10002, -10003, -10004, -10005, -6}:
                     return True
             except Exception:
                 pass
         text = str(error).lower()
-        return "ipc" in text or "pipe server" in text or "terminal disconnected" in text
+        return "ipc" in text or "pipe server" in text or "terminal disconnected" in text or "authorization failed" in text
 
     def _reconnect_after_ipc_disconnect(self) -> None:
         self.logger.warning("MT5 IPC channel failed, forcing reconnect: %s", mt5.last_error())

@@ -1,4 +1,0 @@
-case,deposit,risk,months_run,total_trades,total_net_pnl,avg_win_rate,avg_profit_factor_finite,worst_drawdown,avg_score,profitable_months,log_path
-deposit2000_risk002,2000.0,0.02,4,506.0,505.32280074529393,0.47574989908907855,1.1011331401380116,0.5027713083337988,25.0775,2,D:\MT5_robot\017_CatBoost\research\diagnostics\m0041_xauusd_forward_20260618\after_inference_fix\pnl_target_deposit2000_risk002.log
-deposit500_risk005,500.0,0.05,4,506.0,315.8267504658087,0.47574989908907855,1.1011331401380118,1.2524414792450231,29.915,2,D:\MT5_robot\017_CatBoost\research\diagnostics\m0041_xauusd_forward_20260618\after_inference_fix\pnl_target_deposit500_risk005.log
-deposit1000_risk003,1000.0,0.03,4,506.0,378.9921005589707,0.47574989908907855,1.1011331401380113,0.753257463586422,26.3,2,D:\MT5_robot\017_CatBoost\research\diagnostics\m0041_xauusd_forward_20260618\after_inference_fix\pnl_target_deposit1000_risk003.log

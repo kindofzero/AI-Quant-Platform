@@ -1,0 +1,7 @@
+label,conf,ml,atr_stop,tp_mult,risk,elapsed_s,rc,status,trades,net_pnl,profit_pct,win_rate_pct,profit_factor,max_dd_pct,max_dd_amount,expected_payoff,quality_status,quality_reason
+c510_ml65_sl155_tp22,0.51,0.65,1.55,2.2,0.02,79.7,0,ok,25,-11.28,-2.256,40.0,0.88,7.79,38.94,-0.45,unprofitable,Net PnL is not positive and profit factor is below 1.0.
+c515_ml65_sl155_tp22,0.515,0.65,1.55,2.2,0.02,80.8,0,ok,21,7.57,1.514,47.62,1.1,5.75,28.77,0.36,healthy,"Trade count, drawdown, profit factor and expectancy passed the basic evidence gate."
+c520_ml65_sl155_tp22,0.52,0.65,1.55,2.2,0.02,81.4,0,ok,19,34.57,6.914,52.63,1.74,2.43,12.14,1.82,weak_evidence,Only 19 trades; minimum for a useful claim is 20.
+c525_ml65_sl155_tp22,0.525,0.65,1.55,2.2,0.02,80.9,0,ok,18,35.19,7.038,55.56,1.77,3.16,15.79,1.96,weak_evidence,Only 18 trades; minimum for a useful claim is 20.
+c530_ml65_sl155_tp22,0.53,0.65,1.55,2.2,0.02,83.3,0,ok,18,28.09,5.618,55.56,1.61,3.16,15.79,1.56,weak_evidence,Only 18 trades; minimum for a useful claim is 20.
+c540_ml65_sl155_tp22,0.54,0.65,1.55,2.2,0.02,153.7,0,ok,15,10.55,2.11,53.33,1.25,3.39,17.89,0.7,weak_evidence,Only 15 trades; minimum for a useful claim is 20.

@@ -1,0 +1,69 @@
+{
+ "n_trades": 543,
+ "span_years": 3.67,
+ "trades_per_year": 148.1,
+ "gross": {
+  "fixed": {
+   "total_ret": 0.1732,
+   "CAGR": 0.0445,
+   "maxDD": -0.0478,
+   "Calmar": 0.931,
+   "Sharpe": 1.244,
+   "ann_vol": 0.0355,
+   "avg_w": 1.0,
+   "max_w": 1.0
+  },
+  "vol_target": {
+   "total_ret": 0.642,
+   "CAGR": 0.1449,
+   "maxDD": -0.1887,
+   "Calmar": 0.768,
+   "Sharpe": 1.292,
+   "ann_vol": 0.1094,
+   "avg_w": 3.381,
+   "max_w": 5.0
+  },
+  "frac_kelly": {
+   "total_ret": 0.6498,
+   "CAGR": 0.1464,
+   "maxDD": -0.2305,
+   "Calmar": 0.635,
+   "Sharpe": 1.04,
+   "ann_vol": 0.1408,
+   "avg_w": 3.02,
+   "max_w": 5.0
+  }
+ },
+ "net2bp": {
+  "fixed": {
+   "total_ret": 0.0525,
+   "CAGR": 0.014,
+   "maxDD": -0.0839,
+   "Calmar": 0.167,
+   "Sharpe": 0.41,
+   "ann_vol": 0.0355,
+   "avg_w": 1.0,
+   "max_w": 1.0
+  },
+  "vol_target": {
+   "total_ret": 0.1376,
+   "CAGR": 0.0358,
+   "maxDD": -0.2849,
+   "Calmar": 0.126,
+   "Sharpe": 0.376,
+   "ann_vol": 0.1094,
+   "avg_w": 3.381,
+   "max_w": 5.0
+  },
+  "frac_kelly": {
+   "total_ret": 0.0854,
+   "CAGR": 0.0226,
+   "maxDD": -0.2656,
+   "Calmar": 0.085,
+   "Sharpe": 0.24,
+   "ann_vol": 0.1257,
+   "avg_w": 2.533,
+   "max_w": 5.0
+  }
+ }
+}

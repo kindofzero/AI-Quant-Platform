@@ -1,0 +1,102 @@
+{
+ "n": 7295,
+ "base": {
+  "mean_auc": 0.5251275127301728,
+  "pooled_auc": 0.5238754151535022,
+  "n_trades": 630,
+  "precision": 0.3984126984126984,
+  "EV_gross": 0.00022326,
+  "ann_sharpe": 0.959,
+  "total_gross": 0.14065,
+  "tot_gross": 0.14065,
+  "EV_1bp": 0.00012326,
+  "tot_1bp": 0.07765,
+  "EV_2bp": 2.326e-05,
+  "tot_2bp": 0.01465,
+  "EV_3bp": -7.674e-05,
+  "tot_3bp": -0.04835
+ },
+ "base_plus_fm": {
+  "mean_auc": 0.5191019281573207,
+  "pooled_auc": 0.5186003222336666,
+  "n_trades": 465,
+  "precision": 0.3956989247311828,
+  "EV_gross": 0.00018161,
+  "ann_sharpe": 0.626,
+  "total_gross": 0.08445,
+  "tot_gross": 0.08445,
+  "EV_1bp": 8.161e-05,
+  "tot_1bp": 0.03795,
+  "EV_2bp": -1.839e-05,
+  "tot_2bp": -0.00855,
+  "EV_3bp": -0.00011839,
+  "tot_3bp": -0.05505
+ },
+ "fm_only": {
+  "mean_auc": 0.5008543093479704,
+  "pooled_auc": 0.5010624481137362,
+  "n_trades": 568,
+  "precision": 0.3767605633802817,
+  "EV_gross": 8.675e-05,
+  "ann_sharpe": 0.357,
+  "total_gross": 0.04928,
+  "tot_gross": 0.04928,
+  "EV_1bp": -1.325e-05,
+  "tot_1bp": -0.00752,
+  "EV_2bp": -0.00011325,
+  "tot_2bp": -0.06432,
+  "EV_3bp": -0.00021325,
+  "tot_3bp": -0.12112
+ },
+ "fm_importance": {
+  "fm_ret_h": 1.71,
+  "fm_ret_mean": 1.144,
+  "fm_spread": 2.132,
+  "fm_skew": 2.004,
+  "fm_slope": 2.118,
+  "fm_frac_up": 1.157
+ },
+ "fm_importance_rank": [],
+ "top10_overall": [
+  [
+   "stat_hurst_96",
+   4.461
+  ],
+  [
+   "market_graph_correlation_pressure",
+   4.322
+  ],
+  [
+   "market_graph_signal",
+   3.913
+  ],
+  [
+   "stat_skew_64",
+   3.679
+  ],
+  [
+   "stat_variance_regime",
+   3.227
+  ],
+  [
+   "pairs_hedge_ratio",
+   3.218
+  ],
+  [
+   "stat_kurtosis_64",
+   3.208
+  ],
+  [
+   "stat_autocorr_20",
+   3.096
+  ],
+  [
+   "pairs_spread_volatility",
+   3.094
+  ],
+  [
+   "rv_parkinson_50",
+   3.036
+  ]
+ ]
+}

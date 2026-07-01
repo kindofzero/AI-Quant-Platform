@@ -10,6 +10,7 @@ from tkinter import messagebox, ttk
 from typing import Any
 
 import pandas as pd
+from ui_controllers.leaderboard.leaderboard_csv_cache import read_leaderboard_csv
 
 from layer_presets import scenario_rating
 from stack_aliases import canonical_stack_family
@@ -120,7 +121,7 @@ class TrainingTopModelsController:
         label = self._tree_heading_label(column)
         if column != self.top_models_sort_column:
             return label
-        arrow = "↓" if self.top_models_sort_descending else "↑"
+        arrow = "" if self.top_models_sort_descending else ""
         return f"{label} {arrow}"
 
     def _top_models_sort_key(self, column: str, value: object) -> object:
@@ -204,10 +205,10 @@ class TrainingTopModelsController:
             f"AI score: {float(candidate.get('score', 0.0) or 0.0):.1f}/100",
             f"Scenario used for these metrics: {scenario_key}",
             "",
-            "Чому модель у топі:",
+            "   :",
             str(candidate.get("verdict", "-") or "-"),
             "",
-            "Статистика по leaderboard:",
+            "  leaderboard:",
             f"- runs: {runs} | trade runs: {trade_runs} | positive: {positive_runs} | negative: {negative_runs}",
             f"- best win: {float(candidate.get('median_win', 0.0) or 0.0):.2%}",
             f"- best monthly profit: {float(candidate.get('median_monthly_return', 0.0) or 0.0):.2%}/month",
@@ -215,7 +216,7 @@ class TrainingTopModelsController:
             f"- best drawdown: {float(candidate.get('median_dd', 0.0) or 0.0):.2%}",
             "- ranking weights use the best valid backtest only: win rate 34%, monthly profit 28%, drawdown 24%, PF 8%, trade depth 4%, artifact readiness 2%",
             "",
-            "Найкращий торговий прогін у leaderboard:",
+            "    leaderboard:",
             f"- period: {best.get('test_start_date', '-') or '-'} .. {best.get('test_end_date', '-') or '-'}",
             f"- run type: {best.get('run_type', '-') or '-'} | engine: {best.get('backtest_engine', '-') or '-'} | execution: {best.get('backtest_execution_mode', '-') or '-'} / {best.get('backtest_execution_timeframe', '-') or '-'}",
             f"- PnL: {self._leaderboard_float(best.get('net_pnl')):.2f} | win: {self._leaderboard_float(best.get('win_rate')):.2%} | PF: {self._leaderboard_float(best.get('profit_factor')):.2f}",
@@ -223,13 +224,13 @@ class TrainingTopModelsController:
             f"- monthly profit: {self._leaderboard_monthly_profit_label(best)}",
             f"- DD: {self._leaderboard_drawdown_fraction(best.get('max_drawdown')):.2%} | trades: {self._leaderboard_float(best.get('trades')):.0f} | risk: {self._top_model_risk_label(best, is_catalog_rank=str(candidate.get('ranking_source', '') or '') == 'trained_catalog')}",
             "",
-            "Стан натренованої моделі:",
+            "  :",
             f"- trained_at: {record.get('trained_at', '-') or '-'}",
             f"- status: {record.get('summary_status', '-') or '-'}",
             f"- scenario: {scenario_key}",
             f"- status file: {record.get('status_file', '-') or '-'}",
             "",
-            "Рекомендація:",
+            ":",
             "Перед live використовуй однаковий risk/deposit у Python backtest, MT5 tester і dry-run. Не обирай модель лише по максимальному PnL, якщо DD високий або було мало прогонів.",
         ]
         if str(candidate.get("ranking_source", "") or "") == "trained_catalog":
@@ -705,7 +706,7 @@ class TrainingTopModelsController:
                 return fallback_from_trained_catalog()
         else:
             try:
-                frame = pd.read_csv(self.leaderboard_csv_path)
+                frame = read_leaderboard_csv(self.leaderboard_csv_path)
             except Exception:
                 orphan_rows = orphan_backtest_rows()
                 frame = pd.DataFrame(orphan_rows) if orphan_rows else pd.DataFrame()
@@ -898,7 +899,7 @@ class TrainingTopModelsController:
         self._top_models_refresh_running = True
         self._start_small_loader(
             "top_models",
-            "Підвантажую AI Top 10: рейтинг, backtest-метрики і сценарії...",
+            "ϳ AI Top 10: , backtest-  ...",
         )
         for item_id in self.top_models_tree.get_children():
             self.top_models_tree.delete(item_id)
@@ -916,7 +917,7 @@ class TrainingTopModelsController:
 
     def _apply_top_models_panel(self, ranked: list[dict[str, object]], *, from_cache: bool = False) -> None:
         self._top_models_refresh_running = False
-        self._stop_small_loader("top_models", "AI Top 10 оновлено.")
+        self._stop_small_loader("top_models", "AI Top 10 .")
         if self.top_models_tree is None:
             return
         if not from_cache:

@@ -988,6 +988,35 @@ class MT5StrategyTesterBridge:
         export["time_epoch"] = (export.index.astype("int64") // 10**9).astype("int64")
         export["regime_code"] = export["market_regime"].map(REGIME_CODE_MAP).fillna(0).astype(int)
 
+        original_final_signal_counts = {
+            str(key): int(value)
+            for key, value in export["final_signal"].value_counts(dropna=False).sort_index().to_dict().items()
+        }
+        director_signal_counts = (
+            {
+                str(key): int(value)
+                for key, value in export["director_signal"].value_counts(dropna=False).sort_index().to_dict().items()
+            }
+            if "director_signal" in export.columns
+            else {}
+        )
+        final_signal_series = pd.to_numeric(export["final_signal"], errors="coerce").fillna(0).astype(int)
+        director_signal_series = (
+            pd.to_numeric(export["director_signal"], errors="coerce").fillna(0).astype(int)
+            if "director_signal" in export.columns
+            else pd.Series(0, index=export.index, dtype=int)
+        )
+        nonzero_final_signals = int((final_signal_series != 0).sum())
+        nonzero_director_signals = int((director_signal_series != 0).sum())
+        replay_signal_source = "final_signal"
+        if nonzero_final_signals == 0 and nonzero_director_signals > 0:
+            export["final_signal"] = director_signal_series
+            replay_signal_source = "director_signal_fallback"
+            print(
+                "MT5 signal export: final_signal is empty, using director_signal for replay "
+                f"({nonzero_director_signals} non-flat rows)."
+            )
+
         common_dir = self._common_files_dir()
         signal_dir = common_dir / "CatBoostSignals"
         signal_dir.mkdir(parents=True, exist_ok=True)
@@ -1003,16 +1032,13 @@ class MT5StrategyTesterBridge:
             "row_count": int(len(export)),
             "period_start": str(export.index[0]),
             "period_end": str(export.index[-1]),
+            "replay_signal_source": replay_signal_source,
+            "original_final_signal_counts": original_final_signal_counts,
             "final_signal_counts": {
                 str(key): int(value)
                 for key, value in export["final_signal"].value_counts(dropna=False).sort_index().to_dict().items()
             },
-            "director_signal_counts": {
-                str(key): int(value)
-                for key, value in export["director_signal"].value_counts(dropna=False).sort_index().to_dict().items()
-            }
-            if "director_signal" in export.columns
-            else {},
+            "director_signal_counts": director_signal_counts,
             "model_profile_counts": {
                 str(key): int(value)
                 for key, value in export["model_profile"].value_counts(dropna=False).sort_index().to_dict().items()
@@ -1101,7 +1127,7 @@ class MT5StrategyTesterBridge:
                 f"InpAIExitForceCloseThreshold={self.risk_manager.ai_exit_force_close_threshold}||{self.risk_manager.ai_exit_force_close_threshold}||0.000000||1.000000||N",
                 f"InpAIExitMinProfitATR={self.risk_manager.ai_exit_min_profit_atr}||{self.risk_manager.ai_exit_min_profit_atr}||0.000000||10.000000||N",
                 f"InpEntryConfidenceThreshold={self.risk_manager.entry_confidence_threshold}||{self.risk_manager.entry_confidence_threshold}||0.000000||1.000000||N",
-                "InpSignalOnlyParityMode=true||true||0||true||N",
+                "InpSignalOnlyParityMode=false||false||0||true||N",
                 f"InpMagicNumber={self.magic_number}||{self.magic_number}||1||999999999||N",
                 "InpDeviationPoints=20||20||1||200||N",
                 f"InpCloseOnFlat={close_on_flat}||false||0||true||N",
@@ -1133,7 +1159,7 @@ class MT5StrategyTesterBridge:
             f"InpAIExitForceCloseThreshold={self.risk_manager.ai_exit_force_close_threshold}||{self.risk_manager.ai_exit_force_close_threshold}||0.000000||1.000000||N",
             f"InpAIExitMinProfitATR={self.risk_manager.ai_exit_min_profit_atr}||{self.risk_manager.ai_exit_min_profit_atr}||0.000000||10.000000||N",
             f"InpEntryConfidenceThreshold={self.risk_manager.entry_confidence_threshold}||{self.risk_manager.entry_confidence_threshold}||0.000000||1.000000||N",
-            "InpSignalOnlyParityMode=true||true||0||true||N",
+            "InpSignalOnlyParityMode=false||false||0||true||N",
             f"InpMagicNumber={self.magic_number}||{self.magic_number}||1||999999999||N",
             "InpDeviationPoints=20||20||1||200||N",
             f"InpCloseOnFlat={close_on_flat}||false||0||true||N",

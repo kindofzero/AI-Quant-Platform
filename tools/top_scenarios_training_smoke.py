@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from utils.timeutils import _utc_now
-
 import argparse
 import ast
 import copy
@@ -22,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from utils.timeutils import _utc_now  # noqa: E402
 from config import load_config  # noqa: E402
 from layer_presets import apply_stack_scenario, stack_scenario_map  # noqa: E402
 from stack_aliases import canonical_stack_family  # noqa: E402

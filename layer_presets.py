@@ -115,14 +115,14 @@ SCENARIO_FEATURE_PROFILES: dict[str, list[str]] = {
         "alternative_data_context_stack"],
 
     "antigravity_flagship_mamba2": ["sma_context", "money_flow_stack", "microstructure_stack"],
-    "antigravity_scalper_ai": ["sma_context", "microstructure_stack", "ai_scalper_edge_stack"],
+    "antigravity_scalper_ai": ["sma_context", "microstructure_stack"],  # core ai_scalper_edge_stack kept ENABLED
     "antigravity_precision_85": ["sma_context", "microstructure_advanced_stack", "money_flow_stack"],
-    "antigravity_renaissance_alpha": ["anomaly_inefficiency_stack", "microstructure_stack"],
-    "antigravity_hybrid_smc": ["smart_money_concepts_stack", "money_flow_stack", "microstructure_stack"],
+    "antigravity_renaissance_alpha": ["microstructure_stack"],  # core anomaly_inefficiency_stack kept ENABLED
+    "antigravity_hybrid_smc": ["money_flow_stack", "microstructure_stack"],  # SMC stack kept ENABLED (core edge)
     "antigravity_live_safe_chronos": ["sma_context", "money_flow_stack"],
-    "antigravity_momentum_burst": ["volatility_atr_stack", "trend_indicators_stack", "microstructure_stack"],
-    "antigravity_mean_reversion": ["oscillator_stack", "bands_channels_stack", "microstructure_stack"],
-    "antigravity_quantum_multi_agent": ["sma_context", "microstructure_stack", "volatility_atr_stack", "money_flow_stack"],
+    "antigravity_momentum_burst": ["trend_indicators_stack", "microstructure_stack"],  # core volatility_atr_stack kept ENABLED
+    "antigravity_mean_reversion": ["oscillator_stack", "microstructure_stack"],  # core bands_channels_stack kept ENABLED
+    "antigravity_quantum_multi_agent": ["sma_context", "microstructure_stack", "money_flow_stack"],  # core volatility_atr_stack kept ENABLED
     "antigravity_catboost_director": ["sma_context", "money_flow_stack", "microstructure_stack"],
 }
 
@@ -160,7 +160,72 @@ def _feature_profile_for_scenario(scenario: StackScenario) -> str:
     return "balanced"
 
 
+# --- Feature-set reconciliation (added by Sai) -----------------------------
+# Groups that contain the globally-selected meta-label features
+# (see selected_features.json). A scenario profile must never disable them,
+# otherwise those features are not generated and training breaks.
+PROTECTED_FEATURE_GROUPS: frozenset[str] = frozenset({
+    "money_flow_stack",
+    "statistical_edge_stack",
+    "pairs_spread_stack",
+    "institutional_context_stack",
+    "advanced_microstructure_vol_stack",
+    "trend_indicators_stack",
+    "oscillator_stack",
+    "calendar_session_stack",
+    "rm_structure_stack",
+    "strategy_state",
+    "frama_channel_stack",
+    "microstructure_stack",
+    "smart_money_flow_cloud_stack",
+    "smart_money_concepts_stack",
+})
+
+
+# --- Scenario-core feature guard (added by Sai) ---------------------------
+# Each scenario's *signature* feature groups -- the ones its thesis is built
+# around. A scenario profile must NEVER disable its own core groups: doing so
+# strips the scenario of its edge, the deep/meta models see only noise, model
+# confidence collapses to ~0 and the confidence gate blocks every entry
+# (exactly the antigravity_hybrid_smc / M0060 "zero trades" failure). This
+# guard enforces the invariant for ALL scenarios so the bug class cannot recur,
+# even if a profile re-adds a core group later.
+SCENARIO_CORE_FEATURE_GROUPS: dict[str, frozenset[str]] = {
+    "antigravity_hybrid_smc": frozenset({"smart_money_concepts_stack"}),
+    "antigravity_scalper_ai": frozenset({"ai_scalper_edge_stack"}),
+    "antigravity_renaissance_alpha": frozenset({"anomaly_inefficiency_stack"}),
+    "antigravity_momentum_burst": frozenset({"volatility_atr_stack"}),
+    "antigravity_mean_reversion": frozenset({"bands_channels_stack"}),
+    "antigravity_quantum_multi_agent": frozenset({"volatility_atr_stack"}),
+}
+
+
+def audit_scenario_core_conflicts() -> dict[str, list[str]]:
+    """Return {scenario_key: [core groups its profile tries to disable]}.
+    Empty dict means no scenario disables its own declared core group."""
+    conflicts: dict[str, list[str]] = {}
+    for _key, _core in SCENARIO_CORE_FEATURE_GROUPS.items():
+        _profile = SCENARIO_FEATURE_PROFILES.get(_key, [])
+        _hit = [g for g in _core if g in _profile]
+        if _hit:
+            conflicts[_key] = _hit
+    return conflicts
+
+
 def _apply_scenario_feature_profile(config: AppConfig, scenario: StackScenario) -> None:
+    """Apply scenario profile, then keep protected + scenario-core groups enabled."""
+    _apply_scenario_feature_profile_impl(config, scenario)
+    _key = scenario.key.strip().lower()
+    _core = SCENARIO_CORE_FEATURE_GROUPS.get(_key, frozenset())
+    _disabled = getattr(config.feature_selection, "disabled_groups", None)
+    if _disabled:
+        config.feature_selection.disabled_groups = [
+            _g for _g in _disabled
+            if _g not in PROTECTED_FEATURE_GROUPS and _g not in _core
+        ]
+
+
+def _apply_scenario_feature_profile_impl(config: AppConfig, scenario: StackScenario) -> None:
     if scenario.key.strip().lower() == "m0041_xauusd_pnl700_forward":
         config.feature_selection.disabled_groups = [
             "sma_context",
@@ -608,20 +673,6 @@ SCENARIO_RANKINGS: dict[str, dict[str, object]] = {
         "risk": "medium",
         "summary": "GMM regime detection для trend/mean-reversion/volatility/manipulation/news states.",
     },
-    "regime_bayesian_switching_lab": {
-        "rank": 17,
-        "score": 71,
-        "tier": "Regime lab",
-        "risk": "medium",
-        "summary": "Bayesian switching для м'якших переходів між ринковими режимами.",
-    },
-    "fincast_finance_lab": {
-        "rank": 18,
-        "score": 70,
-        "tier": "External runtime lab",
-        "risk": "medium-high",
-        "summary": "Finance TSFM proxy lab з conservative AI Exit і xLSTM + Chronos core.",
-    },
     "chronosx_covariate_lab": {
         "rank": 19,
         "score": 69,
@@ -636,47 +687,12 @@ SCENARIO_RANKINGS: dict[str, dict[str, object]] = {
         "risk": "high",
         "summary": "TiRex/xLSTM research-місток для експериментальних foundation моделей.",
     },
-    "kronos_finance_lab": {
-        "rank": 21,
-        "score": 67,
-        "tier": "External runtime lab",
-        "risk": "high",
-        "summary": "Kronos finance proxy lab, корисний тільки якщо runtime реально налаштований.",
-    },
-    "moirai_moe_prob_lab": {
-        "rank": 22,
-        "score": 66,
-        "tier": "External runtime lab",
-        "risk": "high",
-        "summary": "Moirai-MoE probabilistic research-напрямок для distribution-aware тестів.",
-    },
-    "sundial_prob_lab": {
-        "rank": 23,
-        "score": 65,
-        "tier": "External runtime lab",
-        "risk": "high",
-        "summary": "Sundial probabilistic lab для окремих foundation-runtime експериментів.",
-    },
     "timemoe_scale_lab": {
         "rank": 24,
         "score": 64,
         "tier": "External runtime lab",
         "risk": "high",
         "summary": "Time-MoE scale lab; корисний для research, не як перший live-кандидат.",
-    },
-    "regime_hmm_lab": {
-        "rank": 25,
-        "score": 63,
-        "tier": "Regime dependency lab",
-        "risk": "medium-high",
-        "summary": "HMM regime detection, потребує `hmmlearn`, інакше fallback.",
-    },
-    "regime_hdbscan_lab": {
-        "rank": 26,
-        "score": 62,
-        "tier": "Regime dependency lab",
-        "risk": "medium-high",
-        "summary": "HDBSCAN density regime detection, потребує `hdbscan`, інакше fallback.",
     },
     "rl_td3_sb3_lab": {
         "rank": 27,
@@ -791,6 +807,8 @@ def _with_mamba2_ssd_runtime_defaults(presets: list[LayerPreset]) -> list[LayerP
         settings["wsl_mamba2_training_batch_size"] = min(max(int(settings.get("wsl_mamba2_training_batch_size", 4) or 4), 2), 4)
         settings["wsl_mamba2_training_d_model"] = min(max(int(settings.get("wsl_mamba2_training_d_model", 96) or 96), 64), 96)
         current_blend = float(settings.get("wsl_mamba2_blend_weight", 0.0) or 0.0)
+        if current_blend < 0.15:
+            current_blend = 0.30
         settings["wsl_mamba2_blend_weight"] = max(0.0, min(current_blend, 1.0))
     return presets
 
@@ -6381,81 +6399,6 @@ def get_stack_scenarios() -> list[StackScenario]:
             },
         ),
         StackScenario(
-            key="regime_bayesian_switching_lab",
-            title="Regime Bayesian Switching Lab",
-            description="Regime Detection AI using Bayesian Gaussian switching for softer probabilistic state transitions.",
-            stack_family="xlstm_chronos_lab",
-            base_preset_key="xlstm_chronos_balanced",
-            toggles={
-                "enable_unsupervised_regime_service": True,
-                "enable_ai_exit_layer": True,
-            },
-            settings={
-                "unsupervised_regime_method": "bayesian_switching",
-                "unsupervised_regime_states": 6,
-                "unsupervised_regime_min_confidence": 0.55,
-                "sequence_backend": "multi_arch_stack",
-                "next_gen_foundation_mode": "chronos_only",
-            },
-        ),
-        StackScenario(
-            key="regime_hmm_lab",
-            title="Regime HMM Lab",
-            description="Regime Detection AI using Hidden Markov Models when hmmlearn is installed, otherwise safe GMM fallback.",
-            stack_family="xlstm_chronos_lab",
-            base_preset_key="xlstm_chronos_balanced",
-            toggles={
-                "enable_unsupervised_regime_service": True,
-                "enable_ai_exit_layer": True,
-            },
-            settings={
-                "unsupervised_regime_method": "hmm",
-                "unsupervised_regime_states": 6,
-                "unsupervised_regime_min_confidence": 0.55,
-                "sequence_backend": "multi_arch_stack",
-                "next_gen_foundation_mode": "chronos_only",
-            },
-        ),
-        StackScenario(
-            key="regime_hdbscan_lab",
-            title="Regime HDBSCAN Lab",
-            description="Regime Detection AI using density clustering when HDBSCAN is installed, otherwise safe GMM fallback.",
-            stack_family="xlstm_chronos_lab",
-            base_preset_key="xlstm_chronos_balanced",
-            toggles={
-                "enable_unsupervised_regime_service": True,
-                "enable_ai_exit_layer": True,
-            },
-            settings={
-                "unsupervised_regime_method": "hdbscan",
-                "unsupervised_regime_states": 6,
-                "unsupervised_regime_min_confidence": 0.55,
-                "sequence_backend": "multi_arch_stack",
-                "next_gen_foundation_mode": "chronos_only",
-            },
-        ),
-        StackScenario(
-            key="kronos_finance_lab",
-            title="Kronos Finance Lab",
-            description="Finance-native proxy lab for Kronos using a Chronos-first balanced stack with AI Exit and RL risk.",
-            stack_family="xlstm_chronos_lab",
-            base_preset_key="xlstm_chronos_balanced",
-            toggles={
-                "enable_sentiment_service": False,
-                "enable_unsupervised_regime_service": True,
-                "enable_rl_risk_service": True,
-                "enable_ai_exit_layer": True,
-            },
-            settings={
-                "sequence_backend": "multi_arch_stack",
-                "next_gen_router_mode": "heuristic",
-                "next_gen_foundation_mode": "chronos_only",
-                "next_gen_use_strict_risk_layer": True,
-                "next_gen_use_regime_router": True,
-                "experimental_foundation_runtime": "kronos",
-            },
-        ),
-        StackScenario(
             key="chronosx_covariate_lab",
             title="ChronosX Covariate Lab",
             description="ChronosX-style covariate research stack with news, unsupervised regime context and RL risk directives.",
@@ -6474,69 +6417,6 @@ def get_stack_scenarios() -> list[StackScenario]:
                 "next_gen_use_strict_risk_layer": True,
                 "next_gen_use_regime_router": True,
                 "experimental_foundation_runtime": "chronosx",
-            },
-        ),
-        StackScenario(
-            key="fincast_finance_lab",
-            title="FinCast Finance Lab",
-            description="Finance TSFM proxy lab with balanced xLSTM + Chronos core and tighter AI Exit for capital preservation.",
-            stack_family="xlstm_chronos_lab",
-            base_preset_key="xlstm_chronos_balanced",
-            toggles={
-                "enable_sentiment_service": False,
-                "enable_unsupervised_regime_service": True,
-                "enable_rl_risk_service": True,
-                "enable_ai_exit_layer": True,
-            },
-            settings={
-                "sequence_backend": "multi_arch_stack",
-                "next_gen_router_mode": "trend_strength",
-                "next_gen_foundation_mode": "chronos_only",
-                "next_gen_use_strict_risk_layer": True,
-                "next_gen_use_regime_router": True,
-                "experimental_foundation_runtime": "fincast_tsfm",
-            },
-        ),
-        StackScenario(
-            key="moirai_moe_prob_lab",
-            title="MOIRAI-MoE Prob Lab",
-            description="Probabilistic proxy lab aligned to Moirai-only foundation mode with RL risk sizing and AI Exit enabled.",
-            stack_family="xlstm_chronos_lab",
-            base_preset_key="xlstm_chronos_balanced",
-            toggles={
-                "enable_sentiment_service": False,
-                "enable_unsupervised_regime_service": True,
-                "enable_rl_risk_service": True,
-                "enable_ai_exit_layer": True,
-            },
-            settings={
-                "sequence_backend": "multi_arch_stack",
-                "next_gen_router_mode": "volatility_balance",
-                "next_gen_foundation_mode": "moirai_only",
-                "next_gen_use_strict_risk_layer": True,
-                "next_gen_use_regime_router": True,
-                "experimental_foundation_runtime": "moirai_moe",
-            },
-        ),
-        StackScenario(
-            key="sundial_prob_lab",
-            title="Sundial Prob Lab",
-            description="Sundial proxy lab for probabilistic scenario testing with regime context and cautious risk control.",
-            stack_family="xlstm_chronos_lab",
-            base_preset_key="xlstm_chronos_safe",
-            toggles={
-                "enable_sentiment_service": False,
-                "enable_unsupervised_regime_service": True,
-                "enable_rl_risk_service": False,
-                "enable_ai_exit_layer": True,
-            },
-            settings={
-                "sequence_backend": "multi_arch_stack",
-                "next_gen_router_mode": "volatility_balance",
-                "next_gen_foundation_mode": "chronos_only",
-                "next_gen_use_strict_risk_layer": True,
-                "next_gen_use_regime_router": True,
-                "experimental_foundation_runtime": "sundial",
             },
         ),
         StackScenario(
@@ -6579,81 +6459,6 @@ def get_stack_scenarios() -> list[StackScenario]:
                 "next_gen_use_strict_risk_layer": True,
                 "next_gen_use_regime_router": True,
                 "experimental_foundation_runtime": "tirex",
-            },
-        ),
-        StackScenario(
-            key="mimo_catboost_baseline",
-            title="Mimo 1: CatBoost Baseline",
-            description="Швидкий baseline: CatBoost + XGBoost ensemble, без deep learning. maxDD=6%, profit_lock=10%. Для порівняння з deep моделями.",
-            stack_family="current",
-            base_preset_key="catboost_quality_control_stack",
-            group="Mimo",
-            toggles={
-                "enable_sequence_models": False,
-                "enable_xlstm_layer": False,
-                "enable_tcn_layer": False,
-                "enable_patchtst_layer": False,
-                "enable_tft_layer": False,
-                "enable_timesnet_layer": True,
-                "enable_orderflow_tick_ai_layer": False,
-                "enable_ai_scalper_layer": False,
-                "enable_gru_layer": True,
-                "enable_mamba_layer": False,
-                "enable_xgboost_stacker": True,
-                "enable_regime_ml": True,
-                "enable_ai_exit_layer": True,
-                "enable_sentiment_service": False,
-                "enable_unsupervised_regime_service": True,
-                "enable_rl_risk_service": False,
-                "enable_portfolio_optimization_layer": True,
-                "enable_ensemble_layer": True,
-                "enable_finrl_layer": False,
-            },
-            settings={
-                "ml_probability_threshold": 0.68,
-                "entry_confidence_threshold": 0.35,
-                "sequence_blend_weight": 0.0,
-                "ensemble_blend_weight": 0.14,
-                "max_drawdown": 0.06,
-                "profit_lock_trigger": 0.10,
-                "profit_lock_giveback": 0.03,
-                "max_trades_per_day": 3,
-                "atr_stop_multiple": 1.5,
-                "take_profit_multiple": 2.2,
-                "training_quality_preset": "full_quality",
-            },
-        ),
-        StackScenario(
-            key="mimo_mamba3_low_latency",
-            title="Mimo 2: Mamba-3 Low Latency",
-            description="Lean deep learning: slstm + tcn + Mamba3 sidecar. AI exit, regime ML. ~30 хв.",
-            stack_family="mamba3_lab",
-            base_preset_key="mamba3_low_latency_control_stack",
-            group="Mimo",
-            toggles={
-                "enable_patchtst_layer": False,
-                "enable_tft_layer": False,
-                "enable_timesnet_layer": True,
-                "enable_orderflow_tick_ai_layer": False,
-                "enable_ai_scalper_layer": False,
-                "enable_gru_layer": True,
-                "enable_mamba_layer": False,
-                "enable_sentiment_service": False,
-                "enable_rl_risk_service": False,
-            },
-            settings={
-                "experimental_foundation_runtime": "mamba3_ssm_linux",
-                "mamba3_blend_weight": 0.30,
-                "backtest_mamba3_blend_weight": 0.30,
-                "linux_mamba3_train_sidecar": True,
-                "sequence_architectures": ["slstm", "tcn"],
-                "ml_probability_threshold": 0.68,
-                "entry_confidence_threshold": 0.35,
-                "max_drawdown": 0.08,
-                "profit_lock_trigger": 0.08,
-                "profit_lock_giveback": 0.03,
-                "max_trades_per_day": 4,
-                "training_quality_preset": "full_quality",
             },
         ),
         StackScenario(
@@ -7266,6 +7071,8 @@ def _force_mamba2_ssd_training_runtime(config: AppConfig) -> None:
         setattr(config, "wsl_mamba2_training_d_model", min(max(int(getattr(config, "wsl_mamba2_training_d_model", 96) or 96), min_d_model), 256 if full_quality else 96))
     if hasattr(config, "wsl_mamba2_blend_weight"):
         current_blend = float(getattr(config, "wsl_mamba2_blend_weight", 0.0) or 0.0)
+        if current_blend < 0.15:
+            current_blend = 0.30
         setattr(config, "wsl_mamba2_blend_weight", max(0.0, min(current_blend, 1.0)))
 
 
@@ -7383,8 +7190,23 @@ def _keep_ai_exit_manual_by_default(config: AppConfig) -> None:
         setattr(config.layer_toggles, "enable_ai_exit_layer", False)
 
 
+# --- PRESET KEY ALIASES (added to fix 7 scenarios referencing renamed presets) ---
+# Maps legacy/short base_preset_key values used by some stack scenarios to the
+# actual preset keys present in layer_preset_map(). Reversible: restore backup.
+PRESET_KEY_ALIASES = {
+    "scalper": "ai_scalper_lab",
+    "mamba3_quality_production": "mamba3_quality_production_stack",
+    "quant_smc": "hybrid_quant_smc_lab",
+    "chronos_safe": "xlstm_chronos_safe",
+    "precision": "precision_balanced_80_stack",
+    "catboost_quality_control": "catboost_quality_control_stack",
+    "renaissance_mamba1_stack": "renaissance_mamba1_lab",
+}
+
+
 def apply_layer_preset(config: AppConfig, preset_key: str) -> LayerPreset:
     presets = layer_preset_map()
+    preset_key = PRESET_KEY_ALIASES.get(preset_key, preset_key)
     if preset_key not in presets:
         raise KeyError(f"Unknown layer preset: {preset_key}")
     preset = presets[preset_key]

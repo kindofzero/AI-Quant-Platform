@@ -1,0 +1,39 @@
+{
+ "build_secs": 75.4,
+ "frame_rows": 102307,
+ "frame_cols": 256,
+ "cache_saved": "D:\\MT5_robot\\017_CatBoost\\scripts\\_frame_cache.parquet",
+ "has_primary_signal": true,
+ "has_atr": [
+  "atr",
+  "atr_pct",
+  "atr_28",
+  "atr_ratio_14",
+  "atr_ratio_28",
+  "macd_to_atr"
+ ],
+ "ohlc_cols": [
+  "time",
+  "open",
+  "high",
+  "low",
+  "close"
+ ],
+ "tb_fields": [
+  [
+   "holding_period",
+   "int",
+   "16"
+  ],
+  [
+   "profit_taking_multiple",
+   "float",
+   "2.2"
+  ],
+  [
+   "stop_loss_multiple",
+   "float",
+   "1.4"
+  ]
+ ]
+}

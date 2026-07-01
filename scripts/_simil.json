@@ -1,0 +1,218 @@
+{
+ "total": 89,
+ "ok": 89,
+ "errors": [],
+ "n_exact_dupe_clusters": 4,
+ "exact_dupe_clusters": [
+  {
+   "keep": "mamba3_low_latency_control",
+   "remove": [
+    "mimo_mamba3_low_latency"
+   ],
+   "count": 2
+  },
+  {
+   "keep": "catboost_quality_control",
+   "remove": [
+    "mimo_catboost_baseline"
+   ],
+   "count": 2
+  },
+  {
+   "keep": "regime_gmm_lab",
+   "remove": [
+    "regime_bayesian_switching_lab",
+    "fincast_finance_lab",
+    "kronos_finance_lab",
+    "moirai_moe_prob_lab",
+    "regime_hmm_lab",
+    "regime_hdbscan_lab"
+   ],
+   "count": 7
+  },
+  {
+   "keep": "tirex_xlstm_lab",
+   "remove": [
+    "sundial_prob_lab"
+   ],
+   "count": 2
+  }
+ ],
+ "n_unique_full": 80,
+ "n_unique_featsets": 23,
+ "same_features_diff_config": {
+  "0073c68ac44a": [
+   "mamba2_super_four_ai",
+   "mamba2_ssd_hybrid_systems",
+   "antigravity_scalper_ai",
+   "mamba2_ssd_state_space_rl",
+   "m0041_xauusd_pnl700_forward",
+   "frontier_2026_apex",
+   "sai_alpha_microstructure",
+   "sai_alpha_smc_quant",
+   "sai_alpha_sniper"
+  ],
+  "afe28ed7404b": [
+   "mamba3_quality_production",
+   "mamba3_low_latency_control",
+   "mimo_mamba3_low_latency",
+   "mimo_mamba3_quality_production",
+   "mimo_mamba3_ssm_linux"
+  ],
+  "8e7fc6ea2238": [
+   "antigravity_flagship_mamba2",
+   "mamba2_ssd_multi_agent",
+   "mamba2_ssd_world_models"
+  ],
+  "577db58d8c7b": [
+   "adaptive_ai_scalping_2026",
+   "ai_scalper_lab",
+   "chronos2_scalper_context"
+  ],
+  "11ada986cf54": [
+   "renaissance_mamba_style",
+   "renaissance_lab",
+   "renaissance_mamba1_lab"
+  ],
+  "56ffff3ad0b3": [
+   "hybrid_quant_smc_lab",
+   "mamba3_frontier_research",
+   "mamba3_gann_cowan_full_research",
+   "mamba3_institutional_clean_retrain"
+  ],
+  "a9e1ae885d98": [
+   "mamba2_ssd_wsl_lab",
+   "antigravity_precision_85",
+   "mamba2_ssd_ccd_lab",
+   "antigravity_catboost_director",
+   "mimo_precision_balanced_80",
+   "mimo_renaissance_mamba1",
+   "sai_alpha_apex"
+  ],
+  "a48041a69873": [
+   "chronos_xlstm_quality_benchmark",
+   "chronos2_research"
+  ],
+  "cddfca4258a7": [
+   "meta_label_guardian_lab",
+   "precision_balanced_80_lab",
+   "precision_sniper_85_lab",
+   "precision_ultra_92_lab"
+  ],
+  "dd41df8b94f8": [
+   "chronos_balanced",
+   "chronos2_balanced",
+   "patchtst_tft_live",
+   "chronos2_safe",
+   "chronos_safe",
+   "tcn_live",
+   "chronosx_covariate_lab",
+   "mimo_xlstm_chronos_balanced",
+   "mimo_xlstm_chronos_safe"
+  ],
+  "c10f04f38621": [
+   "antigravity_live_safe_chronos",
+   "institutional_feature_edge_lab"
+  ],
+  "44d871025e5d": [
+   "catboost_quality_control",
+   "balanced",
+   "mimo_catboost_baseline",
+   "mimo_gold_trend_balanced"
+  ],
+  "e6c13dbb7042": [
+   "microservice_alpha",
+   "timesnet_market_ai_lab",
+   "transformer_timeseries_lab",
+   "news_sentiment_alpha",
+   "tcn_benchmark",
+   "rl_sac_sb3_lab",
+   "rl_ppo_sb3_lab",
+   "regime_gmm_lab",
+   "regime_bayesian_switching_lab",
+   "fincast_finance_lab",
+   "dreamerv3_world_model_lab",
+   "tirex_xlstm_lab",
+   "kronos_finance_lab",
+   "moirai_moe_prob_lab",
+   "sundial_prob_lab",
+   "timemoe_scale_lab",
+   "regime_hmm_lab",
+   "regime_hdbscan_lab",
+   "rl_td3_sb3_lab",
+   "current_safe",
+   "safe",
+   "research",
+   "rl_dreamerv3_rllib_lab",
+   "muzero_roadmap_lab"
+  ]
+ },
+ "near_jaccard_pairs_ge_0.98": [
+  {
+   "a": "mamba2_super_four_ai",
+   "b": "renaissance_mamba_style",
+   "jaccard": 0.9822,
+   "family": "mamba2_ssd_lab"
+  },
+  {
+   "a": "antigravity_quantum_multi_agent",
+   "b": "antigravity_momentum_burst",
+   "jaccard": 0.983,
+   "family": "mamba2_ssd_lab"
+  },
+  {
+   "a": "mamba2_ssd_hybrid_systems",
+   "b": "renaissance_mamba_style",
+   "jaccard": 0.9822,
+   "family": "mamba2_ssd_lab"
+  },
+  {
+   "a": "renaissance_mamba_style",
+   "b": "mamba2_ssd_state_space_rl",
+   "jaccard": 0.9822,
+   "family": "mamba2_ssd_lab"
+  },
+  {
+   "a": "renaissance_mamba_style",
+   "b": "m0041_xauusd_pnl700_forward",
+   "jaccard": 0.9822,
+   "family": "mamba2_ssd_lab"
+  },
+  {
+   "a": "renaissance_mamba_style",
+   "b": "frontier_2026_apex",
+   "jaccard": 0.9822,
+   "family": "mamba2_ssd_lab"
+  },
+  {
+   "a": "mamba3_quality_production",
+   "b": "antigravity_precision_85",
+   "jaccard": 0.9809,
+   "family": "mamba3_lab"
+  },
+  {
+   "a": "antigravity_precision_85",
+   "b": "mamba3_low_latency_control",
+   "jaccard": 0.9809,
+   "family": "mamba3_lab"
+  },
+  {
+   "a": "antigravity_precision_85",
+   "b": "mimo_mamba3_low_latency",
+   "jaccard": 0.9809,
+   "family": "mamba3_lab"
+  },
+  {
+   "a": "antigravity_precision_85",
+   "b": "mimo_mamba3_quality_production",
+   "jaccard": 0.9809,
+   "family": "mamba3_lab"
+  },
+  {
+   "a": "antigravity_precision_85",
+   "b": "mimo_mamba3_ssm_linux",
+   "jaccard": 0.9809,
+   "family": "mamba3_lab"
+  }
+ ]
+}

@@ -234,14 +234,13 @@ class TrainingQueueController:
                     "scenario": "dreamerv3_world_model_lab",
                     "additions": {"enable_rl_risk_service", "enable_timesnet_layer"},
                 },
-                {"scenario": "regime_hmm_lab", "additions": {"enable_regime_ml", "enable_unsupervised_regime_service"}},
+                { "additions": {"enable_regime_ml", "enable_unsupervised_regime_service"}},
             ],
             "batch_7_foundation_spectrum": [
                 {"scenario": "chronos2_balanced", "additions": {"enable_xlstm_layer", "enable_tcn_layer"}},
                 {"scenario": "chronosx_covariate_lab", "additions": {"enable_xlstm_layer", "enable_ensemble_layer"}},
-                {"scenario": "fincast_finance_lab", "additions": {"enable_ensemble_layer", "enable_regime_ml"}},
+                { "additions": {"enable_ensemble_layer", "enable_regime_ml"}},
                 {
-                    "scenario": "moirai_moe_prob_lab",
                     "additions": {"enable_ensemble_layer", "enable_unsupervised_regime_service"},
                 },
                 {"scenario": "tirex_xlstm_lab", "additions": {"enable_xlstm_layer", "enable_tcn_layer"}},
@@ -327,10 +326,10 @@ class TrainingQueueController:
         ttk.Label(
             container,
             text=(
-                "РђРІС‚РѕРјР°С‚РёС‡РЅР° С‡РµСЂРіР° С‚СЂРµРЅСѓРІР°РЅСЊ: РІРёР±РµСЂРё batch, Р° Р±РѕС‚ Р±СѓРґРµ РїРѕ С‡РµСЂР·С– С‚СЂРµРЅСѓРІР°С‚Рё РЅРѕРІС– model versions "
-                "РЅР° С‚РѕРјСѓ СЃР°РјРѕРјСѓ СЃРёРјРІРѕР»С–, timeframe С– РґР°С‚Р°С…. РЈ СЂРµР¶РёРјС– cumulative РєРѕР¶РЅРёР№ РЅР°СЃС‚СѓРїРЅРёР№ РєСЂРѕРє РґРѕРґР°С” РІРёР±СЂР°РЅС– "
-                "С€Р°СЂРё РґРѕ РїРѕРїРµСЂРµРґРЅС–С…. MT5-РґР°РЅС– СЃРєР°С‡СѓСЋС‚СЊСЃСЏ РѕРґРёРЅ СЂР°Р· РЅР° РїРµСЂС€РѕРјСѓ РєСЂРѕС†С–, РїС–СЃР»СЏ С‡РѕРіРѕ РІСЃС– РЅР°СЃС‚СѓРїРЅС– РєСЂРѕРєРё "
-                "Р±РµСЂСѓС‚СЊ С‚РѕР№ СЃР°РјРёР№ Р»РѕРєР°Р»СЊРЅРёР№ snapshot/manifest С– РјРѕР¶СѓС‚СЊ РїСЂРѕРґРѕРІР¶СѓРІР°С‚РёСЃСЏ Р±РµР· С–РЅС‚РµСЂРЅРµС‚Сѓ."
+                "Автоматична черга тренувань: вибери batch, а бот буде по черзі тренувати нові model versions "
+                "на тому самому символі, timeframe і датах. У режимі cumulative кожний наступний крок додає вибрані "
+                "шари до попередніх. MT5-дані скачуються один раз на першому кроці, після чого всі наступні кроки "
+                "беруть той самий локальний snapshot/manifest і можуть продовжуватися без інтернету."
             ),
             style="SubHeading.TLabel",
             wraplength=1120,
@@ -354,8 +353,8 @@ class TrainingQueueController:
         ttk.Label(
             global_card,
             text=(
-                "Р¦Рµ СЃС‚Р°Р±С–Р»СЊРЅС– РїР°СЂР°РјРµС‚СЂРё РґР»СЏ РІСЃС–С”С— Р°РІС‚РѕРјР°С‚РёС‡РЅРѕС— С‡РµСЂРіРё. РЎРёРјРІРѕР» РЅРµ Р·Р°С€РёС‚РёР№ Сѓ batch: РІРёР±РµСЂРё BTCUSD, XAUUSD Р°Р±Рѕ EURUSD "
-                "Сѓ Р»С–РІС–Р№ РїР°РЅРµР»С–/Market Watch, Р° Auto Trainer Р·Р°СЃС‚РѕСЃСѓС” С‚С– СЃР°РјС– РґР°С‚Рё, timeframe, epochs, batch, device С– risk-base РґРѕ РІСЃС–С… СѓРІС–РјРєРЅРµРЅРёС… РєСЂРѕРєС–РІ."
+                "Це стабільні параметри для всієї автоматичної черги. Символ не зашитий у batch: вибери BTCUSD, XAUUSD або EURUSD "
+                "у лівій панелі/Market Watch, а Auto Trainer застосує ті самі дати, timeframe, epochs, batch, device і risk-base до всіх увімкнених кроків."
             ),
             style="Muted.TLabel",
             wraplength=1120,
@@ -401,9 +400,9 @@ class TrainingQueueController:
         ttk.Label(
             control_card,
             text=(
-                "РџСЂРµСЃРµС‚ СЃР°Рј РІРёСЃС‚Р°РІР»СЏС” timeframe, dates, bars, epochs, batch, GPU/CPU batch, sequence length, min samples, device, AMP С– deep timeframes. "
-                "РЎРёРјРІРѕР» РЅР°РІРјРёСЃРЅРѕ РЅРµ РІС…РѕРґРёС‚СЊ Сѓ РїСЂРµСЃРµС‚: РІРёР±РµСЂРё BTCUSD, XAUUSD Р°Р±Рѕ EURUSD РѕРґРёРЅ СЂР°Р· РїРµСЂРµРґ Р·Р°РїСѓСЃРєРѕРј. "
-                "РџС–СЃР»СЏ РїРѕРІС–РґРѕРјР»РµРЅРЅСЏ 'Offline Snapshot Ready' РјРѕР¶РЅР° РІС–РґРєР»СЋС‡Р°С‚Рё С–РЅС‚РµСЂРЅРµС‚: Auto Trainer РїРµСЂРµСЋР·Р°С” Р»РѕРєР°Р»СЊРЅС– parquet-С„Р°Р№Р»Рё."
+                "Пресет сам виставляє timeframe, dates, bars, epochs, batch, GPU/CPU batch, sequence length, min samples, device, AMP і deep timeframes. "
+                "Символ навмисно не входить у пресет: вибери BTCUSD, XAUUSD або EURUSD один раз перед запуском. "
+                "Після повідомлення 'Offline Snapshot Ready' можна відключати інтернет: Auto Trainer переюзає локальні parquet-файли."
             ),
             style="CardTitle.TLabel",
             wraplength=1120,

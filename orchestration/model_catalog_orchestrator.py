@@ -9,6 +9,27 @@ from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+import threading as _threading
+import time as _time
+
+# --- P3: short-TTL cache for the expensive recursive model-catalog scan ---
+# list_trained_model_stacks() does a double rglob (~27ms) over the models tree
+# and is called from several UI-thread sites; multiple panels can call it in
+# one refresh cycle. A short TTL coalesces those bursts without risking
+# staleness (any change is reflected within _CATALOG_LIST_TTL seconds).
+_CATALOG_LIST_CACHE: dict = {}  # resolved catalog_root -> (monotonic_ts, records)
+_CATALOG_LIST_TTL = 2.0
+_CATALOG_LIST_LOCK = _threading.Lock()
+
+
+def invalidate_catalog_list_cache(path=None) -> None:
+    """Drop cached catalog listing(s). None clears the whole cache."""
+    with _CATALOG_LIST_LOCK:
+        if path is None:
+            _CATALOG_LIST_CACHE.clear()
+        else:
+            from pathlib import Path as _P
+            _CATALOG_LIST_CACHE.pop(str(_P(path).resolve()), None)
 
 from feature_contract import build_feature_contract
 from stack_aliases import (
@@ -428,6 +449,11 @@ class ModelCatalogOrchestrator:
         catalog_root = self.root / self.config.model_catalog_dir
         if not catalog_root.exists():
             return []
+        _ck = str(catalog_root.resolve())
+        with _CATALOG_LIST_LOCK:
+            _hit = _CATALOG_LIST_CACHE.get(_ck)
+        if _hit is not None and (_time.monotonic() - _hit[0]) < _CATALOG_LIST_TTL:
+            return deepcopy(_hit[1])
         self._ensure_all_model_numbers()
 
         records: list[dict[str, object]] = []
@@ -756,6 +782,8 @@ class ModelCatalogOrchestrator:
             )
 
         records.sort(key=sort_key, reverse=True)
+        with _CATALOG_LIST_LOCK:
+            _CATALOG_LIST_CACHE[_ck] = (_time.monotonic(), deepcopy(records))
         return records
 
     def export_model_stack_bundle(

@@ -1,0 +1,11 @@
+=== FULL .arbor tree ===
+[DIR] \/
+  [DIR] \_intake/
+    [DIR] \_intake\.arbor/
+      [DIR] \_intake\.arbor\tool_results/
+            Bash_35f8b5239978.txt  (100903 bytes)
+            Bash_a3ed7ba23f2e.txt  (100624 bytes)
+            Read_0a84ec71c3f5.txt  (38625 bytes)
+            Read_74c930e6aaa7.txt  (93354 bytes)
+
+TOTAL FILES: 4

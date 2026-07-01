@@ -1,0 +1,117 @@
+ 151|         self.research_supervisor_text.delete("1.0", "end")
+ 152|         self.research_supervisor_text.insert("1.0", text)
+ 153|         self.research_supervisor_text.configure(state="disabled")
+ 154| 
+ 155|     def _save_research_supervisor_settings(self) -> None:
+ 156|         self.config.research_supervisor_enabled = bool(self.research_supervisor_enabled_var.get())
+ 157|         self.config.research_supervisor_auto_on_startup = bool(self.research_supervisor_auto_var.get())
+ 158|         self.config.research_supervisor_dialogue_enabled = bool(self.research_supervisor_dialogue_var.get())
+ 159|         self.config.research_supervisor_auto_codex_request = bool(self.research_supervisor_auto_request_var.get())
+ 160|         self.app.config.research_supervisor_enabled = self.config.research_supervisor_enabled
+ 161|         self.app.config.research_supervisor_auto_on_startup = self.config.research_supervisor_auto_on_startup
+ 162|         self.app.config.research_supervisor_dialogue_enabled = self.config.research_supervisor_dialogue_enabled
+ 163|         self.app.config.research_supervisor_auto_codex_request = self.config.research_supervisor_auto_codex_request
+ 164|         save_config(self.app.config, self.config_path)
+ 165|         self._append_log("Research Supervisor settings saved to config.json")
+ 166|         messagebox.showinfo("Research Supervisor", "Settings saved.")
+ 167| 
+ 168|     def _run_research_supervisor_cycle(self) -> None:
+ 169|         if not self.research_supervisor_enabled_var.get():
+ 170|             messagebox.showinfo("Research Supervisor", "Enable supervisor first.")
+ 171|             return
+ 172|         objective = self.research_supervisor_objective_var.get().strip() or "Improve trading scenarios safely"
+ 173|         self._save_research_supervisor_settings()
+ 174|         self.research_supervisor_status_var.set("Research Supervisor: collecting evidence and generating hypotheses...")
+ 175|         self.status_var.set("Research Supervisor running...")
+ 176| 
+ 177|         def worker() -> None:
+ 178|             try:
+ 179|                 supervisor = TradingResearchSupervisor(Path(getattr(self.app, "root", Path.cwd())), self.app.config)
+ 180|                 cycle = supervisor.run_cycle(objective=objective)
+ 181|                 self.root.after(0, lambda result=cycle: self._finish_research_supervisor_cycle(cycle=result, error=None))
+ 182|             except Exception as exc:
+ 183|                 self.root.after(0, lambda err=exc: self._finish_research_supervisor_cycle(cycle=None, error=err))
+ 184| 
+ 185|         threading.Thread(target=worker, daemon=True).start()
+ 186| 
+ 187|     def _create_research_supervisor_codex_request(self) -> None:
+ 188|         try:
+ 189|             self._save_research_supervisor_settings()
+ 190|             supervisor = TradingResearchSupervisor(Path(getattr(self.app, "root", Path.cwd())), self.app.config)
+ 191|             message = supervisor.create_codex_request(question=None)
+ 192|             self.research_supervisor_status_var.set(f"Research Supervisor: wrote message to Codex {message.message_id}")
+ 193|             self._append_log(f"Research Supervisor wrote Codex request: {supervisor.latest_codex_request_path}")
+ 194|             self._refresh_research_supervisor_preview()
+ 195|         except Exception as exc:
+ 196|             messagebox.showerror("Research Supervisor", f"Cannot create Codex request:\n{exc}")
+ 197| 
+ 198|     def _open_research_supervisor_codex_request(self) -> None:
+ 199|         self._open_local_path(str(self._research_supervisor_dir() / "latest_codex_request.md"))
+ 200| 
+ 201|     def _open_research_supervisor_codex_response(self) -> None:
+ 202|         response_path = self._research_supervisor_dir() / "latest_codex_response.md"
+ 203|         if not response_path.exists():
+ 204|             response_path.parent.mkdir(parents=True, exist_ok=True)
+ 205|             response_path.write_text(
+ 206|                 "# Latest Codex Response\n\n"
+ 207|                 "Paste or save Codex answer here if you want the next Research Supervisor cycle to read it.\n",
+ 208|                 encoding="utf-8",
+ 209|             )
+ 210|         self._open_local_path(str(response_path))
+ 211| 
+ 212|     def _finish_research_supervisor_cycle(self, cycle: object | None, error: Exception | None) -> None:
+ 213|         if error is not None:
+ 214|             self.research_supervisor_status_var.set(f"Research Supervisor failed: {error}")
+ 215|             self.status_var.set("Research Supervisor failed.")
+ 216|             self._append_log(f"Research Supervisor failed: {error}")
+ 217|             messagebox.showerror("Research Supervisor", f"Research cycle failed:\n{error}")
+ 218|             return
+ 219|         hypotheses_count = len(getattr(cycle, "hypotheses", []) or [])
+ 220|         experiment_queue_path = str(getattr(cycle, "experiment_queue_path", "") or "")
+ 221|         context_path = str(getattr(cycle, "context_path", "") or "")
+ 222|         report_path = str(getattr(cycle, "report_path", "") or "")
+ 223|         self.research_supervisor_context_path_var.set(context_path)
+ 224|         self.research_supervisor_report_path_var.set(report_path)
+ 225|         self.research_supervisor_status_var.set(f"Research Supervisor: generated {hypotheses_count} hypotheses and experiment queue")
+ 226|         self.status_var.set("Research Supervisor finished.")
+ 227|         self._append_log(f"Research Supervisor finished | hypotheses={hypotheses_count} | context={context_path} | experiments={experiment_queue_path}")
+ 228|         self._refresh_research_supervisor_preview()
+ 229| 
+ 230|     def _open_research_supervisor_context(self) -> None:
+ 231|         self._open_local_path(str(self._research_supervisor_dir() / "assistant_context.md"))
+ 232| 
+ 233|     def _open_research_supervisor_autoscientist_cycle(self) -> None:
+ 234|         self._open_local_path(str(self._research_supervisor_dir() / "autoscientist_cycle.json"))
+ 235| 
+ 236|     def _open_research_supervisor_improvement_proposals(self) -> None:
+ 237|         self._open_local_path(str(self._research_supervisor_dir() / "improvement_proposals.json"))
+ 238| 
+ 239|     def _open_research_supervisor_learning_journal(self) -> None:
+ 240|         journal_path = self._research_supervisor_dir() / "learning_journal.jsonl"
+ 241|         if not journal_path.exists():
+ 242|             journal_path.parent.mkdir(parents=True, exist_ok=True)
+ 243|             journal_path.write_text("", encoding="utf-8")
+ 244|         self._open_local_path(str(journal_path))
+ 245| 
+ 246|     def _open_research_supervisor_brief(self) -> None:
+ 247|         brief_path = self._research_supervisor_dir() / "codex_research_brief.md"
+ 248|         if not brief_path.exists():
+ 249|             brief_path.parent.mkdir(parents=True, exist_ok=True)
+ 250|             brief_path.write_text(
+ 251|                 "# Codex Research Brief\n\nRun Research Supervisor cycle first.\n",
+ 252|                 encoding="utf-8",
+ 253|             )
+ 254|         self._open_local_path(str(brief_path))
+ 255| 
+ 256|     def _open_research_supervisor_next_actions(self) -> None:
+ 257|         actions_path = self._research_supervisor_dir() / "next_best_actions.json"
+ 258|         if not actions_path.exists():
+ 259|             actions_path.parent.mkdir(parents=True, exist_ok=True)
+ 260|             actions_path.write_text("[]\n", encoding="utf-8")
+ 261|         self._open_local_path(str(actions_path))
+ 262| 
+ 263|     def _open_research_supervisor_folder(self) -> None:
+ 264|         folder = self._research_supervisor_dir()
+ 265|         folder.mkdir(parents=True, exist_ok=True)
+ 266|         self._open_local_path(str(folder))
+ 267| 

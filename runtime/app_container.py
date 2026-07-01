@@ -119,6 +119,8 @@ def build_app_dependencies(
         ai_exit_close_threshold=config.ai_exit_close_threshold,
         ai_exit_force_close_threshold=config.ai_exit_force_close_threshold,
         ai_exit_min_profit_atr=config.ai_exit_min_profit_atr,
+        max_consecutive_losses=getattr(config, "max_consecutive_losses", 3),
+        daily_loss_limit=getattr(config, "daily_loss_limit", 0.02),
     )
     mt5_tester = MT5StrategyTesterBridge(
         project_root=root,

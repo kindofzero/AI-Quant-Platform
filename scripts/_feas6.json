@@ -1,0 +1,21 @@
+{
+ "external_models_exists": true,
+ "external_models": [
+  "chronos-2",
+  "chronos-bolt-tiny",
+  "finbert",
+  "moirai-1.0-R-small",
+  "timesfm-2.0-500m-pytorch"
+ ],
+ "cuda": true,
+ "device": "cuda",
+ "torch_threads": 16,
+ "chronos_bolt_path_exists": true,
+ "load_secs": 0.05,
+ "secs_per_forecast": 0.029,
+ "forecast_shape": [
+  1,
+  9,
+  16
+ ]
+}

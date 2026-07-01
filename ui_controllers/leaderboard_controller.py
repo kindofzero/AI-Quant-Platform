@@ -8,6 +8,7 @@ from tkinter import messagebox, ttk
 from typing import Any
 
 import pandas as pd
+from ui_controllers.leaderboard.leaderboard_csv_cache import read_leaderboard_csv
 
 from performance_score import calculate_backtest_score
 from stack_aliases import canonical_stack_family
@@ -78,7 +79,7 @@ class LeaderboardController:
         label = self._tree_heading_label(column)
         if column != self.leaderboard_sort_column:
             return label
-        arrow = "РІвЂ вЂњ" if self.leaderboard_sort_descending else "РІвЂ вЂ"
+        arrow = "в†“" if self.leaderboard_sort_descending else "в†"
         return f"{label} {arrow}"
 
     def _leaderboard_sort_key(self, column: str, value: object) -> object:
@@ -226,7 +227,7 @@ class LeaderboardController:
             return
         count = len(getattr(self, "hidden_zero_leaderboard_rows", []))
         button.configure(
-            text=self._with_icon("РІР‰В", f"Hidden 0% win-rate rows: {count}"),
+            text=self._with_icon("вЉ", f"Hidden 0% win-rate rows: {count}"),
             state="normal" if count else "disabled",
         )
 
@@ -588,7 +589,7 @@ class LeaderboardController:
             preset_key = str(snapshot.get("ai_exit_preset") or "balanced")
             presets = self._ai_exit_presets()
             if preset_key in presets:
-                self.ai_exit_preset_var.set(f"{preset_key} РІР‚вЂќ {presets[preset_key]['title']}")
+                self.ai_exit_preset_var.set(f"{preset_key} вЂ” {presets[preset_key]['title']}")
             else:
                 self.ai_exit_preset_var.set(preset_key)
 
@@ -971,7 +972,7 @@ class LeaderboardController:
         rows: list[dict[str, object]] = []
         if self.leaderboard_csv_path.exists():
             try:
-                frame = pd.read_csv(self.leaderboard_csv_path)
+                frame = read_leaderboard_csv(self.leaderboard_csv_path)
                 for raw in frame.to_dict("records"):
                     row = {str(key): ("" if pd.isna(value) else value) for key, value in raw.items()}
                     rows.append(row)
@@ -995,7 +996,7 @@ class LeaderboardController:
         if not rows:
             messagebox.showinfo(
                 "Backtest details",
-                "Р РЋРЎвЂљР В°РЎР‚Р С‘РЎвЂ¦ Р В±Р ВµР С”РЎвЂљР ВµРЎРѓРЎвЂљРЎвЂ“Р Р† РЎС“ leaderboard/registry РЎвЂ°Р Вµ Р Р…Р Вµ Р В·Р Р…Р В°Р в„–Р Т‘Р ВµР Р…Р С•.",
+                "РЎС‚Р°СЂРёС… Р±РµРєС‚РµСЃС‚С–РІ Сѓ leaderboard/registry С‰Рµ РЅРµ Р·РЅР°Р№РґРµРЅРѕ.",
             )
             return
 
@@ -1010,12 +1011,12 @@ class LeaderboardController:
 
         ttk.Label(
             window,
-            text="Р вЂ РЎРѓРЎвЂљР С•РЎР‚РЎвЂ“РЎРЏ Р В±Р ВµР С”РЎвЂљР ВµРЎРѓРЎвЂљРЎвЂ“Р Р†",
+            text="Р†СЃС‚РѕСЂС–СЏ Р±РµРєС‚РµСЃС‚С–РІ",
             style="Heading.TLabel",
         ).grid(row=0, column=0, sticky="w", padx=16, pady=(14, 4))
         ttk.Label(
             window,
-            text="Р вЂ™Р С‘Р В±Р ВµРЎР‚Р С‘ РЎРѓРЎвЂљР В°РЎР‚Р С‘Р в„– Python/MT5/Gann Р В±Р ВµР С”РЎвЂљР ВµРЎРѓРЎвЂљ РЎвЂ“ Р Р†РЎвЂ“Р Т‘Р С”РЎР‚Р С‘Р в„– Р С—Р С•Р Р†Р Р…РЎС“ Р С”Р В°РЎР‚РЎвЂљР С”РЎС“: Р С—Р В°РЎР‚Р В°Р СР ВµРЎвЂљРЎР‚Р С‘, Р СР С•Р Т‘Р ВµР В»РЎРЉ, РЎР‚Р С‘Р В·Р С‘Р С”Р С‘, Blend, Р СР ВµРЎвЂљРЎР‚Р С‘Р С”Р С‘, Sharpe РЎвЂљР В° РЎвЂћР В°Р в„–Р В»Р С‘.",
+            text="Р’РёР±РµСЂРё СЃС‚Р°СЂРёР№ Python/MT5/Gann Р±РµРєС‚РµСЃС‚ С– РІС–РґРєСЂРёР№ РїРѕРІРЅСѓ РєР°СЂС‚РєСѓ: РїР°СЂР°РРµС‚СЂРё, РРѕРґРµР»СЊ, СЂРёР·РёРєРё, Blend, РРµС‚СЂРёРєРё, Sharpe С‚Р° С„Р°Р№Р»Рё.",
             style="SubHeading.TLabel",
             wraplength=1180,
             justify="left",
@@ -1102,7 +1103,7 @@ class LeaderboardController:
             if not selection:
                 messagebox.showwarning(
                     "Backtest details",
-                    "Р РЋР С—Р С•РЎвЂЎР В°РЎвЂљР С”РЎС“ Р Р†Р С‘Р В±Р ВµРЎР‚Р С‘ РЎР‚РЎРЏР Т‘Р С•Р С” Р В±Р ВµР С”РЎвЂљР ВµРЎРѓРЎвЂљРЎС“.",
+                    "РЎРїРѕС‡Р°С‚РєСѓ РІРёР±РµСЂРё СЂСЏРґРѕРє Р±РµРєС‚РµСЃС‚Сѓ.",
                 )
                 return None
             return rows_by_item.get(selection[0])
@@ -1113,8 +1114,8 @@ class LeaderboardController:
                 return
             self._open_backtest_details_text_window(
                 title="Backtest run details",
-                heading="Р вЂќР ВµРЎвЂљР В°Р В»РЎРЉР Р…Р В° Р С”Р В°РЎР‚РЎвЂљР С”Р В° Р В±Р ВµР С”РЎвЂљР ВµРЎРѓРЎвЂљРЎС“",
-                intro="Р СџР С•Р Р†Р Р…Р В° РЎвЂ“Р Р…РЎвЂћР С•РЎР‚Р СР В°РЎвЂ РЎвЂ“РЎРЏ Р В· leaderboard + manifest. Р СћР ВµР С”РЎРѓРЎвЂљ Р СР С•Р В¶Р Р…Р В° Р Р†Р С‘Р Т‘РЎвЂ“Р В»Р С‘РЎвЂљР С‘ РЎвЂ“ РЎРѓР С”Р С•Р С—РЎвЂ“РЎР‹Р Р†Р В°РЎвЂљР С‘.",
+                heading="Р”РµС‚Р°Р»СЊРЅР° РєР°СЂС‚РєР° Р±РµРєС‚РµСЃС‚Сѓ",
+                intro="РџРѕРІРЅР° С–РЅС„РѕСЂРР°С†С–СЏ Р· leaderboard + manifest. РўРµРєСЃС‚ РРѕР¶РЅР° РІРёРґС–Р»РёС‚Рё С– СЃРєРѕРїС–СЋРІР°С‚Рё.",
                 details_text=self._leaderboard_run_details_text(row),
                 parent=window,
             )
@@ -1131,7 +1132,7 @@ class LeaderboardController:
         actions.grid_columnconfigure(0, weight=1)
         ttk.Button(
             actions,
-            text=self._with_icon("РІвЂњВ", "Show selected details"),
+            text=self._with_icon("в“", "Show selected details"),
             style="Accent.TButton",
             command=show_details,
         ).grid(row=0, column=1, sticky="e", padx=(0, 10))
@@ -1144,8 +1145,8 @@ class LeaderboardController:
         if details_text:
             self._open_backtest_details_text_window(
                 title="Backtest details",
-                heading="Р вЂќР ВµРЎвЂљР В°Р В»РЎвЂ“ Р Р†Р С‘Р В±РЎР‚Р В°Р Р…Р С•Р С–Р С• Р В±Р ВµР С”РЎвЂљР ВµРЎРѓРЎвЂљРЎС“",
-                intro="Р В¦Р Вµ Р Т‘Р ВµРЎвЂљР В°Р В»РЎРЉР Р…Р В° Р С”Р В°РЎР‚РЎвЂљР С”Р В° РЎР‚РЎРЏР Т‘Р С”Р В° Р В· Р С—Р С•РЎвЂљР С•РЎвЂЎР Р…Р С•РЎвЂ” Backtest-РЎвЂљР В°Р В±Р В»Р С‘РЎвЂ РЎвЂ“. Р СћР ВµР С”РЎРѓРЎвЂљ Р СР С•Р В¶Р Р…Р В° Р Р†Р С‘Р Т‘РЎвЂ“Р В»Р С‘РЎвЂљР С‘ РЎвЂ“ РЎРѓР С”Р С•Р С—РЎвЂ“РЎР‹Р Р†Р В°РЎвЂљР С‘.",
+                heading="Р”РµС‚Р°Р»С– РІРёР±СЂР°РЅРѕРіРѕ Р±РµРєС‚РµСЃС‚Сѓ",
+                intro="Р¦Рµ РґРµС‚Р°Р»СЊРЅР° РєР°СЂС‚РєР° СЂСЏРґРєР° Р· РїРѕС‚РѕС‡РЅРѕС— Backtest-С‚Р°Р±Р»РёС†С–. РўРµРєСЃС‚ РРѕР¶РЅР° РІРёРґС–Р»РёС‚Рё С– СЃРєРѕРїС–СЋРІР°С‚Рё.",
                 details_text=details_text,
             )
             return
@@ -1183,7 +1184,7 @@ class LeaderboardController:
         thresholds = diagnostics.get("thresholds")
         lines = [
             "",
-            "Decision chain / РЎвЂЎР С•Р СРЎС“ Р В±Р С•РЎвЂљ Р Р†РЎвЂ“Р Т‘Р С”РЎР‚Р С‘Р Р† Р В°Р В±Р С• Р С—РЎР‚Р С•Р С—РЎС“РЎРѓРЎвЂљР С‘Р Р† РЎС“Р С–Р С•Р Т‘Р С‘",
+            "Decision chain / С‡РѕРСѓ Р±РѕС‚ РІС–РґРєСЂРёРІ Р°Р±Рѕ РїСЂРѕРїСѓСЃС‚РёРІ СѓРіРѕРґРё",
         ]
         evaluated = self._leaderboard_float(diagnostics.get("evaluated_bars"))
         if evaluated:
@@ -1243,12 +1244,12 @@ class LeaderboardController:
         shell.pack(fill="both", expand=True)
         ttk.Label(
             shell,
-            text="Р вЂќР ВµРЎвЂљР В°Р В»РЎвЂ“ Р Р†Р С‘Р В±РЎР‚Р В°Р Р…Р С•Р С–Р С• Р В±Р ВµР С”РЎвЂљР ВµРЎРѓРЎвЂљРЎС“",
+            text="Р”РµС‚Р°Р»С– РІРёР±СЂР°РЅРѕРіРѕ Р±РµРєС‚РµСЃС‚Сѓ",
             style="Heading.TLabel",
         ).pack(anchor="w")
         ttk.Label(
             shell,
-            text="Р В¦Р Вµ Р С—Р С•Р Р†Р Р…Р С‘Р в„– Р В·Р Р…РЎвЂ“Р СР С•Р С” Р Р…Р В°Р В»Р В°РЎв‚¬РЎвЂљРЎС“Р Р†Р В°Р Р…РЎРЉ РЎвЂ“ Р СР ВµРЎвЂљРЎР‚Р С‘Р С” РЎвЂ“Р В· leaderboard + manifest. Р СћР ВµР С”РЎРѓРЎвЂљ Р СР С•Р В¶Р Р…Р В° Р Р†Р С‘Р Т‘РЎвЂ“Р В»Р С‘РЎвЂљР С‘ РЎвЂ“ РЎРѓР С”Р С•Р С—РЎвЂ“РЎР‹Р Р†Р В°РЎвЂљР С‘.",
+            text="Р¦Рµ РїРѕРІРЅРёР№ Р·РЅС–РРѕРє РЅР°Р»Р°С€С‚СѓРІР°РЅСЊ С– РРµС‚СЂРёРє С–Р· leaderboard + manifest. РўРµРєСЃС‚ РРѕР¶РЅР° РІРёРґС–Р»РёС‚Рё С– СЃРєРѕРїС–СЋРІР°С‚Рё.",
             style="SubHeading.TLabel",
             wraplength=980,
             justify="left",
@@ -1282,14 +1283,14 @@ class LeaderboardController:
 
         ttk.Label(
             window,
-            text="Р СџРЎР‚Р С‘РЎвЂ¦Р С•Р Р†Р В°Р Р…РЎвЂ“ Р Р…РЎС“Р В»РЎРЉР С•Р Р†РЎвЂ“ Р В±Р ВµР С”РЎвЂљР ВµРЎРѓРЎвЂљР С‘",
+            text="РџСЂРёС…РѕРІР°РЅС– РЅСѓР»СЊРѕРІС– Р±РµРєС‚РµСЃС‚Рё",
             style="Heading.TLabel",
         ).grid(row=0, column=0, sticky="w", padx=16, pady=(14, 4))
         ttk.Label(
             window,
             text=(
-                "Р В¦РЎвЂ“ РЎР‚РЎРЏР Т‘Р С”Р С‘ Р Р…Р Вµ Р С—Р С•Р С”Р В°Р В·РЎС“РЎР‹РЎвЂљРЎРЉРЎРѓРЎРЏ Р Р† Р С•РЎРѓР Р…Р С•Р Р†Р Р…Р С•Р СРЎС“ leaderboard, Р В±Р С• Р Р†Р С•Р Р…Р С‘ Р СР В°РЎР‹РЎвЂљРЎРЉ 0 РЎС“Р С–Р С•Р Т‘ Р В°Р В±Р С• 0% win rate. "
-                "Р вЂ™Р С•Р Р…Р С‘ Р В·Р В°Р В»Р С‘РЎв‚¬Р В°РЎР‹РЎвЂљРЎРЉРЎРѓРЎРЏ Р Р† CSV/registry, Р В°Р В»Р Вµ Р Р…Р Вµ Р В·Р В°Р Р†Р В°Р В¶Р В°РЎР‹РЎвЂљРЎРЉ Р Р†Р С‘Р В±Р С•РЎР‚РЎС“ РЎРѓР С‘Р В»РЎРЉР Р…Р С‘РЎвЂ¦ Р СР С•Р Т‘Р ВµР В»Р ВµР в„–."
+                "Р¦С– СЂСЏРґРєРё РЅРµ РїРѕРєР°Р·СѓСЋС‚СЊСЃСЏ РІ РѕСЃРЅРѕРІРЅРѕРСѓ leaderboard, Р±Рѕ РІРѕРЅРё РР°СЋС‚СЊ 0 СѓРіРѕРґ Р°Р±Рѕ 0% win rate. "
+                "Р’РѕРЅРё Р·Р°Р»РёС€Р°СЋС‚СЊСЃСЏ РІ CSV/registry, Р°Р»Рµ РЅРµ Р·Р°РІР°Р¶Р°СЋС‚СЊ РІРёР±РѕСЂСѓ СЃРёР»СЊРЅРёС… РРѕРґРµР»РµР№."
             ),
             style="SubHeading.TLabel",
             wraplength=1120,
@@ -1336,7 +1337,7 @@ class LeaderboardController:
             shell.pack(fill="both", expand=True)
             ttk.Label(
                 shell,
-                text="Р вЂќР ВµРЎвЂљР В°Р В»РЎвЂ“ Р С—РЎР‚Р С‘РЎвЂ¦Р С•Р Р†Р В°Р Р…Р С•Р С–Р С• Р В±Р ВµР С”РЎвЂљР ВµРЎРѓРЎвЂљРЎС“",
+                text="Р”РµС‚Р°Р»С– РїСЂРёС…РѕРІР°РЅРѕРіРѕ Р±РµРєС‚РµСЃС‚Сѓ",
                 style="Heading.TLabel",
             ).pack(anchor="w")
             text = tk.Text(shell, wrap="word", bg="#ffffff", fg="#0b1f3a", relief="flat", padx=14, pady=12)
@@ -1359,7 +1360,7 @@ class LeaderboardController:
         actions.grid_columnconfigure(0, weight=1)
         ttk.Button(
             actions,
-            text=self._with_icon("РІвЂњВ", "Show selected details"),
+            text=self._with_icon("в“", "Show selected details"),
             style="Neutral.TButton",
             command=show_hidden_details,
         ).grid(row=0, column=1, sticky="e", padx=(0, 10))

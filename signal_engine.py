@@ -9,6 +9,7 @@ import pandas as pd
 
 from config import AppConfig, FeatureSelectionConfig, GannResearchConfig, LayerToggleConfig
 from features.feature_pipeline import FeaturePipeline
+from features.orderflow_tick_ai import ORDER_FLOW_FEATURE_COLUMNS, build_orderflow_bar_proxy_features
 from features.scalper import SCALPER_FEATURE_COLUMNS, apply_scalper_confidence, build_scalper_features
 from models.regime.ml_regime_classifier import REGIME_LABEL_TO_CODE
 from portfolio.optimizer import apply_portfolio_optimization
@@ -136,9 +137,13 @@ class SignalEngine:
                 self.logger.warning("Multi-timeframe context meta-feature enrichment failed: %s", exc)
                 return prepared
 
+        def prepare_and_repair_context(frame: pd.DataFrame) -> pd.DataFrame:
+            prepared = prepare_context_frame(frame)
+            return self._ensure_model_required_optional_features(prepared)
+
         if self.sequence_model is not None and hasattr(self.sequence_model, "set_context"):
             prepared_context = {
-                timeframe: prepare_context_frame(frame)
+                timeframe: prepare_and_repair_context(frame)
                 for timeframe, frame in timeframe_frames.items()
                 if isinstance(frame, pd.DataFrame) and not frame.empty
             }
@@ -146,7 +151,7 @@ class SignalEngine:
             self.sequence_model.set_context(symbol, primary_timeframe, prepared_context)
         else:
             self._timeframe_context = {
-                str(timeframe).upper(): prepare_context_frame(frame)
+                str(timeframe).upper(): prepare_and_repair_context(frame)
                 for timeframe, frame in timeframe_frames.items()
                 if isinstance(frame, pd.DataFrame) and not frame.empty
             }
@@ -561,7 +566,6 @@ class SignalEngine:
             scored["quantum_uncertainty"] = 1.0
             scored["quantum_position_multiplier"] = 0.0
             scored["quantum_direction_mean"] = 0.0
-            scored["ensemble_uncertainty"] = 1.0
             return
 
         self._prepare_quantum_meta_inputs(scored)
@@ -903,12 +907,23 @@ class SignalEngine:
             required.update(
                 str(column) for column in list(getattr(component, "feature_columns", []) or []) if str(column)
             )
+        if self.sequence_model is not None:
+            trained = getattr(self.sequence_model, "_trained_models", {}) or {}
+            for tf_archs in trained.values():
+                if not isinstance(tf_archs, dict):
+                    continue
+                for arch_bundle in tf_archs.values():
+                    if not isinstance(arch_bundle, dict):
+                        continue
+                    required.update(
+                        str(column)
+                        for column in list(arch_bundle.get("feature_columns", []) or [])
+                        if str(column)
+                    )
         if not required:
             return frame
         missing_before = [column for column in required if column not in frame.columns]
         if missing_before and self.layer_toggles.enable_feature_pipeline:
-            # Legacy model versions may not have a stored feature_contract. In that case the
-            # current UI disabled_groups can hide columns the artifact was trained with.
             repair_columns = [
                 column
                 for column in ["time", "open", "high", "low", "close", "volume", "spread", "real_volume"]
@@ -922,6 +937,12 @@ class SignalEngine:
             repair_toggles = self.layer_toggles
             if any(column.startswith("gann_") for column in missing_before):
                 repair_toggles = replace(repair_toggles, enable_gann_layer=True)
+            if any(column.startswith("of_") or column.startswith("micro_") for column in missing_before):
+                repair_toggles = replace(repair_toggles, enable_orderflow_tick_ai_layer=True)
+            if any(column.startswith("alt_") for column in missing_before):
+                repair_toggles = replace(repair_toggles, enable_sentiment_service=True)
+            if any(column.startswith("anom_") for column in missing_before):
+                repair_toggles = replace(repair_toggles, enable_unsupervised_regime_service=True)
             repaired = (
                 FeaturePipeline(
                     layer_toggles=repair_toggles,
@@ -941,6 +962,60 @@ class SignalEngine:
                 )
                 additions = repaired.loc[:, recovered_columns]
                 frame = pd.concat([frame, additions], axis=1).copy()
+        # Recover OrderFlow (of_*) features when the artifact requires them but they are
+        # not present (e.g. enable_orderflow_tick_ai_layer is disabled in current config).
+        missing_of = [
+            column for column in ORDER_FLOW_FEATURE_COLUMNS if column in required and column not in frame.columns
+        ]
+        if missing_of:
+            self.logger.info(
+                "Auto-building OrderFlow bar-proxy features required by loaded CatBoost artifact: %s missing.",
+                len(missing_of),
+            )
+            try:
+                frame = build_orderflow_bar_proxy_features(frame).copy()
+            except Exception as exc:
+                self.logger.warning("Failed to auto-build OrderFlow features: %s", exc)
+        # Recover swing anchored VWAP (swing_vwap_*) features when the artifact requires
+        # them but the group was not run (e.g. excluded during training-era pipeline run).
+        _SWING_VWAP_COLUMNS = (
+            "swing_vwap_distance_atr", "swing_vwap_slope_atr", "swing_vwap_residual_z_50",
+            "swing_vwap_dir", "swing_vwap_flip", "swing_vwap_anchor_age",
+            "swing_vwap_anchor_distance_atr", "swing_vwap_alpha", "swing_vwap_apt",
+            "swing_vwap_vol_ratio", "swing_vwap_above", "swing_vwap_pressure",
+        )
+        missing_vwap = [
+            column for column in _SWING_VWAP_COLUMNS if column in required and column not in frame.columns
+        ]
+        if missing_vwap:
+            self.logger.info(
+                "Auto-building Swing Anchored VWAP features required by loaded CatBoost artifact: %s missing.",
+                len(missing_vwap),
+            )
+            try:
+                from features.builders.registry import _swing_anchored_vwap_stack
+                frame = _swing_anchored_vwap_stack(frame).copy()
+            except Exception as exc:
+                self.logger.warning("Failed to auto-build Swing Anchored VWAP features: %s", exc)
+        # Recover Microstructure Advanced (micro_*) features when the artifact requires
+        # them but enable_orderflow_tick_ai_layer is disabled in the current config.
+        _MICRO_COLUMNS = (
+            "micro_order_flow_imbalance", "micro_bid_pressure", "micro_ask_pressure",
+            "micro_volume_delta", "micro_tick_acceleration", "micro_spread_pressure",
+        )
+        missing_micro = [
+            column for column in _MICRO_COLUMNS if column in required and column not in frame.columns
+        ]
+        if missing_micro:
+            self.logger.info(
+                "Auto-building Microstructure Advanced features required by loaded CatBoost artifact: %s missing.",
+                len(missing_micro),
+            )
+            try:
+                from features.builders.registry import _microstructure_advanced_stack
+                frame = _microstructure_advanced_stack(frame).copy()
+            except Exception as exc:
+                self.logger.warning("Failed to auto-build Microstructure Advanced features: %s", exc)
         missing_scalper = [
             column for column in SCALPER_FEATURE_COLUMNS if column in required and column not in frame.columns
         ]
@@ -959,15 +1034,22 @@ class SignalEngine:
             return
         if scored.empty:
             return
-        spread_zscore = pd.to_numeric(scored.get("of_spread_zscore"), errors="coerce")
-        if spread_zscore is None or spread_zscore.isna().all():
+        raw_spread_zscore = scored.get("of_spread_zscore")
+        if raw_spread_zscore is None:
+            return
+        spread_zscore = pd.to_numeric(raw_spread_zscore, errors="coerce")
+        if not isinstance(spread_zscore, pd.Series):
+            spread_zscore = pd.Series(spread_zscore, index=scored.index, dtype="float64")
+        else:
+            spread_zscore = spread_zscore.reindex(scored.index)
+        if spread_zscore.isna().all():
             return
         spread_zscore = spread_zscore.fillna(0.0)
         block = spread_zscore.abs() > self._spread_gate_zscore_threshold
         scored["spread_gate_blocked"] = block.astype(bool)
         scored["spread_gate_reason"] = np.where(
             block,
-            f"Spread z-score {spread_zscore.abs().round(2).values} > {self._spread_gate_zscore_threshold}",
+            "Spread z-score " + spread_zscore.abs().round(2).astype(str) + f" > {self._spread_gate_zscore_threshold}",
             "",
         )
         current_signal = scored.get("final_signal", pd.Series(0, index=scored.index))

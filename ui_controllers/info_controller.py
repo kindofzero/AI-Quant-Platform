@@ -65,9 +65,9 @@ class InfoController:
             sections_tab = ttk.Frame(notebook, style="Root.TFrame", padding=12)
             questions_tab = ttk.Frame(notebook, style="Root.TFrame", padding=12)
             menus_tab = ttk.Frame(notebook, style="Root.TFrame", padding=12)
-            notebook.add(sections_tab, text=self._with_icon("≡", "Секції довідки"))
+            notebook.add(sections_tab, text=self._with_icon("", " "))
             notebook.add(questions_tab, text=self._with_icon("?", "Питання"))
-            notebook.add(menus_tab, text=self._with_icon("▣", "Внутрішні меню"))
+            notebook.add(menus_tab, text=self._with_icon("", " "))
 
             self._build_info_section_tab(sections_tab, initial_section=section_title)
             self._build_info_questions_tab(questions_tab)
@@ -84,11 +84,11 @@ class InfoController:
 
             buttons = ttk.Frame(frame, style="Root.TFrame")
             buttons.grid(row=3, column=0, sticky="ew", pady=(12, 0))
-            ttk.Button(buttons, text=self._with_icon("↗", "Відкрити файл довідки"), style="Neutral.TButton", command=self._open_guide_file).pack(side="left")
-            ttk.Button(buttons, text=self._with_icon("⚙", "Відкрити Layers"), style="Neutral.TButton", command=lambda: self._focus_main_tab("Layers")).pack(side="left", padx=(8, 0))
-            ttk.Button(buttons, text=self._with_icon("◬", "Відкрити Training"), style="Neutral.TButton", command=lambda: self._focus_main_tab("Training")).pack(side="left", padx=(8, 0))
-            ttk.Button(buttons, text=self._with_icon("▤", "Відкрити Backtest"), style="Neutral.TButton", command=lambda: self._focus_main_tab("Backtest")).pack(side="left", padx=(8, 0))
-            ttk.Button(buttons, text=self._with_icon("×", "Закрити"), style="Accent.TButton", command=on_close).pack(side="right")
+            ttk.Button(buttons, text=self._with_icon("▤", "Open guide / Посібник"), style="Neutral.TButton", command=self._open_guide_file).pack(side="left")
+            ttk.Button(buttons, text=self._with_icon("▫", "Layers / Шари"), style="Neutral.TButton", command=lambda: self._focus_main_tab("Layers")).pack(side="left", padx=(8, 0))
+            ttk.Button(buttons, text=self._with_icon("◷", "Training / Навчання"), style="Neutral.TButton", command=lambda: self._focus_main_tab("Training")).pack(side="left", padx=(8, 0))
+            ttk.Button(buttons, text=self._with_icon("▦", "Backtest"), style="Neutral.TButton", command=lambda: self._focus_main_tab("Backtest")).pack(side="left", padx=(8, 0))
+            ttk.Button(buttons, text=self._with_icon("✕", "Close / Закрити"), style="Accent.TButton", command=on_close).pack(side="right")
             self.info_window.protocol("WM_DELETE_WINDOW", on_close)
             self._raise_auxiliary_window(self.info_window)
             self._append_log(f"Opened guide window from {self.guide_path}")
@@ -97,52 +97,37 @@ class InfoController:
         menubar = tk.Menu(self.root)
 
         program_menu = tk.Menu(menubar, tearoff=False)
-        program_menu.add_command(label=self._with_icon("?", "Відкрити довідку"), command=self._show_info)
-        program_menu.add_command(label=self._with_icon("↗", "Відкрити файл довідки"), command=self._open_guide_file)
+        program_menu.add_command(label="Info / Довідка", command=self._show_info)
+        program_menu.add_command(label="Open guide / Посібник", command=self._open_guide_file)
         program_menu.add_separator()
-        program_menu.add_command(label=self._with_icon("×", "Вихід"), command=self._on_close)
-        menubar.add_cascade(label="Програма", menu=program_menu)
+        program_menu.add_command(label="Exit / Вихід", command=self._on_close)
+        menubar.add_cascade(label="Program / Програма", menu=program_menu)
 
         navigate_menu = tk.Menu(menubar, tearoff=False)
-        tab_icons = {
-            "Signals": "○",
-            "Controls": "◉",
-            "MT5": "◇",
-            "Scanner": "⌕",
-            "Scalper": "◍",
-            "HUD": "□",
-            "Model Health": "◌",
-            "Positions": "▭",
-            "Backtest": "≣",
-            "Leaderboard": "▤",
-            "Researcher": "◇",
-            "Training": "△",
-            "Layers": "⚙",
-            "Log": "☰",
-        }
         for title in ["Signals", "Controls", "MT5", "Scanner", "Scalper", "HUD", "Model Health", "Positions", "Backtest", "Leaderboard", "Researcher", "Training", "Auto Trainer", "Layers", "Log"]:
-            navigate_menu.add_command(label=self._with_icon(tab_icons.get(title, ""), title), command=lambda value=title: self._focus_main_tab(value))
-        menubar.add_cascade(label="Навігація", menu=navigate_menu)
+            navigate_menu.add_command(label=title, command=lambda value=title: self._focus_main_tab(value))
+        menubar.add_cascade(label="Navigate / Навігація", menu=navigate_menu)
 
         actions_menu = tk.Menu(menubar, tearoff=False)
-        actions_menu.add_command(label=self._with_icon("▤", "Запустити Python backtest"), command=self._run_backtest)
-        actions_menu.add_command(label=self._with_icon("◈", "Запустити MT5 backtest"), command=self._run_mt5_backtest)
-        actions_menu.add_command(label=self._with_icon("▶", "Запустити live"), command=self._start_live)
-        actions_menu.add_command(label=self._with_icon("■", "Зупинити live"), command=self._stop_live)
+        actions_menu.add_command(label="Python backtest", command=self._run_backtest)
+        actions_menu.add_command(label="MT5 backtest", command=self._run_mt5_backtest)
+        actions_menu.add_command(label="Start live / Старт", command=self._start_live)
+        actions_menu.add_command(label="Stop live / Стоп", command=self._stop_live)
         actions_menu.add_separator()
-        actions_menu.add_command(label=self._with_icon("↻", "Оновити натреновані моделі"), command=self._refresh_trained_models_catalog)
-        actions_menu.add_command(label=self._with_icon("↻", "Оновити лідерборд"), command=lambda: self._refresh_leaderboard(silent=False))
-        menubar.add_cascade(label="Дії", menu=actions_menu)
+        actions_menu.add_command(label="Refresh models / Оновити моделі", command=self._refresh_trained_models_catalog)
+        actions_menu.add_command(label="Refresh leaderboard / Оновити лідерборд", command=lambda: self._refresh_leaderboard(silent=False))
+        menubar.add_cascade(label="Actions / Дії", menu=actions_menu)
 
         help_menu = tk.Menu(menubar, tearoff=False)
-        help_menu.add_command(label=self._with_icon("▣", "Пояснення блоку Current Stack Summary"), command=lambda: self._show_info(section_title="3.3.1. Як читати блок `Current Stack Summary`"))
-        help_menu.add_command(label=self._with_icon("◌", "Карта AI layer-ів"), command=lambda: self._show_info(section_title="12.5. Які AI layer-и реально керують виходом"))
-        help_menu.add_command(label=self._with_icon("★", "Нові сценарії стеків"), command=lambda: self._show_info(section_title="3.2.6. Найкращі нові сценарії по нових стеках"))
+        help_menu.add_command(label="Current Stack Summary", command=lambda: self._show_info(section_title="3.3.1.    `Current Stack Summary`"))
+        help_menu.add_command(label="AI layers / Шари AI", command=lambda: self._show_info(section_title="12.5.  AI layer-   "))
+        help_menu.add_command(label="Strategy guide / Стратегія", command=lambda: self._show_info(section_title="3.2.6.      "))
         help_menu.add_separator()
-        help_menu.add_command(label=self._with_icon("?", "Відкрити всю довідку"), command=self._show_info)
-        menubar.add_cascade(label="Довідка", menu=help_menu)
+        help_menu.add_command(label="Info / Довідка", command=self._show_info)
+        menubar.add_cascade(label="Help / Довідка", menu=help_menu)
 
         self.root.configure(menu=menubar)
+
     def _load_guide_sections(self) -> list[tuple[str, str]]:
         raw = self._load_guide_text()
         pattern = re.compile(r"^##\s+(.+)$", re.MULTILINE)
@@ -189,7 +174,7 @@ class InfoController:
                 self.info_section_text.insert("end", f"{stripped[3:]}\n", "info_h2")
                 continue
             if stripped.startswith("- "):
-                self.info_section_text.insert("end", f"• {stripped[2:]}\n", "info_bullet")
+                self.info_section_text.insert("end", f" {stripped[2:]}\n", "info_bullet")
                 continue
             if not stripped:
                 self.info_section_text.insert("end", "\n")
@@ -212,7 +197,7 @@ class InfoController:
         compact = re.sub(r"\s+", " ", body).strip()
         available = max(16, limit - len(prefix))
         if len(compact) > available:
-            compact = compact[: available - 1].rstrip() + "…"
+            compact = compact[: available - 1].rstrip() + ""
         return f"{prefix}{compact}"
     def _build_info_section_tab(self, parent: ttk.Frame, *, initial_section: str | None = None) -> None:
         shell = ttk.Frame(parent, style="Root.TFrame")
@@ -323,7 +308,7 @@ class InfoController:
         card = ttk.Frame(parent, style="Card.TFrame", padding=10)
         card.pack(fill="x", pady=(0, 10))
         body_var = tk.BooleanVar(value=open_default)
-        indicator_var = tk.StringVar(value="−" if open_default else "+")
+        indicator_var = tk.StringVar(value="" if open_default else "+")
         header = ttk.Frame(card, style="CardInner.TFrame")
         header.pack(fill="x")
 
@@ -334,7 +319,7 @@ class InfoController:
         def toggle() -> None:
             expanded = not body_var.get()
             body_var.set(expanded)
-            indicator_var.set("−" if expanded else "+")
+            indicator_var.set("" if expanded else "+")
             if expanded:
                 answer_frame.pack(fill="x", pady=(8, 0))
             else:
@@ -357,20 +342,20 @@ class InfoController:
 
         faq_items = [
             ("З чого починати роботу з ботом?", "Найздоровіший порядок такий: 1. вибери символ, 2. вибери `Scenario`, 3. програма автоматично виставить Stack family, preset, layers, foundation, backend, router і runtime, 4. за потреби натренуй стек, 5. проганяй `Python Backtest`, 6. потім `MT5 Backtest`, 7. тільки після цього йди в live."),
-            ("Що означає `Stack family`?", "Це головне сімейство архітектури: `current` — простий базовий стек, `next_gen` — просунутий practical-стек, `mamba_style` — Mamba-style research-гілка без заяви, що це справжня Mamba-2 SSD, `xlstm_chronos_lab` — Windows-friendly xLSTM/Chronos стек, `mamba2_ssd_lab` — окрема реальна Mamba-2 SSD WSL sidecar-гілка."),
+            ("  `Stack family`?", "   : `current`    , `next_gen`   practical-, `mamba_style`  Mamba-style research-  ,    Mamba-2 SSD, `xlstm_chronos_lab`  Windows-friendly xLSTM/Chronos , `mamba2_ssd_lab`    Mamba-2 SSD WSL sidecar-."),
             ("Що означає `Scenario`?", "`Scenario` це головний готовий механізм стеку. Він одразу виставляє family, `layer preset`, layer toggles, `foundation mode`, `sequence backend`, router, external runtime, bridge і ключові AI-налаштування. Якщо ти змінив `Scenario`, це майже завжди новий стек і його краще перевіряти як окрему модель."),
-            ("Який сценарій зараз №1?", "`mamba2_nexus_tick_intelligence` — №1 за технологічністю: tick/order-flow -> real Mamba-2 SSD -> xLSTM memory -> attention/PatchTST/TFT -> XGBoost director -> RL/Risk/Regime/AI Exit. Для live не стартуй сліпо: спочатку train, frozen backtest, walk-forward і малий Blend."),
-            ("Що вибрати для стабільного старту?", "Якщо хочеш обережно — `chronos_safe`. Якщо потрібен контрольний live-safe benchmark — `chronos_balanced` або `chronos2_balanced`. Якщо хочеш найкращий practical research/live кандидат — `hybrid_quant_smc_lab`. Якщо тестуєш Mamba-2 для реальної торгівлі — `mamba2_ssd_hybrid_systems`; якщо highest-tech research — `mamba2_nexus_tick_intelligence`."),
+            ("   1?", "`mamba2_nexus_tick_intelligence`  1  : tick/order-flow -> real Mamba-2 SSD -> xLSTM memory -> attention/PatchTST/TFT -> XGBoost director -> RL/Risk/Regime/AI Exit.  live   :  train, frozen backtest, walk-forward   Blend."),
+            ("    ?", "    `chronos_safe`.    live-safe benchmark  `chronos_balanced`  `chronos2_balanced`.    practical research/live   `hybrid_quant_smc_lab`.   Mamba-2     `mamba2_ssd_hybrid_systems`;  highest-tech research  `mamba2_nexus_tick_intelligence`."),
             ("Де керувати новим скальпером?", "Вибери `adaptive_ai_scalping_2026` у Layers, потім відкрий вкладку Scalper. Там є `Adaptive AI scoring 2026`, `Adaptive min score`, spread/session limits, ATR SL/TP/trailing і кнопка застосування scalper scenario."),
             ("Чому backtest може показати нуль угод?", "Найчастіше блокують: немає trained model для symbol/timeframe/family, scenario не збігається з моделлю, strict forward period, завищений Entry confidence, AI Exit, Strict risk gate, Adaptive min score, spread/session filter або Daily trade cap."),
             ("Що робити, якщо програма підвисає?", "Не запускай Training під час live, не вмикай усі heavy research layer-и одночасно, для live використовуй `chronos_safe`, `chronos_balanced`, `tcn_live` або перевірений `adaptive_ai_scalping_2026`, а foundation runtime став легший або `disabled`, якщо треба швидкість."),
             ("Що таке AI Research Supervisor?", "Це окремий read-only дослідник у вкладці Researcher. Він збирає leaderboard, registry моделей, сценарії, config і logs, формує гіпотези та створює `research/supervisor/assistant_context.md`, який Codex може читати для наступних A/B тестів."),
             ("Коли треба retrain?", "Retrain потрібен після будь-якої серйозної зміни стеку: зміна Scenario, Stack family, Layer preset, sequence architecture, foundation mode або важливих AI-layer-ів. Маленькі runtime-речі на кшталт start/end date retrain не вимагають."),
-            ("Який сценарій найкращий для старту?", "Для обережного старту — `chronos_safe`. Для щоденного balanced testing і контролю — `chronos_balanced`. Для practical quant/SMC — `hybrid_quant_smc_lab`. Для Mamba-2 validation — `mamba2_ssd_hybrid_systems`. Для highest-tech research — `mamba2_nexus_tick_intelligence`. Для скальпера 2026 — `adaptive_ai_scalping_2026`."),
+            ("    ?", "    `chronos_safe`.   balanced testing    `chronos_balanced`.  practical quant/SMC  `hybrid_quant_smc_lab`.  Mamba-2 validation  `mamba2_ssd_hybrid_systems`.  highest-tech research  `mamba2_nexus_tick_intelligence`.   2026  `adaptive_ai_scalping_2026`."),
             ("Як працює FinBERT у боті?", "FinBERT живе в NLP Sentiment Service. Він читає новинний feed, формує sentiment direction, confidence і volatility impact, а потім цей сигнал зміщує ml_probability. Для реальної роботи потрібні локальна модель FinBERT і живий news ingest."),
             ("Які AI layer-и реально керують виходом?", "Direction формують CatBoost + sequence stack + director. Confidence коригують sentiment і regime layer-и. AI Exit Layer вирішує, чи варто входити та чи пора виходити. RL Risk Service визначає силу ризику. А SL/TP уже переважно веде RiskManager."),
-            ("Як перенести модель на інший комп’ютер?", "У Training Workspace -> Trained Models вибери модель, натисни Export selected model, отримаєш portable bundle. На іншому ПК натисни Import model bundle — модель одразу стане готовою для backtest/live."),
-            ("Де дивитися результати перевірки?", "Швидкий результат дивись у вкладці Backtest, порівняння наборів — у Leaderboard, якість по компонентах — у Model Health, часову структуру — у HUD, а покрокові технічні деталі — у Log."),
+            ("     ?", " Training Workspace -> Trained Models  ,  Export selected model,  portable bundle.     Import model bundle       backtest/live."),
+            ("   ?", "     Backtest,     Leaderboard,      Model Health,     HUD,       Log."),
             ("Який порядок live-перевірки найбезпечніший?", "1. Dry run, 2. короткий Python Backtest, 3. короткий MT5 Backtest, 4. live на одному символі, 5. малий ризик, 6. лише потім масштабування на інші символи або нові layer-и."),
         ]
         for index, (question, answer) in enumerate(faq_items):
@@ -427,20 +412,20 @@ class InfoController:
         ttk.Label(areas_card, text="Для чого потрібна кожна головна зона", style="CardSubHeading.TLabel").pack(anchor="w")
         ttk.Label(
             areas_card,
-            text="Signals — live сигнали і дії\n"
-            "Controls — головні параметри AI-стеку, ризику, live і winrate-фільтрів\n"
-            "MT5 — підключення до терміналу і стан рахунку\n"
-            "Scanner — рейтинг символів і ручний вибір символів\n"
-            "Scalper — окремий AI Scalper Workspace зі spread/session/RL constraints\n"
-            "HUD — багатотаймфреймовий вигляд моделей\n"
-            "Model Health — діагностика компонентів\n"
-            "Positions — поточні відкриті позиції й ордери\n"
-            "Backtest — останні результати Python/MT5 backtest\n"
-            "Leaderboard — порівняння експериментальних запусків\n"
-            "Researcher — AI Research Supervisor: збір доказів, гіпотези, test plan і context для Codex\n"
-            "Training — навчання і керування dedicated stack-моделями\n"
-            "Layers — архітектура, stack family, сценарії і layer-и\n"
-            "Log — технічний runtime-лог",
+            text="Signals  live   䳿\n"
+            "Controls    AI-, , live  winrate-\n"
+            "MT5       \n"
+            "Scanner       \n"
+            "Scalper   AI Scalper Workspace  spread/session/RL constraints\n"
+            "HUD    \n"
+            "Model Health   \n"
+            "Positions      \n"
+            "Backtest    Python/MT5 backtest\n"
+            "Leaderboard    \n"
+            "Researcher  AI Research Supervisor:  , , test plan  context  Codex\n"
+            "Training     dedicated stack-\n"
+            "Layers  , stack family,   layer-\n"
+            "Log   runtime-",
             style="CardBody.TLabel",
             wraplength=920,
             justify="left",

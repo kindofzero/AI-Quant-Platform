@@ -64,7 +64,11 @@ def _deep_bundle_metadata_findings(status: dict[str, Any]) -> list[str]:
     trained_models = payload.get("trained_models")
     if not isinstance(trained_models, dict) or not trained_models:
         return []
+    contract = dict(status.get("feature_contract", {}) or {})
+    contract_columns = [str(column) for column in list(contract.get("feature_columns", []) or [])]
+    contract_width = len(contract_columns)
     missing: list[str] = []
+    width_legacy_only = True
     for timeframe, bundles in trained_models.items():
         if not isinstance(bundles, dict):
             continue
@@ -73,12 +77,20 @@ def _deep_bundle_metadata_findings(status: dict[str, Any]) -> list[str]:
                 continue
             input_size = int(bundle.get("input_size", 0) or 0)
             feature_columns = bundle.get("feature_columns")
-            if input_size > 0 and not (isinstance(feature_columns, list) and len(feature_columns) == input_size):
+            has_exact_columns = isinstance(feature_columns, list) and len(feature_columns) == input_size and input_size > 0
+            if has_exact_columns:
+                width_legacy_only = False
+                continue
+            if input_size > 0 and contract_width > 0 and input_size == contract_width:
+                continue
+            if input_size > 0:
                 missing.append(f"{timeframe}/{architecture}")
     if missing:
         preview = ",".join(missing[:12])
         suffix = "..." if len(missing) > 12 else ""
         return [f"deep_bundle_feature_columns_missing:{len(missing)}:{preview}{suffix}"]
+    if width_legacy_only and contract_width > 0:
+        return [f"deep_bundle_feature_columns_legacy_repairable:contract_width={contract_width}"]
     return []
 
 

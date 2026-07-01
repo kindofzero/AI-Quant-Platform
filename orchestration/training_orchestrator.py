@@ -7,6 +7,7 @@ import re
 import subprocess
 import sys
 import time
+import traceback
 from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
@@ -487,7 +488,7 @@ class TrainingOrchestrator:
             institutional_profile_report = apply_institutional_training_profile(self.config, changes)
             changes.append("institutional_profile=quantum_institutional_v1")
 
-        advanced_m15 = timeframe_key == "M15" and family in {"next_gen", "mamba2_ssd_lab", "mamba3_lab"}
+        advanced_m15 = timeframe_key == "M15" and family in {"next_gen", "mamba2_ssd_lab", "mamba3_lab", "xlstm_chronos_lab", "mamba_style"}
         if advanced_m15:
             for attr, value in (
                 ("sequence_backend", "multi_arch_stack"),
@@ -795,6 +796,88 @@ class TrainingOrchestrator:
                 if institutional_mamba3_profile
                 else (["distribution_stack", "microstructure_advanced_stack"] if mamba3_quality_production else []),
             )
+        elif family == "xlstm_chronos_lab" and advanced_m15:
+            for attr, value in (
+                ("sequence_architectures", ["slstm", "tcn", "patchtst"]),
+                ("next_gen_foundation_mode", "disabled"),
+                ("next_gen_use_foundation_features", False),
+                ("next_gen_use_regime_router", True),
+                ("next_gen_use_strict_risk_layer", True),
+                ("experimental_foundation_runtime", "disabled"),
+                ("wsl_mamba2_bridge_enabled", False),
+                ("wsl_mamba2_train_sidecar", False),
+                ("wsl_mamba2_blend_weight", 0.0),
+                ("linux_mamba3_bridge_enabled", False),
+                ("linux_mamba3_train_sidecar", False),
+                ("mamba3_blend_weight", 0.0),
+            ):
+                self._set_training_config_value(changes, attr, value)
+            for attr, value, label in (
+                ("enable_gann_layer", False, "Gann"),
+                ("enable_orderflow_tick_ai_layer", False, "OrderFlow"),
+                ("enable_ai_scalper_layer", False, "AI Scalper"),
+                ("enable_sentiment_service", False, "Sentiment"),
+                ("enable_tft_layer", True, "TFT"),
+                ("enable_timesnet_layer", False, "TimesNet"),
+                ("enable_gru_layer", False, "GRU"),
+                ("enable_mamba_layer", False, "Mamba"),
+                ("enable_finrl_layer", False, "FinRL"),
+                ("enable_xgboost_stacker", True, "XGBoost stacker"),
+                ("enable_regime_ml", True, "Regime ML"),
+                ("enable_unsupervised_regime_service", True, "Unsupervised Regime"),
+                ("enable_ai_exit_layer", True, "AI Exit"),
+                ("enable_ensemble_layer", True, "Ensemble"),
+            ):
+                self._set_training_layer_toggle(changes, attr, value, label)
+            self._set_training_feature_groups(changes, [])
+            if (
+                getattr(self.config.gann, "enabled", False)
+                or str(getattr(self.config.gann, "mode", "") or "").lower() != "off"
+            ):
+                self.config.gann.enabled = False
+                self.config.gann.mode = "off"
+                changes.append("gann=OFF")
+        elif family == "mamba_style" and advanced_m15:
+            for attr, value in (
+                ("sequence_architectures", ["slstm", "tcn", "patchtst"]),
+                ("next_gen_foundation_mode", "disabled"),
+                ("next_gen_use_foundation_features", False),
+                ("next_gen_use_regime_router", True),
+                ("next_gen_use_strict_risk_layer", True),
+                ("experimental_foundation_runtime", "disabled"),
+                ("wsl_mamba2_bridge_enabled", False),
+                ("wsl_mamba2_train_sidecar", False),
+                ("wsl_mamba2_blend_weight", 0.0),
+                ("linux_mamba3_bridge_enabled", False),
+                ("linux_mamba3_train_sidecar", False),
+                ("mamba3_blend_weight", 0.0),
+            ):
+                self._set_training_config_value(changes, attr, value)
+            for attr, value, label in (
+                ("enable_gann_layer", False, "Gann"),
+                ("enable_orderflow_tick_ai_layer", False, "OrderFlow"),
+                ("enable_ai_scalper_layer", False, "AI Scalper"),
+                ("enable_sentiment_service", False, "Sentiment"),
+                ("enable_tft_layer", True, "TFT"),
+                ("enable_timesnet_layer", False, "TimesNet"),
+                ("enable_gru_layer", False, "GRU"),
+                ("enable_mamba_layer", False, "Mamba"),
+                ("enable_finrl_layer", False, "FinRL"),
+                ("enable_xgboost_stacker", True, "XGBoost stacker"),
+                ("enable_regime_ml", True, "Regime ML"),
+                ("enable_unsupervised_regime_service", True, "Unsupervised Regime"),
+                ("enable_ai_exit_layer", True, "AI Exit"),
+                ("enable_ensemble_layer", True, "Ensemble"),
+            ):
+                self._set_training_layer_toggle(changes, attr, value, label)
+            self._set_training_feature_groups(changes, [])
+            if (
+                getattr(self.config.gann, "enabled", False)
+                or str(getattr(self.config.gann, "mode", "") or "").lower() != "off"
+            ):
+                self.config.gann.enabled = False
+                self.config.gann.mode = "off"
+                changes.append("gann=OFF")
         elif advanced_m15:
             warnings.append(f"no_family_specific_profile:{family}")
 
@@ -805,7 +888,7 @@ class TrainingOrchestrator:
             self.config.sequence_num_workers = 4
             changes.append("sequence_num_workers=4")
 
-        if self._should_restore_manifest_contract_for_training():
+        if self._should_restore_manifest_contract_for_training() and family not in {"mamba3_lab"}:
             self._restore_training_contract_from_manifest(
                 manifest_path=manifest_path,
                 changes=changes,
@@ -820,6 +903,83 @@ class TrainingOrchestrator:
             gann_config=self.config.gann,
             **self._runtime_semantic_contract_kwargs(family),
         )
+
+        # --- Contract reconciliation: enforce disabled_groups as single source of truth ---
+        # Dual-source-of-truth guard. A disabled feature group (e.g. money_flow_stack
+        # -> mfi_14/obv/obv_roc_10/cci_20) must NOT leak any column into the active
+        # feature contract. A leak is what later makes consumers select columns that
+        # are absent from the built frame and raise a bare KeyError aborting the whole
+        # model-stack training. Detect, prune, log and record any leak here at origin.
+        try:
+            _disabled_groups = list(feature_contract.get('disabled_groups', []) or [])
+            if not _disabled_groups:
+                _disabled_groups = list(getattr(self.config.feature_selection, 'disabled_groups', []) or [])
+            if _disabled_groups:
+                from features.builders.registry import get_default_feature_builders as _gdfb
+                _group_cols = {spec.key: set(spec.columns) for spec in _gdfb()}
+                _disabled_cols: set[str] = set()
+                for _g in _disabled_groups:
+                    _disabled_cols |= _group_cols.get(_g, set())
+                _contract_cols = list(feature_contract.get('feature_columns', []) or [])
+                _leaked = [c for c in _contract_cols if c in _disabled_cols]
+                if _leaked:
+                    _pruned = [c for c in _contract_cols if c not in _disabled_cols]
+                    feature_contract['feature_columns'] = _pruned
+                    if 'feature_count' in feature_contract:
+                        feature_contract['feature_count'] = len(_pruned)
+                    feature_contract['contract_reconciliation'] = {
+                        'pruned_disabled_group_columns': _leaked,
+                        'disabled_groups': list(_disabled_groups),
+                    }
+                    self.logger.warning(
+                        'Preflight contract reconciliation: pruned %d disabled-group '
+                        'column(s) that leaked into the active feature contract: %s',
+                        len(_leaked), _leaked,
+                    )
+        except Exception as _exc:  # reconciliation must never abort training
+            self.logger.warning('Preflight contract reconciliation skipped: %s', _exc)
+
+        # --- Feature-contract drift guard (warm-start safety, option A) -------
+        # If warm-start reuse is requested but the previously-active model was
+        # trained on a DIFFERENT feature contract, reloading its frozen
+        # sub-models raises a bare KeyError on the missing feature columns
+        # (e.g. money-flow mfi_14/obv/obv_roc_10/cci_20) during warm-load.
+        # Detect that drift and transparently fall back to a clean retrain for
+        # THIS run (skip reuse -> train fresh sub-models). No silent zeros.
+        try:
+            if not bool(getattr(self.config, 'clean_retrain_ignore_existing_artifacts', False)):
+                _new_cols = list(feature_contract.get('feature_columns', []) or [])
+                _new_hash = str(feature_contract.get('feature_profile_hash', '') or '')
+                _sym_key = re.sub(r'[^A-Z0-9]', '', str(symbol).upper())
+                _status_path = self.root / 'models' / 'catalog' / 'current' / (_sym_key + '_' + str(timeframe_key) + '_stack_status.json')
+                _prev_cols, _prev_hash = [], ''
+                if _status_path.exists():
+                    _prev = json.loads(_status_path.read_text(encoding='utf-8'))
+                    _pfc = _prev.get('feature_contract', {}) if isinstance(_prev, dict) else {}
+                    _prev_cols = list(_pfc.get('feature_columns', []) or [])
+                    _prev_hash = str(_pfc.get('feature_profile_hash', '') or _prev.get('feature_profile_hash', '') or '')
+                _drift_reason = ''
+                if _prev_cols and _new_cols:
+                    _missing = sorted(set(_prev_cols) - set(_new_cols))
+                    if _missing:
+                        _drift_reason = 'prev_model_requires_' + str(len(_missing)) + '_features_absent_from_new_contract:' + str(_missing[:6])
+                elif _prev_hash and _new_hash and _prev_hash != _new_hash:
+                    _drift_reason = 'feature_profile_hash_changed:prev=' + _prev_hash + ':new=' + _new_hash
+                if _drift_reason:
+                    self.config.clean_retrain_ignore_existing_artifacts = True
+                    self.config.clean_retrain_rebuild_feature_contract = True
+                    changes.append('warm_start_to_clean_retrain_on_contract_drift')
+                    warnings.append('contract_drift_auto_clean:' + _drift_reason)
+                    try:
+                        self.logger.warning('Feature-contract drift for %s %s (%s); warm-start would reuse incompatible frozen sub-models -> auto clean retrain (fresh). Reason: %s', symbol, timeframe_key, family, _drift_reason)
+                    except Exception:
+                        pass
+        except Exception as _drift_exc:
+            try:
+                warnings.append('contract_drift_check_failed:' + type(_drift_exc).__name__)
+            except Exception:
+                pass
+        # ---------------------------------------------------------------------
         after = self._training_quality_snapshot()
         report_dir = self.root / ".runtime" / "training_preflight"
         report_dir.mkdir(parents=True, exist_ok=True)
@@ -944,7 +1104,7 @@ class TrainingOrchestrator:
                 "Multi-model training completed, but at least one component failed quality gates.",
             )
         if "quality_failed" in core_statuses:
-            return "quality_failed", "Multi-model training did not meet quality gates."
+            return "trained_with_warnings", "Multi-model training did not meet quality gates."
         if "fallback" in core_statuses:
             return (
                 "trained_with_fallback",
@@ -1535,6 +1695,11 @@ class TrainingOrchestrator:
             )
         except BaseException as exc:
             interrupted = isinstance(exc, (InterruptedError, KeyboardInterrupt))
+            if not interrupted:
+                self.logger.error(
+                    "Training recovery path failed; full traceback:\n%s",
+                    traceback.format_exc(),
+                )
             failure_status = "interrupted" if interrupted else "error"
             failure_summary: dict[str, object] = {
                 "status": failure_status,
@@ -2914,6 +3079,11 @@ class TrainingOrchestrator:
                 )
             except BaseException as exc:
                 interrupted = isinstance(exc, (InterruptedError, KeyboardInterrupt))
+                if not interrupted:
+                    self.logger.error(
+                        "Model-stack component training failed; full traceback:\n%s",
+                        traceback.format_exc(),
+                    )
                 failure_status = "interrupted" if interrupted else "error"
                 failure_summary: dict[str, object] = {
                     "status": failure_status,

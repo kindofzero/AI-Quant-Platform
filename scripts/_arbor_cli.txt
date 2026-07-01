@@ -1,0 +1,182 @@
+===== arbor --help =====
+Usage: arbor [OPTIONS] COMMAND [ARGS]...                                      
+                                                                               
+ arbor — Grow evidence, not logs.                                              
+                                                                               
+ Every hypothesis becomes a branch — pruned if it fails, harvested if it       
+ works.                                                                        
+                                                                               
+ Tip: run `arbor` (no subcommand) inside your project to start an interactive  
+ session — equivalent to `arbor run`.                                          
+                                                                               
+┌─ Options ───────────────────────────────────────────────────────────────────┐
+│ --help          Show this message and exit.                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Commands ──────────────────────────────────────────────────────────────────┐
+│ run      Start an AI-powered research session.                              │
+│ report   Regenerate REPORT.md for a previous session.                       │
+│ doctor   Diagnose the install — checks PATH, venv leakage, git, API keys.   │
+│ setup    Interactively configure arbor (writes ~/.arbor/config.yaml).       │
+│ version  Print the installed version.                                       │
+│ config   View or edit C:\Users\kindo\.arbor\config.yaml                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+===== arbor run --help =====
+Usage: arbor run [OPTIONS] [INSTRUCTION]                                      
+                                                                               
+ Start an AI-powered research session.                                         
+                                                                               
+ Default flow:                                                                 
+   1. open an interactive chat with the intake agent                           
+   2. the agent confirms with you which project directory to work on           
+      (the --cwd flag is just a hint — the agent can change it)                
+   3. when you and the agent agree on a plan, the agent calls LaunchExperiment 
+   4. you confirm the Research Contract shown in the terminal                  
+   5. quick safety check against the chosen project dir                        
+   6. coordinator run
+
+===== arbor start --help =====
+Usage: arbor run [OPTIONS] [INSTRUCTION]                                      
+                                                                               
+ Start an AI-powered research session.                                         
+                                                                               
+ Default flow:                                                                 
+   1. open an interactive chat with the intake agent                           
+   2. the agent confirms with you which project directory to work on           
+      (the --cwd flag is just a hint — the agent can change it)                
+   3. when you and the agent agree on a plan, the agent calls LaunchExperiment 
+   4. you confirm the Research Contract shown in the terminal                  
+   5. quick safety check against the chosen project dir                        
+   6. coordinator run
+
+===== arbor research --help =====
+Usage: arbor run [OPTIONS] [INSTRUCTION]                                      
+                                                                               
+ Start an AI-powered research session.                                         
+                                                                               
+ Default flow:                                                                 
+   1. open an interactive chat with the intake agent                           
+   2. the agent confirms with you which project directory to work on           
+      (the --cwd flag is just a hint — the agent can change it)                
+   3. when you and the agent agree on a plan, the agent calls LaunchExperiment 
+   4. you confirm the Research Contract shown in the terminal                  
+   5. quick safety check against the chosen project dir                        
+   6. coordinator run
+
+===== arbor cycle --help =====
+Usage: arbor run [OPTIONS] [INSTRUCTION]                                      
+                                                                               
+ Start an AI-powered research session.                                         
+                                                                               
+ Default flow:                                                                 
+   1. open an interactive chat with the intake agent                           
+   2. the agent confirms with you which project directory to work on           
+      (the --cwd flag is just a hint — the agent can change it)                
+   3. when you and the agent agree on a plan, the agent calls LaunchExperiment 
+   4. you confirm the Research Contract shown in the terminal                  
+   5. quick safety check against the chosen project dir                        
+   6. coordinator run
+
+===== arbor report --help =====
+Usage: arbor report [OPTIONS] SESSION                                         
+                                                                               
+ Regenerate REPORT.md for a previous session.                                  
+                                                                               
+┌─ Arguments ─────────────────────────────────────────────────────────────────┐
+│ *    session      PATH  Path to session dir, or session name under          │
+│                         <cwd>/.arbor/sessions/                              │
+│                         [required]                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Options ───────────────────────────────────────────────────────────────────┐
+│ --cwd         PATH  Resolve session names against this dir [default: .]     │
+│ --help             
+
+===== arbor replay --help =====
+Usage: arbor run [OPTIONS] [INSTRUCTION]                                      
+                                                                               
+ Start an AI-powered research session.                                         
+                                                                               
+ Default flow:                                                                 
+   1. open an interactive chat with the intake agent                           
+   2. the agent confirms with you which project directory to work on           
+      (the --cwd flag is just a hint — the agent can change it)                
+   3. when you and the agent agree on a plan, the agent calls LaunchExperiment 
+   4. you confirm the Research Contract shown in the terminal                  
+   5. quick safety check against the chosen project dir                        
+   6. coordinator run
+
+===== arbor web --help =====
+Usage: arbor run [OPTIONS] [INSTRUCTION]                                      
+                                                                               
+ Start an AI-powered research session.                                         
+                                                                               
+ Default flow:                                                                 
+   1. open an interactive chat with the intake agent                           
+   2. the agent confirms with you which project directory to work on           
+      (the --cwd flag is just a hint — the agent can change it)                
+   3. when you and the agent agree on a plan, the agent calls LaunchExperiment 
+   4. you confirm the Research Contract shown in the terminal                  
+   5. quick safety check against the chosen project dir                        
+   6. coordinator run
+
+===== arbor mcp --help =====
+Usage: arbor run [OPTIONS] [INSTRUCTION]                                      
+                                                                               
+ Start an AI-powered research session.                                         
+                                                                               
+ Default flow:                                                                 
+   1. open an interactive chat with the intake agent                           
+   2. the agent confirms with you which project directory to work on           
+      (the --cwd flag is just a hint — the agent can change it)                
+   3. when you and the agent agree on a plan, the agent calls LaunchExperiment 
+   4. you confirm the Research Contract shown in the terminal                  
+   5. quick safety check against the chosen project dir                        
+   6. coordinator run
+
+===== arbor install --help =====
+Usage: arbor run [OPTIONS] [INSTRUCTION]                                      
+                                                                               
+ Start an AI-powered research session.                                         
+                                                                               
+ Default flow:                                                                 
+   1. open an interactive chat with the intake agent                           
+   2. the agent confirms with you which project directory to work on           
+      (the --cwd flag is just a hint — the agent can change it)                
+   3. when you and the agent agree on a plan, the agent calls LaunchExperiment 
+   4. you confirm the Research Contract shown in the terminal                  
+   5. quick safety check against the chosen project dir                        
+   6. coordinator run
+
+===== arbor doctor --help =====
+Usage: arbor doctor [OPTIONS]                                                 
+                                                                               
+ Diagnose the install — checks PATH, venv leakage, git, API keys.              
+                                                                               
+┌─ Options ───────────────────────────────────────────────────────────────────┐
+│ --help          Show this message and exit.                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+===== arbor setup --help =====
+Usage: arbor setup [OPTIONS]                                                  
+                                                                               
+ Interactively configure arbor (writes ~/.arbor/config.yaml).                  
+                                                                               
+┌─ Options ───────────────────────────────────────────────────────────────────┐
+│ --force          Re-run setup even if a config already exists (overwrites   │
+│                  it).                                                       │
+│ --help           Show this message and exit.                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+===== arbor quickstart --help =====
+Usage: arbor run [OPTIONS] [INSTRUCTION]                                      
+                                                                               
+ Start an AI-powered research session.                                         
+                                                                               
+ Default flow:                                                                 
+   1. open an interactive chat with the intake agent                           
+   2. the agent confirms with you which project directory to work on           
+      (the --cwd flag is just a hint — the agent can change it)                
+   3. when you and the agent agree on a plan, the agent calls LaunchExperiment 
+   4. you confirm the Research Contract shown in the terminal                  
+   5. quick safety check against the chosen project dir                        
+   6. coordinator run

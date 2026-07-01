@@ -1,0 +1,1841 @@
+{
+ "split": {
+  "train": "2022-2024",
+  "oos": "2025"
+ },
+ "n_train": 5030,
+ "n_oos": 1780,
+ "cost_bp": 2,
+ "risk_per_trade": 0.02,
+ "start_balance": 500.0,
+ "unique": {
+  "8e584ef36f": {
+   "n_features": 217,
+   "oos_auc": 0.5598,
+   "bt": {
+    "n_trades": 262,
+    "final_balance": 915.85,
+    "profit_pct": 83.17,
+    "win_rate": 0.416,
+    "max_dd_pct": 38.88,
+    "profit_factor": 1.218,
+    "sharpe": 1.498,
+    "calmar": 2.139,
+    "score": 32.8
+   },
+   "_prob_path": null
+  },
+  "48f2e79162": {
+   "n_features": 197,
+   "oos_auc": 0.5569,
+   "bt": {
+    "n_trades": 282,
+    "final_balance": 562.43,
+    "profit_pct": 12.49,
+    "win_rate": 0.3759,
+    "max_dd_pct": 42.98,
+    "profit_factor": 1.034,
+    "sharpe": 0.482,
+    "calmar": 0.291,
+    "score": 7.5
+   },
+   "_prob_path": null
+  },
+  "6edc61082d": {
+   "n_features": 229,
+   "oos_auc": 0.56,
+   "bt": {
+    "n_trades": 247,
+    "final_balance": 521.73,
+    "profit_pct": 4.35,
+    "win_rate": 0.3806,
+    "max_dd_pct": 48.32,
+    "profit_factor": 1.016,
+    "sharpe": 0.318,
+    "calmar": 0.09,
+    "score": 5.0
+   },
+   "_prob_path": null
+  },
+  "03d3a26136": {
+   "n_features": 223,
+   "oos_auc": 0.5495,
+   "bt": {
+    "n_trades": 244,
+    "final_balance": 636.79,
+    "profit_pct": 27.36,
+    "win_rate": 0.4016,
+    "max_dd_pct": 32.69,
+    "profit_factor": 1.073,
+    "sharpe": 0.753,
+    "calmar": 0.837,
+    "score": 17.8
+   },
+   "_prob_path": null
+  },
+  "5c3419c928": {
+   "n_features": 209,
+   "oos_auc": 0.557,
+   "bt": {
+    "n_trades": 312,
+    "final_balance": 454.86,
+    "profit_pct": -9.03,
+    "win_rate": 0.375,
+    "max_dd_pct": 36.64,
+    "profit_factor": 0.974,
+    "sharpe": 0.064,
+    "calmar": -0.246,
+    "score": 3.7
+   },
+   "_prob_path": null
+  },
+  "80e9c4a3be": {
+   "n_features": 205,
+   "oos_auc": 0.5568,
+   "bt": {
+    "n_trades": 288,
+    "final_balance": 716.91,
+    "profit_pct": 43.38,
+    "win_rate": 0.3924,
+    "max_dd_pct": 34.71,
+    "profit_factor": 1.097,
+    "sharpe": 0.967,
+    "calmar": 1.25,
+    "score": 20.9
+   },
+   "_prob_path": null
+  },
+  "6c3c5df669": {
+   "n_features": 213,
+   "oos_auc": 0.544,
+   "bt": {
+    "n_trades": 242,
+    "final_balance": 673.14,
+    "profit_pct": 34.63,
+    "win_rate": 0.405,
+    "max_dd_pct": 41.73,
+    "profit_factor": 1.116,
+    "sharpe": 0.875,
+    "calmar": 0.83,
+    "score": 17.0
+   },
+   "_prob_path": null
+  },
+  "b2d4b8c532": {
+   "n_features": 209,
+   "oos_auc": 0.5538,
+   "bt": {
+    "n_trades": 290,
+    "final_balance": 750.35,
+    "profit_pct": 50.07,
+    "win_rate": 0.3862,
+    "max_dd_pct": 28.14,
+    "profit_factor": 1.112,
+    "sharpe": 1.049,
+    "calmar": 1.78,
+    "score": 25.8
+   },
+   "_prob_path": null
+  },
+  "b413891cdd": {
+   "n_features": 213,
+   "oos_auc": 0.5557,
+   "bt": {
+    "n_trades": 330,
+    "final_balance": 953.38,
+    "profit_pct": 90.68,
+    "win_rate": 0.4242,
+    "max_dd_pct": 46.32,
+    "profit_factor": 1.213,
+    "sharpe": 1.476,
+    "calmar": 1.958,
+    "score": 34.1
+   },
+   "_prob_path": null
+  },
+  "3f9c7a2a5a": {
+   "n_features": 189,
+   "oos_auc": 0.5425,
+   "bt": {
+    "n_trades": 282,
+    "final_balance": 775.37,
+    "profit_pct": 55.07,
+    "win_rate": 0.3972,
+    "max_dd_pct": 39.84,
+    "profit_factor": 1.143,
+    "sharpe": 1.126,
+    "calmar": 1.382,
+    "score": 22.4
+   },
+   "_prob_path": null
+  },
+  "b8a0bfc0c5": {
+   "n_features": 207,
+   "oos_auc": 0.5588,
+   "bt": {
+    "n_trades": 357,
+    "final_balance": 679.64,
+    "profit_pct": 35.93,
+    "win_rate": 0.3922,
+    "max_dd_pct": 36.73,
+    "profit_factor": 1.069,
+    "sharpe": 0.828,
+    "calmar": 0.978,
+    "score": 17.3
+   },
+   "_prob_path": null
+  },
+  "4dbcd18799": {
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "458566a18d": {
+   "n_features": 188,
+   "oos_auc": 0.5492,
+   "bt": {
+    "n_trades": 259,
+    "final_balance": 806.42,
+    "profit_pct": 61.28,
+    "win_rate": 0.3938,
+    "max_dd_pct": 30.98,
+    "profit_factor": 1.165,
+    "sharpe": 1.222,
+    "calmar": 1.978,
+    "score": 28.7
+   },
+   "_prob_path": null
+  },
+  "343c059d14": {
+   "n_features": 196,
+   "oos_auc": 0.5566,
+   "bt": {
+    "n_trades": 301,
+    "final_balance": 1126.92,
+    "profit_pct": 125.38,
+    "win_rate": 0.4252,
+    "max_dd_pct": 30.41,
+    "profit_factor": 1.249,
+    "sharpe": 1.814,
+    "calmar": 4.123,
+    "score": 48.3
+   },
+   "_prob_path": null
+  }
+ },
+ "scenarios": {
+  "mamba2_super_four_ai": {
+   "title": "Mamba-2 Super Four AI",
+   "family": "mamba2_ssd_lab",
+   "n_features": 217,
+   "oos_auc": 0.5598,
+   "bt": {
+    "n_trades": 262,
+    "final_balance": 915.85,
+    "profit_pct": 83.17,
+    "win_rate": 0.416,
+    "max_dd_pct": 38.88,
+    "profit_factor": 1.218,
+    "sharpe": 1.498,
+    "calmar": 2.139,
+    "score": 32.8
+   },
+   "_prob_path": null
+  },
+  "mamba3_quality_production": {
+   "title": "Mamba-3 Quality Production",
+   "family": "mamba3_lab",
+   "n_features": 197,
+   "oos_auc": 0.5569,
+   "bt": {
+    "n_trades": 282,
+    "final_balance": 562.43,
+    "profit_pct": 12.49,
+    "win_rate": 0.3759,
+    "max_dd_pct": 42.98,
+    "profit_factor": 1.034,
+    "sharpe": 0.482,
+    "calmar": 0.291,
+    "score": 7.5
+   },
+   "_prob_path": null
+  },
+  "mamba2_nexus_tick_intelligence": {
+   "title": "Nexus Tick Intelligence",
+   "family": "mamba2_ssd_lab",
+   "n_features": 229,
+   "oos_auc": 0.56,
+   "bt": {
+    "n_trades": 247,
+    "final_balance": 521.73,
+    "profit_pct": 4.35,
+    "win_rate": 0.3806,
+    "max_dd_pct": 48.32,
+    "profit_factor": 1.016,
+    "sharpe": 0.318,
+    "calmar": 0.09,
+    "score": 5.0
+   },
+   "_prob_path": null
+  },
+  "antigravity_flagship_mamba2": {
+   "title": "Antigravity Flagship Mamba-2",
+   "family": "mamba2_ssd_lab",
+   "n_features": 229,
+   "oos_auc": 0.56,
+   "bt": {
+    "n_trades": 247,
+    "final_balance": 521.73,
+    "profit_pct": 4.35,
+    "win_rate": 0.3806,
+    "max_dd_pct": 48.32,
+    "profit_factor": 1.016,
+    "sharpe": 0.318,
+    "calmar": 0.09,
+    "score": 5.0
+   },
+   "_prob_path": null
+  },
+  "antigravity_quantum_multi_agent": {
+   "title": "Antigravity Quantum Multi-Agent",
+   "family": "mamba2_ssd_lab",
+   "n_features": 223,
+   "oos_auc": 0.5495,
+   "bt": {
+    "n_trades": 244,
+    "final_balance": 636.79,
+    "profit_pct": 27.36,
+    "win_rate": 0.4016,
+    "max_dd_pct": 32.69,
+    "profit_factor": 1.073,
+    "sharpe": 0.753,
+    "calmar": 0.837,
+    "score": 17.8
+   },
+   "_prob_path": null
+  },
+  "mamba2_ssd_hybrid_systems": {
+   "title": "Hybrid Systems Mamba-2 SSD",
+   "family": "mamba2_ssd_lab",
+   "n_features": 217,
+   "oos_auc": 0.5598,
+   "bt": {
+    "n_trades": 262,
+    "final_balance": 915.85,
+    "profit_pct": 83.17,
+    "win_rate": 0.416,
+    "max_dd_pct": 38.88,
+    "profit_factor": 1.218,
+    "sharpe": 1.498,
+    "calmar": 2.139,
+    "score": 32.8
+   },
+   "_prob_path": null
+  },
+  "mamba3_ssm_linux_lab": {
+   "title": "Mamba-3 SSM Linux Lab",
+   "family": "mamba3_lab",
+   "n_features": 209,
+   "oos_auc": 0.557,
+   "bt": {
+    "n_trades": 312,
+    "final_balance": 454.86,
+    "profit_pct": -9.03,
+    "win_rate": 0.375,
+    "max_dd_pct": 36.64,
+    "profit_factor": 0.974,
+    "sharpe": 0.064,
+    "calmar": -0.246,
+    "score": 3.7
+   },
+   "_prob_path": null
+  },
+  "adaptive_ai_scalping_2026": {
+   "title": "Adaptive AI Scalping 2026",
+   "family": "xlstm_chronos_lab",
+   "n_features": 205,
+   "oos_auc": 0.5568,
+   "bt": {
+    "n_trades": 288,
+    "final_balance": 716.91,
+    "profit_pct": 43.38,
+    "win_rate": 0.3924,
+    "max_dd_pct": 34.71,
+    "profit_factor": 1.097,
+    "sharpe": 0.967,
+    "calmar": 1.25,
+    "score": 20.9
+   },
+   "_prob_path": null
+  },
+  "antigravity_scalper_ai": {
+   "title": "Antigravity Scalper AI",
+   "family": "scalper_lab",
+   "n_features": 217,
+   "oos_auc": 0.5598,
+   "bt": {
+    "n_trades": 262,
+    "final_balance": 915.85,
+    "profit_pct": 83.17,
+    "win_rate": 0.416,
+    "max_dd_pct": 38.88,
+    "profit_factor": 1.218,
+    "sharpe": 1.498,
+    "calmar": 2.139,
+    "score": 32.8
+   },
+   "_prob_path": null
+  },
+  "renaissance_mamba_style": {
+   "title": "Renaissance Mamba-2 SSD Lab",
+   "family": "mamba2_ssd_lab",
+   "n_features": 213,
+   "oos_auc": 0.544,
+   "bt": {
+    "n_trades": 242,
+    "final_balance": 673.14,
+    "profit_pct": 34.63,
+    "win_rate": 0.405,
+    "max_dd_pct": 41.73,
+    "profit_factor": 1.116,
+    "sharpe": 0.875,
+    "calmar": 0.83,
+    "score": 17.0
+   },
+   "_prob_path": null
+  },
+  "mamba2_ssd_state_space_rl": {
+   "title": "State Space + RL Systems",
+   "family": "mamba2_ssd_lab",
+   "n_features": 217,
+   "oos_auc": 0.5598,
+   "bt": {
+    "n_trades": 262,
+    "final_balance": 915.85,
+    "profit_pct": 83.17,
+    "win_rate": 0.416,
+    "max_dd_pct": 38.88,
+    "profit_factor": 1.218,
+    "sharpe": 1.498,
+    "calmar": 2.139,
+    "score": 32.8
+   },
+   "_prob_path": null
+  },
+  "renaissance_lab": {
+   "title": "Renaissance Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 213,
+   "oos_auc": 0.544,
+   "bt": {
+    "n_trades": 242,
+    "final_balance": 673.14,
+    "profit_pct": 34.63,
+    "win_rate": 0.405,
+    "max_dd_pct": 41.73,
+    "profit_factor": 1.116,
+    "sharpe": 0.875,
+    "calmar": 0.83,
+    "score": 17.0
+   },
+   "_prob_path": null
+  },
+  "antigravity_renaissance_alpha": {
+   "title": "Antigravity Renaissance Alpha",
+   "family": "xlstm_lab",
+   "n_features": 209,
+   "oos_auc": 0.5538,
+   "bt": {
+    "n_trades": 290,
+    "final_balance": 750.35,
+    "profit_pct": 50.07,
+    "win_rate": 0.3862,
+    "max_dd_pct": 28.14,
+    "profit_factor": 1.112,
+    "sharpe": 1.049,
+    "calmar": 1.78,
+    "score": 25.8
+   },
+   "_prob_path": null
+  },
+  "hybrid_quant_smc_lab": {
+   "title": "Hybrid AI Quant SMC",
+   "family": "next_gen",
+   "n_features": 229,
+   "oos_auc": 0.56,
+   "bt": {
+    "n_trades": 247,
+    "final_balance": 521.73,
+    "profit_pct": 4.35,
+    "win_rate": 0.3806,
+    "max_dd_pct": 48.32,
+    "profit_factor": 1.016,
+    "sharpe": 0.318,
+    "calmar": 0.09,
+    "score": 5.0
+   },
+   "_prob_path": null
+  },
+  "mamba2_ssd_wsl_lab": {
+   "title": "Mamba-2 SSD WSL Lab",
+   "family": "mamba2_ssd_lab",
+   "n_features": 197,
+   "oos_auc": 0.5569,
+   "bt": {
+    "n_trades": 282,
+    "final_balance": 562.43,
+    "profit_pct": 12.49,
+    "win_rate": 0.3759,
+    "max_dd_pct": 42.98,
+    "profit_factor": 1.034,
+    "sharpe": 0.482,
+    "calmar": 0.291,
+    "score": 7.5
+   },
+   "_prob_path": null
+  },
+  "renaissance_mamba1_lab": {
+   "title": "Renaissance Mamba-1 Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 213,
+   "oos_auc": 0.544,
+   "bt": {
+    "n_trades": 242,
+    "final_balance": 673.14,
+    "profit_pct": 34.63,
+    "win_rate": 0.405,
+    "max_dd_pct": 41.73,
+    "profit_factor": 1.116,
+    "sharpe": 0.875,
+    "calmar": 0.83,
+    "score": 17.0
+   },
+   "_prob_path": null
+  },
+  "m0041_xauusd_pnl700_forward": {
+   "title": "M0041 XAUUSD PnL700 Forward",
+   "family": "mamba2_ssd_lab",
+   "n_features": 217,
+   "oos_auc": 0.5598,
+   "bt": {
+    "n_trades": 262,
+    "final_balance": 915.85,
+    "profit_pct": 83.17,
+    "win_rate": 0.416,
+    "max_dd_pct": 38.88,
+    "profit_factor": 1.218,
+    "sharpe": 1.498,
+    "calmar": 2.139,
+    "score": 32.8
+   },
+   "_prob_path": null
+  },
+  "antigravity_precision_85": {
+   "title": "Antigravity Precision 85%",
+   "family": "mamba3_lab",
+   "n_features": 197,
+   "oos_auc": 0.5569,
+   "bt": {
+    "n_trades": 282,
+    "final_balance": 562.43,
+    "profit_pct": 12.49,
+    "win_rate": 0.3759,
+    "max_dd_pct": 42.98,
+    "profit_factor": 1.034,
+    "sharpe": 0.482,
+    "calmar": 0.291,
+    "score": 7.5
+   },
+   "_prob_path": null
+  },
+  "mamba3_low_latency_control": {
+   "title": "Mamba-3 Low Latency Control",
+   "family": "mamba3_lab",
+   "n_features": 197,
+   "oos_auc": 0.5569,
+   "bt": {
+    "n_trades": 282,
+    "final_balance": 562.43,
+    "profit_pct": 12.49,
+    "win_rate": 0.3759,
+    "max_dd_pct": 42.98,
+    "profit_factor": 1.034,
+    "sharpe": 0.482,
+    "calmar": 0.291,
+    "score": 7.5
+   },
+   "_prob_path": null
+  },
+  "antigravity_hybrid_smc": {
+   "title": "Antigravity Hybrid SMC",
+   "family": "hybrid_smc_lab",
+   "n_features": 213,
+   "oos_auc": 0.5557,
+   "bt": {
+    "n_trades": 330,
+    "final_balance": 953.38,
+    "profit_pct": 90.68,
+    "win_rate": 0.4242,
+    "max_dd_pct": 46.32,
+    "profit_factor": 1.213,
+    "sharpe": 1.476,
+    "calmar": 1.958,
+    "score": 34.1
+   },
+   "_prob_path": null
+  },
+  "chronos_xlstm_quality_benchmark": {
+   "title": "Chronos xLSTM Quality Benchmark",
+   "family": "xlstm_chronos_lab",
+   "n_features": 189,
+   "oos_auc": 0.5425,
+   "bt": {
+    "n_trades": 282,
+    "final_balance": 775.37,
+    "profit_pct": 55.07,
+    "win_rate": 0.3972,
+    "max_dd_pct": 39.84,
+    "profit_factor": 1.143,
+    "sharpe": 1.126,
+    "calmar": 1.382,
+    "score": 22.4
+   },
+   "_prob_path": null
+  },
+  "mamba2_ssd_multi_agent": {
+   "title": "Multi-Agent Mamba-2 SSD",
+   "family": "mamba2_ssd_lab",
+   "n_features": 229,
+   "oos_auc": 0.56,
+   "bt": {
+    "n_trades": 247,
+    "final_balance": 521.73,
+    "profit_pct": 4.35,
+    "win_rate": 0.3806,
+    "max_dd_pct": 48.32,
+    "profit_factor": 1.016,
+    "sharpe": 0.318,
+    "calmar": 0.09,
+    "score": 5.0
+   },
+   "_prob_path": null
+  },
+  "meta_label_guardian_lab": {
+   "title": "De Prado Meta-Label Guardian",
+   "family": "xlstm_chronos_lab",
+   "n_features": 207,
+   "oos_auc": 0.5588,
+   "bt": {
+    "n_trades": 357,
+    "final_balance": 679.64,
+    "profit_pct": 35.93,
+    "win_rate": 0.3922,
+    "max_dd_pct": 36.73,
+    "profit_factor": 1.069,
+    "sharpe": 0.828,
+    "calmar": 0.978,
+    "score": 17.3
+   },
+   "_prob_path": null
+  },
+  "precision_balanced_80_lab": {
+   "title": "Precision Balanced 80",
+   "family": "mamba2_ssd_lab",
+   "n_features": 207,
+   "oos_auc": 0.5588,
+   "bt": {
+    "n_trades": 357,
+    "final_balance": 679.64,
+    "profit_pct": 35.93,
+    "win_rate": 0.3922,
+    "max_dd_pct": 36.73,
+    "profit_factor": 1.069,
+    "sharpe": 0.828,
+    "calmar": 0.978,
+    "score": 17.3
+   },
+   "_prob_path": null
+  },
+  "antigravity_momentum_burst": {
+   "title": "Antigravity Momentum Burst",
+   "family": "mamba2_ssd_lab",
+   "n_features": 223,
+   "oos_auc": 0.5495,
+   "bt": {
+    "n_trades": 244,
+    "final_balance": 636.79,
+    "profit_pct": 27.36,
+    "win_rate": 0.4016,
+    "max_dd_pct": 32.69,
+    "profit_factor": 1.073,
+    "sharpe": 0.753,
+    "calmar": 0.837,
+    "score": 17.8
+   },
+   "_prob_path": null
+  },
+  "chronos_balanced": {
+   "title": "Chronos Balanced",
+   "family": "next_gen",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "precision_sniper_85_lab": {
+   "title": "Precision Sniper 85",
+   "family": "mamba2_ssd_lab",
+   "n_features": 207,
+   "oos_auc": 0.5588,
+   "bt": {
+    "n_trades": 357,
+    "final_balance": 679.64,
+    "profit_pct": 35.93,
+    "win_rate": 0.3922,
+    "max_dd_pct": 36.73,
+    "profit_factor": 1.069,
+    "sharpe": 0.828,
+    "calmar": 0.978,
+    "score": 17.3
+   },
+   "_prob_path": null
+  },
+  "chronos2_balanced": {
+   "title": "Chronos-2 Balanced",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "antigravity_live_safe_chronos": {
+   "title": "Antigravity Live Safe Chronos",
+   "family": "chronos2_safe",
+   "n_features": 188,
+   "oos_auc": 0.5492,
+   "bt": {
+    "n_trades": 259,
+    "final_balance": 806.42,
+    "profit_pct": 61.28,
+    "win_rate": 0.3938,
+    "max_dd_pct": 30.98,
+    "profit_factor": 1.165,
+    "sharpe": 1.222,
+    "calmar": 1.978,
+    "score": 28.7
+   },
+   "_prob_path": null
+  },
+  "mamba2_ssd_ccd_lab": {
+   "title": "Mamba-2 SSD Control Deck",
+   "family": "mamba2_ssd_lab",
+   "n_features": 197,
+   "oos_auc": 0.5569,
+   "bt": {
+    "n_trades": 282,
+    "final_balance": 562.43,
+    "profit_pct": 12.49,
+    "win_rate": 0.3759,
+    "max_dd_pct": 42.98,
+    "profit_factor": 1.034,
+    "sharpe": 0.482,
+    "calmar": 0.291,
+    "score": 7.5
+   },
+   "_prob_path": null
+  },
+  "catboost_quality_control": {
+   "title": "CatBoost Quality Control",
+   "family": "current",
+   "n_features": 189,
+   "oos_auc": 0.5425,
+   "bt": {
+    "n_trades": 282,
+    "final_balance": 775.37,
+    "profit_pct": 55.07,
+    "win_rate": 0.3972,
+    "max_dd_pct": 39.84,
+    "profit_factor": 1.143,
+    "sharpe": 1.126,
+    "calmar": 1.382,
+    "score": 22.4
+   },
+   "_prob_path": null
+  },
+  "antigravity_mean_reversion": {
+   "title": "Antigravity Mean Reversion",
+   "family": "xlstm_lab",
+   "n_features": 213,
+   "oos_auc": 0.544,
+   "bt": {
+    "n_trades": 242,
+    "final_balance": 673.14,
+    "profit_pct": 34.63,
+    "win_rate": 0.405,
+    "max_dd_pct": 41.73,
+    "profit_factor": 1.116,
+    "sharpe": 0.875,
+    "calmar": 0.83,
+    "score": 17.0
+   },
+   "_prob_path": null
+  },
+  "ai_scalper_lab": {
+   "title": "AI Scalper Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 205,
+   "oos_auc": 0.5568,
+   "bt": {
+    "n_trades": 288,
+    "final_balance": 716.91,
+    "profit_pct": 43.38,
+    "win_rate": 0.3924,
+    "max_dd_pct": 34.71,
+    "profit_factor": 1.097,
+    "sharpe": 0.967,
+    "calmar": 1.25,
+    "score": 20.9
+   },
+   "_prob_path": null
+  },
+  "antigravity_catboost_director": {
+   "title": "Antigravity CatBoost Baseline",
+   "family": "catboost_quality_control",
+   "n_features": 197,
+   "oos_auc": 0.5569,
+   "bt": {
+    "n_trades": 282,
+    "final_balance": 562.43,
+    "profit_pct": 12.49,
+    "win_rate": 0.3759,
+    "max_dd_pct": 42.98,
+    "profit_factor": 1.034,
+    "sharpe": 0.482,
+    "calmar": 0.291,
+    "score": 7.5
+   },
+   "_prob_path": null
+  },
+  "orderflow_tick_ai_lab": {
+   "title": "Order Flow Tick AI Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 196,
+   "oos_auc": 0.5566,
+   "bt": {
+    "n_trades": 301,
+    "final_balance": 1126.92,
+    "profit_pct": 125.38,
+    "win_rate": 0.4252,
+    "max_dd_pct": 30.41,
+    "profit_factor": 1.249,
+    "sharpe": 1.814,
+    "calmar": 4.123,
+    "score": 48.3
+   },
+   "_prob_path": null
+  },
+  "microservice_alpha": {
+   "title": "Microservice Alpha",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "timesnet_market_ai_lab": {
+   "title": "TimesNet Market AI Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "patchtst_tft_live": {
+   "title": "PatchTST TFT Live",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "chronos2_safe": {
+   "title": "Chronos-2 Safe",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "chronos_safe": {
+   "title": "Chronos Safe",
+   "family": "next_gen",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "chronos2_research": {
+   "title": "Chronos-2 Research",
+   "family": "xlstm_chronos_lab",
+   "n_features": 189,
+   "oos_auc": 0.5425,
+   "bt": {
+    "n_trades": 282,
+    "final_balance": 775.37,
+    "profit_pct": 55.07,
+    "win_rate": 0.3972,
+    "max_dd_pct": 39.84,
+    "profit_factor": 1.143,
+    "sharpe": 1.126,
+    "calmar": 1.382,
+    "score": 22.4
+   },
+   "_prob_path": null
+  },
+  "chronos2_btc_lab": {
+   "title": "Chronos-2 BTC Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 209,
+   "oos_auc": 0.5538,
+   "bt": {
+    "n_trades": 290,
+    "final_balance": 750.35,
+    "profit_pct": 50.07,
+    "win_rate": 0.3862,
+    "max_dd_pct": 28.14,
+    "profit_factor": 1.112,
+    "sharpe": 1.049,
+    "calmar": 1.78,
+    "score": 25.8
+   },
+   "_prob_path": null
+  },
+  "institutional_feature_edge_lab": {
+   "title": "Institutional Feature Edge Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 188,
+   "oos_auc": 0.5492,
+   "bt": {
+    "n_trades": 259,
+    "final_balance": 806.42,
+    "profit_pct": 61.28,
+    "win_rate": 0.3938,
+    "max_dd_pct": 30.98,
+    "profit_factor": 1.165,
+    "sharpe": 1.222,
+    "calmar": 1.978,
+    "score": 28.7
+   },
+   "_prob_path": null
+  },
+  "chronos2_scalper_context": {
+   "title": "Chronos-2 Scalper Context",
+   "family": "xlstm_chronos_lab",
+   "n_features": 205,
+   "oos_auc": 0.5568,
+   "bt": {
+    "n_trades": 288,
+    "final_balance": 716.91,
+    "profit_pct": 43.38,
+    "win_rate": 0.3924,
+    "max_dd_pct": 34.71,
+    "profit_factor": 1.097,
+    "sharpe": 0.967,
+    "calmar": 1.25,
+    "score": 20.9
+   },
+   "_prob_path": null
+  },
+  "tcn_live": {
+   "title": "TCN Live",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "transformer_timeseries_lab": {
+   "title": "Transformer Time-Series Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "balanced": {
+   "title": "Balanced",
+   "family": "next_gen",
+   "n_features": 189,
+   "oos_auc": 0.5425,
+   "bt": {
+    "n_trades": 282,
+    "final_balance": 775.37,
+    "profit_pct": 55.07,
+    "win_rate": 0.3972,
+    "max_dd_pct": 39.84,
+    "profit_factor": 1.143,
+    "sharpe": 1.126,
+    "calmar": 1.382,
+    "score": 22.4
+   },
+   "_prob_path": null
+  },
+  "news_sentiment_alpha": {
+   "title": "News Sentiment Alpha",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "tcn_benchmark": {
+   "title": "TCN Benchmark",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "rl_sac_sb3_lab": {
+   "title": "RL SAC SB3 Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "rl_ppo_sb3_lab": {
+   "title": "RL PPO SB3 Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "regime_gmm_lab": {
+   "title": "Regime GMM Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "regime_bayesian_switching_lab": {
+   "title": "Regime Bayesian Switching Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "fincast_finance_lab": {
+   "title": "FinCast Finance Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "dreamerv3_world_model_lab": {
+   "title": "DreamerV3 World Model Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "chronosx_covariate_lab": {
+   "title": "ChronosX Covariate Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "tirex_xlstm_lab": {
+   "title": "TiRex xLSTM Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "kronos_finance_lab": {
+   "title": "Kronos Finance Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "moirai_moe_prob_lab": {
+   "title": "MOIRAI-MoE Prob Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "sundial_prob_lab": {
+   "title": "Sundial Prob Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "timemoe_scale_lab": {
+   "title": "Time-MoE Scale Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "regime_hmm_lab": {
+   "title": "Regime HMM Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "regime_hdbscan_lab": {
+   "title": "Regime HDBSCAN Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "rl_td3_sb3_lab": {
+   "title": "RL TD3 SB3 Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "current_safe": {
+   "title": "Current Safe",
+   "family": "current",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "safe": {
+   "title": "Safe",
+   "family": "next_gen",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "research": {
+   "title": "Research",
+   "family": "mamba_style",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "rl_dreamerv3_rllib_lab": {
+   "title": "RL DreamerV3 RLlib Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "muzero_roadmap_lab": {
+   "title": "MuZero Roadmap Lab",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "frontier_2026_apex": {
+   "title": "Frontier 2026 Apex",
+   "family": "mamba2_ssd_lab",
+   "n_features": 217,
+   "oos_auc": 0.5598,
+   "bt": {
+    "n_trades": 262,
+    "final_balance": 915.85,
+    "profit_pct": 83.17,
+    "win_rate": 0.416,
+    "max_dd_pct": 38.88,
+    "profit_factor": 1.218,
+    "sharpe": 1.498,
+    "calmar": 2.139,
+    "score": 32.8
+   },
+   "_prob_path": null
+  },
+  "mamba2_ssd_world_models": {
+   "title": "World Models Mamba-2 SSD",
+   "family": "mamba2_ssd_lab",
+   "n_features": 229,
+   "oos_auc": 0.56,
+   "bt": {
+    "n_trades": 247,
+    "final_balance": 521.73,
+    "profit_pct": 4.35,
+    "win_rate": 0.3806,
+    "max_dd_pct": 48.32,
+    "profit_factor": 1.016,
+    "sharpe": 0.318,
+    "calmar": 0.09,
+    "score": 5.0
+   },
+   "_prob_path": null
+  },
+  "mamba3_frontier_research": {
+   "title": "Mamba-3 Frontier Research",
+   "family": "mamba3_lab",
+   "n_features": 229,
+   "oos_auc": 0.56,
+   "bt": {
+    "n_trades": 247,
+    "final_balance": 521.73,
+    "profit_pct": 4.35,
+    "win_rate": 0.3806,
+    "max_dd_pct": 48.32,
+    "profit_factor": 1.016,
+    "sharpe": 0.318,
+    "calmar": 0.09,
+    "score": 5.0
+   },
+   "_prob_path": null
+  },
+  "mamba3_gann_cowan_full_research": {
+   "title": "Mamba-3 Gann/Cowan Full Research",
+   "family": "mamba3_lab",
+   "n_features": 229,
+   "oos_auc": 0.56,
+   "bt": {
+    "n_trades": 247,
+    "final_balance": 521.73,
+    "profit_pct": 4.35,
+    "win_rate": 0.3806,
+    "max_dd_pct": 48.32,
+    "profit_factor": 1.016,
+    "sharpe": 0.318,
+    "calmar": 0.09,
+    "score": 5.0
+   },
+   "_prob_path": null
+  },
+  "mamba3_institutional_clean_retrain": {
+   "title": "Mamba-3 Institutional Clean Retrain",
+   "family": "mamba3_lab",
+   "n_features": 229,
+   "oos_auc": 0.56,
+   "bt": {
+    "n_trades": 247,
+    "final_balance": 521.73,
+    "profit_pct": 4.35,
+    "win_rate": 0.3806,
+    "max_dd_pct": 48.32,
+    "profit_factor": 1.016,
+    "sharpe": 0.318,
+    "calmar": 0.09,
+    "score": 5.0
+   },
+   "_prob_path": null
+  },
+  "mimo_catboost_baseline": {
+   "title": "Mimo 1: CatBoost Baseline",
+   "family": "current",
+   "n_features": 189,
+   "oos_auc": 0.5425,
+   "bt": {
+    "n_trades": 282,
+    "final_balance": 775.37,
+    "profit_pct": 55.07,
+    "win_rate": 0.3972,
+    "max_dd_pct": 39.84,
+    "profit_factor": 1.143,
+    "sharpe": 1.126,
+    "calmar": 1.382,
+    "score": 22.4
+   },
+   "_prob_path": null
+  },
+  "mimo_gold_trend_balanced": {
+   "title": "Mimo 9: Gold Trend Balanced",
+   "family": "mamba3_lab",
+   "n_features": 189,
+   "oos_auc": 0.5425,
+   "bt": {
+    "n_trades": 282,
+    "final_balance": 775.37,
+    "profit_pct": 55.07,
+    "win_rate": 0.3972,
+    "max_dd_pct": 39.84,
+    "profit_factor": 1.143,
+    "sharpe": 1.126,
+    "calmar": 1.382,
+    "score": 22.4
+   },
+   "_prob_path": null
+  },
+  "mimo_mamba3_frontier_research": {
+   "title": "Mimo 10: Mamba-3 Frontier Research",
+   "family": "mamba3_lab",
+   "n_features": 217,
+   "oos_auc": 0.5598,
+   "bt": {
+    "n_trades": 262,
+    "final_balance": 915.85,
+    "profit_pct": 83.17,
+    "win_rate": 0.416,
+    "max_dd_pct": 38.88,
+    "profit_factor": 1.218,
+    "sharpe": 1.498,
+    "calmar": 2.139,
+    "score": 32.8
+   },
+   "_prob_path": null
+  },
+  "mimo_mamba3_low_latency": {
+   "title": "Mimo 2: Mamba-3 Low Latency",
+   "family": "mamba3_lab",
+   "n_features": 197,
+   "oos_auc": 0.5569,
+   "bt": {
+    "n_trades": 282,
+    "final_balance": 562.43,
+    "profit_pct": 12.49,
+    "win_rate": 0.3759,
+    "max_dd_pct": 42.98,
+    "profit_factor": 1.034,
+    "sharpe": 0.482,
+    "calmar": 0.291,
+    "score": 7.5
+   },
+   "_prob_path": null
+  },
+  "mimo_mamba3_quality_production": {
+   "title": "Mimo 4: Mamba-3 Quality Production",
+   "family": "mamba3_lab",
+   "n_features": 197,
+   "oos_auc": 0.5569,
+   "bt": {
+    "n_trades": 282,
+    "final_balance": 562.43,
+    "profit_pct": 12.49,
+    "win_rate": 0.3759,
+    "max_dd_pct": 42.98,
+    "profit_factor": 1.034,
+    "sharpe": 0.482,
+    "calmar": 0.291,
+    "score": 7.5
+   },
+   "_prob_path": null
+  },
+  "mimo_mamba3_ssm_linux": {
+   "title": "Mimo 3: Mamba-3 SSM Linux",
+   "family": "mamba3_lab",
+   "n_features": 197,
+   "oos_auc": 0.5569,
+   "bt": {
+    "n_trades": 282,
+    "final_balance": 562.43,
+    "profit_pct": 12.49,
+    "win_rate": 0.3759,
+    "max_dd_pct": 42.98,
+    "profit_factor": 1.034,
+    "sharpe": 0.482,
+    "calmar": 0.291,
+    "score": 7.5
+   },
+   "_prob_path": null
+  },
+  "mimo_precision_balanced_80": {
+   "title": "Mimo 5: Precision Balanced 80",
+   "family": "mamba2_ssd_lab",
+   "n_features": 197,
+   "oos_auc": 0.5569,
+   "bt": {
+    "n_trades": 282,
+    "final_balance": 562.43,
+    "profit_pct": 12.49,
+    "win_rate": 0.3759,
+    "max_dd_pct": 42.98,
+    "profit_factor": 1.034,
+    "sharpe": 0.482,
+    "calmar": 0.291,
+    "score": 7.5
+   },
+   "_prob_path": null
+  },
+  "mimo_renaissance_mamba1": {
+   "title": "Mimo 6: Renaissance Mamba-1",
+   "family": "mamba2_ssd_lab",
+   "n_features": 197,
+   "oos_auc": 0.5569,
+   "bt": {
+    "n_trades": 282,
+    "final_balance": 562.43,
+    "profit_pct": 12.49,
+    "win_rate": 0.3759,
+    "max_dd_pct": 42.98,
+    "profit_factor": 1.034,
+    "sharpe": 0.482,
+    "calmar": 0.291,
+    "score": 7.5
+   },
+   "_prob_path": null
+  },
+  "mimo_xlstm_chronos_balanced": {
+   "title": "Mimo 8: xLSTM Chronos Balanced",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "mimo_xlstm_chronos_safe": {
+   "title": "Mimo 7: xLSTM Chronos Safe",
+   "family": "xlstm_chronos_lab",
+   "n_features": 180,
+   "oos_auc": 0.5535,
+   "bt": {
+    "n_trades": 300,
+    "final_balance": 944.35,
+    "profit_pct": 88.87,
+    "win_rate": 0.4167,
+    "max_dd_pct": 43.46,
+    "profit_factor": 1.161,
+    "sharpe": 1.471,
+    "calmar": 2.045,
+    "score": 32.7
+   },
+   "_prob_path": null
+  },
+  "precision_ultra_92_lab": {
+   "title": "Precision Ultra 92",
+   "family": "mamba2_ssd_lab",
+   "n_features": 207,
+   "oos_auc": 0.5588,
+   "bt": {
+    "n_trades": 357,
+    "final_balance": 679.64,
+    "profit_pct": 35.93,
+    "win_rate": 0.3922,
+    "max_dd_pct": 36.73,
+    "profit_factor": 1.069,
+    "sharpe": 0.828,
+    "calmar": 0.978,
+    "score": 17.3
+   },
+   "_prob_path": null
+  },
+  "sai_alpha_apex": {
+   "title": "Sai Alpha Apex (CatBoost Precision Director)",
+   "family": "catboost_quality_control",
+   "n_features": 197,
+   "oos_auc": 0.5569,
+   "bt": {
+    "n_trades": 282,
+    "final_balance": 562.43,
+    "profit_pct": 12.49,
+    "win_rate": 0.3759,
+    "max_dd_pct": 42.98,
+    "profit_factor": 1.034,
+    "sharpe": 0.482,
+    "calmar": 0.291,
+    "score": 7.5
+   },
+   "_prob_path": null
+  },
+  "sai_alpha_microstructure": {
+   "title": "Sai Alpha Microstructure (RV/Liquidity Edge)",
+   "family": "catboost_quality_control",
+   "n_features": 217,
+   "oos_auc": 0.5598,
+   "bt": {
+    "n_trades": 262,
+    "final_balance": 915.85,
+    "profit_pct": 83.17,
+    "win_rate": 0.416,
+    "max_dd_pct": 38.88,
+    "profit_factor": 1.218,
+    "sharpe": 1.498,
+    "calmar": 2.139,
+    "score": 32.8
+   },
+   "_prob_path": null
+  },
+  "sai_alpha_smc_quant": {
+   "title": "Sai Alpha SMC-Quant (Structure + ML)",
+   "family": "catboost_quality_control",
+   "n_features": 217,
+   "oos_auc": 0.5598,
+   "bt": {
+    "n_trades": 262,
+    "final_balance": 915.85,
+    "profit_pct": 83.17,
+    "win_rate": 0.416,
+    "max_dd_pct": 38.88,
+    "profit_factor": 1.218,
+    "sharpe": 1.498,
+    "calmar": 2.139,
+    "score": 32.8
+   },
+   "_prob_path": null
+  },
+  "sai_alpha_sniper": {
+   "title": "Sai Alpha Sniper (Ultra Win-Rate)",
+   "family": "catboost_quality_control",
+   "n_features": 217,
+   "oos_auc": 0.5598,
+   "bt": {
+    "n_trades": 262,
+    "final_balance": 915.85,
+    "profit_pct": 83.17,
+    "win_rate": 0.416,
+    "max_dd_pct": 38.88,
+    "profit_factor": 1.218,
+    "sharpe": 1.498,
+    "calmar": 2.139,
+    "score": 32.8
+   },
+   "_prob_path": null
+  }
+ }
+}

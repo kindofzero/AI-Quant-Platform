@@ -299,8 +299,9 @@ class MainLayoutController:
         self.stop_button = ttk.Button(controls, text=self._with_icon("■", "Stop live"), style="Danger.TButton", command=self._stop_live)
         self.stop_button.grid(row=33, column=0, columnspan=3, sticky="ew")
         self.stop_button.state(["disabled"])
-        ttk.Button(controls, text=self._with_icon("📂", "Load settings preset"), style="Neutral.TButton", command=self._load_settings_preset).grid(row=34, column=0, columnspan=3, sticky="ew", pady=(6, 0))
+        ttk.Button(controls, text=self._with_icon("⤓", "Load settings preset"), style="Neutral.TButton", command=self._load_settings_preset).grid(row=34, column=0, columnspan=3, sticky="ew", pady=(6, 0))
         ttk.Button(controls, text=self._with_icon("?", "Info"), style="Quiet.TButton", command=self._show_info).grid(row=35, column=0, columnspan=3, sticky="ew", pady=(8, 0))
+        self._build_layers_filters_info(controls, 36)
 
         topbar = ttk.Frame(main, style="Root.TFrame")
         topbar.grid(row=0, column=0, sticky="ew", pady=(0, 14))
@@ -595,6 +596,155 @@ class MainLayoutController:
     def _build_training_panel_legacy(self, parent: ttk.Frame) -> None:
         self.training_panel.build(parent)
 
+    def _build_layers_filters_info(self, parent, start_row):
+        try:
+            _st = ttk.Style()
+            _st.configure('LFHead.TLabel', foreground='#61748a', font=('Segoe UI Semibold', 9))
+            _st.configure('LFItemOn.TLabel', foreground='#162334', font=('Segoe UI', 10))
+            _st.configure('LFItemOff.TLabel', foreground='#9aa6b4', font=('Segoe UI', 10))
+            _st.configure('LFMeta.TLabel', foreground='#8a97a8', font=('Segoe UI', 8))
+            _st.configure('LFValue.TLabel', foreground='#1769e0', font=('Segoe UI Semibold', 10))
+            _st.configure('LFDivider.TFrame', background='#e4ebf3')
+            _st.configure('LFOn.TLabel', foreground='#0f9f6e')
+            _st.configure('LFOff.TLabel', foreground='#9aa6b4')
+        except Exception:
+            pass
+        card = ttk.LabelFrame(parent, text='Active Layers & Filters / Активні шари та фільтри', padding=10)
+        card.grid(row=start_row, column=0, columnspan=3, sticky='ew', pady=(10, 0))
+        try:
+            card.grid_columnconfigure(0, weight=1)
+        except Exception:
+            pass
+        self._lf_info_card = card
+        self._lf_info_body = ttk.Frame(card)
+        self._lf_info_body.grid(row=0, column=0, sticky='ew')
+        try:
+            self._refresh_layers_filters_info()
+        except Exception:
+            pass
+
+    def _refresh_layers_filters_info(self) -> None:
+        body = getattr(self, '_lf_info_body', None)
+        if body is None:
+            return
+        try:
+            for _child in body.winfo_children():
+                _child.destroy()
+        except Exception:
+            return
+        cfg = getattr(getattr(self, 'app', None), 'config', None) or getattr(self, 'config', None)
+        if cfg is None:
+            return
+        self._lf_toggle_widgets = {}
+        try:
+            body_bg = ttk.Style().lookup('TFrame', 'background') or '#ffffff'
+        except Exception:
+            body_bg = '#ffffff'
+        def _toggle(key):
+            lt = getattr(cfg, 'layer_toggles', None)
+            if lt is not None and not isinstance(lt, dict) and hasattr(lt, key):
+                return bool(getattr(lt, key, False))
+            if isinstance(lt, dict) and key in lt:
+                return bool(lt.get(key, False))
+            return bool(getattr(cfg, key, False))
+        def _num(key, default=0.0):
+            try:
+                return float(getattr(cfg, key, default))
+            except Exception:
+                return default
+        try:
+            body.grid_columnconfigure(0, weight=1)
+            body.grid_columnconfigure(1, weight=0)
+        except Exception:
+            pass
+        state = {'r': 0}
+        def _section(title):
+            r = state['r']
+            if r:
+                sep = ttk.Frame(body, height=1, style='LFDivider.TFrame')
+                sep.grid(row=r, column=0, columnspan=2, sticky='ew', pady=(10, 0))
+                r += 1
+            ttk.Label(body, text=title, style='LFHead.TLabel').grid(row=r, column=0, columnspan=2, sticky='w', pady=(8 if r else 0, 4))
+            state['r'] = r + 1
+        def _switch_row(key, title, meta=''):
+            r = state['r']
+            on = _toggle(key)
+            cell = ttk.Frame(body)
+            cell.grid(row=r, column=0, sticky='w', pady=3)
+            ttk.Label(cell, text=title, style=('LFItemOn.TLabel' if on else 'LFItemOff.TLabel')).grid(row=0, column=0, sticky='w')
+            if meta:
+                ttk.Label(cell, text=meta, style='LFMeta.TLabel').grid(row=1, column=0, sticky='w')
+            try:
+                sw = _ToggleSwitch(body, value=on, bg=body_bg, command=lambda v, k=key: self._lf_on_toggle(k, v))
+                sw.grid(row=r, column=1, sticky='e', padx=(10, 0))
+                self._lf_toggle_widgets[key] = sw
+            except Exception:
+                pass
+            state['r'] = r + 1
+        def _value_row(title, value):
+            r = state['r']
+            ttk.Label(body, text=title, style='LFItemOn.TLabel').grid(row=r, column=0, sticky='w', pady=3)
+            ttk.Label(body, text=value, style='LFValue.TLabel').grid(row=r, column=1, sticky='e', padx=(10, 0))
+            state['r'] = r + 1
+        _section('Layers / \u0428\u0430\u0440\u0438')
+        m2_bridge = bool(getattr(cfg, 'wsl_mamba2_bridge_enabled', False))
+        _switch_row('enable_mamba_layer', 'Mamba-2', 'blend %.2f%s' % (_num('wsl_mamba2_blend_weight'), '' if m2_bridge else ' \u00b7 bridge off'))
+        _switch_row('linux_mamba3_bridge_enabled', 'Mamba-3', 'blend %.2f' % _num('mamba3_blend_weight'))
+        _switch_row('enable_ensemble_layer', 'Ensemble', 'blend %.2f' % _num('ensemble_blend_weight'))
+        _switch_row('enable_finrl_layer', 'FinRL', 'blend %.2f' % _num('finrl_blend_weight'))
+        _switch_row('enable_sequence_models', 'Sequence', 'blend %.2f' % _num('sequence_blend_weight'))
+        for (name, key) in [('xLSTM','enable_xlstm_layer'),('TCN','enable_tcn_layer'),('TimesNet','enable_timesnet_layer'),('GRU','enable_gru_layer'),('OrderflowAI','enable_orderflow_tick_ai_layer'),('XGB stacker','enable_xgboost_stacker'),('Regime ML','enable_regime_ml'),('Unsup. Regime','enable_unsupervised_regime_service'),('RL risk','enable_rl_risk_service'),('Portfolio','enable_portfolio_optimization_layer'),('AI Exit','enable_ai_exit_layer'),('AI Scalper','enable_ai_scalper_layer'),('Gann','enable_gann_layer'),('PatchTST','enable_patchtst_layer'),('TFT','enable_tft_layer'),('Sentiment','enable_sentiment_service'),('ONNX','enable_onnx_inference')]:
+            _switch_row(key, name)
+        _section('Filters / \u0424\u0456\u043b\u044c\u0442\u0440\u0438')
+        _value_row('Confidence / \u0412\u043f\u0435\u0432\u043d\u0435\u043d\u0456\u0441\u0442\u044c', '%.2f' % _num('entry_confidence_threshold'))
+        try:
+            _mc = int(getattr(cfg, 'ensemble_uncertainty_filter_min_components', 0))
+        except Exception:
+            _mc = 0
+        _switch_row('ensemble_uncertainty_filter_enabled', 'Ensemble uncertainty', 'max %.2f \u00b7 min comp %d' % (_num('ensemble_uncertainty_filter_max_uncertainty', 0.6), _mc))
+        _switch_row('regime_ev_filter_enabled', 'Regime EV filter')
+
+    def _lf_on_toggle(self, key, new_val) -> None:
+        new_val = bool(new_val)
+        owners = []
+        c0 = getattr(self, 'config', None)
+        if c0 is not None:
+            owners.append(c0)
+        c1 = getattr(getattr(self, 'app', None), 'config', None)
+        if c1 is not None and c1 is not c0:
+            owners.append(c1)
+        for owner in owners:
+            try:
+                lt = getattr(owner, 'layer_toggles', None)
+                if lt is not None and not isinstance(lt, dict) and hasattr(lt, key):
+                    setattr(lt, key, new_val)
+                elif isinstance(lt, dict) and key in lt:
+                    lt[key] = new_val
+                else:
+                    setattr(owner, key, new_val)
+            except Exception:
+                pass
+        try:
+            app = getattr(self, 'app', None)
+            ltv = getattr(app, 'layer_toggle_vars', None)
+            if isinstance(ltv, dict) and key in ltv:
+                ltv[key].set(new_val)
+        except Exception:
+            pass
+        try:
+            from config import save_config
+            save_config(self.config, self.config_path)
+        except Exception:
+            pass
+        try:
+            body = getattr(self, '_lf_info_body', None)
+            if body is not None:
+                body.after_idle(self._refresh_layers_filters_info)
+            else:
+                self._refresh_layers_filters_info()
+        except Exception:
+            pass
+
     def _load_settings_preset(self) -> None:
         file_path = filedialog.askopenfilename(
             title="Load settings preset",
@@ -827,9 +977,66 @@ class MainLayoutController:
             self._refresh_symbol_model_status()
             self._refresh_mamba2_blend_applied_label()
             self._refresh_backtest_help()
+            try:
+                self._refresh_layers_filters_info()
+            except Exception:
+                pass
         except Exception:
             pass
         desc = payload.get("purpose", payload.get("description", ""))
         msg = f"Loaded preset: {Path(file_path).name}\n\n{desc}\n\nApplied: {', '.join(applied)}" if applied else f"Loaded preset: {Path(file_path).name}\n\nNo matching parameters found."
         self._append_log(msg.replace("\n\n", " | "))
         messagebox.showinfo("Settings preset", msg)
+
+class _ToggleSwitch(tk.Canvas):
+    """Compact 2026-style on/off pill toggle (pure Tk, no images)."""
+
+    def __init__(self, master, value=False, command=None,
+                 on_color='#0f9f6e', off_color='#cdd6e2', knob='#ffffff',
+                 width=42, height=22, bg=None, **kw):
+        if bg is None:
+            try:
+                bg = master.cget('background')
+            except Exception:
+                bg = '#ffffff'
+        super().__init__(master, width=width, height=height,
+                         highlightthickness=0, bd=0, bg=bg, cursor='hand2', **kw)
+        self._value = bool(value)
+        self._command = command
+        self._on_color = on_color
+        self._off_color = off_color
+        self._knob = knob
+        self._sw_w = int(width)
+        self._sw_h = int(height)
+        self.bind('<Button-1>', self._on_click)
+        self._draw()
+
+    def _draw(self):
+        self.delete('all')
+        w, h = self._sw_w, self._sw_h
+        track = self._on_color if self._value else self._off_color
+        r = h // 2
+        self.create_oval(0, 0, h, h, fill=track, outline=track)
+        self.create_oval(w - h, 0, w, h, fill=track, outline=track)
+        self.create_rectangle(r, 0, w - r, h, fill=track, outline=track)
+        pad = 2
+        d = h - 2 * pad
+        kx = (w - h + pad) if self._value else pad
+        self.create_oval(kx, pad, kx + d, pad + d, fill=self._knob, outline=self._knob)
+
+    def _on_click(self, _event=None):
+        self._value = not self._value
+        self._draw()
+        if self._command:
+            try:
+                self._command(self._value)
+            except Exception:
+                pass
+
+    def set(self, value):
+        self._value = bool(value)
+        self._draw()
+
+    def get(self):
+        return self._value
+

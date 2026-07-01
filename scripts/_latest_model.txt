@@ -1,0 +1,19 @@
+=== latest version_status.json (top 8 by mtime) ===
+2026-06-26 11:25 | models\versions\mamba2_ssd_lab\XAUUSD_M12\20260626112528_renaissance_mamba_style_disabled\version_status.json | ? XAUUSD M12
+      stack=mamba2_ssd_lab keys=['symbol', 'requested_symbol', 'timeframe', 'stack_family', 'stack_variant', 'mamba_variant', 'training_start_date', 'training_end_date', 'next_gen_settings', 'mamba_style_settings', 'xlstm_chronos_lab_settings', 'mamba2_ssd_lab_settings']
+2026-06-26 11:25 | models\versions\mamba2_ssd_lab\XAUUSD_M12\20260626112528_renaissance_mamba_style_disabled\version_status.json | ? XAUUSD M12
+      stack=mamba2_ssd_lab keys=['symbol', 'requested_symbol', 'timeframe', 'stack_family', 'stack_variant', 'mamba_variant', 'training_start_date', 'training_end_date', 'next_gen_settings', 'mamba_style_settings', 'xlstm_chronos_lab_settings', 'mamba2_ssd_lab_settings']
+2026-06-26 09:17 | models\versions\mamba2_ssd_lab\XAUUSD_M15\20260626091701_renaissance_mamba_style_disabled\version_status.json | ? XAUUSD M15
+      stack=mamba2_ssd_lab keys=['symbol', 'requested_symbol', 'timeframe', 'stack_family', 'stack_variant', 'mamba_variant', 'training_start_date', 'training_end_date', 'next_gen_settings', 'mamba_style_settings', 'xlstm_chronos_lab_settings', 'mamba2_ssd_lab_settings']
+2026-06-26 09:17 | models\versions\mamba2_ssd_lab\XAUUSD_M15\20260626091701_renaissance_mamba_style_disabled\version_status.json | ? XAUUSD M15
+      stack=mamba2_ssd_lab keys=['symbol', 'requested_symbol', 'timeframe', 'stack_family', 'stack_variant', 'mamba_variant', 'training_start_date', 'training_end_date', 'next_gen_settings', 'mamba_style_settings', 'xlstm_chronos_lab_settings', 'mamba2_ssd_lab_settings']
+2026-06-25 08:49 | models\versions\current\XAUUSD_M15\20260625084955_antigravity_hybrid_smc_foundation\version_status.json | ? XAUUSD M15
+      stack=current keys=['symbol', 'requested_symbol', 'timeframe', 'stack_family', 'stack_variant', 'mamba_variant', 'training_start_date', 'training_end_date', 'next_gen_settings', 'mamba_style_settings', 'xlstm_chronos_lab_settings', 'mamba2_ssd_lab_settings']
+2026-06-25 08:49 | models\versions\current\XAUUSD_M15\20260625084955_antigravity_hybrid_smc_foundation\version_status.json | ? XAUUSD M15
+      stack=current keys=['symbol', 'requested_symbol', 'timeframe', 'stack_family', 'stack_variant', 'mamba_variant', 'training_start_date', 'training_end_date', 'next_gen_settings', 'mamba_style_settings', 'xlstm_chronos_lab_settings', 'mamba2_ssd_lab_settings']
+2026-06-25 07:19 | models\versions\current\XAUUSD_M15\20260625071924_antigravity_hybrid_smc_foundation\version_status.json | ? XAUUSD M15
+      stack=current keys=['symbol', 'requested_symbol', 'timeframe', 'stack_family', 'stack_variant', 'mamba_variant', 'training_start_date', 'training_end_date', 'next_gen_settings', 'mamba_style_settings', 'xlstm_chronos_lab_settings', 'mamba2_ssd_lab_settings']
+2026-06-25 07:19 | models\versions\current\XAUUSD_M15\20260625071924_antigravity_hybrid_smc_foundation\version_status.json | ? XAUUSD M15
+      stack=current keys=['symbol', 'requested_symbol', 'timeframe', 'stack_family', 'stack_variant', 'mamba_variant', 'training_start_date', 'training_end_date', 'next_gen_settings', 'mamba_style_settings', 'xlstm_chronos_lab_settings', 'mamba2_ssd_lab_settings']
+
+=== recent decision report filenames (top 10) ===

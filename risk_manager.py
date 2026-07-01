@@ -21,20 +21,22 @@ class ProtectionLevels:
 class RiskManager:
     def __init__(
         self,
-        risk_per_trade: float = 0.01,
+        risk_per_trade: float = 0.015,
         max_drawdown: float = 0.15,
         profit_lock_trigger: float = 0.0,
         profit_lock_giveback: float = 0.0,
         max_trades_per_day: int = 5,
-        atr_stop_multiple: float = 1.8,
-        take_profit_multiple: float = 2.4,
-        entry_confidence_threshold: float = 0.18,
+        atr_stop_multiple: float = 1.55,
+        take_profit_multiple: float = 2.2,
+        entry_confidence_threshold: float = 0.30,
         ai_exit_entry_gate_enabled: bool = True,
         ai_exit_close_management_enabled: bool = True,
         ai_exit_entry_hold_threshold: float = 0.52,
         ai_exit_close_threshold: float = 0.42,
         ai_exit_force_close_threshold: float = 0.25,
         ai_exit_min_profit_atr: float = 0.25,
+        max_consecutive_losses: int = 3,
+        daily_loss_limit: float = 0.02,
     ) -> None:
         self.risk_per_trade = risk_per_trade
         self.max_drawdown = max_drawdown
@@ -50,10 +52,14 @@ class RiskManager:
         self.ai_exit_close_threshold = ai_exit_close_threshold
         self.ai_exit_force_close_threshold = ai_exit_force_close_threshold
         self.ai_exit_min_profit_atr = ai_exit_min_profit_atr
+        self.max_consecutive_losses = max_consecutive_losses
+        self.daily_loss_limit = daily_loss_limit
         self.starting_equity = 0.0
         self.peak_equity = 0.0
         self.profit_lock_armed = False
         self.daily_trades: defaultdict[date, int] = defaultdict(int)
+        self.consecutive_losses = 0
+        self.daily_pnl: defaultdict[date, float] = defaultdict(float)
 
     def reset_state(self, starting_equity: float | None = None) -> None:
         initial_equity = max(float(starting_equity or 0.0), 0.0)
@@ -61,6 +67,8 @@ class RiskManager:
         self.peak_equity = initial_equity
         self.profit_lock_armed = False
         self.daily_trades = defaultdict(int)
+        self.consecutive_losses = 0
+        self.daily_pnl = defaultdict(float)
 
     def equity_protection_reason(self, equity: float) -> str:
         equity_value = max(float(equity), 0.0)
@@ -114,10 +122,23 @@ class RiskManager:
             return False, protection_reason
         if self.max_trades_per_day > 0 and self.daily_trades[current_day] >= self.max_trades_per_day:
             return False, f"Daily trade cap reached: {self.daily_trades[current_day]}"
+        if self.max_consecutive_losses > 0 and self.consecutive_losses >= self.max_consecutive_losses:
+            return False, f"Consecutive loss limit hit: {self.consecutive_losses}"
+        if self.daily_loss_limit > 0 and self.starting_equity > 0:
+            daily_loss = self.daily_pnl[current_day]
+            if daily_loss <= -(self.starting_equity * self.daily_loss_limit):
+                return False, f"Daily loss limit hit: ${daily_loss:.2f}"
         return True, "OK"
 
     def register_trade(self, trade_day: date) -> None:
         self.daily_trades[trade_day] += 1
+
+    def record_trade_result(self, trade_day: date, pnl: float) -> None:
+        self.daily_pnl[trade_day] += pnl
+        if pnl < 0:
+            self.consecutive_losses += 1
+        else:
+            self.consecutive_losses = 0
 
     def initial_protection(
         self,

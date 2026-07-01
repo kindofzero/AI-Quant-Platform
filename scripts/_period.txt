@@ -1,0 +1,24 @@
+### c55 — 5 файлів усього
+  decision_M0063_evoff_c55_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M12_20251101_20260201_20260626T195034.json  saved 06-26 19:50
+      window(from-file):  .. 
+      trades=47.0 win=61.7% net=$970.82 DD=9.2% score=82.55 healthy
+  decision_M0063_evoff_c55_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M12_20251101_20260201_20260626T143248.json  saved 06-26 14:32
+      window(from-file):  .. 
+      trades=47.0 win=61.7% net=$970.82 DD=9.2% score=82.55 healthy
+  decision_M0063_evoff_c55_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M12_20251101_20260201_20260626T140756.json  saved 06-26 14:07
+      window(from-file):  .. 
+      trades=47.0 win=61.7% net=$970.82 DD=9.2% score=82.55 healthy
+  decision_M0063_evoff_c55_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M12_20251101_20260201_20260626T134639.json  saved 06-26 13:46
+      window(from-file):  .. 
+      trades=47.0 win=61.7% net=$970.82 DD=9.2% score=82.55 healthy
+
+### c50 — 3 файлів усього
+  decision_M0063_evoff_c50_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M12_20251101_20260201_20260626T194923.json  saved 06-26 19:49
+      window(from-file):  .. 
+      trades=89.0 win=57.3% net=$698.54 DD=18.3% score=69.65 healthy
+  decision_M0063_evoff_c50_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M12_20251101_20260201_20260626T134529.json  saved 06-26 13:45
+      window(from-file):  .. 
+      trades=89.0 win=57.3% net=$698.54 DD=18.3% score=69.65 healthy
+  decision_M0063_evoff_c50_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M12_20260101_20260201_20260626T133735.json  saved 06-26 13:37
+      window(from-file):  .. 
+      trades=17.0 win=64.7% net=$573.69 DD=12.7% score=67.09 weak_evidence

@@ -275,7 +275,7 @@ class TrainingCatalogController:
         self._trained_model_details_token = token
         self._start_small_loader(
             "trained_model_details",
-            "Р СџРЎвЂ“Р Т‘Р Р†Р В°Р Р…РЎвЂљР В°Р В¶РЎС“РЎР‹ Р Т‘Р ВµРЎвЂљР В°Р В»РЎвЂ“ Р Р†Р С‘Р В±РЎР‚Р В°Р Р…Р С•РЎвЂ” Р СР С•Р Т‘Р ВµР В»РЎвЂ“...",
+            "РџС–РґРІР°РЅС‚Р°Р¶СѓСЋ РґРµС‚Р°Р»С– РІРёР±СЂР°РЅРѕС— РРѕРґРµР»С–...",
         )
         self._set_trained_model_details_text("Loading model details in background...")
         record_snapshot = dict(record)
@@ -314,7 +314,7 @@ class TrainingCatalogController:
             return
         self._stop_small_loader(
             "trained_model_details",
-            "Р вЂќР ВµРЎвЂљР В°Р В»РЎвЂ“ Р СР С•Р Т‘Р ВµР В»РЎвЂ“ Р С•Р Р…Р С•Р Р†Р В»Р ВµР Р…Р С•.",
+            "Р”РµС‚Р°Р»С– РРѕРґРµР»С– РѕРЅРѕРІР»РµРЅРѕ.",
         )
         self._set_trained_model_details_text(str(payload.get("details", "") or "-"))
         compatibility_status = str(payload.get("compatibility_status", "") or "").strip()
@@ -330,7 +330,7 @@ class TrainingCatalogController:
             return
         self._stop_small_loader(
             "trained_model_details",
-            "Р вЂќР ВµРЎвЂљР В°Р В»РЎвЂ“ Р СР С•Р Т‘Р ВµР В»РЎвЂ“: Р С—Р С•Р СР С‘Р В»Р С”Р В° Р В·Р В°Р Р†Р В°Р Р…РЎвЂљР В°Р В¶Р ВµР Р…Р Р…РЎРЏ.",
+            "Р”РµС‚Р°Р»С– РРѕРґРµР»С–: РїРѕРРёР»РєР° Р·Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ.",
         )
         message = str(payload.get("message", "") or "Unknown error")
         self._set_trained_model_details_text(f"Cannot load full model details:\n{message}")
@@ -360,13 +360,13 @@ class TrainingCatalogController:
             self.trained_models_status_var.set("Trained models: catalog is already loading in the background...")
             self._start_small_loader(
                 "trained_models",
-                "Р С™Р В°РЎвЂљР В°Р В»Р С•Р С– Р СР С•Р Т‘Р ВµР В»Р ВµР в„– Р Р†Р В¶Р Вµ Р С—РЎвЂ“Р Т‘Р Р†Р В°Р Р…РЎвЂљР В°Р В¶РЎС“РЎвЂќРЎвЂљРЎРЉРЎРѓРЎРЏ...",
+                "РљР°С‚Р°Р»РѕРі РРѕРґРµР»РµР№ РІР¶Рµ РїС–РґРІР°РЅС‚Р°Р¶СѓС”С‚СЊСЃСЏ...",
             )
             return
         self._trained_models_refresh_running = True
         self._start_small_loader(
             "trained_models",
-            "Р СџРЎвЂ“Р Т‘Р Р†Р В°Р Р…РЎвЂљР В°Р В¶РЎС“РЎР‹ Р С”Р В°РЎвЂљР В°Р В»Р С•Р С– Р Р…Р В°РЎвЂљРЎР‚Р ВµР Р…Р С•Р Р†Р В°Р Р…Р С‘РЎвЂ¦ Р СР С•Р Т‘Р ВµР В»Р ВµР в„–...",
+            "РџС–РґРІР°РЅС‚Р°Р¶СѓСЋ РєР°С‚Р°Р»РѕРі РЅР°С‚СЂРµРЅРѕРІР°РЅРёС… РРѕРґРµР»РµР№...",
         )
         self.trained_models_status_var.set("Trained models: loading catalog in background...")
 
@@ -475,10 +475,10 @@ class TrainingCatalogController:
             self.trained_models_status_var.set(f"Trained models: {len(records)} stack(s) available")
             self._stop_small_loader(
                 "trained_models",
-                "Р С™Р В°РЎвЂљР В°Р В»Р С•Р С– Р СР С•Р Т‘Р ВµР В»Р ВµР в„– Р С•Р Р…Р С•Р Р†Р В»Р ВµР Р…Р С•.",
+                "РљР°С‚Р°Р»РѕРі РРѕРґРµР»РµР№ РѕРЅРѕРІР»РµРЅРѕ.",
             )
             self.status_var.set(
-                "Training Р С–Р С•РЎвЂљР С•Р Р†Р С‘Р в„–: Р С”Р В°РЎвЂљР В°Р В»Р С•Р С– Р СР С•Р Т‘Р ВµР В»Р ВµР в„– Р С•Р Р…Р С•Р Р†Р В»Р ВµР Р…Р С• Р В±Р ВµР В· Р В±Р В»Р С•Р С”РЎС“Р Р†Р В°Р Р…Р Р…РЎРЏ UI."
+                "Training РіРѕС‚РѕРІРёР№: РєР°С‚Р°Р»РѕРі РРѕРґРµР»РµР№ РѕРЅРѕРІР»РµРЅРѕ Р±РµР· Р±Р»РѕРєСѓРІР°РЅРЅСЏ UI."
             )
             self._on_trained_model_tree_select()
             if refresh_top:
@@ -490,7 +490,7 @@ class TrainingCatalogController:
         self._trained_models_refresh_running = False
         self._stop_small_loader(
             "trained_models",
-            "Р С™Р В°РЎвЂљР В°Р В»Р С•Р С– Р СР С•Р Т‘Р ВµР В»Р ВµР в„–: Р С—Р С•Р СР С‘Р В»Р С”Р В° Р В·Р В°Р Р†Р В°Р Р…РЎвЂљР В°Р В¶Р ВµР Р…Р Р…РЎРЏ.",
+            "РљР°С‚Р°Р»РѕРі РРѕРґРµР»РµР№: РїРѕРРёР»РєР° Р·Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ.",
         )
         self.trained_models_status_var.set(f"Trained models: cannot load catalog ({message})")
         self.trained_model_selection_var.set("Failed to read trained model catalog.")
@@ -922,7 +922,7 @@ class TrainingCatalogController:
             _diag_logger.error(
                 f"_use_selected_trained_model DIAG: failed at _selected_trained_model_record: {_exc}\n{_tb.format_exc()}"
             )
-            messagebox.showerror("DIAG", f"Р СџР С•Р СР С‘Р В»Р С”Р В°: {_exc}\n\n{_tb.format_exc()}")
+            messagebox.showerror("DIAG", f"РџРѕРРёР»РєР°: {_exc}\n\n{_tb.format_exc()}")
             return
         if record is None:
             messagebox.showwarning("Trained Models", "Select one trained model first.")
@@ -1069,7 +1069,7 @@ class TrainingCatalogController:
             import traceback as _tb
 
             _diag_logger.error(f"DIAG: _use_selected_trained_model failed: {_exc}\n{_tb.format_exc()}")
-            messagebox.showerror("DIAG", f"Р СџР С•Р СР С‘Р В»Р С”Р В°: {_exc}")
+            messagebox.showerror("DIAG", f"РџРѕРРёР»РєР°: {_exc}")
 
     def _refresh_trained_models_catalog_if_visible(self, *, refresh_top: bool = True) -> None:
         """Refresh the heavy model catalog only when its tab is already visible/built."""

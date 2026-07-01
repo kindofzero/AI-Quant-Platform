@@ -1,0 +1,80 @@
+=== filename matches ===
+.runtime\manual_backups\pre_10step_refactor_batch_20260611_214307\ui_controllers\research_supervisor_controller.py
+.runtime\manual_backups\pre_6step_ui_main_pass_20260611_215552\ui_controllers\research_supervisor_controller.py
+.runtime\manual_backups\pre_fix_training_settings_missing_20260611_222002\ui_controllers\research_supervisor_controller.py
+.runtime\manual_backups\pre_targeted_controller_smokes_20260611_220839\ui_controllers\research_supervisor_controller.py
+.runtime\manual_backups\pre_ui_info_controller_pass_20260611_151656\research_supervisor_controller.py
+.runtime\manual_backups\pre_ui_session_controller_pass_20260611_151924\research_supervisor_controller.py
+.runtime\manual_backups\pre_ui_training_tail_controller_pass_20260611_151408\research_supervisor_controller.py
+scripts\_find_research.py
+scripts\_find_research2.py
+ui_controllers\research_supervisor_controller.py
+
+=== files containing 'Researcher' (count) ===
+  16  .runtime\manual_backups\ui_before_ml_probability_threshold_20260611_072720.py
+  16  .runtime\manual_backups\pre_orchestrator_panel_refactor_20260611_081631\ui.py
+  16  .runtime\manual_backups\pre_training_orchestrator_pass_20260611_111130\ui.py
+  16  .runtime\manual_backups\pre_ui_backtest_controller_pass_20260611_115742\ui.py
+  16  .runtime\manual_backups\pre_ui_backtest_helpers_cleanup_pass_20260611_142911\ui.py
+  16  .runtime\manual_backups\pre_ui_common_controller_pass_20260611_123200\ui.py
+  16  .runtime\manual_backups\pre_ui_diagnostics_controller_pass_20260611_150215\ui.py
+  16  .runtime\manual_backups\pre_ui_info_controller_pass_20260611_151656\ui.py
+  16  .runtime\manual_backups\pre_ui_layers_panel_controller_pass_20260611_143709\ui.py
+  16  .runtime\manual_backups\pre_ui_layer_help_controller_pass_20260611_143255\ui.py
+  16  .runtime\manual_backups\pre_ui_leaderboard_controller_pass_20260611_121110\ui.py
+  16  .runtime\manual_backups\pre_ui_live_controller_pass_20260611_115601\ui.py
+  16  .runtime\manual_backups\pre_ui_mt5_controller_pass_20260611_145611\ui.py
+  16  .runtime\manual_backups\pre_ui_night_training_controller_pass_20260611_120015\ui.py
+  16  .runtime\manual_backups\pre_ui_research_controller_pass_20260611_151035\ui.py
+  16  .runtime\manual_backups\pre_ui_scalper_controller_pass_20260611_145924\ui.py
+  16  .runtime\manual_backups\pre_ui_settings_scenario_controller_pass_20260611_122755\ui.py
+  16  .runtime\manual_backups\pre_ui_symbol_scanner_controller_pass_20260611_122211\ui.py
+  16  .runtime\manual_backups\pre_ui_task_monitor_controller_pass_20260611_115407\ui.py
+  16  .runtime\manual_backups\pre_ui_top_models_cleanup_pass_20260611_142130\ui.py
+  16  .runtime\manual_backups\pre_ui_training_controller_pass_20260611_111637\ui.py
+  16  .runtime\manual_backups\pre_ui_training_tail_controller_pass_20260611_151408\ui.py
+  16  .runtime\manual_backups\pre_ui_window_controller_pass_20260611_144942\ui.py
+  16  .runtime\manual_backups\pre_ui_wrapper_cleanup_pass_20260611_123542\ui.py
+  16  _restore_points\pre_7step_upgrade_20260602_133451\ui.py
+  16  _restore_points\pre_main_refactor_20260608_123342\ui.py
+  13  research\supervisor.py
+  13  _restore_points\RESTORE_POINT_ACCELERATION_20260530_110124\ui.py
+  11  .runtime\manual_backups\pre_ui_session_controller_pass_20260611_151924\ui.py
+  10  .runtime\manual_backups\pre_ui_compute_device_controller_pass_20260611_155344\ui.py
+  10  .runtime\manual_backups\pre_ui_dynamic_hints_session_pass_20260611_154819\ui.py
+  10  .runtime\manual_backups\pre_ui_lazy_tab_controller_pass_20260611_160810\ui.py
+  10  .runtime\manual_backups\pre_ui_process_status_controller_pass_20260611_153349\ui.py
+  10  .runtime\manual_backups\pre_ui_sequence_runtime_controller_pass_20260611_152512\ui.py
+  10  .runtime\manual_backups\pre_ui_training_catalog_helpers_pass_20260611_160355\ui.py
+  10  .runtime\manual_backups\pre_ui_widget_helpers_controller_pass_20260611_153840\ui.py
+  10  .runtime\manual_backups\pre_ui_window_layout_controller_pass_20260611_155033\ui.py
+   7  .runtime\manual_backups\pre_10step_refactor_batch_20260611_214307\ui_controllers\main_layout_controller.py
+   7  .runtime\manual_backups\pre_6step_ui_main_pass_20260611_215552\ui_controllers\main_layout_controller.py
+   7  .runtime\manual_backups\pre_fix_training_settings_missing_20260611_222002\ui_controllers\main_layout_controller.py
+   7  .runtime\manual_backups\pre_targeted_controller_smokes_20260611_220839\ui_controllers\main_layout_controller.py
+   7  .runtime\manual_backups\pre_ui_apply_cycle_common_pass_20260611_162216\ui.py
+   7  .runtime\manual_backups\pre_ui_layout_wrappers_pass_20260611_163547\main_layout_controller.py
+   7  .runtime\manual_backups\pre_ui_main_layout_controller_pass_20260611_163016\ui.py
+   7  .runtime\manual_backups\pre_ui_startup_controller_pass_20260611_161911\ui.py
+   7  .runtime\manual_backups\pre_ui_style_controller_pass_20260611_162540\ui.py
+   7  ui_controllers\main_layout_controller.py
+   5  .runtime\manual_backups\pre_10step_refactor_batch_20260611_214307\ui_controllers\info_controller.py
+   5  .runtime\manual_backups\pre_6step_ui_main_pass_20260611_215552\ui_controllers\info_controller.py
+   5  .runtime\manual_backups\pre_fix_training_settings_missing_20260611_222002\ui_controllers\info_controller.py
+   5  .runtime\manual_backups\pre_targeted_controller_smokes_20260611_220839\ui_controllers\info_controller.py
+   5  .runtime\manual_backups\pre_ui_session_controller_pass_20260611_151924\info_controller.py
+   4  ui_controllers\info_controller.py
+   3  .runtime\manual_backups\pre_10step_refactor_batch_20260611_214307\ui_controllers\lazy_tab_controller.py
+   3  .runtime\manual_backups\pre_6step_ui_main_pass_20260611_215552\ui_controllers\lazy_tab_controller.py
+   3  .runtime\manual_backups\pre_fix_training_settings_missing_20260611_222002\ui_controllers\lazy_tab_controller.py
+   3  .runtime\manual_backups\pre_leaderboard_autoload_fix_20260611_223719\lazy_tab_controller.py
+   3  .runtime\manual_backups\pre_targeted_controller_smokes_20260611_220839\ui_controllers\lazy_tab_controller.py
+   3  ui_controllers\lazy_tab_controller.py
+   2  scripts\_find_research.py
+   1  .runtime\manual_backups\pre_10step_refactor_batch_20260611_214307\ui_controllers\session_state_controller.py
+   1  .runtime\manual_backups\pre_6step_ui_main_pass_20260611_215552\ui_controllers\session_state_controller.py
+   1  .runtime\manual_backups\pre_fix_training_settings_missing_20260611_222002\ui_controllers\session_state_controller.py
+   1  .runtime\manual_backups\pre_targeted_controller_smokes_20260611_220839\ui_controllers\session_state_controller.py
+   1  .runtime\manual_backups\pre_ui_dynamic_hints_session_pass_20260611_154819\session_state_controller.py
+   1  scripts\_find_research2.py
+   1  ui_controllers\session_state_controller.py

@@ -1,0 +1,119 @@
+==============================================================================
+FILE: Bash_35f8b5239978.txt   (100057 chars, 1691 lines)
+==============================================================================
+---- FIRST 25 LINES ----
+D:\MT5_robot\017_CatBoost\backtester.py
+
+D:\MT5_robot\017_CatBoost\config.py
+
+D:\MT5_robot\017_CatBoost\data_lake.py
+
+D:\MT5_robot\017_CatBoost\data_manager.py
+
+D:\MT5_robot\017_CatBoost\feature_contract.py
+
+D:\MT5_robot\017_CatBoost\fix_training_panel.py
+
+D:\MT5_robot\017_CatBoost\fix_training_panel_v2.py
+
+D:\MT5_robot\017_CatBoost\foundation_validation.py
+
+D:\MT5_robot\017_CatBoost\layer_presets.py
+
+D:\MT5_robot\017_CatBoost\main.py
+
+D:\MT5_robot\017_CatBoost\ml_model.py
+
+D:\MT5_robot\017_CatBoost\model_artifact_health.py
+
+D:\MT5_robot\017_CatBoost\model_compatibility.py
+
+==============================================================================
+FILE: Bash_a3ed7ba23f2e.txt   (100059 chars, 952 lines)
+==============================================================================
+---- FIRST 25 LINES ----
+.runtime\backtest_parity_audit.py:54:        validation_mode = _text(row.get("backtest_validation_mode")) or "unknown"
+.runtime\backtest_parity_audit.py:55:        if "backtest" in run_type and trades <= 0:
+.runtime\backtest_parity_audit.py:77:        if run_type == "python_backtest" and validation_mode == "research_refit":
+.runtime\backtest_parity_audit.py:90:        if "backtest" in run_type and trades > 0 and score <= 0 and abs(net_pnl) < 1e-9:
+.runtime\backtest_parity_audit.py:116:    out = ROOT / ".runtime" / "audits" / "backtest_parity_audit_latest.json"
+.runtime\locked_protocol_validate_candidates.py:118:    config.backtest_engine = "custom_event"
+.runtime\locked_protocol_validate_candidates.py:119:    config.backtest_execution_mode = "m1_replay"
+.runtime\locked_protocol_validate_candidates.py:120:    config.backtest_execution_timeframe = "M1"
+.runtime\locked_protocol_validate_candidates.py:121:    config.backtest_allow_walk_forward_refit = False
+.runtime\locked_protocol_validate_candidates.py:122:    config.backtest_forward_mode = False
+.runtime\locked_protocol_validate_candidates.py:123:    config.backtest_mt5_parity_mode = True
+.runtime\locked_protocol_validate_candidates.py:124:    config.backtest_close_on_flat_signal = False
+.runtime\locked_protocol_validate_candidates.py:234:            config.backtest_start_date = str(candidate.get("test_start_date") or "")
+.runtime\locked_protocol_validate_candidates.py:235:            config.backtest_end_date = str(candidate.get("test_end_date") or "")
+.runtime\locked_protocol_validate_candidates.py:236:            config.backtest_initial_deposit = float(candidate.get("initial_deposit") or 500.0)
+.runtime\locked_protocol_validate_candidates.py:237:            config.backtest_lot_mode = str(candidate.get("lot_mode") or "auto").lower()
+.runtime\locked_protocol_validate_candidates.py:238:            config.backtest_fixed_lot = float(candidate.get("fixed_lot") or 0.02)
+.runtime\locked_protocol_validate_candidates.py:243:            raw = app.run_backtest(
+.runtime\locked_protocol_validate_candidates.py:247:                start_date=config.backtest_start_date,
+.runtime\locked_protocol_validate_candidates.py:248:                end_date=config.backtest_end_date,
+.runtime\locked_protocol_validate_candidates.py:249:                initial_deposit=config.backtest_initial_deposit,
+.runtime\locked_protocol_validate_candidates.py:250:                lot_mode=config.backtest_lot_mode,
+.runtime\locked_protocol_validate_candidates.py:251:                fixed_lot=config.backtest_fixed_lot,
+.runtime\manual_backups\pre_10step_refactor_batch_20260611_214307\main.py:34:from orchestration import BacktestOrchestrator, DatasetLoader, DatasetManifestOrchestrator, DirectorStackFactory, ExperimentReportingOrchestrator, ModelArtifactIdentityOrchestrator, ModelCatalogOrchestrator, ModelFeatureContractOrchestrator, ModelMaintenanceOrchestrator, ModelQualityOrchestrator, MT5ConnectionOrchestrator, MT5SessionOrchestrator, ParityArtifactOrchestrator, SignalStackFactory, StackContextOrchestrator, SymbolScannerOrchestrator, TrainingOrchestrator
+
+
+==============================================================================
+FILE: Read_0a84ec71c3f5.txt   (37804 chars, 802 lines)
+==============================================================================
+---- FIRST 25 LINES ----
+1	from __future__ import annotations
+2	
+3	import json
+4	import os
+5	import re
+6	from dataclasses import asdict, dataclass, field
+7	from pathlib import Path
+8	
+9	from stack_aliases import canonical_stack_family
+10	
+11	
+12	# Resolve installation paths without hardcoding an absolute drive layout.
+13	# Priority: explicit environment variable -> path relative to the MT5 robot root.
+14	# MT5_ROBOT_ROOT defaults to the parent of this repository (e.g. ``D:\MT5_robot``),
+15	# which keeps existing single-machine setups working while remaining portable.
+16	_REPO_ROOT = Path(__file__).resolve().parent
+17	_MT5_ROOT = Path(os.getenv("MT5_ROBOT_ROOT", str(_REPO_ROOT.parent)))
+18	
+19	
+20	def _default_terminal_path() -> str:
+21	    return os.getenv("MT5_TERMINAL_PATH") or str(_MT5_ROOT / "FPMarketsPortable" / "terminal64.exe")
+22	
+23	
+24	def _default_password_file() -> str:
+25	    return os.getenv("MT5_PASSWORD_FILE") or str(_MT5_ROOT / "FPMarketsPortable" / "password.txt")
+
+==============================================================================
+FILE: Read_74c930e6aaa7.txt   (91353 chars, 2002 lines)
+==============================================================================
+---- FIRST 25 LINES ----
+1	from __future__ import annotations
+2	
+3	import argparse
+4	from copy import deepcopy
+5	from datetime import date
+6	import json
+7	import logging
+8	import os
+9	import shutil
+10	import sys
+11	from pathlib import Path
+12	from threading import Event
+13	
+14	ROOT_DIR = Path(__file__).resolve().parent
+15	if str(ROOT_DIR) not in sys.path:
+16	    sys.path.insert(0, str(ROOT_DIR))
+17	
+18	from runtime.bootstrap import acquire_ui_single_instance_mutex, setup_environment
+19	
+20	setup_environment(ROOT_DIR)
+21	
+22	import numpy as np
+23	import pandas as pd
+24	
+25	from runtime.app_container import build_app_dependencies

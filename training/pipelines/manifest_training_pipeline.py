@@ -3,11 +3,10 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
-
+from typing import Any, TYPE_CHECKING
 import pandas as pd
-from catboost import CatBoostClassifier
-
+if TYPE_CHECKING:  # type-only; real import is lazy for faster cold start
+    from catboost import CatBoostClassifier
 from datasets.builders.dataset_manifest import DatasetManifestStore
 from datasets.splits.purged_walk_forward import PurgedWalkForwardSplitter
 from ml_model import CatBoostMetaModel
@@ -45,6 +44,7 @@ class ManifestAwareTrainingPipeline:
 
     @staticmethod
     def _fresh_catboost_model(*, iterations: int = 250, random_seed: int = 42) -> CatBoostClassifier:
+        from catboost import CatBoostClassifier  # lazy: avoids ~2.9s import at startup
         return CatBoostClassifier(
             loss_function="Logloss",
             eval_metric="AUC",
@@ -74,6 +74,7 @@ class ManifestAwareTrainingPipeline:
             weight_train = weights.iloc[train_idx]
             if y_train.nunique() < 2 or y_test.empty:
                 continue
+            from catboost import CatBoostClassifier  # lazy import
             fold_model = CatBoostClassifier(
                 loss_function="Logloss",
                 eval_metric="AUC",

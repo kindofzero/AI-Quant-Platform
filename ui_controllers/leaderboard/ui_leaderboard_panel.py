@@ -34,7 +34,7 @@ def build_leaderboard_panel(ui: Any, parent: ttk.Frame) -> None:
         state="readonly",
     )
     family_combo.grid(row=0, column=1, sticky="ew", pady=(0, 8))
-    family_combo.bind("<<ComboboxSelected>>", lambda _event: ui._refresh_leaderboard())
+    family_combo.bind("<<ComboboxSelected>>", lambda _event: ui._schedule_leaderboard_refresh(silent=False))
     ttk.Label(controls, text="Run type", style="Body.TLabel").grid(row=0, column=2, sticky="w", padx=(10, 0), pady=(0, 8))
     run_type_combo = ttk.Combobox(
         controls,
@@ -43,12 +43,12 @@ def build_leaderboard_panel(ui: Any, parent: ttk.Frame) -> None:
         state="readonly",
     )
     run_type_combo.grid(row=0, column=3, sticky="ew", pady=(0, 8))
-    run_type_combo.bind("<<ComboboxSelected>>", lambda _event: ui._refresh_leaderboard())
+    run_type_combo.bind("<<ComboboxSelected>>", lambda _event: ui._schedule_leaderboard_refresh(silent=False))
     ttk.Label(controls, text="Symbol filter", style="Body.TLabel").grid(row=0, column=4, sticky="w", padx=(10, 0), pady=(0, 8))
     symbol_entry = ttk.Entry(controls, textvariable=ui.leaderboard_symbol_filter_var)
     symbol_entry.grid(row=0, column=5, columnspan=3, sticky="ew", pady=(0, 8))
     symbol_entry.bind("<Return>", lambda _event: ui._refresh_leaderboard())
-    symbol_entry.bind("<FocusOut>", lambda _event: ui._refresh_leaderboard(silent=True))
+    symbol_entry.bind("<FocusOut>", lambda _event: ui._schedule_leaderboard_refresh(silent=True))
     ttk.Button(controls, text=ui._with_icon("↻", "Refresh leaderboard"), style="Accent.TButton", command=ui._refresh_leaderboard).grid(row=1, column=0, columnspan=2, sticky="ew")
     ttk.Button(controls, text=ui._with_icon("↗", "Open leaderboard CSV"), style="Quiet.TButton", command=lambda: ui._open_local_path(str(ui.leaderboard_csv_path))).grid(row=1, column=2, columnspan=2, sticky="ew", padx=(10, 0))
     ttk.Button(controls, text=ui._with_icon("↗", "Open summary JSON"), style="Quiet.TButton", command=lambda: ui._open_local_path(str(ui.leaderboard_summary_path))).grid(row=1, column=4, columnspan=2, sticky="ew", padx=(10, 0))
@@ -84,13 +84,13 @@ def build_leaderboard_panel(ui: Any, parent: ttk.Frame) -> None:
         leaderboard_filter_bar,
         text="Python",
         variable=ui.leaderboard_show_python_var,
-        command=ui._refresh_leaderboard,
+        command=lambda: ui._schedule_leaderboard_refresh(silent=False),
     ).pack(side="left", padx=(0, 10))
     ttk.Checkbutton(
         leaderboard_filter_bar,
         text="MT5",
         variable=ui.leaderboard_show_mt5_var,
-        command=ui._refresh_leaderboard,
+        command=lambda: ui._schedule_leaderboard_refresh(silent=False),
     ).pack(side="left", padx=(0, 10))
     ttk.Label(
         leaderboard_filter_bar,

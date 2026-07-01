@@ -1,0 +1,17 @@
+=== SAVED DECISION REPORTS  (outputs\decision_reports\) — 10 files ===
+19:51:48  62254B  decision_M0063_evoff_c60_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M12_20251101_20260201_20260626T195146.json
+19:50:36  62484B  decision_M0063_evoff_c55_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M12_20251101_20260201_20260626T195034.json
+19:49:25  62342B  decision_M0063_evoff_c50_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M12_20251101_20260201_20260626T194923.json
+19:48:07  62337B  decision_M0063_evoff_c45_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M12_20251101_20260201_20260626T194805.json
+14:32:48  62133B  decision_M0063_evoff_c55_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M12_20251101_20260201_20260626T143248.json
+14:07:56  61476B  decision_M0063_evoff_c55_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M12_20251101_20260201_20260626T140756.json
+13:48:23  61379B  decision_M0063_evoff_c60_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M12_20251101_20260201_20260626T134823.json
+13:46:39  61476B  decision_M0063_evoff_c55_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M12_20251101_20260201_20260626T134639.json
+13:45:30  61467B  decision_M0063_evoff_c50_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M12_20251101_20260201_20260626T134529.json
+13:43:51  61460B  decision_M0063_evoff_c48_schoolrisk_off_mamba2_ssd_lab_XAUUSD_M12_20251101_20260201_20260626T134351.json
+
+=== FULL RUN LOGS  (logs\) — 4 files ===
+19:51:50  18552B  logs\opt_M0063_c60_auto.log
+19:50:38  18634B  logs\opt_M0063_c55_auto.log
+19:49:27  18616B  logs\opt_M0063_c50_auto.log
+19:48:09  18562B  logs\opt_M0063_c45_auto.log

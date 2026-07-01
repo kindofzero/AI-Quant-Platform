@@ -215,8 +215,8 @@ class ModelQualityOrchestrator:
         if validation["ok"]:
             return payload
         summary_status = str(payload.get("summary_status", payload.get("status", "")) or "").strip().lower()
-        if summary_status == "trained":
-            payload["summary_status"] = "quality_failed"
+        if summary_status in {"trained", "ready", "finished"}:
+            payload["summary_status"] = "trained_with_warnings"
             payload["status"] = "quality_failed"
             payload["live_backtest_ready"] = False
             payload["summary_message"] = (

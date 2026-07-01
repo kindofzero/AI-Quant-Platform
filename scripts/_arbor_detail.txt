@@ -1,0 +1,136 @@
+
+########################################################################
+# FILE: Bash_35f8b5239978.txt  (100057 chars, 1691 lines)
+########################################################################
+D:\MT5_robot\017_CatBoost\backtester.py
+
+D:\MT5_robot\017_CatBoost\config.py
+
+D:\MT5_robot\017_CatBoost\data_lake.py
+
+D:\MT5_robot\017_CatBoost\data_manager.py
+
+D:\MT5_robot\017_CatBoost\feature_contract.py
+
+D:\MT5_robot\017_CatBoost\fix_training_panel.py
+
+D:\MT5_robot\017_CatBoost\fix_training_panel_v2.py
+
+D:\MT5_robot\017_CatBoost\foundation_validation.py
+
+D:\MT5_robot\017_CatBoost\layer_presets.py
+
+D:\MT5_robot\017_CatBoost\main.py
+
+D:\MT5_robot\017_CatBoost\ml_model.py
+
+D:\MT5_robot\017_CatBoost\model_artifact_health.py
+
+D:\MT5_robot\017_CatBoost\model_compatibility.py
+
+D:\MT5_robot\017_Ca
+   ... [TAIL 500] ...
+mamba2_env\lib\python3.12\site-packages\pip\_internal\operations\build\wheel_legacy.py
+
+D:\MT5_robot\017_CatBoost\.wsl_mamba2_env\lib\python3.12\site-packages\pip\_internal\operations\build\__init__.py
+
+D:\MT5_robot\017_CatBoost\.wsl_mamba2_env\lib\python3.12\site-packages\pip\_internal\operations\install\editable_legacy.py
+
+D:\MT5_robot\017_CatBoost\.wsl_mamba2_env\lib\python3.12\site-packages\pip\_internal\operations\install\wheel.py
+
+D:
+
+... [truncated, showing first 100,000 of 774,184 chars]
+
+########################################################################
+# FILE: Bash_a3ed7ba23f2e.txt  (100059 chars, 952 lines)
+########################################################################
+.runtime\backtest_parity_audit.py:54:        validation_mode = _text(row.get("backtest_validation_mode")) or "unknown"
+.runtime\backtest_parity_audit.py:55:        if "backtest" in run_type and trades <= 0:
+.runtime\backtest_parity_audit.py:77:        if run_type == "python_backtest" and validation_mode == "research_refit":
+.runtime\backtest_parity_audit.py:90:        if "backtest" in run_type and trades > 0 and score <= 0 and abs(net_pnl) < 1e-9:
+.runtime\backtest_parity_audit.py:116:    out = ROOT / ".runtime" / "audits" / "backtest_parity_audit_latest.json"
+.runtime\locked_protocol_validate
+   ... [TAIL 500] ...
+0260611_214307\ui.py:1093:        "_run_trend_scan": "backtest_controller",
+
+.runtime\manual_backups\pre_10step_refactor_batch_20260611_214307\ui.py:1123:        "_selected_backtest_details_text": "leaderboard_controller",
+
+.runtime\manual_backups\pre_10step_refactor_batch_20260611_214307\ui.py:1133:        "_session_timestamp": "backtest_controller",
+
+.runtime\manual_backups\pre_10step_refactor_batch_20260611_214307\ui.py:1140:        "
+
+... [truncated, showing first 100,000 of 5,610,858 chars]
+
+########################################################################
+# FILE: Read_0a84ec71c3f5.txt  (37804 chars, 802 lines)
+########################################################################
+1	from __future__ import annotations
+2	
+3	import json
+4	import os
+5	import re
+6	from dataclasses import asdict, dataclass, field
+7	from pathlib import Path
+8	
+9	from stack_aliases import canonical_stack_family
+10	
+11	
+12	# Resolve installation paths without hardcoding an absolute drive layout.
+13	# Priority: explicit environment variable -> path relative to the MT5 robot root.
+14	# MT5_ROBOT_ROOT defaults to the parent of this repository (e.g. ``D:\MT5_robot``),
+15	# which keeps existing single-machine setups working while remaining portable.
+16	_REPO_ROOT = Path(__file__).resolve().parent
+17	
+   ... [TAIL 500] ...
+payload.get("password_file") or config.password_file,
+792	                MT5Credentials(
+793	                    login=int(payload.get("mt5_login", 0) or 0),
+794	                    password=password,
+795	                    server=str(payload.get("mt5_server", "") or ""),
+796	                ),
+797	            )
+798	        except Exception:
+799	            pass
+800	    payload["mt5_password"] = ""
+801	    target.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+802	    return target
+
+########################################################################
+# FILE: Read_74c930e6aaa7.txt  (91353 chars, 2002 lines)
+########################################################################
+1	from __future__ import annotations
+2	
+3	import argparse
+4	from copy import deepcopy
+5	from datetime import date
+6	import json
+7	import logging
+8	import os
+9	import shutil
+10	import sys
+11	from pathlib import Path
+12	from threading import Event
+13	
+14	ROOT_DIR = Path(__file__).resolve().parent
+15	if str(ROOT_DIR) not in sys.path:
+16	    sys.path.insert(0, str(ROOT_DIR))
+17	
+18	from runtime.bootstrap import acquire_ui_single_instance_mutex, setup_environment
+19	
+20	setup_environment(ROOT_DIR)
+21	
+22	import numpy as np
+23	import pandas as pd
+24	
+25	from runtime.app_container import build_app_de
+   ... [TAIL 500] ...
+94	            previous_active_version_status_path = app._capture_previous_active_model_version(cli_symbol, cli_timeframe)
+1995	            try:
+1996	                summary = app.train_model_stack_from_manifest(
+1997	                    manifest_path=args.manifest_path,
+1998	                )
+1999	            except BaseException as exc:
+2000	                interrupted = isinstance(exc, (InterruptedError, KeyboardInterrupt))
+
+[Showing lines 1-2000 of 2098 total. Use offset/limit to read more.]

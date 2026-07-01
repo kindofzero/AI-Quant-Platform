@@ -1,0 +1,26 @@
+matrix: BTCUSD_M15_fs_1c0d55178e33_features.parquet
+input features: 209  rows: 7582
+alt_* in input: 12
+\nRESULT:
+  kept: 193  dropped: 16
+  alt_* remaining after prune: 0
+  dropped by group: {'alt_external': 12, 'cross_asset/sentiment': 4}
+  dropped features:
+      - alt_news_sentiment  [constant<=1uniq]
+      - alt_news_volatility  [constant<=1uniq]
+      - alt_twitter_sentiment  [constant<=1uniq]
+      - alt_reddit_sentiment  [constant<=1uniq]
+      - alt_macro_calendar_risk  [constant<=1uniq]
+      - alt_central_bank_speech_risk  [constant<=1uniq]
+      - alt_vix_change  [constant<=1uniq]
+      - alt_bond_yield_change  [constant<=1uniq]
+      - alt_dxy_change  [constant<=1uniq]
+      - alt_dxy_corr_64  [constant<=1uniq]
+      - alt_vix_corr_64  [constant<=1uniq]
+      - alt_cross_asset_risk  [constant<=1uniq]
+      - inst_relative_strength_dxy_20  [constant<=1uniq]
+      - inst_relative_strength_us10y_20  [constant<=1uniq]
+      - inst_relative_strength_vix_20  [constant<=1uniq]
+      - inst_cross_asset_confirmation  [constant<=1uniq]
+\n  sanity (real features survived): ['atr']
+\nVERDICT: PASS - phantom alt_/cross-asset removed, real features kept

@@ -1,0 +1,153 @@
+======================================================================
+FILE: ui_controllers\research_supervisor_controller.py  (267 lines, 16745 chars)
+======================================================================
+   1| from __future__ import annotations
+   2| 
+   3| import threading
+   4| import tkinter as tk
+   5| from pathlib import Path
+   6| from tkinter import messagebox, ttk
+   7| from typing import Any
+   8| 
+   9| from config import save_config
+  10| from research.supervisor import TradingResearchSupervisor
+  11| 
+  12| 
+  13| class ResearchSupervisorController:
+  14|     """AI Research Supervisor panel, cycle runner, and artifact actions."""
+  15| 
+  16|     def __init__(self, gui: Any) -> None:
+  17|         object.__setattr__(self, "gui", gui)
+  18| 
+  19|     def __getattr__(self, name: str) -> Any:
+  20|         return getattr(self.gui, name)
+  21| 
+  22|     def __setattr__(self, name: str, value: Any) -> None:
+  23|         setattr(self.gui, name, value)
+  24| 
+  25|     def _build_research_supervisor_panel(self, parent: ttk.Frame) -> None:
+  26|         parent.grid_columnconfigure(0, weight=1)
+  27|         parent.grid_rowconfigure(3, weight=1)
+  28| 
+  29|         ttk.Label(parent, text="AI Research Supervisor", style="Heading.TLabel").grid(row=0, column=0, sticky="w")
+  30|         ttk.Label(
+  31|             parent,
+  32|             text=(
+  33|                 "Окремий read-only дослідник у стилі AutoScientists: збирає leaderboard, registry моделей, сценарії, логи і config; "
+  34|                 "веде пам'ять, форум ролей, dead-end registry, гіпотези, experiment queue і patch-proposals для Codex. "
+  35|                 "Він не відкриває угоди і не змінює live самостійно."
+  36|             ),
+  37|             style="SubHeading.TLabel",
+  38|             wraplength=1180,
+  39|             justify="left",
+  40|         ).grid(row=1, column=0, sticky="ew", pady=(4, 12))
+  41| 
+  42|         controls = ttk.Frame(parent, style="Card.TFrame", padding=14)
+  43|         controls.grid(row=2, column=0, sticky="ew", pady=(0, 12))
+  44|         controls.grid_columnconfigure(1, weight=1)
+  45|         controls.grid_columnconfigure(4, weight=1)
+  46| 
+  47|         ttk.Checkbutton(controls, text="Enable supervisor", variable=self.research_supervisor_enabled_var).grid(row=0, column=0, sticky="w", padx=(0, 12))
+  48|         ttk.Checkbutton(controls, text="Auto on startup", variable=self.research_supervisor_auto_var).grid(row=0, column=1, sticky="w", padx=(0, 12))
+  49|         ttk.Checkbutton(controls, text="Dialogue bridge", variable=self.research_supervisor_dialogue_var).grid(row=0, column=2, sticky="w", padx=(0, 12))
+  50|         ttk.Checkbutton(controls, text="Auto message to Codex", variable=self.research_supervisor_auto_request_var).grid(row=0, column=3, sticky="w", padx=(0, 12))
+  51|         ttk.Label(controls, text="Objective", style="Body.TLabel").grid(row=1, column=0, sticky="w", pady=(10, 0))
+  52|         ttk.Entry(controls, textvariable=self.research_supervisor_objective_var).grid(row=1, column=1, columnspan=4, sticky="ew", pady=(10, 0))
+  53| 
+  54|         buttons = ttk.Frame(controls, style="CardInner.TFrame")
+  55|         buttons.grid(row=2, column=0, columnspan=5, sticky="ew", pady=(12, 0))
+  56|         for index in range(5):
+  57|             buttons.grid_columnconfigure(index, weight=1)
+  58|         ttk.Button(buttons, text=self._with_icon("◇", "Run research cycle"), style="Accent.TButton", command=self._run_research_supervisor_cycle).grid(row=0, column=0, sticky="ew", padx=(0, 8))
+  59|         ttk.Button(buttons, text=self._with_icon("✓", "Save settings"), style="Neutral.TButton", command=self._save_research_supervisor_settings).grid(row=0, column=1, sticky="ew", padx=(0, 8))
+  60|         ttk.Button(buttons, text=self._with_icon("↗", "Create Codex request"), style="Neutral.TButton", command=self._create_research_supervisor_codex_request).grid(row=0, column=2, sticky="ew", padx=(0, 8))
+  61|         ttk.Button(buttons, text=self._with_icon("⧉", "Open request"), style="Neutral.TButton", command=self._open_research_supervisor_codex_request).grid(row=0, column=3, sticky="ew", padx=(0, 8))
+  62|         ttk.Button(buttons, text=self._with_icon("▣", "Open folder"), style="Neutral.TButton", command=self._open_research_supervisor_folder).grid(row=0, column=4, sticky="ew")
+  63| 
+  64|         second_buttons = ttk.Frame(controls, style="CardInner.TFrame")
+  65|         second_buttons.grid(row=3, column=0, columnspan=5, sticky="ew", pady=(8, 0))
+  66|         for index in range(6):
+  67|             second_buttons.grid_columnconfigure(index, weight=1)
+  68|         ttk.Button(second_buttons, text=self._with_icon("⧉", "Open context"), style="Neutral.TButton", command=self._open_research_supervisor_context).grid(row=0, column=0, sticky="ew", padx=(0, 8))
+  69|         ttk.Button(second_buttons, text=self._with_icon("↙", "Open latest response"), style="Neutral.TButton", command=self._open_research_supervisor_codex_response).grid(row=0, column=1, sticky="ew", padx=(0, 8))
+  70|         ttk.Button(second_buttons, text=self._with_icon("◇", "Open AI cycle"), style="Neutral.TButton", command=self._open_research_supervisor_autoscientist_cycle).grid(row=0, column=2, sticky="ew", padx=(0, 8))
+  71|         ttk.Button(second_buttons, text=self._with_icon("▤", "Open proposals"), style="Neutral.TButton", command=self._open_research_supervisor_improvement_proposals).grid(row=0, column=3, sticky="ew", padx=(0, 8))
+  72|         ttk.Button(second_buttons, text=self._with_icon("≡", "Open learning"), style="Neutral.TButton", command=self._open_research_supervisor_learning_journal).grid(row=0, column=4, sticky="ew", padx=(0, 8))
+  73|         ttk.Button(second_buttons, text=self._with_icon("?", "Open info"), style="Neutral.TButton", command=lambda: self._show_info(section_title="25. AI Research Supervisor")).grid(row=0, column=5, sticky="ew")
+  74| 
+  75|         third_buttons = ttk.Frame(controls, style="CardInner.TFrame")
+  76|         third_buttons.grid(row=4, column=0, columnspan=5, sticky="ew", pady=(8, 0))
+  77|         for index in range(2):
+  78|             third_buttons.grid_columnconfigure(index, weight=1)
+  79|         ttk.Button(third_buttons, text=self._with_icon("◆", "Open agent brief"), style="Neutral.TButton", command=self._open_research_supervisor_brief).grid(row=0, column=0, sticky="ew", padx=(0, 8))
+  80|         ttk.Button(third_buttons, text=self._with_icon("▦", "Open next actions"), style="Neutral.TButton", command=self._open_research_supervisor_next_actions).grid(row=0, column=1, sticky="ew")
+  81| 
+  82|         ttk.Label(parent, textvariable=self.research_supervisor_status_var, style="CardTitle.TLabel").grid(row=3, column=0, sticky="nw", pady=(0, 4))
+  83| 
+  84|         text_card = ttk.Frame(parent, style="Card.TFrame", padding=10)
+  85|         text_card.grid(row=4, column=0, sticky="nsew")
+  86|         text_card.grid_columnconfigure(0, weight=1)
+  87|         text_card.grid_rowconfigure(0, weight=1)
+  88|         self.research_supervisor_text = tk.Text(
+  89|             text_card,
+  90|             wrap="word",
+  91|             bg="#fffdf9",
+  92|             fg="#203040",
+  93|             relief="flat",
+  94|             font=("Consolas", 10),
+  95|             padx=12,
+  96|             pady=12,
+  97|             height=22,
+  98|         )
+  99|         scroll = ttk.Scrollbar(text_card, orient="vertical", command=self.research_supervisor_text.yview)
+ 100|         self.research_supervisor_text.configure(yscrollcommand=scroll.set)
+ 101|         self.research_supervisor_text.grid(row=0, column=0, sticky="nsew")
+ 102|         scroll.grid(row=0, column=1, sticky="ns")
+ 103|         self._bind_text_actions(self.research_supervisor_text, "research supervisor")
+ 104|         self._refresh_research_supervisor_preview()
+ 105|         self._refresh_scalper_status()
+ 106| 
+ 107|     def _research_supervisor_dir(self) -> Path:
+ 108|         raw = str(getattr(self.config, "research_supervisor_output_dir", "research/supervisor") or "research/supervisor")
+ 109|         path = Path(raw)
+ 110|         if not path.is_absolute():
+ 111|             path = Path(getattr(self.app, "root", Path.cwd())) / path
+ 112|         return path
+ 113| 
+ 114|     def _refresh_research_supervisor_preview(self) -> None:
+ 115|         if self.research_supervisor_text is None:
+ 116|             return
+ 117|         context_path = self._research_supervisor_dir() / "assistant_context.md"
+ 118|         self.research_supervisor_context_path_var.set(str(context_path))
+ 119|         self.research_supervisor_report_path_var.set(str(self._research_supervisor_dir() / "latest_report.json"))
+ 120|         if context_path.exists():
+ 121|             try:
+ 122|                 text = context_path.read_text(encoding="utf-8")
+ 123|             except Exception as exc:
+ 124|                 text = f"Cannot read Research Supervisor context:\n{exc}"
+ 125|             self.research_supervisor_status_var.set(f"Research Supervisor: latest context loaded from {context_path}")
+ 126|         else:
+ 127|             text = (
+ 128|                 "AI Research Supervisor ще не запускався.\n\n"
+ 129|                 "Натисни `Run research cycle`, і він збере leaderboard, registry, scenario ranking, config і logs, "
+ 130|                 "після чого створить:\n\n"
+ 131|                 "- research/supervisor/assistant_context.md\n"
+ 132|                 "- research/supervisor/latest_report.json\n"
+ 133|                 "- research/supervisor/hypotheses_queue.json\n"
+ 134|                 "- research/supervisor/experiment_queue.json\n"
+ 135|                 "- research/supervisor/result_judgement.json\n"
+ 136|                 "- research/supervisor/no_trade_audit.json\n"
+ 137|                 "- research/supervisor/backtest_quality_gate.json\n"
+ 138|                 "- research/supervisor/model_lineage_audit.json\n"
+ 139|                 "- research/supervisor/autoscientist_cycle.json\n"
+ 140|                 "- research/supervisor/agent_forum.json\n"
+ 141|                 "- research/supervisor/improvement_proposals.json\n"
+ 142|                 "- research/supervisor/learning_journal.jsonl\n"
+ 143|                 "- research/supervisor/self_improvement_plan.md\n"
+ 144|                 "- research/supervisor/research_supervisor_memory.json\n"
+ 145|                 "- research/supervisor/latest_codex_request.md\n"
+ 146|                 "- research/supervisor/codex_requests.jsonl\n"
+ 147|                 "- research/supervisor/codex_responses.jsonl\n"
+ 148|             )
+ 149|             self.research_supervisor_status_var.set("Research Supervisor: idle, no context yet")
+ 150|         self.research_supervisor_text.configure(state="normal")

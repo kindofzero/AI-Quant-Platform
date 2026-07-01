@@ -1,0 +1,47 @@
+21:34:32 === grid drain start: 35 jobs ===
+21:34:36 [1/35] M0061 2026-02-01 try1 job=7fcfef03
+21:34:37    -> finished (rc=0)
+21:34:37 [2/35] M0061 2026-03-01 try1 job=644b4a3e
+21:34:38    -> finished (rc=0)
+21:34:38 [3/35] M0061 2026-04-01 try1 job=76ac241e
+21:34:39    -> finished (rc=0)
+21:34:39 [4/35] M0061 2026-05-01 try1 job=f8093bd9
+21:34:40    -> finished (rc=0)
+21:34:40 [5/35] M0061 2026-06-01 try1 job=fb53a15b
+21:34:41    -> finished (rc=0)
+21:34:41 [6/35] M0060 2026-02-01 SKIP: active=M0061 consistent=True (expected M0060) - activate first
+21:34:41 [7/35] M0060 2026-03-01 SKIP: active=M0061 consistent=True (expected M0060) - activate first
+21:34:41 [8/35] M0060 2026-04-01 SKIP: active=M0061 consistent=True (expected M0060) - activate first
+21:34:41 [9/35] M0060 2026-05-01 SKIP: active=M0061 consistent=True (expected M0060) - activate first
+21:34:41 [10/35] M0060 2026-06-01 SKIP: active=M0061 consistent=True (expected M0060) - activate first
+21:34:41 [11/35] M0059 2026-02-01 SKIP: active=M0061 consistent=True (expected M0059) - activate first
+21:34:41 [12/35] M0059 2026-03-01 SKIP: active=M0061 consistent=True (expected M0059) - activate first
+21:34:41 [13/35] M0059 2026-04-01 SKIP: active=M0061 consistent=True (expected M0059) - activate first
+21:34:41 [14/35] M0059 2026-05-01 SKIP: active=M0061 consistent=True (expected M0059) - activate first
+21:34:41 [15/35] M0059 2026-06-01 SKIP: active=M0061 consistent=True (expected M0059) - activate first
+21:34:41 [16/35] M0057 2026-02-01 SKIP: active=M0061 consistent=True (expected M0057) - activate first
+21:34:41 [17/35] M0057 2026-03-01 SKIP: active=M0061 consistent=True (expected M0057) - activate first
+21:34:41 [18/35] M0057 2026-04-01 SKIP: active=M0061 consistent=True (expected M0057) - activate first
+21:34:41 [19/35] M0057 2026-05-01 SKIP: active=M0061 consistent=True (expected M0057) - activate first
+21:34:41 [20/35] M0057 2026-06-01 SKIP: active=M0061 consistent=True (expected M0057) - activate first
+21:34:42 [21/35] M0041 2026-02-01 try1 job=60ea7bbb
+21:34:42    -> FAIL (status=failed, rc=0) attempt 1
+21:34:43 [22/35] M0041 2026-03-01 try1 job=3316d655
+21:34:43    -> FAIL (status=failed, rc=0) attempt 1
+21:34:44 [23/35] M0041 2026-04-01 try1 job=d3576562
+21:34:44    -> FAIL (status=failed, rc=0) attempt 1
+21:34:45 [24/35] M0041 2026-05-01 try1 job=02a3ac9b
+21:34:45    -> FAIL (status=failed, rc=0) attempt 1
+21:34:46 [25/35] M0041 2026-06-01 try1 job=0b335e83
+21:34:46    -> FAIL (status=failed, rc=0) attempt 1
+21:34:46 [26/35] M0051 2026-02-01 SKIP: active=None consistent=False (expected M0051) - activate first
+21:34:46 [27/35] M0051 2026-03-01 SKIP: active=None consistent=False (expected M0051) - activate first
+21:34:46 [28/35] M0051 2026-04-01 SKIP: active=None consistent=False (expected M0051) - activate first
+21:34:46 [29/35] M0051 2026-05-01 SKIP: active=None consistent=False (expected M0051) - activate first
+21:34:46 [30/35] M0051 2026-06-01 SKIP: active=None consistent=False (expected M0051) - activate first
+21:34:46 [31/35] M0033 2026-02-01 SKIP: active=None consistent=False (expected M0033) - activate first
+21:34:46 [32/35] M0033 2026-03-01 SKIP: active=None consistent=False (expected M0033) - activate first
+21:34:46 [33/35] M0033 2026-04-01 SKIP: active=None consistent=False (expected M0033) - activate first
+21:34:46 [34/35] M0033 2026-05-01 SKIP: active=None consistent=False (expected M0033) - activate first
+21:34:46 [35/35] M0033 2026-06-01 SKIP: active=None consistent=False (expected M0033) - activate first
+21:34:46 === drain done: ok=5 fail=5 skip=25 / 35 ===

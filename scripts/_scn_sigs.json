@@ -1,0 +1,892 @@
+[
+ {
+  "key": "mamba2_super_four_ai",
+  "title": "Mamba-2 Super Four AI",
+  "family": "mamba2_ssd_lab",
+  "group": "Mamba-2 SSD",
+  "n_features": 225,
+  "feat_sig": "0073c68ac44a",
+  "cfg_sig": "dba0137f550b",
+  "full_sig": "9411ce06220b"
+ },
+ {
+  "key": "mamba3_quality_production",
+  "title": "Mamba-3 Quality Production",
+  "family": "mamba3_lab",
+  "group": "Mamba-3",
+  "n_features": 209,
+  "feat_sig": "afe28ed7404b",
+  "cfg_sig": "34769afbdfd6",
+  "full_sig": "1c8a4f076b61"
+ },
+ {
+  "key": "mamba2_nexus_tick_intelligence",
+  "title": "Nexus Tick Intelligence",
+  "family": "mamba2_ssd_lab",
+  "group": "Mamba-2 SSD",
+  "n_features": 251,
+  "feat_sig": "1aae65057974",
+  "cfg_sig": "9f9c96c1b50e",
+  "full_sig": "7746acdc5acd"
+ },
+ {
+  "key": "antigravity_flagship_mamba2",
+  "title": "Antigravity Flagship Mamba-2",
+  "family": "mamba2_ssd_lab",
+  "group": "Antigravity",
+  "n_features": 237,
+  "feat_sig": "8e7fc6ea2238",
+  "cfg_sig": "e6003b777c3a",
+  "full_sig": "c491586d466e"
+ },
+ {
+  "key": "antigravity_quantum_multi_agent",
+  "title": "Antigravity Quantum Multi-Agent",
+  "family": "mamba2_ssd_lab",
+  "group": "Antigravity",
+  "n_features": 231,
+  "feat_sig": "f4d9708a09d5",
+  "cfg_sig": "0f7a3b69c1bf",
+  "full_sig": "70bb1ac01138"
+ },
+ {
+  "key": "mamba2_ssd_hybrid_systems",
+  "title": "Hybrid Systems Mamba-2 SSD",
+  "family": "mamba2_ssd_lab",
+  "group": "Mamba-2 SSD",
+  "n_features": 225,
+  "feat_sig": "0073c68ac44a",
+  "cfg_sig": "c60358b53d65",
+  "full_sig": "1f365b525cb6"
+ },
+ {
+  "key": "mamba3_ssm_linux_lab",
+  "title": "Mamba-3 SSM Linux Lab",
+  "family": "mamba3_lab",
+  "group": "Mamba-3",
+  "n_features": 221,
+  "feat_sig": "ef073ce7510a",
+  "cfg_sig": "8f4e3e5a356b",
+  "full_sig": "315f583607fa"
+ },
+ {
+  "key": "adaptive_ai_scalping_2026",
+  "title": "Adaptive AI Scalping 2026",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 227,
+  "feat_sig": "577db58d8c7b",
+  "cfg_sig": "f5c795f8fcaf",
+  "full_sig": "1011c533ee06"
+ },
+ {
+  "key": "antigravity_scalper_ai",
+  "title": "Antigravity Scalper AI",
+  "family": "scalper_lab",
+  "group": "Antigravity",
+  "n_features": 225,
+  "feat_sig": "0073c68ac44a",
+  "cfg_sig": "76c03453a198",
+  "full_sig": "f3ddfa580b89"
+ },
+ {
+  "key": "renaissance_mamba_style",
+  "title": "Renaissance Mamba-2 SSD Lab",
+  "family": "mamba2_ssd_lab",
+  "group": "Renaissance / Anomaly",
+  "n_features": 221,
+  "feat_sig": "11ada986cf54",
+  "cfg_sig": "620bea3b8ec6",
+  "full_sig": "88cd3da25dc2"
+ },
+ {
+  "key": "mamba2_ssd_state_space_rl",
+  "title": "State Space + RL Systems",
+  "family": "mamba2_ssd_lab",
+  "group": "State Space + RL",
+  "n_features": 225,
+  "feat_sig": "0073c68ac44a",
+  "cfg_sig": "4c2040683550",
+  "full_sig": "a7401b692847"
+ },
+ {
+  "key": "renaissance_lab",
+  "title": "Renaissance Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 221,
+  "feat_sig": "11ada986cf54",
+  "cfg_sig": "c0df1a0a9a13",
+  "full_sig": "8a81765b40f9"
+ },
+ {
+  "key": "antigravity_renaissance_alpha",
+  "title": "Antigravity Renaissance Alpha",
+  "family": "xlstm_lab",
+  "group": "Antigravity",
+  "n_features": 221,
+  "feat_sig": "ed4ea11a8d5c",
+  "cfg_sig": "92436fae247e",
+  "full_sig": "48a0dab5c541"
+ },
+ {
+  "key": "hybrid_quant_smc_lab",
+  "title": "Hybrid AI Quant SMC",
+  "family": "next_gen",
+  "group": "General",
+  "n_features": 241,
+  "feat_sig": "56ffff3ad0b3",
+  "cfg_sig": "74afd3d15755",
+  "full_sig": "d5d7b30c2cdc"
+ },
+ {
+  "key": "mamba2_ssd_wsl_lab",
+  "title": "Mamba-2 SSD WSL Lab",
+  "family": "mamba2_ssd_lab",
+  "group": "Mamba-2 SSD",
+  "n_features": 205,
+  "feat_sig": "a9e1ae885d98",
+  "cfg_sig": "12b846e2d0d7",
+  "full_sig": "b82f6144be65"
+ },
+ {
+  "key": "renaissance_mamba1_lab",
+  "title": "Renaissance Mamba-1 Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 221,
+  "feat_sig": "11ada986cf54",
+  "cfg_sig": "61875a724c20",
+  "full_sig": "a6bcf2224edd"
+ },
+ {
+  "key": "m0041_xauusd_pnl700_forward",
+  "title": "M0041 XAUUSD PnL700 Forward",
+  "family": "mamba2_ssd_lab",
+  "group": "Forward Tested",
+  "n_features": 225,
+  "feat_sig": "0073c68ac44a",
+  "cfg_sig": "57a9af5d3261",
+  "full_sig": "f4b21fd9b2b5"
+ },
+ {
+  "key": "antigravity_precision_85",
+  "title": "Antigravity Precision 85%",
+  "family": "mamba3_lab",
+  "group": "Antigravity",
+  "n_features": 205,
+  "feat_sig": "a9e1ae885d98",
+  "cfg_sig": "34769afbdfd6",
+  "full_sig": "f5841852fac3"
+ },
+ {
+  "key": "mamba3_low_latency_control",
+  "title": "Mamba-3 Low Latency Control",
+  "family": "mamba3_lab",
+  "group": "Mamba-3",
+  "n_features": 209,
+  "feat_sig": "afe28ed7404b",
+  "cfg_sig": "cbe11cac494c",
+  "full_sig": "987d4b9373c3"
+ },
+ {
+  "key": "antigravity_hybrid_smc",
+  "title": "Antigravity Hybrid SMC",
+  "family": "hybrid_smc_lab",
+  "group": "Antigravity",
+  "n_features": 225,
+  "feat_sig": "7bd7980b6465",
+  "cfg_sig": "d793112ed61d",
+  "full_sig": "25274ce294c2"
+ },
+ {
+  "key": "chronos_xlstm_quality_benchmark",
+  "title": "Chronos xLSTM Quality Benchmark",
+  "family": "xlstm_chronos_lab",
+  "group": "Mamba-3",
+  "n_features": 197,
+  "feat_sig": "a48041a69873",
+  "cfg_sig": "11f03f4f7e51",
+  "full_sig": "289c6319451b"
+ },
+ {
+  "key": "mamba2_ssd_multi_agent",
+  "title": "Multi-Agent Mamba-2 SSD",
+  "family": "mamba2_ssd_lab",
+  "group": "Multi-Agent",
+  "n_features": 237,
+  "feat_sig": "8e7fc6ea2238",
+  "cfg_sig": "0f7a3b69c1bf",
+  "full_sig": "70c7bea0807b"
+ },
+ {
+  "key": "meta_label_guardian_lab",
+  "title": "De Prado Meta-Label Guardian",
+  "family": "xlstm_chronos_lab",
+  "group": "Meta-Labeling / Risk",
+  "n_features": 215,
+  "feat_sig": "cddfca4258a7",
+  "cfg_sig": "0815b5764f97",
+  "full_sig": "000b8b80b571"
+ },
+ {
+  "key": "precision_balanced_80_lab",
+  "title": "Precision Balanced 80",
+  "family": "mamba2_ssd_lab",
+  "group": "Precision / Sniper",
+  "n_features": 215,
+  "feat_sig": "cddfca4258a7",
+  "cfg_sig": "e8f8d68871e9",
+  "full_sig": "86d76f44d954"
+ },
+ {
+  "key": "antigravity_momentum_burst",
+  "title": "Antigravity Momentum Burst",
+  "family": "mamba2_ssd_lab",
+  "group": "Antigravity",
+  "n_features": 235,
+  "feat_sig": "8a6437fbc171",
+  "cfg_sig": "e6003b777c3a",
+  "full_sig": "9ca9c00da823"
+ },
+ {
+  "key": "chronos_balanced",
+  "title": "Chronos Balanced",
+  "family": "next_gen",
+  "group": "General",
+  "n_features": 188,
+  "feat_sig": "dd41df8b94f8",
+  "cfg_sig": "0a15fb883e18",
+  "full_sig": "59c60d8a7a2a"
+ },
+ {
+  "key": "precision_sniper_85_lab",
+  "title": "Precision Sniper 85",
+  "family": "mamba2_ssd_lab",
+  "group": "Precision / Sniper",
+  "n_features": 215,
+  "feat_sig": "cddfca4258a7",
+  "cfg_sig": "288ceb1b7e42",
+  "full_sig": "9b8358a3b550"
+ },
+ {
+  "key": "chronos2_balanced",
+  "title": "Chronos-2 Balanced",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 188,
+  "feat_sig": "dd41df8b94f8",
+  "cfg_sig": "c490527a7aee",
+  "full_sig": "ae1a54c205a0"
+ },
+ {
+  "key": "antigravity_live_safe_chronos",
+  "title": "Antigravity Live Safe Chronos",
+  "family": "chronos2_safe",
+  "group": "Antigravity",
+  "n_features": 196,
+  "feat_sig": "c10f04f38621",
+  "cfg_sig": "adb50d8c3008",
+  "full_sig": "1b917a0fecf2"
+ },
+ {
+  "key": "mamba2_ssd_ccd_lab",
+  "title": "Mamba-2 SSD Control Deck",
+  "family": "mamba2_ssd_lab",
+  "group": "Mamba-2 SSD",
+  "n_features": 205,
+  "feat_sig": "a9e1ae885d98",
+  "cfg_sig": "70a1e362e1a7",
+  "full_sig": "eac423767134"
+ },
+ {
+  "key": "catboost_quality_control",
+  "title": "CatBoost Quality Control",
+  "family": "current",
+  "group": "Quality Benchmarks",
+  "n_features": 201,
+  "feat_sig": "44d871025e5d",
+  "cfg_sig": "7275061dcd3b",
+  "full_sig": "4426d34f4bcf"
+ },
+ {
+  "key": "antigravity_mean_reversion",
+  "title": "Antigravity Mean Reversion",
+  "family": "xlstm_lab",
+  "group": "Antigravity",
+  "n_features": 225,
+  "feat_sig": "789dd78210ad",
+  "cfg_sig": "4f4274ee936c",
+  "full_sig": "dfa3830d151f"
+ },
+ {
+  "key": "ai_scalper_lab",
+  "title": "AI Scalper Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 227,
+  "feat_sig": "577db58d8c7b",
+  "cfg_sig": "9d283080bc8a",
+  "full_sig": "d3c28a461384"
+ },
+ {
+  "key": "antigravity_catboost_director",
+  "title": "Antigravity CatBoost Baseline",
+  "family": "catboost_quality_control",
+  "group": "Antigravity",
+  "n_features": 205,
+  "feat_sig": "a9e1ae885d98",
+  "cfg_sig": "ab0ca11bddf2",
+  "full_sig": "2d6057b4f408"
+ },
+ {
+  "key": "orderflow_tick_ai_lab",
+  "title": "Order Flow Tick AI Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 204,
+  "feat_sig": "6a6d8dac00db",
+  "cfg_sig": "ff5f9ce683dd",
+  "full_sig": "dcd876f3e546"
+ },
+ {
+  "key": "microservice_alpha",
+  "title": "Microservice Alpha",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "bc2e9fd259f5",
+  "full_sig": "eb188d57a11f"
+ },
+ {
+  "key": "timesnet_market_ai_lab",
+  "title": "TimesNet Market AI Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "Transformer / TCN",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "a9371565ff8f",
+  "full_sig": "b64077d46749"
+ },
+ {
+  "key": "patchtst_tft_live",
+  "title": "PatchTST TFT Live",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 188,
+  "feat_sig": "dd41df8b94f8",
+  "cfg_sig": "124020105fb3",
+  "full_sig": "fe30547d231d"
+ },
+ {
+  "key": "chronos2_safe",
+  "title": "Chronos-2 Safe",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 188,
+  "feat_sig": "dd41df8b94f8",
+  "cfg_sig": "423778801cf1",
+  "full_sig": "905d7b64478a"
+ },
+ {
+  "key": "chronos_safe",
+  "title": "Chronos Safe",
+  "family": "next_gen",
+  "group": "General",
+  "n_features": 188,
+  "feat_sig": "dd41df8b94f8",
+  "cfg_sig": "8521c7c253a9",
+  "full_sig": "0a88b73614a0"
+ },
+ {
+  "key": "chronos2_research",
+  "title": "Chronos-2 Research",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 197,
+  "feat_sig": "a48041a69873",
+  "cfg_sig": "986a784973d4",
+  "full_sig": "903abd888b9b"
+ },
+ {
+  "key": "chronos2_btc_lab",
+  "title": "Chronos-2 BTC Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 217,
+  "feat_sig": "ec02d8a82217",
+  "cfg_sig": "0ce23e5a8cb0",
+  "full_sig": "e7f935eead84"
+ },
+ {
+  "key": "institutional_feature_edge_lab",
+  "title": "Institutional Feature Edge Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 196,
+  "feat_sig": "c10f04f38621",
+  "cfg_sig": "76b74b37a582",
+  "full_sig": "2c3ea8156dcf"
+ },
+ {
+  "key": "chronos2_scalper_context",
+  "title": "Chronos-2 Scalper Context",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 227,
+  "feat_sig": "577db58d8c7b",
+  "cfg_sig": "5535b5a3c353",
+  "full_sig": "be7e580c070f"
+ },
+ {
+  "key": "tcn_live",
+  "title": "TCN Live",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 188,
+  "feat_sig": "dd41df8b94f8",
+  "cfg_sig": "d327b11bbd1a",
+  "full_sig": "26adaed1c5aa"
+ },
+ {
+  "key": "transformer_timeseries_lab",
+  "title": "Transformer Time-Series Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "8c82b6c7f466",
+  "full_sig": "224678df5ae4"
+ },
+ {
+  "key": "balanced",
+  "title": "Balanced",
+  "family": "next_gen",
+  "group": "General",
+  "n_features": 201,
+  "feat_sig": "44d871025e5d",
+  "cfg_sig": "9bb2ed8353c0",
+  "full_sig": "d0a782981b6d"
+ },
+ {
+  "key": "news_sentiment_alpha",
+  "title": "News Sentiment Alpha",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "c75fe1f86637",
+  "full_sig": "19340e7e2466"
+ },
+ {
+  "key": "tcn_benchmark",
+  "title": "TCN Benchmark",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "9583533f2cdd",
+  "full_sig": "bbf3c3feed91"
+ },
+ {
+  "key": "rl_sac_sb3_lab",
+  "title": "RL SAC SB3 Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "e1996766fc6b",
+  "full_sig": "d4e9f73dc5aa"
+ },
+ {
+  "key": "rl_ppo_sb3_lab",
+  "title": "RL PPO SB3 Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "9af823179fe3",
+  "full_sig": "06a274804dd8"
+ },
+ {
+  "key": "regime_gmm_lab",
+  "title": "Regime GMM Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "c490527a7aee",
+  "full_sig": "f6cd4b2b2306"
+ },
+ {
+  "key": "regime_bayesian_switching_lab",
+  "title": "Regime Bayesian Switching Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "c490527a7aee",
+  "full_sig": "f6cd4b2b2306"
+ },
+ {
+  "key": "fincast_finance_lab",
+  "title": "FinCast Finance Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "c490527a7aee",
+  "full_sig": "f6cd4b2b2306"
+ },
+ {
+  "key": "dreamerv3_world_model_lab",
+  "title": "DreamerV3 World Model Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "World Models",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "3af9ef378868",
+  "full_sig": "d893283509db"
+ },
+ {
+  "key": "chronosx_covariate_lab",
+  "title": "ChronosX Covariate Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 188,
+  "feat_sig": "dd41df8b94f8",
+  "cfg_sig": "bc2e9fd259f5",
+  "full_sig": "3ec7bd3b184c"
+ },
+ {
+  "key": "tirex_xlstm_lab",
+  "title": "TiRex xLSTM Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "b89ddecd2886",
+  "full_sig": "2b2fec2cb797"
+ },
+ {
+  "key": "kronos_finance_lab",
+  "title": "Kronos Finance Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "c490527a7aee",
+  "full_sig": "f6cd4b2b2306"
+ },
+ {
+  "key": "moirai_moe_prob_lab",
+  "title": "MOIRAI-MoE Prob Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "c490527a7aee",
+  "full_sig": "f6cd4b2b2306"
+ },
+ {
+  "key": "sundial_prob_lab",
+  "title": "Sundial Prob Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "b89ddecd2886",
+  "full_sig": "2b2fec2cb797"
+ },
+ {
+  "key": "timemoe_scale_lab",
+  "title": "Time-MoE Scale Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "e4fbd42459d9",
+  "full_sig": "bfe7013eb4fb"
+ },
+ {
+  "key": "regime_hmm_lab",
+  "title": "Regime HMM Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "c490527a7aee",
+  "full_sig": "f6cd4b2b2306"
+ },
+ {
+  "key": "regime_hdbscan_lab",
+  "title": "Regime HDBSCAN Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "c490527a7aee",
+  "full_sig": "f6cd4b2b2306"
+ },
+ {
+  "key": "rl_td3_sb3_lab",
+  "title": "RL TD3 SB3 Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "e6a3126a01ef",
+  "full_sig": "a4653404726f"
+ },
+ {
+  "key": "current_safe",
+  "title": "Current Safe",
+  "family": "current",
+  "group": "General",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "31dad389e738",
+  "full_sig": "0b7c82731b71"
+ },
+ {
+  "key": "safe",
+  "title": "Safe",
+  "family": "next_gen",
+  "group": "General",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "2bc46912b150",
+  "full_sig": "d9c63a2aa33d"
+ },
+ {
+  "key": "research",
+  "title": "Research",
+  "family": "mamba_style",
+  "group": "General",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "b7f8a09c0d66",
+  "full_sig": "a83acd9044d0"
+ },
+ {
+  "key": "rl_dreamerv3_rllib_lab",
+  "title": "RL DreamerV3 RLlib Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "General",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "f3b242891e25",
+  "full_sig": "334087e11b6c"
+ },
+ {
+  "key": "muzero_roadmap_lab",
+  "title": "MuZero Roadmap Lab",
+  "family": "xlstm_chronos_lab",
+  "group": "World Models",
+  "n_features": 192,
+  "feat_sig": "e6c13dbb7042",
+  "cfg_sig": "f829f9a75788",
+  "full_sig": "c84f7e2a4177"
+ },
+ {
+  "key": "frontier_2026_apex",
+  "title": "Frontier 2026 Apex",
+  "family": "mamba2_ssd_lab",
+  "group": "Mamba-2 SSD",
+  "n_features": 225,
+  "feat_sig": "0073c68ac44a",
+  "cfg_sig": "9b7b6888a3be",
+  "full_sig": "d1929c2285bb"
+ },
+ {
+  "key": "mamba2_ssd_world_models",
+  "title": "World Models Mamba-2 SSD",
+  "family": "mamba2_ssd_lab",
+  "group": "World Models",
+  "n_features": 237,
+  "feat_sig": "8e7fc6ea2238",
+  "cfg_sig": "c28e64ecdd6b",
+  "full_sig": "f32bf5f5549a"
+ },
+ {
+  "key": "mamba3_frontier_research",
+  "title": "Mamba-3 Frontier Research",
+  "family": "mamba3_lab",
+  "group": "Mamba-3",
+  "n_features": 241,
+  "feat_sig": "56ffff3ad0b3",
+  "cfg_sig": "d609fc3e349a",
+  "full_sig": "1aec09495d05"
+ },
+ {
+  "key": "mamba3_gann_cowan_full_research",
+  "title": "Mamba-3 Gann/Cowan Full Research",
+  "family": "mamba3_lab",
+  "group": "Mamba-3",
+  "n_features": 241,
+  "feat_sig": "56ffff3ad0b3",
+  "cfg_sig": "f964f99f8470",
+  "full_sig": "039c1b481a1a"
+ },
+ {
+  "key": "mamba3_institutional_clean_retrain",
+  "title": "Mamba-3 Institutional Clean Retrain",
+  "family": "mamba3_lab",
+  "group": "Mamba-3",
+  "n_features": 241,
+  "feat_sig": "56ffff3ad0b3",
+  "cfg_sig": "8d49a49383e0",
+  "full_sig": "1c1301ad7458"
+ },
+ {
+  "key": "mimo_catboost_baseline",
+  "title": "Mimo 1: CatBoost Baseline",
+  "family": "current",
+  "group": "Mimo",
+  "n_features": 201,
+  "feat_sig": "44d871025e5d",
+  "cfg_sig": "7275061dcd3b",
+  "full_sig": "4426d34f4bcf"
+ },
+ {
+  "key": "mimo_gold_trend_balanced",
+  "title": "Mimo 9: Gold Trend Balanced",
+  "family": "mamba3_lab",
+  "group": "Mimo",
+  "n_features": 201,
+  "feat_sig": "44d871025e5d",
+  "cfg_sig": "57d8349247f3",
+  "full_sig": "3932bb0e3acb"
+ },
+ {
+  "key": "mimo_mamba3_frontier_research",
+  "title": "Mimo 10: Mamba-3 Frontier Research",
+  "family": "mamba3_lab",
+  "group": "Mimo",
+  "n_features": 229,
+  "feat_sig": "30622bcb1c63",
+  "cfg_sig": "07d7b5a796fc",
+  "full_sig": "bf9cc0b8249a"
+ },
+ {
+  "key": "mimo_mamba3_low_latency",
+  "title": "Mimo 2: Mamba-3 Low Latency",
+  "family": "mamba3_lab",
+  "group": "Mimo",
+  "n_features": 209,
+  "feat_sig": "afe28ed7404b",
+  "cfg_sig": "cbe11cac494c",
+  "full_sig": "987d4b9373c3"
+ },
+ {
+  "key": "mimo_mamba3_quality_production",
+  "title": "Mimo 4: Mamba-3 Quality Production",
+  "family": "mamba3_lab",
+  "group": "Mimo",
+  "n_features": 209,
+  "feat_sig": "afe28ed7404b",
+  "cfg_sig": "ef1f35244517",
+  "full_sig": "565dc06dc955"
+ },
+ {
+  "key": "mimo_mamba3_ssm_linux",
+  "title": "Mimo 3: Mamba-3 SSM Linux",
+  "family": "mamba3_lab",
+  "group": "Mimo",
+  "n_features": 209,
+  "feat_sig": "afe28ed7404b",
+  "cfg_sig": "e00870fae7ba",
+  "full_sig": "39cff49dc028"
+ },
+ {
+  "key": "mimo_precision_balanced_80",
+  "title": "Mimo 5: Precision Balanced 80",
+  "family": "mamba2_ssd_lab",
+  "group": "Mimo",
+  "n_features": 205,
+  "feat_sig": "a9e1ae885d98",
+  "cfg_sig": "ace263b210c6",
+  "full_sig": "cde21dc74bce"
+ },
+ {
+  "key": "mimo_renaissance_mamba1",
+  "title": "Mimo 6: Renaissance Mamba-1",
+  "family": "mamba2_ssd_lab",
+  "group": "Mimo",
+  "n_features": 205,
+  "feat_sig": "a9e1ae885d98",
+  "cfg_sig": "5a5b1541684f",
+  "full_sig": "ad09750221b7"
+ },
+ {
+  "key": "mimo_xlstm_chronos_balanced",
+  "title": "Mimo 8: xLSTM Chronos Balanced",
+  "family": "xlstm_chronos_lab",
+  "group": "Mimo",
+  "n_features": 188,
+  "feat_sig": "dd41df8b94f8",
+  "cfg_sig": "8e81ce408e5b",
+  "full_sig": "6f5805d33e51"
+ },
+ {
+  "key": "mimo_xlstm_chronos_safe",
+  "title": "Mimo 7: xLSTM Chronos Safe",
+  "family": "xlstm_chronos_lab",
+  "group": "Mimo",
+  "n_features": 188,
+  "feat_sig": "dd41df8b94f8",
+  "cfg_sig": "2c4e740ae8b3",
+  "full_sig": "5a81111f0477"
+ },
+ {
+  "key": "precision_ultra_92_lab",
+  "title": "Precision Ultra 92",
+  "family": "mamba2_ssd_lab",
+  "group": "Precision / Sniper",
+  "n_features": 215,
+  "feat_sig": "cddfca4258a7",
+  "cfg_sig": "5b3a987a3d11",
+  "full_sig": "7d7169ba9af6"
+ },
+ {
+  "key": "sai_alpha_apex",
+  "title": "Sai Alpha Apex (CatBoost Precision Director)",
+  "family": "catboost_quality_control",
+  "group": "Sai Alpha Lab",
+  "n_features": 205,
+  "feat_sig": "a9e1ae885d98",
+  "cfg_sig": "350fb689d67c",
+  "full_sig": "1c75a0c26f87"
+ },
+ {
+  "key": "sai_alpha_microstructure",
+  "title": "Sai Alpha Microstructure (RV/Liquidity Edge)",
+  "family": "catboost_quality_control",
+  "group": "Sai Alpha Lab",
+  "n_features": 225,
+  "feat_sig": "0073c68ac44a",
+  "cfg_sig": "429cc802d2e9",
+  "full_sig": "89218c9896dd"
+ },
+ {
+  "key": "sai_alpha_smc_quant",
+  "title": "Sai Alpha SMC-Quant (Structure + ML)",
+  "family": "catboost_quality_control",
+  "group": "Sai Alpha Lab",
+  "n_features": 225,
+  "feat_sig": "0073c68ac44a",
+  "cfg_sig": "03bc92faa9b6",
+  "full_sig": "31eeeca521e9"
+ },
+ {
+  "key": "sai_alpha_sniper",
+  "title": "Sai Alpha Sniper (Ultra Win-Rate)",
+  "family": "catboost_quality_control",
+  "group": "Sai Alpha Lab",
+  "n_features": 225,
+  "feat_sig": "0073c68ac44a",
+  "cfg_sig": "76d7a74e59ba",
+  "full_sig": "f9b3abc56e82"
+ }
+]

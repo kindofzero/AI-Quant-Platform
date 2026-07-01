@@ -22,6 +22,13 @@ from stack_aliases import STACK_FAMILY_CHOICES, canonical_stack_family
 TRAINING_QUALITY_PRESETS = ("fast", "standard", "full_quality", "top_replay")
 
 
+try:
+    from scenario_status import filter_visible as _filter_visible_scenarios
+except Exception:  # fallback keeps UI working if module is unavailable
+    def _filter_visible_scenarios(scenarios, keep_keys=()):  # type: ignore
+        return list(scenarios)
+
+
 class SettingsScenarioController:
     """Scenario, presets, settings sync, and validation UI actions."""
 
@@ -264,7 +271,7 @@ class SettingsScenarioController:
                     "close": 0.46,
                     "force_close": 0.28,
                     "min_profit_atr": 0.20,
-                    "note": "Снайперський режим: менше угод, жорсткіший вхід, ціль 85%+ тільки якщо PF і PnL залишаються добрими.",
+                    "note": " :  ,  85%+   PF  PnL  .",
                 },
                 "precision_ultra": {
                     "title": "Precision Ultra 92",
@@ -281,18 +288,18 @@ class SettingsScenarioController:
             }
 
     def _ai_exit_preset_choices(self) -> list[str]:
-            return [f"{key} — {preset['title']}" for key, preset in self._ai_exit_presets().items()]
+            return [f"{key}  {preset['title']}" for key, preset in self._ai_exit_presets().items()]
 
     def _selected_ai_exit_preset_key(self) -> str:
             raw_value = str(self.ai_exit_preset_var.get() or "").strip()
-            key = raw_value.split(" — ", 1)[0].strip()
+            key = raw_value.split("  ", 1)[0].strip()
             presets = self._ai_exit_presets()
             return key if key in presets else "balanced"
 
     def _sync_ai_exit_vars_from_config(self) -> None:
             preset_key = str(getattr(self.config, "ai_exit_preset", "balanced") or "balanced")
             if preset_key in self._ai_exit_presets():
-                self.ai_exit_preset_var.set(f"{preset_key} — {self._ai_exit_presets()[preset_key]['title']}")
+                self.ai_exit_preset_var.set(f"{preset_key}  {self._ai_exit_presets()[preset_key]['title']}")
             else:
                 self.ai_exit_preset_var.set(preset_key)
             self.ai_exit_entry_gate_var.set(bool(getattr(self.config, "ai_exit_entry_gate_enabled", True)))
@@ -309,7 +316,7 @@ class SettingsScenarioController:
             if key not in presets:
                 key = "balanced"
             preset = presets[key]
-            self.ai_exit_preset_var.set(f"{key} — {preset['title']}")
+            self.ai_exit_preset_var.set(f"{key}  {preset['title']}")
             enabled = bool(preset["enabled"])
             self.layer_toggle_vars["enable_ai_exit_layer"].set(enabled)
             self.config.layer_toggles.enable_ai_exit_layer = enabled
@@ -473,7 +480,7 @@ class SettingsScenarioController:
                 },
                 "precision_sniper_85": {
                     "title": "Precision Sniper 85 | target 85%+",
-                    "description": "Суворіший sniper-пресет: менше угод, жорсткіший вхід, daily cap 2. Приймати тільки якщо в місячному тесті PF > 1.8 і позитивний expectancy.",
+                    "description": " sniper-:  , daily cap 2.       PF > 1.8   expectancy.",
                     "rating": "precision strict",
                     "scenario": "precision_sniper_85_lab",
                     "stack_family": "mamba2_ssd_lab",
@@ -508,7 +515,7 @@ class SettingsScenarioController:
                 },
                 "precision_ultra_92": {
                     "title": "Precision Ultra 92 | research only",
-                    "description": "Найжорсткіший research-пресет: daily cap 1, високі пороги, AI Exit дуже суворий. Не використовуй у live, якщо за місяць мало угод або PnL/PF гірші.",
+                    "description": " research-: daily cap 1, AI Exit  .    live,       PnL/PF .",
                     "rating": "precision research",
                     "scenario": "precision_ultra_92_lab",
                     "stack_family": "mamba2_ssd_lab",
@@ -649,11 +656,11 @@ class SettingsScenarioController:
             }
 
     def _control_preset_choices(self) -> list[str]:
-            return [f"{key} — {preset['title']} — {preset.get('rating', 'unrated')}" for key, preset in self._control_center_presets().items()]
+            return [f"{key}  {preset['title']}  {preset.get('rating', 'unrated')}" for key, preset in self._control_center_presets().items()]
 
     def _selected_control_preset_key(self) -> str:
             raw_value = self.control_preset_var.get().strip()
-            key = raw_value.split(" — ", 1)[0].strip()
+            key = raw_value.split("  ", 1)[0].strip()
             presets = self._control_center_presets()
             return key if key in presets else "recommended_m1_replay"
 
@@ -665,7 +672,7 @@ class SettingsScenarioController:
             preset = presets[key]
             applied_mamba2_blend = max(0.0, min(float(getattr(self.config, "wsl_mamba2_blend_weight", 0.0) or 0.0), 1.0))
             applied_mamba3_blend = max(0.0, min(float(getattr(self.config, "mamba3_blend_weight", 0.30) or 0.30), 1.0))
-            self.control_preset_var.set(f"{key} — {preset['title']} — {preset.get('rating', 'unrated')}")
+            self.control_preset_var.set(f"{key}  {preset['title']}  {preset.get('rating', 'unrated')}")
 
             scenario_key = str(preset.get("scenario", "") or "").strip()
             if scenario_key in self.stack_scenario_lookup:
@@ -1481,7 +1488,7 @@ class SettingsScenarioController:
                 return "Regime Detection"
             if key.startswith("rl_"):
                 return "RL Research"
-            if key in {"fincast_finance_lab", "chronosx_covariate_lab", "tirex_xlstm_lab", "kronos_finance_lab", "moirai_moe_prob_lab", "sundial_prob_lab", "timemoe_scale_lab"}:
+            if key in { "chronosx_covariate_lab", "tirex_xlstm_lab", "timemoe_scale_lab"}:
                 return "External Runtime Labs"
             if key in {"tcn_live", "tcn_benchmark", "transformer_timeseries_lab", "patchtst_tft_live"}:
                 return "Transformer / TCN"
@@ -1500,6 +1507,14 @@ class SettingsScenarioController:
                 scenarios = [scenario for scenario in scenarios if str(getattr(scenario, "stack_family", "") or "").strip().lower() != "current"]
             if selected_group and selected_group != "All":
                 scenarios = [scenario for scenario in scenarios if self._scenario_group(scenario) == selected_group]
+            # Hide decorative/experimental scenarios from the picker.
+            # Reversible: set env SHOW_EXPERIMENTAL_SCENARIOS=1 to reveal all.
+            # The currently-selected key is always kept so the active config is never lost.
+            try:
+                selected_key = self.stack_scenario_var.get().strip() if hasattr(self, "stack_scenario_var") else ""
+                scenarios = _filter_visible_scenarios(scenarios, keep_keys=(selected_key,))
+            except Exception:
+                pass
             return scenarios
 
     def _scenario_combo_values(self) -> list[str]:
@@ -1510,7 +1525,7 @@ class SettingsScenarioController:
             return values
 
     def _on_scenario_group_selected(self, _event: object | None = None) -> None:
-            self._start_small_loader("scenario_group", "Підвантажую список сценаріїв...")
+            self._start_small_loader("scenario_group", "ϳ  ...")
             values = self._scenario_combo_values()
             try:
                 if self.stack_scenario_combo is not None:
@@ -1743,12 +1758,12 @@ class SettingsScenarioController:
 
             group_hint = {
                 "Mamba-2 SSD": "Фокус: реальна Mamba-2 SSD як швидкий prediction/context brain для довгих sequence, tick/order-flow і low-latency research.",
-                "State Space + RL": "Фокус: state-space прогноз плюс RL-рішення щодо входу, виходу, position sizing і execution.",
+                "State Space + RL": ": state-space   RL-  , position sizing  execution.",
                 "World Models": "Фокус: research-only latent simulation market, де AI намагається моделювати майбутні стани ринку.",
                 "Multi-Agent": "Фокус: кілька спеціалізованих агентів голосують через risk gate.",
                 "Scalping / Microstructure": "Фокус: тики, delta, liquidity grabs, spread/session logic і швидке виконання.",
                 "Chronos / Foundation": "Фокус: foundation/time-series контекст як більш стабільний benchmark для прогнозу.",
-                "Hybrid Quant / SMC": "Фокус: SMC, статистика, volatility, cycles, order-flow і risk як цілісна trading-система.",
+                "Hybrid Quant / SMC": ": SMC, volatility, cycles, order-flow  risk   trading-.",
                 "Renaissance / Anomaly": "Фокус: пошук аномалій, hidden regimes і статистичних неефективностей.",
                 "Transformer / TCN": "Фокус: Transformer/TCN time-series патерни для порівняння з Mamba/xLSTM.",
             }.get(group, "Фокус: готовий сценарій, який автоматично виставляє stack, preset, layers і runtime.")
@@ -1803,27 +1818,27 @@ class SettingsScenarioController:
                 ),
                 "State Space + RL": (
                     "State-space модель читає стан ринку, а RL-агент вирішує дію: enter, skip, reduce size, trail, partial close або hedge. "
-                    "Сильніше за чистий прогноз, але ризик переоптимізації вищий, тому потрібні A/B і MT5 parity."
+                    "   ,   A/B  MT5 parity."
                 ),
                 "World Models": (
-                    "Research-only напрямок: AI будує latent simulation market і тренує/перевіряє дії в уявній моделі ринку. "
+                    "Research-only : AI  latent simulation market  / 䳿    . "
                     "Найреволюційніше, але поки не перший вибір для live."
                 ),
                 "Multi-Agent": (
-                    "Кілька агентів окремо оцінюють volatility, liquidity, execution, macro/news/sentiment і голосують через risk gate. "
+                    "ʳ    volatility, liquidity, execution, macro/news/sentiment    risk gate. "
                     "Добре для складного контексту, але потребує дисципліни в backtest."
                 ),
                 "Scalping / Microstructure": (
                     "Фокус на tick speed, delta, liquidity grab, imbalance, spread і session logic. "
-                    "Підходить для M1/M5/tick-replay, але дуже чутливий до спреду та виконання."
+                    "ϳ  M1/M5/tick-replay,       ."
                 ),
                 "Chronos / Foundation": (
                     "Foundation/time-series контекст: Chronos/TimesFM/подібні моделі дають широкий часовий контекст, а локальний стек приймає trading-рішення. "
                     "Добрий benchmark і часто безпечніший старт, ніж RL/World Models."
                 ),
                 "Hybrid Quant / SMC": (
-                    "Комбінація SMC, статистики, циклів, AI, volatility modeling, order-flow і risk/portfolio logic. "
-                    "Практичний кандидат, якщо хочеш не лише нейромережу, а повну trading-систему."
+                    " SMC, , AI, volatility modeling, order-flow  risk/portfolio logic. "
+                    " ,   trading-."
                 ),
                 "Renaissance / Anomaly": (
                     "Пошук неефективностей: HMM/GMM, hidden regimes, anomalies, robust statistics, meta-labeling і ensembles. "
@@ -1831,7 +1846,7 @@ class SettingsScenarioController:
                 ),
                 "Meta-Labeling / Risk": (
                     "Lopez de Prado style Trader B: основна стратегія дає напрямок BUY/SELL, а meta-model вчиться, "
-                    "коли ці сигнали історично варто було фінансувати, а коли краще пропустити через режим, сесію, волатильність або spread."
+                    "      , ,   spread."
                 ),
                 "Transformer / TCN": (
                     "PatchTST/TFT/TCN для temporal patterns: Transformer краще бачить контекст, TCN швидкий і стабільний для локальних патернів. "
@@ -1995,7 +2010,7 @@ class SettingsScenarioController:
                         text=f"{group} ({group_counts[group]} сценаріїв, best {group_best_scores[group]}/100)",
                         values=("", "", "", "", "", "", "", "", "", "", "", self._scenario_group_explanation(group), ""),
                         open=True,
-                        tags=("group",),
+                        tags=("group"),
                     )
                 score = int(row["score"])
                 tags = ["selected_scenario"] if row["key"] == selected_key else []
@@ -2060,10 +2075,10 @@ class SettingsScenarioController:
             actions = ttk.Frame(window, style="Root.TFrame", padding=(16, 0, 16, 16))
             actions.grid(row=2, column=0, sticky="ew")
             actions.grid_columnconfigure(0, weight=1)
-            ttk.Button(actions, text=self._with_icon("ⓘ", "Деталі вибраного"), style="Neutral.TButton", command=open_selected_details).grid(row=0, column=1, sticky="e", padx=(0, 8))
-            ttk.Button(actions, text=self._with_icon("◉", "Застосувати вибраний Scenario"), style="Accent.TButton", command=apply_selected).grid(row=0, column=2, sticky="e", padx=(0, 8))
-            ttk.Button(actions, text=self._with_icon("⧉", "Copy table"), style="Quiet.TButton", command=copy_table).grid(row=0, column=3, sticky="e", padx=(0, 8))
-            ttk.Button(actions, text=self._with_icon("×", "Закрити"), style="Neutral.TButton", command=window.destroy).grid(row=0, column=4, sticky="e")
+            ttk.Button(actions, text=self._with_icon("", " "), style="Neutral.TButton", command=open_selected_details).grid(row=0, column=1, sticky="e", padx=(0, 8))
+            ttk.Button(actions, text=self._with_icon("", "  Scenario"), style="Accent.TButton", command=apply_selected).grid(row=0, column=2, sticky="e", padx=(0, 8))
+            ttk.Button(actions, text=self._with_icon("", "Copy table"), style="Quiet.TButton", command=copy_table).grid(row=0, column=3, sticky="e", padx=(0, 8))
+            ttk.Button(actions, text=self._with_icon("", ""), style="Neutral.TButton", command=window.destroy).grid(row=0, column=4, sticky="e")
 
     def _configure_scenario_ranking_text_widget(self, text_widget: tk.Text) -> None:
             text_widget.tag_configure("selected_block", background="#eef6ff", lmargin1=10, lmargin2=10, rmargin=10, spacing1=8, spacing3=10)
@@ -2199,19 +2214,19 @@ class SettingsScenarioController:
                 visible_scenarios = self._visible_stack_scenarios()
                 self.scenario_ranking_text.insert(
                     tk.END,
-                    "Натисни на будь-який сценарій, щоб відкрити детальне пояснення, сумісні опції та інструкцію тренування.\n\n",
-                    ("click_hint",),
+                    "  - ,     .\n\n",
+                    ("click_hint"),
                 )
                 self.scenario_ranking_text.insert(
                     tk.END,
                     f"Group: {self.stack_scenario_group_var.get().strip() or 'All'} | visible: {len(visible_scenarios)} | legacy/current scenarios are hidden from this main list.\n\n",
-                    ("click_hint",),
+                    ("click_hint"),
                 )
                 if not visible_scenarios:
                     self.scenario_ranking_text.insert(
                         tk.END,
                         "Сценарії для поточної групи не знайдені. Перемкни Group на All або перевір get_stack_scenarios().",
-                        ("summary",),
+                        ("summary"),
                     )
                 for scenario in visible_scenarios:
                     rating = scenario_rating(scenario.key)
@@ -2224,13 +2239,13 @@ class SettingsScenarioController:
                     is_selected = scenario.key == selected_key
 
                     if is_selected:
-                        self.scenario_ranking_text.insert(tk.END, "SELECTED  ", ("selected_label",))
-                    self.scenario_ranking_text.insert(tk.END, f"#{rank:02d}  ", ("rank",))
-                    self.scenario_ranking_text.insert(tk.END, f"{score:03d}/100  ", (self._scenario_score_tag(score),))
-                    self.scenario_ranking_text.insert(tk.END, scenario.key, ("scenario_key",))
-                    self.scenario_ranking_text.insert(tk.END, f"   {tier}", ("tier",))
-                    self.scenario_ranking_text.insert(tk.END, f"   risk: {risk}\n", ("risk",))
-                    self.scenario_ranking_text.insert(tk.END, f"{summary}\n\n", ("summary",))
+                        self.scenario_ranking_text.insert(tk.END, "SELECTED  ", ("selected_label"))
+                    self.scenario_ranking_text.insert(tk.END, f"#{rank:02d}  ", ("rank"))
+                    self.scenario_ranking_text.insert(tk.END, f"{score:03d}/100  ", (self._scenario_score_tag(score)))
+                    self.scenario_ranking_text.insert(tk.END, scenario.key, ("scenario_key"))
+                    self.scenario_ranking_text.insert(tk.END, f"   {tier}", ("tier"))
+                    self.scenario_ranking_text.insert(tk.END, f"   risk: {risk}\n", ("risk"))
+                    self.scenario_ranking_text.insert(tk.END, f"{summary}\n\n", ("summary"))
 
                     block_end = self.scenario_ranking_text.index(tk.END)
                     self.scenario_ranking_text.tag_add("selected_block" if is_selected else "normal_block", block_start, block_end)
@@ -2239,7 +2254,7 @@ class SettingsScenarioController:
                 self.scenario_ranking_text.insert(
                     tk.END,
                     f"Scenario rating не зміг відрендеритись: {exc}",
-                    ("summary",),
+                    ("summary"),
                 )
             self.scenario_ranking_text.configure(state="disabled")
 
@@ -2314,15 +2329,15 @@ class SettingsScenarioController:
     def _scenario_detail_overrides(self) -> dict[str, dict[str, str]]:
             return {
                 "mamba2_super_four_ai": {
-                    "purpose": "Mamba-2 Super Four AI — новий non-scalping супер-сценарій: real Mamba-2 SSD WSL sidecar плюс чотири найсильніші AI-компаньйони навколо нього: xLSTM regime memory, PatchTST market-structure transformer, TimesNet multi-period reasoning і OrderFlow CNN/Transformer microstructure. XGBoost director, regime/RL risk і portfolio guard не додаються для краси, а контролюють якість сигналу та виконання.",
+                    "purpose": "Mamba-2 Super Four AI   non-scalping -: real Mamba-2 SSD WSL sidecar    AI-  : xLSTM regime memory, PatchTST market-structure transformer, TimesNet multi-period reasoning  OrderFlow CNN/Transformer microstructure. XGBoost director, regime/RL risk  portfolio guard    ,      .",
                     "best_with": "BTCUSD/XAUUSD/indices на M15 з M1 replay для чесного виконання; WSL bridge READY; окрема model version; перший тест з Blend 0.00-0.12, потім A/B 0.00/0.05/0.10/0.15.",
-                    "train": "Вибери `mamba2_super_four_ai` -> Apply scenario -> One-click launch Mamba-2 bridge -> тренуй нову model version. Для швидкого proof-test 3-6 місяців, для серйозного кандидата 1-3 роки. Після train перевір `wsl_mamba2_sidecar=trained`, Deep Director архітектури xLSTM/PatchTST/TimesNet, потім custom_event + M1 replay.",
+                    "train": " `mamba2_super_four_ai` -> Apply scenario -> One-click launch Mamba-2 bridge ->   model version.   proof-test 3-6 ,    1-3 . ϳ train  `wsl_mamba2_sidecar=trained`, Deep Director  xLSTM/PatchTST/TimesNet,  custom_event + M1 replay.",
                     "avoid": "Не став у live одразу. Це найсильніший, але важкий research/live-candidate. Якщо мало угод, спершу перевір AI Exit/strict risk/spread/session gates, а не піднімай risk.",
                 },
                 "mamba2_nexus_tick_intelligence": {
-                    "purpose": "Nexus Tick Intelligence — №1 highest-tech research flagship. Повний шлях: tick/order-flow features -> real Mamba-2 SSD -> xLSTM/TiRex regime memory -> PatchTST/TFT/Transformer attention -> XGBoost director -> RL execution -> Bayesian Risk -> Regime/AI Exit -> MT5. Mamba-2 читає tick streams/order-flow/low-latency scalping context; xLSTM тримає прихований regime state; attention відповідає за cross-market reasoning типу gold ↔ DXY, BTC ↔ Nasdaq; RL вирішує enter/exit/reduce/trail/skip/partial close; TCN/VAE anomaly detector шукає abnormal temporal patterns.",
+                    "purpose": "Nexus Tick Intelligence  1 highest-tech research flagship.  : tick/order-flow features -> real Mamba-2 SSD -> xLSTM/TiRex regime memory -> PatchTST/TFT/Transformer attention -> XGBoost director -> RL execution -> Bayesian Risk -> Regime/AI Exit -> MT5. Mamba-2  tick streams/order-flow/low-latency scalping context; xLSTM   regime state; attention   cross-market reasoning  gold  DXY, BTC  Nasdaq; RL  enter/exit/reduce/trail/skip/partial close; TCN/VAE anomaly detector  abnormal temporal patterns.",
                     "best_with": "XAUUSD, BTCUSD, indices, активні FX majors; H4=context, H1=bias, M15=setup, M5=execution, tick=micro-timing; M1/tick replay для чесного execution backtest; WSL bridge ON після перевірки, Blend=0.00 для першого тренування.",
-                    "train": "Вибери `mamba2_nexus_tick_intelligence` -> Apply scenario -> One-click launch Mamba-2 bridge -> тренуй окрему model version. Для першого тесту 3-6 місяців; для серйозного порівняння 1-3 роки. Після train порівняй Blend 0.00/0.05/0.10/0.15 на однакових датах.",
+                    "train": " `mamba2_nexus_tick_intelligence` -> Apply scenario -> One-click launch Mamba-2 bridge ->   model version.    3-6 ;    1-3 . ϳ train  Blend 0.00/0.05/0.10/0.15   .",
                     "avoid": "Це дуже потужний, але важкий research/live-candidate. Не став одразу у live з Blend > 0.15, без tick/M1 replay, без перевірки spread/slippage і без walk-forward. Якщо модель дає мало угод або зависає, зменши sequence length або вимкни sentiment/FinRL.",
                 },
                 "mamba2_ssd_hybrid_systems": {
@@ -2338,9 +2353,9 @@ class SettingsScenarioController:
                     "avoid": "Не використовуй як перший live-сценарій. RL легко переадаптовується до бектесту.",
                 },
                 "mamba2_ssd_world_models": {
-                    "purpose": "World Models: бот будує latent simulation market, тобто внутрішню модель того, як ринок може перейти між станами. Це DeepMind-style / Renaissance-style research direction.",
+                    "purpose": "World Models:   latent simulation market,      .  DeepMind-style / Renaissance-style research direction.",
                     "best_with": "Довгі datasets, режимні/аномальні ринки, BTC/XAUUSD/indices, research supervisor і leaderboard comparison.",
-                    "train": "Тренуй тільки окремою model version. Порівнюй не тільки PnL, а й стабільність по місяцях, drawdown, кількість угод і regime attribution.",
+                    "train": "   model version.    PnL, drawdown,    regime attribution.",
                     "avoid": "Не live-first. Якщо мало даних або багато fallback у логах, результат буде шумовий.",
                 },
                 "mamba2_ssd_multi_agent": {
@@ -2353,30 +2368,30 @@ class SettingsScenarioController:
                     "purpose": "Mamba-2 SSD Control Deck: практичний стартовий сценарій для реального WSL sidecar. CCD тут означає контрольну панель/coordination deck, а модельна основа залишається Mamba-2 SSD.",
                     "best_with": "Перший реальний Mamba-2 sidecar train, перевірка bridge, small blend A/B testing.",
                     "train": "One-click launch -> Train dedicated stack -> перевір `wsl_mamba2_sidecar` -> backtest Blend 0.00/0.05/0.10/0.15.",
-                    "avoid": "Не очікуй магії без тренування sidecar. Smoke predict не є торговою моделлю.",
+                    "avoid": "  㳿   sidecar. Smoke predict    .",
                 },
                 "precision_balanced_80_lab": {
-                    "purpose": "Precision Balanced 80 — практичний режим для цілі Win rate 80%+ без надмірного зменшення кількості угод. Він піднімає entry confidence, вмикає regime guard, Mamba-2 SSD sidecar, xLSTM+TCN, order-flow proxy і помірний AI Exit.",
+                    "purpose": "Precision Balanced 80      Win rate 80%+     . і  entry confidence,  regime guard, Mamba-2 SSD sidecar, xLSTM+TCN, order-flow proxy   AI Exit.",
                     "best_with": "Перший precision-тест на XAUUSD/BTCUSD/EURUSD, M15 primary, M1 replay або tick replay, 1% risk, мінімум 20-30 угод на місяць, PF > 1.8, MaxDD бажано < 8%.",
                     "train": "Вибери `precision_balanced_80_lab` -> Apply scenario -> перевір `Runtime: Mamba-2 WSL (ON)` -> натренуй окрему model version -> Backtest через M1 replay. Якщо угод забагато і win rate нижче 80%, переходь до `precision_sniper_85_lab`.",
                     "avoid": "Не оцінюй тільки по win rate. Якщо PnL або expectancy падає, повернись до balanced/CCD. Не став Blend вище 0.20 без A/B тесту.",
                 },
                 "precision_sniper_85_lab": {
-                    "purpose": "Precision Sniper 85 — суворіший фільтр для цілі Win rate 85%+. Він піднімає probability/entry thresholds, daily cap=2, вимагає сильнішого regime confirmation і використовує AI Exit як Trader-B gate.",
+                    "purpose": "Precision Sniper 85      Win rate 85%+. і  probability/entry thresholds, daily cap=2,   regime confirmation   AI Exit  Trader-B gate.",
                     "best_with": "Коли Balanced вже дає позитивний PF/PnL, але win rate хочеться підняти. Добрий для XAUUSD/BTCUSD на активних сесіях, але тільки після M1/tick replay.",
-                    "train": "Тренуй як нову model version. Потім backtest: той самий символ, той самий період, порівняй проти `precision_balanced_80_lab`. Приймати тільки якщо Win >= 80-85%, PF > 1.8, MaxDD < 6% і не менше 15-20 угод/місяць.",
-                    "avoid": "Може зробити мало угод. Якщо менше 10 угод/місяць або PnL нижчий, це не покращення, навіть якщо win rate красивий.",
+                    "train": "   model version.  backtest:   ,   `precision_balanced_80_lab`.    Win >= 80-85%, PF > 1.8, MaxDD < 6%    15-20 /.",
+                    "avoid": "   .   10 /  PnL ,   win rate .",
                 },
                 "precision_ultra_92_lab": {
-                    "purpose": "Precision Ultra 92 — дослідницький ultra-sniper режим. Його мета не просто 92% win rate, а перевірити межу, де фільтр стає занадто жорстким. Daily cap=1, високі thresholds, AI Exit strict.",
-                    "best_with": "Тільки research/A-B тест, коли треба зрозуміти, чи high-conviction модель справді має edge. Порівнюй на 3-6 місяцях, а не одному короткому відрізку.",
+                    "purpose": "Precision Ultra 92   ultra-sniper .     92% win rate,     . Daily cap=1,  thresholds, AI Exit strict.",
+                    "best_with": "ҳ research/A-B ,  high-conviction    edge.   3-6 ,     .",
                     "train": "Тренуй окремо після Balanced/Sniper. Backtest приймай тільки якщо є позитивний monthly PnL, PF > 1.8, MaxDD < 4% і достатньо угод. Інакше це over-filter.",
                     "avoid": "Не live-first. Win rate 90-92% часто купується ціною нульової активності або маленького прибутку. Якщо угод мало, використовуй `precision_sniper_85_lab` або `precision_balanced_80_lab`.",
                 },
                 "timesnet_market_ai_lab": {
-                    "purpose": "TimesNet Market AI Lab: multi-period temporal AI для циклів, імпульсів, volatility compression/expansion і regime shifts. Він додає окремий TimesNet probability у deep stack, а XGBoost director вирішує, як змішати його з xLSTM/PatchTST/TFT.",
-                    "best_with": "M15/H1, XAUUSD/BTCUSD/indices, достатня історія, multi_arch_stack, Chronos-only foundation як стабільний контекст.",
-                    "train": "Вибери сценарій -> Apply scenario -> тренуй нову model version. Після цього порівнюй з `patchtst_tft_live` і `chronos_balanced` на однакових датах. Якщо TimesNet увімкнув/вимкнув після тренування, потрібне нове тренування.",
+                    "purpose": "TimesNet Market AI Lab: multi-period temporal AI  , volatility compression/expansion  regime shifts. і   TimesNet probability  deep stack,  XGBoost director ,     xLSTM/PatchTST/TFT.",
+                    "best_with": "M15/H1, XAUUSD/BTCUSD/indices, multi_arch_stack, Chronos-only foundation   .",
+                    "train": "  -> Apply scenario ->   model version. ϳ    `patchtst_tft_live`  `chronos_balanced`   .  TimesNet /  ,   .",
                     "avoid": "Не вмикай як ще один важкий layer, якщо програма вже зависає або якщо тест ultra-scalping без якісного M1/tick replay.",
                 },
                 "dreamerv3_world_model_lab": {
@@ -2386,7 +2401,7 @@ class SettingsScenarioController:
                     "avoid": "Не запускати в live як головну логіку, доки немає окремого DreamerV3 service bridge, simulator і walk-forward evidence.",
                 },
                 "muzero_roadmap_lab": {
-                    "purpose": "MuZero Roadmap Lab: майбутній planner, який мав би вивчати dynamics/reward/policy та планувати дії. Зараз це чесно залишено як roadmap-disabled, щоб не створити фальшиве відчуття готовності.",
+                    "purpose": "MuZero Roadmap Lab:  planner,     dynamics/reward/policy   䳿.      roadmap-disabled,      .",
                     "best_with": "Документація, Research Supervisor, майбутній simulator/planner service.",
                     "train": "Поточний сценарій використовує безпечний supervised TimesNet/xLSTM контур. Справжній MuZero треба додавати окремим сервісом після побудови market simulator.",
                     "avoid": "Не використовувати як доказ SOTA live, бо MuZero-style planner ще не вбудований.",
@@ -2406,56 +2421,56 @@ class SettingsScenarioController:
                 "renaissance_lab": {
                     "purpose": "Найкраща лабораторія anomaly/inefficiency research у стилі Renaissance: шукає неефективності через anomaly detection, robust z-score, приховані режими HMM/GMM, meta-labeling і ensemble confirmation. Ідея не в тому, щоб одна AI-модель вгадувала напрямок, а щоб багато малих статистичних переваг проходили суворий фільтр ризику.",
                     "best_with": "BTCUSD, XAUUSD, FX majors, indices; M15/H1 для research, M1/M5 як execution replay; feature selection, regime comparison, anomaly sweeps, strict risk і frozen-model backtest.",
-                    "train": "Тренуй тільки як окрему model version. Рекомендовано 1-3 роки історії, primary TF M15, context TF M30/H1/H4/D1; для BTC додай M1/M5 execution replay. Після тренування обов'язково порівняй проти `hybrid_quant_smc_lab`, `chronos_balanced`, `regime_gmm_lab` і `regime_hmm_lab` на однакових датах.",
+                    "train": "    model version.  1-3  , primary TF M15, context TF M30/H1/H4/D1;  BTC  M1/M5 execution replay. ϳ  '   `hybrid_quant_smc_lab`, `chronos_balanced`, `regime_gmm_lab`     .",
                     "avoid": "Не використовуй одразу в live. Це research-сценарій: HMM/anomaly можуть легко переадаптуватися, якщо не перевіряти walk-forward, drawdown, кількість угод і стабільність по режимах.",
                 },
                 "meta_label_guardian_lab": {
-                    "purpose": "De Prado Meta-Label Guardian — це чистий Trader B за логікою Marcos Lopez de Prado. Trader A (`primary_signal`) каже тільки напрямок BUY/SELL. Triple Barrier перевіряє історично, чи такий сигнал досяг TP раніше за SL або дав позитивний результат. Meta-model вчиться відповідати не `куди піде ціна?`, а `чи варто взагалі брати цей сигнал і давати йому ризик?`.",
-                    "best_with": "XAUUSD, BTCUSD, FX majors і indices на M15/H1; ситуації, де є багато первинних сигналів, але треба відсіяти слабкі: п'ятниця/вечір, низька волатильність, поганий режим, широкий spread, слабка впевненість моделі.",
-                    "train": "Вибери `meta_label_guardian_lab` -> Apply scenario -> тренуй нову model version. Сценарій автоматично вмикає Triple Barrier, Meta-labeling, Sample Weighting, calendar/session/volatility context, order-flow proxy, regime filter, xLSTM+TCN context і XGBoost confirmation. Після тренування порівняй однаковий період з AI Exit OFF/ON, але базово AI Exit залишай OFF, бо Meta-label вже є головним фільтром.",
+                    "purpose": "De Prado Meta-Label Guardian    Trader B   Marcos Lopez de Prado. Trader A (`primary_signal`)    BUY/SELL. Triple Barrier  ,     TP   SL    . Meta-model    `  ?`,  `         ?`.",
+                    "best_with": "XAUUSD, BTCUSD, FX majors  indices  M15/H1; ,    : '/,  ,  spread,   .",
+                    "train": " `meta_label_guardian_lab` -> Apply scenario ->   model version.    Triple Barrier, Meta-labeling, Sample Weighting, calendar/session/volatility context, order-flow proxy, regime filter, xLSTM+TCN context  XGBoost confirmation. ϳ      AI Exit OFF/ON,   AI Exit  OFF,  Meta-label    .",
                     "avoid": "Не використовуй на дуже малих datasets або коли primary strategy майже не генерує сигналів: Meta-labeling потребує достатньо прикладів `добрий сигнал/поганий сигнал`. Якщо після backtest мало угод, знизь `ml_probability_threshold` з 0.64 до 0.60-0.62 або збільш період тренування.",
                 },
                 "renaissance_mamba1_lab": {
                     "purpose": "Mamba-1 версія Renaissance Lab: Mamba selective-state layer читає довшу послідовність anomaly/regime features, TCN ловить короткі імпульси, XGBoost/meta-labeling підтверджують вхід, а AI Exit/RL Risk не дають слабким сигналам пройти в угоду.",
                     "best_with": "BTCUSD, XAUUSD, indices і активні FX majors; M15 як primary TF, M1/M5 для execution replay; anomaly features, hidden-regime фільтр, order-flow/tick proxy і strict risk.",
-                    "train": "Тренуй тільки як нову model version. Рекомендовано 1-3 роки історії, sequence length 96, мінімум 300 sequence samples. Після тренування порівняй проти `renaissance_lab`: якщо Mamba-1 дає кращий profit factor і менший drawdown на walk-forward, тоді його є сенс залишати.",
+                    "train": "    model version.  1-3  , sequence length 96,  300 sequence samples. ϳ    `renaissance_lab`:  Mamba-1   profit factor   drawdown  walk-forward,     .",
                     "avoid": "Не плутай з Mamba-2 SSD. Це Windows-friendly Mamba-style/Mamba-1 layer у нашому multi_arch_stack. Не став у live, якщо backtest має мало угод, сильний drawdown або нестабільність між місяцями.",
                 },
                 "renaissance_mamba_style": {
-                    "purpose": "Renaissance Mamba-2 SSD Lab — це версія Renaissance-підходу з реальною Mamba-2 SSD через WSL bridge. Сценарій шукає статистичні неефективності через hidden regimes, robust anomaly/z-score, order-flow context і meta-labeling, а Mamba-2 SSD читає довгі послідовності станів як швидкий state-space brain.",
+                    "purpose": "Renaissance Mamba-2 SSD Lab    Renaissance-   Mamba-2 SSD  WSL bridge.      hidden regimes, robust anomaly/z-score, order-flow context  meta-labeling,  Mamba-2 SSD       state-space brain.",
                     "best_with": "XAUUSD, BTCUSD, indices і активні FX majors; primary TF M15, context M30/H1/H4/D1; M1/tick replay для execution-перевірки; WSL bridge READY, `Train sidecar` ON, перший Blend 0.00-0.15.",
-                    "train": "Вибери `renaissance_mamba_style` -> Apply scenario -> One-click launch Mamba-2 bridge -> тренуй тільки нову model version. Рекомендовано 1-3 роки історії, sequence length 128, мінімум 360 sequence samples. Після тренування порівняй з `renaissance_lab`, `renaissance_mamba1_lab` і `mamba2_ssd_hybrid_systems` на однаковому періоді.",
+                    "train": " `renaissance_mamba_style` -> Apply scenario -> One-click launch Mamba-2 bridge ->    model version.  1-3  , sequence length 128,  360 sequence samples. ϳ    `renaissance_lab`, `renaissance_mamba1_lab`  `mamba2_ssd_hybrid_systems`   .",
                     "avoid": "Не запускай одразу в live без walk-forward. Якщо bridge не READY або model status не показує `deep=trained@cuda`/sidecar trained, це ще не чесна Mamba-2 SSD модель. AI Exit у цьому сценарії вимкнений за замовчуванням, щоб не різати всі угоди.",
                 },
                 "hybrid_quant_smc_lab": {
-                    "purpose": "Найкращий practical quant/SMC live candidate: SMC, статистика, цикли, order-flow, volatility modeling, AI sequence, RL risk і portfolio optimization працюють як один гібрид. Це головний практичний конкурент `mamba2_ssd_hybrid_systems` у A/B тестах.",
+                    "purpose": " practical quant/SMC live candidate: SMC, , order-flow, volatility modeling, AI sequence, RL risk  portfolio optimization    .     `mamba2_ssd_hybrid_systems`  A/B .",
                     "best_with": "XAUUSD, majors, indices; M15/H1 swing або intraday; SMC/FVG/liquidity features; portfolio risk якщо торгуєш кілька символів.",
                     "train": "Тренуй як окрему сильну версію на 1-3 роки даних, потім walk-forward і останній місяць out-of-sample. Бажано порівняти з `chronos_balanced`.",
                     "avoid": "Не для швидкого MVP: багато шарів, тому без A/B тесту складно зрозуміти, що саме дає edge.",
                 },
                 "chronos_balanced": {
-                    "purpose": "Найкращий practical live-safe benchmark: xLSTM + Chronos, AI Exit, regime context і RL risk без надмірної агресії. Саме з ним варто порівнювати Mamba-2 Nexus, Mamba-2 Hybrid і Hybrid SMC, щоб зрозуміти, чи складніший стек реально додає edge.",
+                    "purpose": " practical live-safe benchmark: xLSTM + Chronos, AI Exit, regime context  RL risk   .      Mamba-2 Nexus, Mamba-2 Hybrid  Hybrid SMC,      edge.",
                     "best_with": "M15/H1, XAUUSD/FX majors, backtrader або MT5 tester, strict risk ON, frozen-model backtest.",
-                    "train": "Окрема model version. Тренуй на M15 з контекстом M30/H1/H4, мінімум кілька місяців, краще 1-3 роки. Після тренування запускай Python Backtest, потім MT5 Backtest.",
+                    "train": " model version.   M15   M30/H1/H4,  1-3 . ϳ   Python Backtest,  MT5 Backtest.",
                     "avoid": "Не змішуй з моделлю, натренованою на `mamba_style` або іншому foundation mode.",
                 },
                 "chronos2_balanced": {
                     "purpose": "Найкращий Chronos-2 benchmark: той самий balanced xLSTM/risk контур, але foundation mode = `chronos2_only`, щоб чесно порівняти Chronos-2 проти Chronos-Bolt, Mamba-2 і Hybrid SMC на однакових датах.",
                     "best_with": "M15/H1, XAUUSD, BTCUSD, FX majors; однакові дати проти `chronos_balanced`, frozen-model backtest, M1 replay для execution.",
-                    "train": "Тренуй тільки як окрему model version. Якщо змінюєш `chronos_only` на `chronos2_only`, стара модель не є чесним порівнянням, бо набір foundation features інший.",
-                    "avoid": "Не став одразу в live: Chronos-2 важчий за Bolt Tiny і може бути повільнішим на CPU. Спершу перевір runtime, кількість угод, drawdown і чи немає foundation fallback.",
+                    "train": "    model version.   `chronos_only`  `chronos2_only`,   foundation features .",
+                    "avoid": "    live: Chronos-2   Bolt Tiny      CPU.   runtime, drawdown    foundation fallback.",
                 },
                 "chronos2_safe": {
                     "purpose": "Найобережніший Chronos-2 тест: xLSTM + Chronos-2 + AI Exit + unsupervised regime без RL/news агресії.",
                     "best_with": "Перший Chronos-2 backtest, XAUUSD/majors/BTCUSD, M15, strict risk ON, порівняння проти `chronos_safe`.",
-                    "train": "Тренуй окрему model version. Це найкращий старт, якщо хочеш зрозуміти, чи Chronos-2 додає користь без зайвих шарів.",
+                    "train": "  model version.   ,  Chronos-2     .",
                     "avoid": "Не очікуй багато угод, якщо AI Exit/strict risk занадто суворі. Для BTC може знадобитися `chronos2_btc_lab`.",
                 },
                 "chronos2_research": {
                     "purpose": "Research-сценарій Chronos-2 з TCN, sentiment, unsupervised regime, RL risk і ensemble confirmation.",
                     "best_with": "A/B експерименти, XAUUSD/indices/majors, macro/news-sensitive періоди, однакові дати проти `chronos2_balanced`.",
-                    "train": "Тренуй окремо. Оцінюй не тільки PnL, а й кількість угод, drawdown, profit factor і стабільність по місяцях.",
-                    "avoid": "Не перший live-вибір: багато шарів, тому складніше зрозуміти, що саме дає edge.",
+                    "train": " .    PnL, drawdown, profit factor    .",
+                    "avoid": "  live-:  ,    edge.",
                 },
                 "chronos2_btc_lab": {
                     "purpose": "BTC-орієнтований Chronos-2 сценарій: довший sequence context, TCN/order-flow proxy, м'якший entry confidence і AI Exit для більшої кількості угод.",
@@ -2489,20 +2504,20 @@ class SettingsScenarioController:
                 },
                 "patchtst_tft_live": {
                     "purpose": "Практичний Transformer time-series live-кандидат: PatchTST ловить довші патерни, TFT додає attention/variable-selection стиль.",
-                    "best_with": "M15/H1, довший контекст, стабільні символи, порівняння проти `chronos_safe` і `tcn_live`.",
+                    "best_with": "M15/H1,  ,   `chronos_safe`  `tcn_live`.",
                     "train": "Потрібен retrain, бо змінюється sequence architecture. Бажано більше історії і walk-forward.",
                     "avoid": "Не вмикай на слабкому CPU з дуже коротким refresh, якщо live починає підвисати.",
                 },
                 "chronos_safe": {
                     "purpose": "Найобережніший сучасний старт: xLSTM + Chronos, AI Exit і regime filter без RL/news залежностей.",
                     "best_with": "Перший modern live-кандидат, M15, strict risk ON, 1% risk, XAUUSD або majors.",
-                    "train": "Тренуй нову версію на M15. Після цього перевір останній місяць, потім 3-6 місяців, потім MT5 parity.",
+                    "train": "    M15. ϳ    ,  3-6 ,  MT5 parity.",
                     "avoid": "Не найагресивніший варіант для скальпінгу; якщо потрібна швидкість, дивись `adaptive_ai_scalping_2026`.",
                 },
                 "institutional_feature_edge_lab": {
-                    "purpose": "Лабораторія фіч: SMC, Gann/cycles, статистика, microstructure і alternative-data slots для пошуку справжнього edge.",
+                    "purpose": " : SMC, Gann/cycles, microstructure  alternative-data slots    edge.",
                     "best_with": "Feature selection, Calculation Selector, research sweeps, порівняння фіч групами.",
-                    "train": "Вмикай групи поступово. Після зміни features завжди тренуй нову model version і порівнюй з baseline.",
+                    "train": "  . ϳ  features    model version    baseline.",
                     "avoid": "Не додавай всі фічі без контролю: більше ознак не завжди означає кращий результат.",
                 },
                 "tcn_live": {
@@ -2530,8 +2545,8 @@ class SettingsScenarioController:
                     "avoid": "Не використовуй як єдиний аргумент входу; sentiment має бути допоміжним фільтром.",
                 },
                 "tcn_benchmark": {
-                    "purpose": "Чистий benchmark для TCN: потрібен, щоб зрозуміти, чи TCN реально додає edge у порівнянні з базою.",
-                    "best_with": "A/B тест на тих самих датах, символі, ризику і spread.",
+                    "purpose": " benchmark  TCN: ,  TCN   edge    .",
+                    "best_with": "A/B     ,   spread.",
                     "train": "Тренуй окремо і порівнюй з `chronos_safe` та `tcn_live`.",
                     "avoid": "Не оцінюй по одному дуже короткому місяцю; benchmark потребує кількох періодів.",
                 },
@@ -2553,18 +2568,6 @@ class SettingsScenarioController:
                     "train": "Тренуй/перевіряй на довшій історії. Добрий baseline, бо не має важких залежностей.",
                     "avoid": "Не використовуй сам по собі як entry model.",
                 },
-                "regime_bayesian_switching_lab": {
-                    "purpose": "Bayesian switching дає м'якші імовірні переходи між режимами, корисно для ринку, який часто змінює фазу.",
-                    "best_with": "Volatility balance router, AI Exit, conservative entries.",
-                    "train": "Порівняй з GMM на тих самих періодах. Дивись не тільки winrate, а й drawdown.",
-                    "avoid": "Не ускладнюй ним стек, якщо GMM вже дає стабільний результат.",
-                },
-                "fincast_finance_lab": {
-                    "purpose": "Finance TSFM proxy lab: тестує ідею finance-native foundation context з консервативним AI Exit.",
-                    "best_with": "External runtime experiments, M15/H1, capital preservation tests.",
-                    "train": "Перевір external runtime/env root. Якщо runtime disabled, сценарій працює як proxy і потребує чесного порівняння.",
-                    "avoid": "Не live-first, якщо зовнішня модель не налаштована.",
-                },
                 "chronosx_covariate_lab": {
                     "purpose": "ChronosX-style covariate research: додає новини, regime і RL directives як додаткові covariates.",
                     "best_with": "News ingest, macro symbols, XAUUSD, USDJPY.",
@@ -2577,50 +2580,20 @@ class SettingsScenarioController:
                     "train": "Спершу перевір, що модель/середовище реально доступні локально. Далі тренуй окрему версію.",
                     "avoid": "Не для першого live, якщо runtime не перевірений.",
                 },
-                "kronos_finance_lab": {
-                    "purpose": "Kronos finance proxy lab для перевірки finance-native foundation ідей у Chronos-first стеку.",
-                    "best_with": "External runtime, research sweeps, M15/H1.",
-                    "train": "Тільки окрема версія. Спочатку перевір шлях до model env і лог завантаження.",
-                    "avoid": "Не очікуй повної сили Kronos, якщо runtime disabled.",
-                },
-                "moirai_moe_prob_lab": {
-                    "purpose": "Moirai-MoE probabilistic proxy: корисний для distribution-aware forecast і uncertainty-aware risk.",
-                    "best_with": "Probabilistic comparison, volatility_balance router, RL risk.",
-                    "train": "Тренуй окремо і оцінюй не тільки PnL, а й calibration/uncertainty поведінку.",
-                    "avoid": "Не перший live-кандидат, якщо потрібна простота.",
-                },
-                "sundial_prob_lab": {
-                    "purpose": "Sundial proxy lab для обережних probabilistic сценаріїв з regime context.",
-                    "best_with": "Research, cautious risk, uncertainty tests.",
-                    "train": "Тренуй окремо і порівнюй з `chronos_safe`.",
-                    "avoid": "Не використовуй без перевірки runtime/fallback.",
-                },
                 "timemoe_scale_lab": {
                     "purpose": "Time-MoE scale lab для перевірки масштабованих time-series MoE ідей разом з xLSTM/TCN та RL risk.",
-                    "best_with": "Research sweeps, довші історії, GPU/потужний CPU.",
+                    "best_with": "Research sweeps, GPU/ CPU.",
                     "train": "Окрема версія; порівняти з TCN і Transformer scenarios на однакових датах.",
                     "avoid": "Не як перший live, бо це high-research напрямок.",
-                },
-                "regime_hmm_lab": {
-                    "purpose": "HMM regime detector: класичний режимний підхід, якщо встановлений `hmmlearn`; інакше бот переходить у safe fallback.",
-                    "best_with": "Trend/flat/volatility segmentation, AI Exit, strict risk.",
-                    "train": "Перевір залежність `hmmlearn`. Порівняй з GMM, бо GMM часто стабільніший у desktop setup.",
-                    "avoid": "Не покладайся на HMM, якщо в логах видно fallback.",
-                },
-                "regime_hdbscan_lab": {
-                    "purpose": "HDBSCAN density clustering шукає щільні/аномальні режими без жорсткого припущення про форму кластерів.",
-                    "best_with": "Anomaly/regime research, volatility expansion, manipulation-like periods.",
-                    "train": "Потрібен пакет `hdbscan`; якщо його немає, буде fallback. Тестуй на довшій історії.",
-                    "avoid": "Не використовуй для коротких datasets: density clustering може бути нестабільним.",
                 },
                 "rl_td3_sb3_lab": {
                     "purpose": "TD3 continuous-control RL для консервативного порівняння з SAC/PPO у risk/execution задачах.",
                     "best_with": "Research simulator, strict risk caps, transaction costs.",
-                    "train": "Після supervised baseline. Окремо валідуй reward, drawdown і turnover.",
+                    "train": "ϳ supervised baseline.   reward, drawdown  turnover.",
                     "avoid": "Не live-first; TD3 може бути чутливим до reward design.",
                 },
                 "current_safe": {
-                    "purpose": "Старий контрольний baseline без deep sequence stack. Потрібен, щоб бачити, чи нові AI справді кращі.",
+                    "purpose": "  baseline  deep sequence stack. ,   AI  .",
                     "best_with": "Контрольний backtest, простий CPU/VPS, швидка перевірка символу.",
                     "train": "Можна тренувати швидше, ніж deep stacks. Використовуй як baseline перед складними сценаріями.",
                     "avoid": "Не очікуй переваг сучасних sequence/foundation моделей.",
@@ -2639,7 +2612,7 @@ class SettingsScenarioController:
                 },
                 "rl_dreamerv3_rllib_lab": {
                     "purpose": "Експериментальний DreamerV3/Ray RLlib service bridge. На desktop live має працювати тільки через fallback або окремий RLlib сервіс.",
-                    "best_with": "Окремий research server, Ray RLlib service, симулятор, не live-first.",
+                    "best_with": " research server, Ray RLlib service,  live-first.",
                     "train": "Не починай з нього. Спершу стабільний supervised baseline, потім окремий RLlib експеримент.",
                     "avoid": "Не використовуй у live без окремого сервісу і довгої валідації.",
                 },
@@ -2659,7 +2632,7 @@ class SettingsScenarioController:
             sequence_backend = str(settings.get("sequence_backend", "-"))
             strict_risk = "ON" if bool(settings.get("next_gen_use_strict_risk_layer", False)) else "за налаштуванням"
             retrain = "Так. Для чесного результату роби окрему trained model version після зміни Scenario, Stack family, Layer preset, sequence architecture, foundation/runtime або ключових AI layers."
-            if scenario.key in {"current_safe", "regime_gmm_lab", "regime_bayesian_switching_lab", "regime_hmm_lab", "regime_hdbscan_lab"}:
+            if scenario.key in {"current_safe", "regime_gmm_lab"}:
                 retrain = "Бажано так, якщо сценарій впливає на features/model stack. Для чистого regime overlay можна A/B тестувати, але для фінального порівняння краще окрема model version."
             return (
                 f"{scenario.title}\n"
@@ -2833,11 +2806,11 @@ class SettingsScenarioController:
             buttons.grid(row=3, column=0, sticky="ew", pady=(12, 0))
             ttk.Button(
                 buttons,
-                text=self._with_icon("◉", "Застосувати цей Scenario"),
+                text=self._with_icon("", "  Scenario"),
                 style="Accent.TButton",
                 command=lambda key=scenario.key: self._apply_scenario_from_help(key),
             ).pack(side="left")
-            ttk.Button(buttons, text=self._with_icon("×", "Закрити"), style="Neutral.TButton", command=window.destroy).pack(side="right")
+            ttk.Button(buttons, text=self._with_icon("", ""), style="Neutral.TButton", command=window.destroy).pack(side="right")
             self._raise_auxiliary_window(window)
 
     def _load_latest_preset_benchmark_summary(self) -> None:

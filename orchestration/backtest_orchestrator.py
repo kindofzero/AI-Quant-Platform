@@ -174,12 +174,19 @@ class BacktestOrchestrator:
                 result.signal_summary["artifact_identity_check"] = artifact_identity_check
                 result.signal_summary["backtest_sidecar_policy"] = sidecar_policy_check
                 result.signal_summary["model_readiness_gate"] = self._model_readiness_gate_report(model_status)
-                self._validate_backtest_signal_integrity(
-                    symbol=symbol,
-                    timeframe=timeframe,
-                    result=result,
-                    feature_contract_check=feature_contract_check,
-                )
+                if bool(getattr(self.config, "backtest_enforce_signal_integrity", True)):
+                    self._validate_backtest_signal_integrity(
+                        symbol=symbol,
+                        timeframe=timeframe,
+                        result=result,
+                        feature_contract_check=feature_contract_check,
+                    )
+                else:
+                    self.logger.warning(
+                        "Backtest signal integrity enforcement disabled for %s %s; continuing despite contract/runtime drift.",
+                        symbol,
+                        timeframe,
+                    )
                 self._emit_progress(progress_callback, "backtest", base + 80, f"Saving outputs for {symbol}")
                 parity_label = self._parity_label(
                     symbol=symbol,

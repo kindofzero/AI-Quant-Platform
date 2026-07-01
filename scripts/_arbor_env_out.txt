@@ -1,0 +1,35 @@
+=== pip list (arbor-related) ===
+  arbor                     0.1.0
+  litellm                   1.89.0
+  openai                    2.41.1
+  pydantic                  2.13.4
+  pydantic_core             2.46.4
+  pydantic-settings         2.14.1
+  rich                      14.3.3
+  [stderr] WARNING: Ignoring invalid distribution ~rbor (D:\MT5_robot\017_CatBoost\tools\Arbor\.venv\Lib\site-packages)
+
+=== arbor --help ===
+Usage: arbor [OPTIONS] COMMAND [ARGS]...                                      
+                                                                               
+ arbor — Grow evidence, not logs.                                              
+                                                                               
+ Every hypothesis becomes a branch — pruned if it fails, harvested if it       
+ works.                                                                        
+                                                                               
+ Tip: run `arbor` (no subcommand) inside your project to start an interactive  
+ session — equivalent to `arbor run`.                                          
+                                                                               
+┌─ Options ───────────────────────────────────────────────────────────────────┐
+│ --help          Show this message and exit.                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Commands ──────────────────────────────────────────────────────────────────┐
+│ run      Start an AI-powered research session.                              │
+│
+
+=== arbor --version ===
+arbor 0.1.0
+
+=== ollama presence ===
+ollama on PATH: C:\Users\kindo\AppData\Local\Programs\Ollama\ollama.EXE
+  C:\Users\kindo\AppData\Local\Programs\Ollama\ollama.exe -> True
+  C:\Program Files\Ollama\ollama.exe -> False

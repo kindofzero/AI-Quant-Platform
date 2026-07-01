@@ -1,0 +1,43 @@
+{
+ "without_smc": {
+  "label": "WITHOUT SMC (the bug: 0 trades cause)",
+  "n_features": 213,
+  "oos_auc": 0.5432,
+  "mean_confidence": 0.298,
+  "max_confidence": 0.9068,
+  "bars_total": 1780,
+  "TRADES_pass_gate": 1204,
+  "pct_tradeable": 67.6,
+  "win_rate_of_trades": 0.3621
+ },
+ "with_smc": {
+  "label": "WITH SMC (after fix)",
+  "n_features": 229,
+  "oos_auc": 0.545,
+  "mean_confidence": 0.2878,
+  "max_confidence": 0.9649,
+  "bars_total": 1780,
+  "TRADES_pass_gate": 1146,
+  "pct_tradeable": 64.4,
+  "win_rate_of_trades": 0.3682
+ },
+ "gate": 0.18,
+ "smc_cols": [
+  "smc_bos_down",
+  "smc_bos_up",
+  "smc_choch",
+  "smc_displacement",
+  "smc_external_liquidity_atr",
+  "smc_fvg_bear",
+  "smc_fvg_bull",
+  "smc_imbalance",
+  "smc_inducement",
+  "smc_internal_liquidity",
+  "smc_liquidity_sweep_bear",
+  "smc_liquidity_sweep_bull",
+  "smc_mitigation",
+  "smc_order_block_bear",
+  "smc_order_block_bull",
+  "smc_volume_confirmation"
+ ]
+}

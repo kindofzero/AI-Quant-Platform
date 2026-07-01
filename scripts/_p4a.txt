@@ -1,0 +1,15 @@
+=== chunked-insert / batching sites ===
+  serving\market_intelligence\sentiment_service.py:293  for chunk in response.iter_content(chunk_size=1024 * 1024):
+  ui_controllers\symbol_scanner_controller.py:620  chunk_size = 120
+  ui_controllers\symbol_scanner_controller.py:621  chunk = pending[:chunk_size]
+  ui_controllers\symbol_scanner_controller.py:622  del pending[:chunk_size]
+  ui_controllers\training_catalog_controller.py:446  chunk_size = 120
+  ui_controllers\training_catalog_controller.py:450  def insert_chunk(start_index: int = 0) -> None:
+  ui_controllers\training_catalog_controller.py:454  end_index = min(start_index + chunk_size, total)
+  ui_controllers\training_catalog_controller.py:462  self.root.after(1, lambda: insert_chunk(end_index))
+  ui_controllers\training_catalog_controller.py:487  insert_chunk()
+  ui_controllers\leaderboard\ui_leaderboard_renderer.py:48  chunk_size = 120
+  ui_controllers\leaderboard\ui_leaderboard_renderer.py:51  def insert_chunk(start_index: int = 0) -> None:
+  ui_controllers\leaderboard\ui_leaderboard_renderer.py:54  end_index = min(start_index + chunk_size, total)
+  ui_controllers\leaderboard\ui_leaderboard_renderer.py:61  ui.root.after(1, lambda: insert_chunk(end_index))
+  ui_controllers\leaderboard\ui_leaderboard_renderer.py:73  insert_chunk()

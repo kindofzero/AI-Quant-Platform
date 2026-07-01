@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import sys
 import threading
+import traceback
 import tkinter as tk
 from datetime import date
 from pathlib import Path
@@ -567,6 +568,7 @@ class TrainingController:
                     }
                 )
             except Exception as exc:
+                self._append_log(f"Model-stack training failed: {exc}\n{traceback.format_exc()}")
                 self.event_queue.put({"type": "error", "message": f"Model-stack training failed: {exc}"})
             finally:
                 self.event_queue.put({"type": "job_done", "mode": "train_stack"})

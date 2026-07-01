@@ -1,0 +1,9 @@
+TOTAL: 4 files, 4 dirs, 325.7 KB
+[.arbor]/
+  [_intake]/
+    [.arbor]/
+      [tool_results]/
+        Bash_35f8b5239978.txt                             100903 B
+        Bash_a3ed7ba23f2e.txt                             100624 B
+        Read_0a84ec71c3f5.txt                              38625 B
+        Read_74c930e6aaa7.txt                              93354 B

@@ -1,0 +1,7 @@
+=== all <<ComboboxSelected>> bindings + their handlers ===
+  total bindings=5 ; heavy-without-debounce=0
+  [light] ui_controllers\layers_panel_controller.py:168  scenario_group_combo.bind("<<ComboboxSelected>>", self._on_scenario_group_sele
+  [light] ui_controllers\layers_panel_controller.py:179  scenario_combo.bind("<<ComboboxSelected>>", self._on_scenario_selected)
+  [HEAVY DEB] ui_controllers\leaderboard\ui_leaderboard_panel.py:37  family_combo.bind("<<ComboboxSelected>>", lambda _event: ui._schedule_leaderbo
+  [HEAVY DEB] ui_controllers\leaderboard\ui_leaderboard_panel.py:46  run_type_combo.bind("<<ComboboxSelected>>", lambda _event: ui._schedule_leader
+  [light] ui_panels\live_panel.py:173  control_scenario_combo.bind("<<ComboboxSelected>>", self._on_scenario_selected

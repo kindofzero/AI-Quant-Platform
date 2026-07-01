@@ -1,352 +1,427 @@
 # AI Quant Platform
 
-Повноцінний Python-застосунок для MetaTrader 5 з:
+A production-grade algorithmic trading platform for MetaTrader 5, built in Python. It combines classical quantitative strategies with modern deep learning ensemble models, regime-aware risk management, and a full-stack desktop/web GUI.
 
-- live-підключенням до MT5
-- завантаженням та кешуванням OHLCV
-- стратегіями `Momentum` і `Mean Reversion`
-- `Regime Detection`
-- CatBoost `meta-labeling`
-- modular feature pipeline з 50+ і тепер 90+ ознак
-- optional `Tree Ensemble`
-- optional deep sequence stack
-- `Triple Barrier Method`
-- `Fractional Differentiation`
-- `Purged Walk-Forward`
-- multi-timeframe deep inference від `M1` до `MN1`
-- `sLSTM` / `GRU` / `Mamba`-style sequence models
-- `XGBoost` stacker поверх deep sequence outputs
-- `HUD` і `Model Health` для візуального контролю моделей
-- backtest і walk-forward evaluation
-- більш реалістичний Python backtest: historical spread, slippage, bid/ask, intrabar SL/TP
-- більш реалістичний MT5 tester: `Model=4` real ticks + execution delay
-- live execution, trailing stop і dynamic take profit
+---
 
-## Структура
+## Key Features
 
-- `main.py`
-- `mt5_connector.py`
-- `data_manager.py`
-- `strategies.py`
-- `regime.py`
-- `ml_model.py`
-- `signal_engine.py`
-- `risk_manager.py`
-- `trade_manager.py`
-- `backtester.py`
-- `ui.py`
-- `config.py`
-- `config.json`
-- `data_lake.py`
-- `datasets/builders/dataset_manifest.py`
+- **MetaTrader 5 Integration** -- live and backtest execution via the official Python `MetaTrader5` API
+- **90+ Feature Pipeline** -- modular indicator computation with SHAP-based feature selection
+- **CatBoost Meta-Labeling** -- gradient boosting filters primary signals before execution
+- **Multi-Architecture Deep Stack** -- sLSTM, GRU, TCN, and Mamba-style sequence models trained per timeframe
+- **XGBoost Director** -- stacks deep sequence outputs into a final SELL / HOLD / BUY decision
+- **Regime Detection** -- GMM-based unsupervised market regime classification with HMM anomaly overlay
+- **Triple Barrier Labeling** -- probability-calibrated forward-return labels for supervised training
+- **Fractional Differentiation** -- tunable memory-retention for stationarity without losing signal
+- **Purged Walk-Forward** -- embargo-separated time-series cross-validation
+- **Institutional Risk Engine** -- Bayesian network, Monte Carlo VaR, Kelly sizing, dynamic leverage
+- **Portfolio Optimization** -- volatility parity, correlation-aware rebalancing, multi-symbol weight caps
+- **Adaptive Scalper Layer** -- session-filtered micro-structure scalping with RL constraints
+- **Sentiment Integration** -- FinBERT-based news sentiment pipeline (optional)
+- **ONNX Export** -- trained models exportable to ONNX for native MQL5 Expert Advisor deployment
+- **Web UI** -- React + FastAPI dashboard for remote monitoring and control
+- **GPU-Ready Training** -- CUDA / AMP / GradScaler / torch.compile support for deep models
 
-## GUI launch
+---
 
-Double-click:
+## Architecture Overview
 
-```text
-D:\MT5_robot\017_CatBoost\run_app.bat
+```
+MT5 Terminal
+    |
+    v
+[Data Manager] --> OHLCV cache (cache/)
+    |
+    v
+[Feature Pipeline] --> 90+ indicators, regime labels, fractional differentiation
+    |
+    v
+[Signal Engine]
+    |-- Primary signal (momentum / mean-reversion / risk-off)
+    |-- CatBoost meta-labeling gate
+    |-- Tree Ensemble (RandomForest + XGBoost)
+    |-- Deep Sequence Stack (sLSTM / GRU / TCN / Mamba)
+    |-- XGBoost Director (final 3-class decision)
+    |
+    v
+[Risk Manager] --> ATR stops, Bayesian VaR, Kelly sizing, drawdown limits
+    |
+    v
+[Trade Manager] --> MT5 order execution, trailing stop, dynamic TP, position management
 ```
 
-або:
+---
 
-```powershell
+## Project Structure
+
+```
+AI-Quant-Platform/
+|-- main.py                     # Entry point (CLI + GUI modes)
+|-- config.py                   # AppConfig dataclass, JSON load/save
+|-- config.json                 # Runtime config (git-ignored, use config.example.json)
+|-- mt5_connector.py            # MetaTrader 5 Python API wrapper
+|-- data_manager.py             # OHLCV download, cache, resampling
+|-- data_lake.py                # MarketDataSnapshot abstraction
+|-- strategies.py               # Momentum, Mean-Reversion, indicator computation
+|-- regime.py                   # Market regime classification
+|-- signal_engine.py            # Primary signal + meta-labeling + ensemble
+|-- ml_model.py                 # CatBoost meta-model training/inference
+|-- risk_manager.py             # Position sizing, SL/TP, drawdown protection
+|-- trade_manager.py            # MT5 order lifecycle management
+|-- backtester.py               # Python backtest engine (Backtrader + MT5 parity)
+|-- mt5_tester.py               # Real MT5 Strategy Tester launcher
+|-- layer_presets.py            # Stack scenarios and layer toggle presets
+|-- feature_contract.py         # Feature set fingerprinting for model compatibility
+|-- feature_selection.py        # SHAP + correlation feature filtering
+|-- adaptive_slippage.py        # Dynamic slippage estimation
+|-- performance_score.py        # Backtest scoring and ranking
+|-- performance_metrics.py      # PnL, Sharpe, win-rate, drawdown metrics
+|-- quality_gates.py            # Model promotion quality gates
+|-- training_fingerprint.py     # Training run fingerprinting
+|-- model_lifecycle.py          # Model version management
+|-- model_compatibility.py      # Cross-version model compatibility checks
+|-- online_meta_learner.py      # Online learning meta-layer
+|-- multi_scale_regime.py       # Multi-timeframe regime fusion
+|-- session_gate.py             # Live session gating logic
+|-- workspace_structure.py      # Project directory structure helper
+|
+|-- features/                   # Feature pipeline modules
+|   |-- feature_pipeline.py     # Core feature computation
+|   |-- store/                  # Feature store with versioning
+|
+|-- models/                     # Trained model artifacts (git-ignored)
+|   |-- catalog/                # Model status and metadata
+|   |-- sequence/               # Deep sequence model checkpoints
+|   |-- tabular/                # Tree ensemble models
+|
+|-- training/                   # Training orchestration
+|   |-- pipelines/              # Mamba2 trainer, sequence trainers
+|   |-- registry/               # Model registry
+|   |-- runtime/                # Training runtime helpers
+|
+|-- orchestration/              # High-level workflow orchestrators
+|   |-- backtest_orchestrator.py
+|   |-- training_orchestrator.py
+|   |-- live_orchestrator.py
+|   |-- signal_stack_factory.py
+|   |-- director_stack_factory.py
+|
+|-- quantum/                    # Advanced quant modules
+|   |-- risk.py                 # Bayesian risk engine
+|   |-- meta_learner.py         # Bayesian meta-learner
+|   |-- institutional_profile.py
+|   |-- patterns.py             # Hawkes / GNN / ViT pattern detectors
+|   |-- contracts.py            # Institutional contracts
+|
+|-- portfolio/                  # Portfolio optimization
+|   |-- optimizer.py            # Volatility parity, correlation-aware rebalancing
+|
+|-- monitoring/                 # Runtime monitoring
+|   |-- drift_detection.py      # Feature drift and concept drift detection
+|
+|-- institutional_engine/       # Institutional-grade execution
+|   |-- NativeOnnxBot.mq5      # MQL5 Expert Advisor for native ONNX inference
+|   |-- onnx_exporter.py       # Python-to-ONNX model export
+|   |-- zmq_bridge.py          # ZeroMQ bridge between Python and MT5
+|   |-- online_learner.py      # Online learning updater
+|   |-- portfolio_manager.py   # Multi-symbol portfolio management
+|   |-- risk_state_updater.py  # Real-time risk state sync
+|   |-- options_flow.py        # Options flow analysis
+|   |-- threshold_sweep.py     # Parameter sweep automation
+|   |-- weekend_trainer.py     # Weekend retraining scheduler
+|
+|-- serving/                    # External model serving
+|   |-- mamba2_wsl/            # WSL2 Mamba2 sidecar
+|   |-- mamba3_linux/          # Linux Mamba3 sidecar
+|   |-- onnx_runtime/          # ONNX Runtime server
+|   |-- market_intelligence/   # Market intelligence service
+|
+|-- web_ui/                     # Web dashboard
+|   |-- backend/               # FastAPI server
+|   |-- frontend/              # React + Tailwind + Vite
+|
+|-- ui.py                       # Desktop Tkinter GUI
+|-- ui_controllers/             # GUI controller logic
+|-- ui_panels/                  # GUI panel widgets
+|
+|-- datasets/                   # Training/research datasets (git-ignored)
+|-- research/                   # Research reports and leaderboards
+|-- scripts/                    # Utility scripts
+|-- tools/                      # Parameter sweep and analysis tools
+|-- tests/                      # Pytest test suite
+|-- docs/                       # Documentation and roadmaps
+|-- assets/                     # Logo, icons, images
+```
+
+---
+
+## Quick Start
+
+### Prerequisites
+
+- Windows 10/11 with MetaTrader 5 installed
+- Python 3.11+
+- CUDA-enabled GPU (optional, for deep model training)
+
+### Installation
+
+```bash
+git clone https://github.com/your-username/AI-Quant-Platform.git
+cd AI-Quant-Platform
+python -m pip install -r requirements.txt
+```
+
+### Configuration
+
+1. Copy the example config:
+   ```bash
+   cp config.example.json config.json
+   ```
+
+2. Edit `config.json` and fill in your MT5 credentials:
+   - `terminal_path` -- path to your MT5 `terminal64.exe`
+   - `mt5_login` -- your MT5 account number
+   - `mt5_server` -- your broker server name
+   - `password_file` -- path to a `password.txt` file containing:
+     ```
+     login 12345678
+     password YourPassword
+     server YourBroker-Demo
+     ```
+
+3. For the Web UI:
+   ```bash
+   cp web_ui/.env.example web_ui/.env
+   # Edit web_ui/.env with your PROJECT_ROOT path
+   ```
+
+### Run
+
+**Desktop GUI:**
+```bash
 python main.py --mode ui
 ```
 
-У GUI є:
-
-- visual symbol selector
-- MT5-style market watch by categories
-- timeframe / bars / date range / deposit / lot controls
-- risk control поруч із депозитом
-- `Run backtest`, `Run MT5 Tester`, `Start live`, `Stop live`
-- `Info` button with user guide
-- live signals table
-- open positions table
-- backtest results tab
-- `Layers` tab
-- `Calculation selector`
-- `HUD` tab
-- `Model Health` tab
-- `Training` tab
-- log tab
-
-## Training Workspace
-
-У GUI тепер є окрема вкладка `Training`, де можна:
-
-- тренувати dedicated stack для конкретного символу
-- задавати:
-  - `epochs`
-  - `batch`
-  - `GPU batch`
-  - `CPU batch`
-  - `sequence length`
-  - `min samples`
-  - `hidden size`
-  - `device`
-  - `AMP`
-  - multi-timeframe deep set
-- бачити:
-  - progress bar
-  - training status
-  - training log
-  - history of train runs
-  - last report path
-  - status file path
-
-Інструкція збережена у файлі:
-
-- `D:\MT5_robot\017_CatBoost\BOT_GUIDE.md`
-
-## Швидкий старт
-
-Для основного MT5/GUI середовища став `requirements.txt`. Не став `requirements-lock.txt`
-як production target: це широкий знімок workstation environment з optional research-пакетами,
-які мають взаємні dependency conflicts. Деталі: `docs/DEPENDENCY_ENVIRONMENTS.md`.
-
-```powershell
-cd D:\MT5_robot\017_CatBoost
-python -m pip install -r requirements.txt
-python main.py --mode symbols --search EURUSD
-python main.py --mode backtest --symbols EURUSD.r,XAUUSD.r --timeframe M15 --bars 4000
-python main.py --mode research-dataset --symbols XAUUSD.r --timeframe M15 --source python_backtest --role primary --zone raw --limit-snapshots 1
-python main.py --mode build-training-dataset --symbols XAUUSD.r --timeframe M15 --manifest-path D:\MT5_robot\017_CatBoost\datasets\manifests\research_dataset\your_manifest.json
-python main.py --mode train-manifest --symbols XAUUSD.r --timeframe M15 --manifest-path D:\MT5_robot\017_CatBoost\datasets\manifests\training_dataset\your_training_manifest.json
-python main.py --mode train-stack --symbols XAUUSD.r --timeframe M15 --manifest-path D:\MT5_robot\017_CatBoost\datasets\manifests\research_dataset\your_manifest.json
-python main.py --mode live --symbols EURUSD.r --timeframe M15 --dry-run
+**CLI backtest:**
+```bash
+python main.py --mode backtest --symbols XAUUSD --timeframe M15 --bars 10000
 ```
 
-## Manifest-Based Training
-
-Тепер платформа вміє тренувати не тільки один CatBoost, а цілий стек моделей з одного manifest.
-
-`train-stack` робить:
-
-1. будує `training_dataset`, якщо на вході ще research/source manifest
-2. тренує `CatBoost meta-model`
-3. тренує `Tree Ensemble` (`RandomForest + XGBoost`)
-4. тренує `deep director stack`:
-   - `xLSTM / sLSTM`
-   - `GRU`
-   - `Mamba`
-   - фінальний `XGBoost director`
-5. зберігає зведений JSON-report у `research/reports`
-
-## GPU-Ready Deep Training
-
-Deep training pipeline тепер уже підготовлений під `CUDA`:
-
-- `xLSTM / GRU / Mamba` використовують unified runtime layer
-- підтримуються:
-  - `device = auto / cpu / cuda`
-  - `AMP`
-  - `GradScaler`
-  - `pin_memory`
-  - `DataLoader workers`
-  - optional `torch.compile`
-- якщо `CUDA` недоступна або стоїть CPU-only build `torch`, програма автоматично переходить у `CPU fallback` і явно фіксує причину в runtime metrics
-
-Важливо:
-
-- код уже `GPU-ready`
-- але для реального навчання на `RTX 3090` потрібен `CUDA-enabled PyTorch`
-
-Приклад:
-
-```powershell
-python main.py --mode train-stack --symbols XAUUSD.r --timeframe M15 --manifest-path D:\MT5_robot\017_CatBoost\datasets\manifests\research_dataset_large\your_manifest.json
+**CLI live (dry-run):**
+```bash
+python main.py --mode live --symbols XAUUSD --timeframe M15 --dry-run
 ```
 
-Артефакти після `train-stack`:
-
-- `models/XAUUSD.r_M15.cbm`
-- `models/tabular/XAUUSD.r_M15_trees.pkl`
-- `models/sequence/XAUUSD.r_M15_multi_arch_stack.pkl`
-- `models/catalog/XAUUSD.r_M15_stack_status.json`
-- `research/reports/multi_model_train_report_*.json`
-
-Важливий нюанс:
-
-- якщо source manifest містить тільки primary timeframe, deep director тренується на доступних таймфреймах
-- якщо source manifest містить context snapshots, deep director використовує і їх теж
-- кожен символ і таймфрейм тепер мають власний dedicated model stack та окремий status-file
-
-## Реальний MT5 Strategy Tester
-
-- Кнопка `Run MT5 Tester` запускає справжній тест у MetaTrader 5, а не тільки Python-симуляцію.
-- Для тестера використовується окремий portable terminal:
-  - `D:\MT5_robot\FPMarketsPortable_Tester\terminal64.exe`
-- Це потрібно, щоб тестер не конфліктував з основним MT5 instance, який програма використовує через Python API.
-- Після запуску створюються:
-  - signal CSV у `D:\MetaQuotes\Terminal\Common\Files\CatBoostSignals`
-  - tester ini у `D:\MT5_robot\FPMarketsPortable_Tester\MQL5\Profiles\Tester`
-  - HTML report у `D:\MT5_robot\FPMarketsPortable_Tester\reports`
-
-## Як це працює
-
-1. Програма читає `login / password / server` з `password.txt`.
-2. Підключається до `terminal64.exe` через Python `MetaTrader5`.
-3. Качає історичні OHLCV у `cache/`.
-4. Рахує індикатори та режими ринку.
-5. Генерує primary signal:
-   - trend regime -> momentum
-   - mean reversion regime -> mean reversion
-   - high volatility -> risk-off
-6. CatBoost виконує `meta-labeling` і вирішує, чи пропускати primary signal далі.
-7. Якщо активні додаткові шари, бот може:
-   - додати `Tree Ensemble`
-   - додати `Sequence Models`
-   - додати multi-timeframe `deep_hud_stack`
-8. У `deep_hud_stack` бот:
-   - збирає дані по всіх `21` таймфреймах MT5:
-     `M1, M2, M3, M4, M5, M6, M10, M12, M15, M20, M30, H1, H2, H3, H4, H6, H8, H12, D1, W1, MN1`
-   - навчає `sLSTM`, `GRU`, `Mamba`-style models
-   - передає їхні probabilities в `XGBoost` stacker
-   - `XGBoost` працює як director і видає `SELL / HOLD / BUY`
-   - execution layer напряму використовує цей `SELL / HOLD / BUY` director decision
-9. Trade manager:
-   - відкриває позицію
-   - ставить `SL/TP`
-   - оновлює `SL/TP` через `order_modify` wrapper (`TRADE_ACTION_SLTP`)
-   - закриває позицію при зміні сигналу
-
-## Deep Stack Mode
-
-У вкладці `Layers` є preset:
-
-- `deep_hud_stack`
-
-Він вмикає:
-
-- modular feature pipeline
-- CatBoost meta-labeling
-- sequence models
-- `multi_arch_stack` backend
-
-`multi_arch_stack` це двоетапний pipeline:
-
-1. На кожному таймфреймі навчаються:
-   - `sLSTM`-style block
-   - `GRU`
-   - `Diagonal SSM / Mamba`-style block
-2. Кожна архітектура видає 3-класову оцінку:
-   - `0 SELL`
-   - `1 HOLD`
-   - `2 BUY`
-3. Їхні outputs збираються в `XGBoost`
-4. `XGBoost` формує фінальний 3-класовий director decision
-
-У цьому режимі GUI показує:
-
-- `HUD`:
-  - timeframe
-  - action
-  - confidence
-  - agreement
-  - probabilities окремих архітектур
-- `Model Health`:
-  - стан моделей
-  - accuracy
-  - samples
-  - backend
-  - службові notes
-
-## Adaptive Risk And Protection
-
-У звичайному режимі `SL`, `TP`, trailing і dynamic TP рахуються через `ATR` та market regime.
-
-У `deep_hud_stack` додатково використовуються:
-
-- `model_confidence`
-- `model_agreement`
-- `model_profile`
-
-Це впливає на:
-
-- risk multiplier
-- розмір позиції
-- агресивність trailing stop
-- distance до take profit
-- пропуск слабких угод
-
-## Важливо перед live trading
-
-- За замовчуванням у `config.json` увімкнено `"dry_run": true`.
-- Для реальної відправки ордерів змініть `"dry_run": false` або запустіть live без dry-run у конфігу.
-- У live-циклі програма кожні `refresh_seconds`:
-  - оновлює дані
-  - перевіряє сигнал
-  - керує відкритими позиціями
-  - підтягуює trailing stop і dynamic TP
-
-## Приклад запуску live
-
-```powershell
-python main.py --mode live --symbols EURUSD.r --timeframe M15
+**Web UI:**
+```bash
+python web_ui/start_backend.py
+python web_ui/start_frontend.py
 ```
 
-## Артефакти
+---
 
-- `cache/` -> історичні дані
-- `models/` -> CatBoost models
-- `logs/app.log` -> логи застосунку
-- `outputs/` -> результати бектесту
+## Modes
+
+| Mode | Description |
+|------|-------------|
+| `ui` | Launch desktop Tkinter GUI |
+| `backtest` | Run Python backtest with historical data |
+| `mt5-tester` | Run real MT5 Strategy Tester |
+| `live` | Start live trading loop |
+| `train-stack` | Train full model stack from a dataset manifest |
+| `train-manifest` | Train from a training manifest |
+| `build-training-dataset` | Build training dataset from research snapshots |
+| `research-dataset` | Create research dataset snapshots |
+| `symbols` | Search and list available MT5 symbols |
+
+---
+
+## Training Pipeline
+
+The `train-stack` mode trains a complete model ensemble from a single dataset manifest:
+
+1. **Build training dataset** -- converts research snapshots to training format
+2. **CatBoost meta-model** -- gradient boosting with triple-barrier labels
+3. **Tree Ensemble** -- RandomForest + XGBoost tabular stack
+4. **Deep Sequence Stack** -- per-timeframe training of:
+   - xLSTM / sLSTM
+   - GRU
+   - TCN (Temporal Convolutional Network)
+   - Mamba-style SSM
+5. **XGBoost Director** -- final ensemble layer stacking all model outputs
+
+**Artifacts produced:**
+```
+models/<symbol>_<timeframe>.cbm              # CatBoost model
+models/tabular/<symbol>_<timeframe>_trees.pkl # Tree ensemble
+models/sequence/<symbol>_<timeframe>_multi_arch_stack.pkl  # Deep stack
+models/catalog/<symbol>_<timeframe>_stack_status.json      # Status metadata
+research/reports/multi_model_train_report_*.json           # Training report
+```
+
+---
+
+## Deep Stack Architecture
+
+The `multi_arch_stack` backend is the core deep learning pipeline:
+
+```
+Input: Multi-timeframe OHLCV (M15, M30, H1, H4, D1)
+    |
+    v
+[Per-Timeframe Feature Computation]
+    |
+    +---> sLSTM block ----+
+    +---> GRU block ------+---> [Concatenate outputs]
+    +---> TCN block ------+         |
+    +---> Mamba block ----+         v
+                           [XGBoost Director]
+                                 |
+                                 v
+                           SELL / HOLD / BUY  (3-class)
+```
+
+Each architecture outputs a 3-class probability vector (SELL=0, HOLD=1, BUY=2). The XGBoost director learns optimal stacking weights across architectures and timeframes.
+
+---
+
+## Risk Management
+
+| Layer | Mechanism |
+|-------|-----------|
+| Position Sizing | Risk-per-trade percentage with Kelly criterion |
+| Stop Loss | ATR-based dynamic stops |
+| Take Profit | ATR-based with dynamic adjustment |
+| Trailing Stop | ATR-based trailing with model confidence scaling |
+| Drawdown Protection | Max drawdown circuit breaker, daily loss limit |
+| Consecutive Loss Gate | Pause after N consecutive losses |
+| Bayesian VaR | Monte Carlo Value-at-Risk with 750 paths |
+| Regime-Aware Sizing | Volatility-scaled position multipliers |
+| Portfolio Overlay | Multi-symbol correlation-aware weight caps |
+| AI Exit Layer | ML-based early exit and hold threshold management |
+
+---
+
+## Stack Scenarios
+
+The platform ships with pre-configured layer presets:
+
+| Scenario | Description |
+|----------|-------------|
+| `quant_smc` | Smart Money Concepts with full feature pipeline |
+| `deep_hud_stack` | Full deep sequence stack with HUD display |
+| `balanced` | Moderate feature set for general use |
+| `live_safe` | Conservative preset optimized for live trading |
+| `sai_alpha` | Research-oriented alpha discovery preset |
+
+Each scenario configures which layers, features, and models are active.
+
+---
+
+## Web UI
+
+The web dashboard provides:
+
+- **Dashboard** -- real-time PnL, open positions, signal overview
+- **Training** -- launch and monitor model training runs
+- **Models** -- model catalog, version management, health status
+- **Settings** -- live configuration editing
+- **Logs** -- real-time log streaming
+
+**Tech stack:** React 19 + Tailwind CSS + Vite (frontend), FastAPI + uvicorn (backend)
+
+---
+
+## Desktop GUI
+
+The Tkinter desktop interface includes:
+
+- Symbol selector with MT5-style market watch
+- Timeframe / bars / date range / deposit controls
+- Risk control panel
+- Backtest and MT5 Tester launch buttons
+- Live trading controls (start / stop / dry-run)
+- Layers tab -- toggle model layers and scenarios
+- HUD tab -- real-time multi-timeframe model decisions
+- Model Health tab -- model accuracy, samples, backend status
+- Training tab -- launch training with parameter controls
+- Log viewer
+
+---
+
+## GPU Training
+
+The deep training pipeline supports CUDA acceleration:
+
+- Automatic CPU fallback if CUDA is unavailable
+- AMP (Automatic Mixed Precision) with GradScaler
+- Pin memory and multi-worker DataLoaders
+- Optional `torch.compile` for inference speedup
+
+**Recommended setup:**
+- Python 3.11 + CUDA 12.8
+- PyTorch with CUDA support: `pip install torch --index-url https://download.pytorch.org/whl/cu128`
+- GPU: RTX 3090 or better for full-scale training
+
+---
+
+## MT5 Strategy Tester
+
+The platform can launch the real MT5 Strategy Tester (not just Python simulation):
+
+- Uses a separate portable MT5 terminal to avoid conflicts
+- Generates signal CSV files for the tester EA
+- Produces HTML reports with full trade analysis
+- Supports `Model=4` (real ticks) with execution delay simulation
+
+---
 
 ## Next-Gen Foundation Stack
 
-У програмі тепер є окрема сім'я стеків:
+An experimental `next_gen` stack family adds foundation model features:
 
-- `current`
-- `next_gen`
+- **TimesFM** -- Google's time-series foundation model
+- **Chronos** -- Amazon's probabilistic time-series model
+- **Moirai** -- Salesforce's universal time-series model
 
-`current` лишається старим стабільним шляхом.
+These provide cross-asset pretrained features that augment the native indicator pipeline.
 
-`next_gen` працює паралельно і використовує:
+---
 
-- `xLSTM`
-- `GRU`
-- `NGSE` / `Next-Gen Sequence Ensemble` director
-- `TimesFM` features
-- `Chronos` features
-- `Moirai` features
-- `regime router`
-- `strict risk gate`
+## Testing
 
-Локальні foundation-моделі збережені тут:
+```bash
+# Run unit tests
+python -m pytest tests/ -q
 
-- [timesfm-2.0-500m-pytorch](/D:/MT5_robot/017_CatBoost/external_models/timesfm-2.0-500m-pytorch)
-- [chronos-bolt-tiny](/D:/MT5_robot/017_CatBoost/external_models/chronos-bolt-tiny)
-- [moirai-1.0-R-small](/D:/MT5_robot/017_CatBoost/external_models/moirai-1.0-R-small)
+# Run with verbose output
+python -m pytest tests/ -v
 
-Щоб увімкнути `next_gen`:
+# Run only lightweight tests (skip heavy ML imports)
+python -m pytest tests/ -q -m "not heavy"
+```
 
-1. У `Layers` або `Training` виберіть `Stack family = next_gen`
-2. У `Layers` або `Training` виберіть `Foundation mode`
-   - `all`
-   - `timesfm_only`
-   - `chronos_only`
-   - `moirai_only`
-   - комбіновані режими
-   - `disabled`
-3. Увімкніть `Sequence Models`
-4. Поставте `Sequence backend = multi_arch_stack`
-5. Увімкніть:
-   - `xLSTM Layer`
-   - `GRU Layer`
-   - `Mamba Layer`
-   - `XGBoost Stacker`
-6. За потреби виберіть `Advanced router`
-7. За потреби увімкніть `Strict risk gate`
+---
 
-Останній smoke-test `next_gen foundation stack` збережений тут:
+## Documentation
 
-- [next_gen_foundation_smoke_20260524.json](/D:/MT5_robot/017_CatBoost/outputs/next_gen_foundation_smoke_20260524.json)
+Detailed documentation lives in `docs/`:
 
-У цьому smoke-test:
+- `BOT_GUIDE.md` -- complete user guide
+- `ARCHITECTURE_BOUNDARIES.md` -- module dependency rules
+- `DEPENDENCY_ENVIRONMENTS.md` -- Python environment setup
+- `PROJECT_STRUCTURE.md` -- detailed file descriptions
+- `INSTALL_ON_ANOTHER_PC.md` -- deployment guide
 
-- `TimesFM` завантажився на `cuda`
-- `Chronos` завантажився на `cuda`
-- `Moirai` завантажився на `cpu`
-- director відпрацював `non-neutral`
+---
+
+## License
+
+This project is for educational and research purposes. Trading involves substantial risk of loss.
+
+---
+
+## Disclaimer
+
+This software is provided as-is for educational purposes. Algorithmic trading carries significant financial risk. The authors are not responsible for any losses incurred through use of this platform. Always test thoroughly on demo accounts before live deployment.

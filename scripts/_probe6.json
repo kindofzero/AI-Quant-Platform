@@ -1,0 +1,17 @@
+{
+ "fm_files": [
+  "foundation_validation.py",
+  ".runtime\\verify_foundation_chronos2.py",
+  "models\\foundation\\next_gen_foundation_service.py",
+  "models\\sequence\\xlstm_chronos_lab_director.py",
+  "research\\next_gen_foundation_benchmark.py",
+  "tools\\foundation_validate.py"
+ ],
+ "torch": true,
+ "transformers": true,
+ "timesfm": false,
+ "chronos": true,
+ "gluonts": true,
+ "uni2ts": true,
+ "huggingface_hub": true
+}

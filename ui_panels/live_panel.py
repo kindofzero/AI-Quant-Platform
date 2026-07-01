@@ -25,8 +25,8 @@ class LivePanel:
         ttk.Label(
             content,
             text=(
-                "РўСѓС‚ Р·С–Р±СЂР°РЅС– РіРѕР»РѕРІРЅС– РїР°СЂР°РјРµС‚СЂРё Р±РѕС‚Р°: AI-СЃС†РµРЅР°СЂС–Р№, СЂРёР·РёРє, РїРµСЂС–РѕРґ Р±РµРєС‚РµСЃС‚Сѓ, "
-                "live-РїРѕРІРµРґС–РЅРєР° С– С„С–Р»СЊС‚СЂРё, СЏРєС– РЅР°РїСЂСЏРјСѓ РІРїР»РёРІР°СЋС‚СЊ РЅР° РІС–РґРєСЂРёС‚С‚СЏ СѓРіРѕРґ."
+                "Тут зібрані головні параметри бота: AI-сценарій, ризик, період бектесту, "
+                "live-поведінка і фільтри, які напряму впливають на відкриття угод."
             ),
             style="SubHeading.TLabel",
             wraplength=980,
@@ -123,8 +123,8 @@ class LivePanel:
         ttk.Label(
             preset_card,
             text=(
-                "5 РіРѕС‚РѕРІРёС… РЅР°Р±РѕСЂС–РІ Р· СЂРµР№С‚РёРЅРіРѕРј Р·Р° РѕСЃС‚Р°РЅРЅС–Рј audit 2026-04-26..2026-05-27. "
-                "Р РµР№С‚РёРЅРі РїРѕРєР°Р·СѓС” РЅРµ С‚С–Р»СЊРєРё РїСЂРёР±СѓС‚РѕРє, Р° Р№ РїСЂР°РІРґРёРІС–СЃС‚СЊ execution: tick > M1 > primary_tf > research engines."
+                "5 готових наборів з рейтингом за останнім audit 2026-04-26..2026-05-27. "
+                "Рейтинг показує не тільки прибуток, а й правдивість execution: tick > M1 > primary_tf > research engines."
             ),
             style="CardTitle.TLabel",
             wraplength=980,
@@ -139,7 +139,7 @@ class LivePanel:
         ).grid(row=2, column=1, sticky="ew", pady=(0, 8), padx=(10, 8))
         ttk.Button(
             preset_card,
-            text=self._with_icon("вњ“", "Apply control preset"),
+            text=self._with_icon("✓", "Apply control preset"),
             style="Accent.TButton",
             command=self._apply_control_center_preset,
         ).grid(row=2, column=2, sticky="ew", pady=(0, 8))
@@ -159,7 +159,7 @@ class LivePanel:
             3,
             0,
             "1. AI Stack",
-            "РЎРїРѕС‡Р°С‚РєСѓ РІРёР±РёСЂР°Р№ СЃС†РµРЅР°СЂС–Р№, РїРѕС‚С–Рј stack family, РїРѕС‚С–Рј preset. Р¦Рµ РіРѕР»РѕРІРЅР° Р»РѕРіС–РєР° РјРѕРґРµР»С–.",
+            "Спочатку вибирай сценарій, потім stack family, потім preset. Це головна логіка моделі.",
         )
         scenario_values = self._scenario_combo_values()
         preset_values = [preset.key for preset in self.layer_presets]
@@ -168,7 +168,7 @@ class LivePanel:
             "Scenario",
             self.stack_scenario_var,
             scenario_values,
-            "Р“РѕС‚РѕРІРёР№ РЅР°Р±С–СЂ РїРѕРІРµРґС–РЅРєРё: СЃРїРёСЃРѕРє РІР¶Рµ РІС–РґСЃРѕСЂС‚РѕРІР°РЅРёР№ Р·Р° СЂРµР№С‚РёРЅРіРѕРј. РџСЂРё РІРёР±РѕСЂС– scenario Р°РІС‚РѕРјР°С‚РёС‡РЅРѕ Р·РјС–РЅСЋС” stack family, preset С– РіРѕР»РѕРІРЅС– AI-РѕРїС†С–С—.",
+            "Готовий набір поведінки: список вже відсортований за рейтингом. При виборі scenario автоматично змінює stack family, preset і головні AI-опції.",
         )
         control_scenario_combo.bind("<<ComboboxSelected>>", self._on_scenario_selected)
         add_combo(
@@ -176,21 +176,21 @@ class LivePanel:
             "Stack family",
             self.stack_family_var,
             STACK_FAMILY_CHOICES,
-            "РЎС–РјРµР№СЃС‚РІРѕ Р°СЂС…С–С‚РµРєС‚СѓСЂРё, Сѓ СЏРєРѕРјСѓ Р±РѕС‚ С€СѓРєР°С” РЅР°С‚СЂРµРЅРѕРІР°РЅСѓ РјРѕРґРµР»СЊ.",
+            "Сімейство архітектури, у якому бот шукає натреновану модель.",
         )
         add_combo(
             ai_card,
             "Layer preset",
             self.layer_preset_var,
             preset_values,
-            "РЁРІРёРґРєРёР№ РЅР°Р±С–СЂ layer-С–РІ: core/safe/deep HUD/РµРєСЃРїРµСЂРёРјРµРЅС‚Р°Р»СЊРЅС– Р·Р±С–СЂРєРё.",
+            "Швидкий набір layer-ів: core/safe/deep HUD/експериментальні збірки.",
         )
         add_combo(
             ai_card,
             "Sequence backend",
             self.sequence_backend_var,
             ("torch_lstm", "multi_arch_stack", "xlstm", "tcn", "patchtst", "tft", "timesnet", "gru"),
-            "РЇРєРёР№ sequence-Р±Р»РѕРє Р±РµСЂРµ СѓС‡Р°СЃС‚СЊ Сѓ РїСЂРѕРіРЅРѕР·С–, СЏРєС‰Рѕ РІС–РЅ СѓРІС–РјРєРЅРµРЅРёР№ Сѓ Layers.",
+            "Який sequence-блок бере участь у прогнозі, якщо він увімкнений у Layers.",
         )
         add_combo(
             ai_card,
@@ -209,177 +209,177 @@ class LivePanel:
                 "chronos2_moirai",
                 "disabled",
             ),
-            "РЇРєС– foundation-РјРѕРґРµР»С– РґРѕРґР°РІР°С‚Рё СЏРє Р·РѕРІРЅС–С€РЅС– РѕР·РЅР°РєРё.",
+            "Які foundation-моделі додавати як зовнішні ознаки.",
         )
         add_combo(
             ai_card,
             "Advanced router",
             self.next_gen_router_var,
             ("heuristic", "trend_strength", "volatility_balance", "disabled"),
-            "РЇРє Р±РѕС‚ РїРµСЂРµРјРёРєР°С” Р»РѕРіС–РєСѓ РїС–Рґ СЂРµР¶РёРј СЂРёРЅРєСѓ.",
+            "Як бот перемикає логіку під режим ринку.",
         )
         add_check(
             ai_card,
             "Strict risk gate",
             self.next_gen_strict_risk_var,
-            "Р”РѕРґР°С‚РєРѕРІРёР№ Р·Р°С…РёСЃРЅРёР№ С„С–Р»СЊС‚СЂ: РєСЂР°С‰Рµ РјРµРЅС€Рµ СѓРіРѕРґ, Р°Р»Рµ РјРµРЅС€Рµ СЃР»Р°Р±РєРёС… РІС…РѕРґС–РІ.",
+            "Додатковий захисний фільтр: краще менше угод, але менше слабких входів.",
         )
 
         risk_card = make_card(
             3,
             1,
             "2. Risk, Period & Entry",
-            "Р¦С– РїР°СЂР°РјРµС‚СЂРё РїСЂСЏРјРѕ РІРїР»РёРІР°СЋС‚СЊ РЅР° СЂРѕР·РјС–СЂ РїРѕР·РёС†С–С—, РєС–Р»СЊРєС–СЃС‚СЊ СѓРіРѕРґ С– СЂРµР·СѓР»СЊС‚Р°С‚ Р±РµРєС‚РµСЃС‚Сѓ.",
+            "Ці параметри прямо впливають на розмір позиції, кількість угод і результат бектесту.",
         )
         add_entry(
             risk_card,
             "Initial deposit",
             self.initial_deposit_var,
-            "РЎС‚Р°СЂС‚РѕРІРёР№ Р±Р°Р»Р°РЅСЃ РґР»СЏ Python/MT5 Р±РµРєС‚РµСЃС‚Сѓ, РЅР°РїСЂРёРєР»Р°Рґ 500 Р°Р±Рѕ 160.",
+            "Стартовий баланс для Python/MT5 бектесту, наприклад 500 або 160.",
         )
         add_combo(
             risk_card,
             "Backtest engine",
             self.backtest_engine_var,
             ("custom_event", "vectorbt", "backtrader"),
-            "custom_event = РЅР°Р№С‚РѕС‡РЅС–С€Рµ Р· SL/TP/trailing. vectorbt = С€РІРёРґРєРёР№ research. backtrader = event-driven research, СЏРєС‰Рѕ РІСЃС‚Р°РЅРѕРІР»РµРЅРёР№ РїР°РєРµС‚.",
+            "custom_event = найточніше з SL/TP/trailing. vectorbt = швидкий research. backtrader = event-driven research, якщо встановлений пакет.",
         )
         add_combo(
             risk_card,
             "Execution replay",
             self.backtest_execution_mode_var,
             ("m1_replay", "primary_tf", "tick_replay"),
-            "m1_replay = СЃРёРіРЅР°Р» РЅР° РІРёР±СЂР°РЅРѕРјСѓ TF, РІРёРєРѕРЅР°РЅРЅСЏ SL/TP/trailing РїРѕ M1. primary_tf = СЃС‚Р°СЂРёР№ С€РІРёРґРєРёР№ proxy. tick_replay РїРѕРєРё Р±РµР·РїРµС‡РЅРёР№ fallback РЅР° M1.",
+            "m1_replay = сигнал на вибраному TF, виконання SL/TP/trailing по M1. primary_tf = старий швидкий proxy. tick_replay поки безпечний fallback на M1.",
         )
         add_combo(
             risk_card,
             "Execution TF",
             self.backtest_execution_timeframe_var,
             ("M1", "M5", "M15"),
-            "РќРёР¶С‡РёР№ С‚Р°Р№РјС„СЂРµР№Рј РґР»СЏ РІРёРєРѕРЅР°РЅРЅСЏ СѓРіРѕРґРё РІ Python backtest. Р”Р»СЏ СЂРµР°Р»С–СЃС‚РёС‡РЅРѕРіРѕ M15/H1 С‚РµСЃС‚Сѓ Р·Р°Р»РёС€Р°Р№ M1.",
+            "Нижчий таймфрейм для виконання угоди в Python backtest. Для реалістичного M15/H1 тесту залишай M1.",
         )
         add_check(
             risk_card,
             "Close on flat signal",
             self.backtest_close_on_flat_var,
-            "ON: Python С– MT5 Р·Р°РєСЂРёРІР°СЋС‚СЊ РІС–РґРєСЂРёС‚Сѓ РїРѕР·РёС†С–СЋ, РєРѕР»Рё РјРѕРґРµР»СЊ РґР°Р»Р° 0/flat. Р¦Рµ РґР°С” parity С– Р±С–Р»СЊС€Рµ РєРѕСЂРѕС‚РєРёС… СѓРіРѕРґ. OFF: РїРѕР·РёС†С–СЏ С‚СЂРёРјР°С”С‚СЊСЃСЏ РґРѕ flip/SL/TP/AI Exit.",
+            "ON: Python і MT5 закривають відкриту позицію, коли модель дала 0/flat. Це дає parity і більше коротких угод. OFF: позиція тримається до flip/SL/TP/AI Exit.",
         )
         add_entry(
             risk_card,
             "Risk per trade %",
             self.risk_percent_var,
-            "РЎРєС–Р»СЊРєРё % Р±Р°Р»Р°РЅСЃСѓ СЂРёР·РёРєСѓРІР°С‚Рё РЅР° РѕРґРЅСѓ СѓРіРѕРґСѓ. 1-2% Р·Р°Р·РІРёС‡Р°Р№ Р±РµР·РїРµС‡РЅС–С€Рµ.",
+            "Скільки % балансу ризикувати на одну угоду. 1-2% зазвичай безпечніше.",
         )
         add_entry(
             risk_card,
             "Entry confidence",
             self.entry_confidence_threshold_var,
-            "РњС–РЅС–РјР°Р»СЊРЅР° РІРїРµРІРЅРµРЅС–СЃС‚СЊ СЃРёРіРЅР°Р»Сѓ РІС–Рґ 0 РґРѕ 1. Р‘С–Р»СЊС€Рµ Р·РЅР°С‡РµРЅРЅСЏ = РјРµРЅС€Рµ, Р°Р»Рµ СЃРёР»СЊРЅС–С€РёС… СѓРіРѕРґ.",
+            "Мінімальна впевненість сигналу від 0 до 1. Більше значення = менше, але сильніших угод.",
         )
         add_entry(
             risk_card,
             "ML probability threshold",
             self.ml_probability_threshold_var,
-            "РџРѕСЂС–Рі Р№РјРѕРІС–СЂРЅРѕСЃС‚С– ML meta-РјРѕРґРµР»С–. РќРёР¶С‡Рµ РїРѕСЂРѕРіСѓ BUY/SELL СЃРёРіРЅР°Р» РїРµСЂРµС‚РІРѕСЂСЋС”С‚СЊСЃСЏ РЅР° HOLD/0.",
+            "Поріг ймовірності ML meta-моделі. Нижче порогу BUY/SELL сигнал перетворюється на HOLD/0.",
         )
         add_entry(
             risk_card,
             "Start date",
             self.start_date_var,
-            "РџРѕС‡Р°С‚РѕРє РїРµСЂС–РѕРґСѓ Р±РµРєС‚РµСЃС‚Сѓ Сѓ С„РѕСЂРјР°С‚С– YYYY-MM-DD.",
+            "Початок періоду бектесту у форматі YYYY-MM-DD.",
         )
         add_entry(
             risk_card,
             "End date",
             self.end_date_var,
-            "РљС–РЅРµС†СЊ РїРµСЂС–РѕРґСѓ Р±РµРєС‚РµСЃС‚Сѓ Сѓ С„РѕСЂРјР°С‚С– YYYY-MM-DD.",
+            "Кінець періоду бектесту у форматі YYYY-MM-DD.",
         )
         add_entry(
             risk_card,
             "Bars",
             self.bars_var,
-            "РЎРєС–Р»СЊРєРё РѕСЃС‚Р°РЅРЅС–С… СЃРІС–С‡РѕРє РїС–РґС‚СЏРіСѓРІР°С‚Рё РґР»СЏ Р°РЅР°Р»С–Р·Сѓ С– Р±РµРєС‚РµСЃС‚Сѓ.",
+            "Скільки останніх свічок підтягувати для аналізу і бектесту.",
         )
         add_combo(
             risk_card,
             "Lot mode",
             self.lot_mode_var,
             ("Auto", "Fixed"),
-            "Auto СЂР°С…СѓС” Р»РѕС‚ РІС–Рґ СЂРёР·РёРєСѓ С– СЃС‚РѕРїР°. Fixed РІРёРєРѕСЂРёСЃС‚РѕРІСѓС” РїРѕР»Рµ Lot size.",
+            "Auto рахує лот від ризику і стопа. Fixed використовує поле Lot size.",
         )
-        add_entry(risk_card, "Lot size", self.fixed_lot_var, "Р¤С–РєСЃРѕРІР°РЅРёР№ Р»РѕС‚, СЏРєС‰Рѕ Lot mode = Fixed.")
+        add_entry(risk_card, "Lot size", self.fixed_lot_var, "Фіксований лот, якщо Lot mode = Fixed.")
 
         protection_card = make_card(
             4,
             0,
             "3. Protection & Live",
-            "Р—Р°С…РёСЃС‚ РґРµРїРѕР·РёС‚Сѓ, РѕР±РјРµР¶РµРЅРЅСЏ С‚РѕСЂРіС–РІ С– РїРѕРІРµРґС–РЅРєР° live-СЂРµР¶РёРјСѓ.",
+            "Захист депозиту, обмеження торгів і поведінка live-режиму.",
         )
         add_entry(
             protection_card,
             "Daily trade cap",
             self.max_trades_per_day_var,
-            "0 = РІРёРјРєРЅРµРЅРѕ. РЇРєС‰Рѕ РїРѕСЃС‚Р°РІРёС‚Рё 3, Р±РѕС‚ РЅРµ РІС–РґРєСЂРёС” Р±С–Р»СЊС€Рµ 3 СѓРіРѕРґ Р·Р° РґРµРЅСЊ.",
+            "0 = вимкнено. Якщо поставити 3, бот не відкриє більше 3 угод за день.",
         )
         add_entry(
             protection_card,
             "Max DD %",
             self.max_drawdown_percent_var,
-            "0 = РІРёРјРєРЅРµРЅРѕ. РЇРєС‰Рѕ РїСЂРѕСЃР°РґРєР° РґРѕСЃСЏРіРЅРµ РїРѕСЂРѕРіСѓ, СЂРёР·РёРє-РјРµРЅРµРґР¶РµСЂ Р·СѓРїРёРЅРёС‚СЊ РЅРѕРІС– РІС…РѕРґРё.",
+            "0 = вимкнено. Якщо просадка досягне порогу, ризик-менеджер зупинить нові входи.",
         )
         add_entry(
             protection_card,
             "Profit-lock trigger %",
             self.profit_lock_trigger_percent_var,
-            "0 = РІРёРјРєРЅРµРЅРѕ. Р’РјРёРєР°С” Р·Р°С…РёСЃС‚ РїСЂРёР±СѓС‚РєСѓ РїС–СЃР»СЏ РґРѕСЃСЏРіРЅРµРЅРЅСЏ Р·Р°РґР°РЅРѕРіРѕ СЂРѕСЃС‚Сѓ equity.",
+            "0 = вимкнено. Вмикає захист прибутку після досягнення заданого росту equity.",
         )
         add_entry(
             protection_card,
             "Profit-lock giveback %",
             self.profit_lock_giveback_percent_var,
-            "РЎРєС–Р»СЊРєРё РїСЂРёР±СѓС‚РєСѓ РјРѕР¶РЅР° РІС–РґРґР°С‚Рё РЅР°Р·Р°Рґ РїС–СЃР»СЏ Р°РєС‚РёРІР°С†С–С— profit-lock.",
+            "Скільки прибутку можна віддати назад після активації profit-lock.",
         )
         add_entry(
             protection_card,
             "Refresh sec",
             self.refresh_var,
-            "РЇРє С‡Р°СЃС‚Рѕ live-С†РёРєР» РїРµСЂРµРІС–СЂСЏС” РЅРѕРІС– РґР°РЅС–.",
+            "Як часто live-цикл перевіряє нові дані.",
         )
         add_check(
             protection_card,
             "Dry run orders",
             self.dry_run_var,
-            "РЎРёРіРЅР°Р»Рё СЂР°С…СѓСЋС‚СЊСЃСЏ, Р°Р»Рµ СЂРµР°Р»СЊРЅС– РѕСЂРґРµСЂРё РЅРµ РІС–РґРїСЂР°РІР»СЏСЋС‚СЊСЃСЏ.",
+            "Сигнали рахуються, але реальні ордери не відправляються.",
         )
         add_check(
             protection_card,
             "Live entry only on new bar",
             self.live_entry_on_new_bar_var,
-            "Р’С…С–Рґ С‚С–Р»СЊРєРё РїС–СЃР»СЏ Р·Р°РєСЂРёС‚С‚СЏ РЅРѕРІРѕС— СЃРІС–С‡РєРё, С‰РѕР± РЅРµ Р»РѕРІРёС‚Рё С€СѓРј РІСЃРµСЂРµРґРёРЅС– Р±Р°СЂСѓ.",
+            "Вхід тільки після закриття нової свічки, щоб не ловити шум всередині бару.",
         )
         add_check(
             protection_card,
             "Enforce live market hours",
             self.live_market_hours_enforced_var,
-            "РЇРєС‰Рѕ СѓРІС–РјРєРЅРµРЅРѕ, live РЅРµ РІС–РґРєСЂРёРІР°С” РЅРѕРІС– СѓРіРѕРґРё РІ Р·Р°С…РёСЃРЅРµ РІС–РєРЅРѕ Р·Р°РєСЂРёС‚С‚СЏ/СЂРѕР»РѕРІРµСЂСѓ. Р”Р»СЏ BTC/crypto Р·Р°Р·РІРёС‡Р°Р№ РІРёРјРёРєР°СЋС‚СЊ, Р±Рѕ СЂРёРЅРѕРє 24/7.",
+            "Якщо увімкнено, live не відкриває нові угоди в захисне вікно закриття/роловеру. Для BTC/crypto зазвичай вимикають, бо ринок 24/7.",
         )
         add_check(
             protection_card,
             "Manage open trades intra-bar",
             self.live_manage_intrabar_var,
-            "Р”РѕР·РІРѕР»СЏС” РєРµСЂСѓРІР°С‚Рё РІС–РґРєСЂРёС‚РёРјРё РїРѕР·РёС†С–СЏРјРё РјС–Р¶ Р·Р°РєСЂРёС‚С‚СЏРј СЃРІС–С‡РѕРє.",
+            "Дозволяє керувати відкритими позиціями між закриттям свічок.",
         )
         add_check(
             protection_card,
             "Auto reconnect + resume live",
             self.auto_resume_live_after_disconnect_var,
-            "РџС–СЃР»СЏ РєРѕСЂРѕС‚РєРѕРіРѕ Р·Р±РѕСЋ С–РЅС‚РµСЂРЅРµС‚Сѓ Р±РѕС‚ РїРµСЂРµРїС–РґРєР»СЋС‡РёС‚СЊСЃСЏ РґРѕ MT5 С– РІС–РґРЅРѕРІРёС‚СЊ live Р· РѕСЃС‚Р°РЅРЅС–РјРё РЅР°Р»Р°С€С‚СѓРІР°РЅРЅСЏРјРё.",
+            "Після короткого збою інтернету бот перепідключиться до MT5 і відновить live з останніми налаштуваннями.",
         )
         add_check(
             protection_card,
             "Windows startup resume",
             self.auto_launch_and_resume_live_on_windows_startup_var,
-            "Р”РѕРґР°С” РїСЂРѕРіСЂР°РјСѓ РІ Р°РІС‚РѕР·Р°РїСѓСЃРє Windows С– РІС–РґРЅРѕРІР»СЋС” РѕСЃС‚Р°РЅРЅС–Р№ live-СЃРёРјРІРѕР» РїС–СЃР»СЏ Р·Р°РїСѓСЃРєСѓ.",
+            "Додає програму в автозапуск Windows і відновлює останній live-символ після запуску.",
         )
 
         self.winrate_filters_panel.build(
@@ -400,8 +400,8 @@ class LivePanel:
         ttk.Label(
             ai_exit_card,
             text=(
-                "AI Exit РѕРєСЂРµРјРѕ РєРµСЂСѓС” С„С–Р»СЊС‚СЂРѕРј РІС…РѕРґСѓ С– СЂР°РЅРЅС–Рј РІРёС…РѕРґРѕРј. Р”Р»СЏ BTC Р·Р°Р·РІРёС‡Р°Р№ РїРѕС‡РёРЅР°Р№ Р· Exit only Р°Р±Рѕ Soft BTC, "
-                "РїРѕС‚С–Рј РїРѕСЂС–РІРЅСЋР№ Сѓ backtest Р· OFF."
+                "AI Exit окремо керує фільтром входу і раннім виходом. Для BTC зазвичай починай з Exit only або Soft BTC, "
+                "потім порівнюй у backtest з OFF."
             ),
             style="CardTitle.TLabel",
             wraplength=980,
@@ -416,7 +416,7 @@ class LivePanel:
         ).grid(row=2, column=1, columnspan=3, sticky="ew", pady=(0, 8), padx=(8, 8))
         ttk.Button(
             ai_exit_card,
-            text=self._with_icon("вњ“", "Apply AI Exit preset"),
+            text=self._with_icon("✓", "Apply AI Exit preset"),
             style="Neutral.TButton",
             command=self._apply_ai_exit_preset,
         ).grid(row=2, column=4, columnspan=2, sticky="ew", pady=(0, 8))
@@ -433,15 +433,15 @@ class LivePanel:
             (
                 "Horizon bars",
                 self.ai_exit_horizon_bars_var,
-                "СЃРєС–Р»СЊРєРё СЃРІС–С‡РѕРє РІРїРµСЂРµРґ РІС‡РёС‚СЊСЃСЏ Р±Р°С‡РёС‚Рё AI Exit",
+                "скільки свічок вперед вчиться бачити AI Exit",
             ),
-            ("Entry hold", self.ai_exit_entry_hold_threshold_var, "РїРѕСЂС–Рі Р±Р»РѕРєСѓРІР°РЅРЅСЏ РІС…РѕРґСѓ"),
-            ("Close", self.ai_exit_close_threshold_var, "РїРѕСЂС–Рі СЂР°РЅРЅСЊРѕРіРѕ РІРёС…РѕРґСѓ"),
-            ("Force close", self.ai_exit_force_close_threshold_var, "СЃРёР»СЊРЅРёР№ СЃРёРіРЅР°Р» Р·Р°РєСЂРёС‚С‚СЏ"),
+            ("Entry hold", self.ai_exit_entry_hold_threshold_var, "поріг блокування входу"),
+            ("Close", self.ai_exit_close_threshold_var, "поріг раннього виходу"),
+            ("Force close", self.ai_exit_force_close_threshold_var, "сильний сигнал закриття"),
             (
                 "Min profit ATR",
                 self.ai_exit_min_profit_atr_var,
-                "РјС–РЅС–РјР°Р»СЊРЅРёР№ РїСЂРёР±СѓС‚РѕРє РґР»СЏ Рј'СЏРєРѕРіРѕ СЂР°РЅРЅСЊРѕРіРѕ РІРёС…РѕРґСѓ",
+                "мінімальний прибуток для м'якого раннього виходу",
             ),
         )
         for index, (label, variable, hint) in enumerate(ai_exit_fields):
@@ -463,25 +463,25 @@ class LivePanel:
             actions.grid_columnconfigure(index, weight=1)
         ttk.Button(
             actions,
-            text=self._with_icon("вњ“", "Save controls"),
+            text=self._with_icon("✓", "Save controls"),
             style="Accent.TButton",
             command=self._save_control_center_settings,
         ).grid(row=0, column=0, sticky="ew", padx=(0, 8))
         ttk.Button(
             actions,
-            text=self._with_icon("в—‰", "Apply scenario"),
+            text=self._with_icon("◉", "Apply scenario"),
             style="Neutral.TButton",
             command=self._apply_selected_scenario,
         ).grid(row=0, column=1, sticky="ew", padx=(0, 8))
         ttk.Button(
             actions,
-            text=self._with_icon("в–Ј", "Apply preset"),
+            text=self._with_icon("▣", "Apply preset"),
             style="Neutral.TButton",
             command=self._apply_selected_preset,
         ).grid(row=0, column=2, sticky="ew", padx=(0, 8))
         ttk.Button(
-            actions, text=self._with_icon("в–¤", "Run backtest"), style="Neutral.TButton", command=self._run_backtest
+            actions, text=self._with_icon("▤", "Run backtest"), style="Neutral.TButton", command=self._run_backtest
         ).grid(row=0, column=3, sticky="ew", padx=(0, 8))
         ttk.Button(
-            actions, text=self._with_icon("в–¶", "Start live"), style="Success.TButton", command=self._start_live
+            actions, text=self._with_icon("▶", "Start live"), style="Success.TButton", command=self._start_live
         ).grid(row=0, column=4, sticky="ew")
